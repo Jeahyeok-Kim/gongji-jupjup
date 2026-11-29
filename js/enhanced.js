@@ -1481,18 +1481,30 @@
     }
 
     scanAll();
+    let selectRaf = 0;
+    const pendingSelectRoots = new Set();
+    const flushSelectRoots = () => {
+      selectRaf = 0;
+      pendingSelectRoots.forEach((n) => {
+        if (!n.isConnected) return;
+        if (n.tagName === 'SELECT') enhanceOne(n);
+        else if (n.getElementsByTagName) {
+          const sels = n.getElementsByTagName('select');
+          for (let j = 0; j < sels.length; j++) enhanceOne(sels[j]);
+        }
+      });
+      pendingSelectRoots.clear();
+    };
     new MutationObserver((muts) => {
       for (const m of muts) {
         const added = m.addedNodes;
         for (let i = 0; i < added.length; i++) {
           const n = added[i];
-          if (n.nodeType !== 1) continue;
-          if (n.tagName === 'SELECT') enhanceOne(n);
-          else if (n.getElementsByTagName) {
-            const sels = n.getElementsByTagName('select');
-            for (let j = 0; j < sels.length; j++) enhanceOne(sels[j]);
-          }
+          if (n.nodeType === 1) pendingSelectRoots.add(n);
         }
+      }
+      if (pendingSelectRoots.size && !selectRaf) {
+        selectRaf = requestAnimationFrame(flushSelectRoots);
       }
     }).observe(document.body, { childList: true, subtree: true });
 
