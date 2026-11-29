@@ -315,7 +315,7 @@
       }
     }
     const aboutVer = $('#about-ver') || document.querySelector('.settings-about-ver');
-    if (aboutVer) aboutVer.textContent = `${t().brandName || '공지 줍줍'} v116`;
+    if (aboutVer) aboutVer.textContent = `${t().brandName || '공지 줍줍'} v118`;
     document.querySelectorAll('.today-text').forEach((el) => { el.textContent = I.formatDate(now, state.lang); });
     const keep = DATA.meta.keep;
     const keepText = keep && keep.months && keep.since ? ' · ' + t().keepNote(keep.months, String(keep.since).replace(/-/g, '.')) : '';
@@ -3168,8 +3168,10 @@
       }, T.ttElearnAdd || '+ 추가')
     );
 
+    const DI18n = window.GongjiDeptI18n;
     const items = elearn.map((c) => {
       const color = classColor(c.name);
+      const cTitle = (DI18n && DI18n.formatCourse) ? DI18n.formatCourse(c.name, state.lang) : (c.name || t().classFallback);
       const profText = (c.prof || c.p) ? (T.ttProfTitle ? T.ttProfTitle(c.prof || c.p) : `${c.prof || c.p} 교수`) : '';
       const roomText = c.room && c.room !== '이러닝'
         ? ((CR && CR.formatRoom) ? CR.formatRoom(c.room, state.lang) : c.room)
@@ -3179,14 +3181,14 @@
         style: `--c:${color}`,
         tabindex: 0,
         role: 'button',
-        'aria-label': `${c.name} ${elearnBadgeText}`,
+        'aria-label': `${cTitle} ${elearnBadgeText}`,
         onclick: () => openClassDialog({ cls: c }),
         onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openClassDialog({ cls: c }); } }
       },
         h('div', { class: 'tt-elearn-color-bar' }),
         h('div', { class: 'tt-elearn-info' },
           h('div', { class: 'tt-elearn-name-row' },
-            h('strong', { class: 'tt-elearn-name' }, c.name || t().classFallback),
+            h('strong', { class: 'tt-elearn-name' }, cTitle),
             profText ? h('span', { class: 'tt-elearn-prof' }, profText) : null,
             h('span', { class: 'tt-elearn-badge' }, elearnBadgeText)
           ),

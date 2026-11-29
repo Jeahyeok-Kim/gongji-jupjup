@@ -143,7 +143,11 @@
     '한국고중세사특강': { en: 'Ancient & Medieval Korean History', ja: '韓国古中世史特講', zh: '韩国古代中世史特讲' },
     '한국어이해교육론': { en: 'Korean Comprehension Pedagogy', ja: '韓国語理解教育論', zh: '韩国语理解教学论' },
     '해외취업교육과정2(어학)': { en: 'Overseas Employment 2 (Language)', ja: '海外就職教育課程2（語学）', zh: '海外就业课程2（语言）' },
-    '해외취업교육과정2(직무)': { en: 'Overseas Employment 2 (Job)', ja: '海外就職教育課程2（職務）', zh: '海外就业课程2（实务）' }
+    '해외취업교육과정2(직무)': { en: 'Overseas Employment 2 (Job)', ja: '海外就職教育課程2（職務）', zh: '海外就业课程2（实务）' },
+    'Java프로그래밍2': { en: 'Java Programming 2', ja: 'Javaプログラミング2', zh: 'Java程序设计2' },
+    'K-Project': { en: 'K-Project', ja: 'K-Project', zh: 'K-Project项目实践' },
+    'Nano-LAB심화2(컴퓨터공학)': { en: 'Nano-LAB Advanced 2 (CS)', ja: 'Nano-LAB深化2(CS)', zh: 'Nano-LAB进阶2(计算机)' },
+    '창의공학설계': { en: 'Creative Engineering Design', ja: '創意工学設計', zh: '创意工程设计' }
   };
 
   // 오타 허용 거리 (Levenshtein distance)

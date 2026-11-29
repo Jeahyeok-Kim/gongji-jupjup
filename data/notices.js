@@ -6,27 +6,27 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-11-26 06:13",
+  "generatedAt": "2026-11-29 19:15",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
    "months": 12,
    "days": null,
-   "since": "2025-11-26"
+   "since": "2025-11-29"
   },
   "stats": {
-   "collected": 1726,
-   "processed": 1095,
-   "fromCache": 1095,
+   "collected": 1746,
+   "processed": 1107,
+   "fromCache": 1107,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1682,
+   "droppedValues": 1696,
    "summaryRetried": 18,
    "summaryDraft": 26,
    "summaryComposed": 40,
    "translationLost": 57,
    "aiPending": 0,
-   "needsCheck": 41
+   "needsCheck": 42
   }
  },
  "categories": [
@@ -113,6 +113,1041 @@
   }
  ],
  "notices": [
+  {
+   "id": "7-1-36321",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36321&pageNo=1",
+   "date": "2026-11-28",
+   "hits": 10,
+   "bodyStatus": "text",
+   "title": "2026년 겨울학기 교내 영어특강 모집 안내",
+   "titleTr": {
+    "en": "Recruitment Notice for Winter 2026 Campus English Special Lecture",
+    "zh": "2026冬季校内英语特别讲座招生通知",
+    "ja": "2026冬季学期キャンパス英語特別講義の募集案内"
+   },
+   "category": "contest",
+   "deadline": "2026-12-31T23:59",
+   "benefit": {
+    "text": {
+     "ko": "정기토익 응시료 지원(52,500원), 친구와 함께 등록 시 수강료 환급(2만원), 복습용 녹화강의 제공, 모의테스트 제공",
+     "en": "Support for regular TOEIC exam fee (52,500 won), tuition refund of 20,000 won when registering with a friend, provision of review videos, and provision of mock tests",
+     "zh": "定期托业考试费用支持（52,500韩元），与朋友一起注册时课程费退款（2万韩元），提供复习用录播课，提供模拟测试",
+     "ja": "定期TOEIC試験料の支援（52,500ウォン）、友達と一緒に登録した場合の授業料還元（2万ウォン）、復習用の録画講義の提供、模擬テストの提供"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "재학생",
+    "en": "Current students",
+    "zh": "在读学生",
+    "ja": "在籍学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "3. 접수기간 : 2026. 11. 30.(월) ~ 12. 31.(목)까지",
+    "benefit": "5. 수강생 혜택\n1) 정기토익 응시료 지원\n2) 친구와 함께 등록 시 수강료 환급",
+    "eligibility": "국제교육센터에서는 재학생들의 어학실력 향상을 위해 겨울학기에 다양한 어학 강좌들을 모집하고 있습니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "2026년 겨울학기 영어특강 수강생을 모집해요. 재학생이 12월 31일까지 신청하면 정기토익 응시료 52,500원 지원과 친구와 함께 등록 시 수강료 2만원 환급 혜택을 받을 수 있어요.",
+    "en": "We are recruiting students for the English special lecture in the winter semester of 2026. Current students who apply by December 31 can receive a tuition refund of 20,000 won if they register with a friend, and also get support for the regular TOEIC exam fee of 52,500 won.",
+    "zh": "我们正在招募2026年冬季学期的英语特别讲座学员。在12月31日前申请的学生，可获得定期托业考试费用52,500韩元的支持，并且如果与朋友一起注册，还可享受课程费2万韩元的退款优惠。",
+    "ja": "2026年冬季学期の英語特別講義の受講生を募っています。12月31日までに申請した在籍学生は、定期TOEIC試験料52,500ウォンを支援し、友達と一緒に登録すると授業料2万ウォンが還元される特典があります。"
+   },
+   "terms": [
+    "특강",
+    "건국대",
+    "수강신청",
+    "출석",
+    "재학생",
+    "원격수업",
+    "접수",
+    "접수기간",
+    "대면",
+    "비대면"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120999",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120999&pageNo=1",
+   "date": "2026-11-27",
+   "hits": 8,
+   "bodyStatus": "poster",
+   "title": "충주박물관 제34회 특별기획전 개최 안내",
+   "titleTr": {
+    "en": "Chungju Museum's 34th Special Exhibition Opening Notice",
+    "zh": "Chungju 博物馆第34届特别企划展举办通知",
+    "ja": "Chungju 博物館第34回特別企画展開催のお知らせ"
+   },
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    }
+   ],
+   "summary": {
+    "ko": "충주박물관 특별전을 개최하는 공지예요. 재학생이 12월 1일부터 4월 25일까지 박물관 기획전시실에서 관람해요.",
+    "en": "This is a notice about the Chungju Museum's special exhibition. Current students can visit the museum's exhibition hall from December 1st to April 25th.",
+    "zh": "这是关于 Chungju 博物馆特别展览的通知。在12月1日至4月25日期间，现役学生可在博物馆的展览厅参观。",
+    "ja": "Chungju 博物館の特別展についてのお知らせです。現在在籍している学生は、12月1日から4月25日まで博物館の展示室で見学できます。"
+   },
+   "terms": [],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120998",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120998&pageNo=1",
+   "date": "2026-11-27",
+   "hits": 3,
+   "bodyStatus": "poster",
+   "title": "국립중앙과학관 『시민 참여형 과학 대토론회』참여자 모집 안내",
+   "titleTr": {
+    "en": "National Science Museum's Citizen Participation Science Forum Recruitment Notice",
+    "zh": "国立中央科学馆『市民参与型科学大论坛』参与者招募通知",
+    "ja": "国立中央科学館『市民参加型科学大討論会』参加者募集のお知らせ"
+   },
+   "category": "contest",
+   "deadline": "2026-12-12T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "국립중앙과학관 토론 참여자",
+    "en": "National Science Museum Forum Participant",
+    "zh": "国立中央科学馆论坛参与者",
+    "ja": "国立中央科学館討論会参加者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "일시 : 26.12.12.(토) 13:00 ~ 15:00",
+    "eligibility": "패널 참여자 모집"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    }
+   ],
+   "summary": {
+    "ko": "국립중앙과학관에서 열리는 시민 참여형 과학 대토론회에 참여자를 모집해요. 토론 참여자가 12월 12일까지 신청하면 행사가 12월 12일 13시부터 15시까지 진행돼요.",
+    "en": "The National Science Museum is recruiting participants for its citizen participation science forum. Participants who apply by December 12th will have the event held from 1:00 PM to 3:00 PM on December 12th.",
+    "zh": "国立中央科学馆将举办市民参与型科学大论坛，现招募参与者。参与者于12月12日前申请，则活动将于12月12日13时至15时进行。",
+    "ja": "国立中央科学館が開催する市民参加型科学大討論会に参加者を募っています。12月12日までに申請すると、活動は12月12日13時から15時まで行われます。"
+   },
+   "terms": [],
+   "regulation": null
+  },
+  {
+   "id": "2-18-120255",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120255&pageNo=1",
+   "date": "2026-11-27",
+   "hits": 183,
+   "bodyStatus": "poster",
+   "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전 수상자 안내",
+   "titleTr": {
+    "en": "[AIX University Education Innovation Institute Mookjeon-do College Project Office] Notice of Winners for the 2026 Second Semester K-MOOC Course Promotion Poster Competition",
+    "zh": "[AIX大学教育创新研究院慕克线导学院项目办公室] 2026学年第二学期K-MOOC课程宣传海报竞赛获奖者通知",
+    "ja": "[AIX大学教育創新研究院ムック線導学院プロジェクトオフィス] 2026年度第2学期K-MOOCコースの宣伝ポスターコンテスト受賞者のお知らせ"
+   },
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    }
+   ],
+   "summary": {
+    "ko": "2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전 수상자 안내예요.",
+    "en": "Notice of Winners for the 2026 Second Semester K-MOOC Course Promotion Poster Competition.",
+    "zh": "2026学年第二学期K-MOOC课程宣传海报竞赛获奖者通知。",
+    "ja": "2026年度第2学期K-MOOCコースの宣伝ポスターコンテスト受賞者のお知らせ。"
+   },
+   "terms": [
+    "K-MOOC",
+    "공모전"
+   ],
+   "regulation": {
+    "id": "kmooc",
+    "title": {
+     "ko": "K-MOOC 학점 인정",
+     "en": "K-MOOC credit recognition",
+     "zh": "K-MOOC学分认定",
+     "ja": "K-MOOCの単位認定"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 K-MOOC강좌 학점인정 시행내규",
+     "no": "6",
+     "article": "학점인정 범위",
+     "quote": "① 매학기 지정된 교과목 내에서 재학 중 4학점 이내로 인정한다.",
+     "tr": {
+      "en": "① The credit hours recognized per semester are limited to four credits or less within the designated courses.",
+      "zh": "① 每学期在指定课程内最多承认4个学分。",
+      "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "2-1-119932",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
+   "date": "2026-11-27",
+   "hits": 39,
+   "bodyStatus": "text",
+   "title": "2027학년도 1학기 국가장학금 1차 신청 기간 안내(2026. 11. 24. (화) 09시 ~ 2027.1. 7.(목) 18시)",
+   "titleTr": {
+    "en": "Notice on the First Application Period for National Scholarship in the First Semester of 2027 (from 9:00 on February 24, 2026 (Tue) to 18:00 on January 7, 2027 (Thu))",
+    "zh": "2027学年第一学期国家奖学金第一次申请期间通知（2026年11月24日（星期二）9时 ~ 2027年1月7日（星期四）18时）",
+    "ja": "2027学年度第1学期国家奨学金1次申請期間のお知らせ（2026年11月24日（火）9時～2027年1月7日（木）18時）"
+   },
+   "category": "scholarship",
+   "deadline": "2027-01-07T18:00",
+   "benefit": {
+    "text": {
+     "ko": "학자금 지원",
+     "en": "Financial support for tuition",
+     "zh": "学费资助",
+     "ja": "学費支援"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "2027학년도 1학기 재학생, 복학생, 신입생, 재입학생 등",
+    "en": "Current students, returning students, new students, and re-admitted students in the first semester of 2027",
+    "zh": "2027学年第一学期的在籍学生、复读生、新生、重新入学的学生等",
+    "ja": "2027学年度第1学期の在籍者、復読生、新入生、再入学する学生など"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "3. 학생신청: 2026. 11. 24. (화) 09시 ~ 2027.1. 7.(목) 18시",
+    "benefit": "국가장학금 학자금지원구간(소득구간)은 국가장학금 이외 건국희망장학금 등 다른 장학금의 선발기준으로도 활용될 수 있으므로, 많은 신청바랍니다.",
+    "eligibility": "4. 신청대상: 2027학년도 1학기 재학생, 복학생, 신입생, 재입학생 등"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "국가장학금 1차 신청 기간이 재학생 등이 1월 7일까지 참여할 수 있어요. 대상자는 2027학년도 1학기 재학생, 복학생, 신입생 등으로 1월 7일까지 지원받을 수 있어요.",
+    "en": "The first application period for the National Scholarship is open for current students and others until January 7. The target group includes current students, returning students, new students, and re-admitted students in the first semester of 2027 who can apply until January 7.",
+    "zh": "国家奖学金第一次申请期间，目前在校生等可在1月7日前参与。对象为2027学年第一学期的在籍学生、复读生、新生等，可在1月7日前获得支持。",
+    "ja": "国家奨学金1次申請期間は、在籍者などが1月7日まで参加できます。対象者は2027学年度第1学期の在籍者、復読生、新入生などで、1月7日まで支援を受けられます。"
+   },
+   "terms": [
+    "장학금",
+    "국가장학금",
+    "장학",
+    "접수기간",
+    "휴학",
+    "학사정보시스템",
+    "복학",
+    "재입학",
+    "재학생",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "2-1-119931",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119931&pageNo=1",
+   "date": "2026-11-27",
+   "hits": 31,
+   "bodyStatus": "text",
+   "title": "[교외] 2027년 중국정부초청 장학생 어학연수과정 대상자 선발 안내",
+   "titleTr": {
+    "en": "[Off-campus] Selection of Participants for the 2027 Chinese Government Scholarship Language Program",
+    "zh": "[校外] 2027年中国政府奖学金语言项目学员选拔通知",
+    "ja": "[校外] 2027年中国政府奨学金語学プログラム参加者選抜案内"
+   },
+   "category": "scholarship",
+   "deadline": "2026-12-24T15:00",
+   "benefit": {
+    "text": {
+     "ko": "중국정부에서 체제비 월 3,000위안 지원, 기숙사 제공, 유학생 보험 가입(외국인종합의료보험)",
+     "en": "Monthly stipend of 3,000 yuan supported by the Chinese government, accommodation provided, and enrollment in the overseas comprehensive medical insurance for international students",
+     "zh": "由中国政府提供每月3,000元生活补助、住宿提供、国际学生综合医疗保险参保",
+     "ja": "中国政府が毎月3,000元の生活費を支給し、宿泊施設を提供し、国際学生向け総合医療保険への加入"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "4년제 대학교 재학생 및 휴학생 (연수종료일까지 대학생 신분 유지)",
+    "en": "Current or on-leave students at a four-year university (must maintain student status until the end of the program)",
+    "zh": "四年制大学在读生及休学学生（需在项目结束前保持大学生身份）",
+    "ja": "4年制大学の在籍または休学中の学生（プログラム終了までに大学生としての身分を保持すること）"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "* 연수종료일 ( ~'28. 2. 29)까지 대학생 신분을 유지하여야 함\n다. 신청기간 : 2026. 11. 25. (수) ~ 12. 24. (목) 15:00, 기한 엄수",
+    "benefit": "◦ (장학금 지원) 중국정부에서 체제비 월 3,000위안 지원, 기숙사 제공, 유학생 보험 가입(외국인종합의료보험)",
+    "eligibility": "가. 선발대상 : 4년제 대학교 재학생 (휴학생 포함)\n◦ (대상) 4년제 대학교 재학생 및 휴학생"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2027년 중국정부초청 장학생 어학연수과정 선발 요강 (1).hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "2027년 한국 중국어과 대학생 중국 연수 지원자 DB 양식.xlsx"
+    }
+   ],
+   "summary": {
+    "ko": "중국정부초청 장학생 어학연수 신청을 안내해요. 재학생과 휴학생이 12월 24일까지 신청하면 월 3,000위안 체제비와 기숙사 제공 혜택을 받을 수 있어요.",
+    "en": "We are informing you about the application for the Chinese Government Scholarship Language Program. Current students and those on leave of absence who apply by December 24th can receive a monthly stipend of 3,000 yuan and accommodation benefits.",
+    "zh": "在12月24日前，全日制学生和休学学生申请可获得每月3,000元生活补助及住宿福利。",
+    "ja": "12月24日までに在籍している学生および休学中の学生は、毎月3,000元の生活費補助と宿泊施設の提供を受けられます。"
+   },
+   "terms": [
+    "장학",
+    "선발",
+    "어학연수",
+    "휴학",
+    "학점",
+    "장학금",
+    "복수전공",
+    "부전공",
+    "재학생",
+    "휴학생"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "2-1-119930",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
+   "date": "2026-11-27",
+   "hits": 38,
+   "bodyStatus": "text",
+   "title": "[교외] 2027-2028 중국 정부초청 장학생 선발 안내",
+   "titleTr": {
+    "en": "[Off-campus] Notice for Selection of Chinese Government Scholarship Students (2027-2028)",
+    "zh": "[校外] 2027-2028 年中国政府奖学金留学生选拔通知",
+    "ja": "[校外] 2027-2028年中国政府奨学金留学生選抜に関するお知らせ"
+   },
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "학비, 생활비, 보험료, 기숙사비 등 지원 (항공료는 개인 부담)",
+     "en": "Support for tuition, living expenses, insurance fees, dormitory fees, etc. (Airfare is at the applicant's own expense)",
+     "zh": "提供学费、生活费、保险费、住宿费等支持（机票费用由申请人自行承担）",
+     "ja": "授業料、生活費、保険料、寮費など支援（航空券代は申請者の負担）"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "2027년 가을 중국 대학/대학원 입학 희망자, 학력 및 어학 요건 충족자",
+    "en": "Students who wish to enroll in Chinese universities/universities in the fall of 2027, and who meet academic and language requirements",
+    "zh": "希望于2027年秋季入读中国大学/研究生院的学生，且满足学历及语言要求",
+    "ja": "2027年秋季に中国の大学／大学院に入学希望の学生で、学力および語学要件を満たした者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "benefit": "라. 장학금 지원내역 : 학비, 생활비, 보험료, 기숙사비 등 *항공료는 개인 부담",
+    "eligibility": "구 분 학사과정 本科 석사과정 碩士 박사과정 博士 일반연수 普通進修 고급연수 高級進修"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(붙임 1) 2027-2028 중국 정부초청 장학생 모집요강 (1).pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(붙임 2) 중국유학관리정보시스템 이용안내.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(붙임 3) 2027-2028 지원자 제출 자료 목록.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(서식 4) 외국인 신체검사서.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(서식 1) 2027-2028 중국 정부초청 장학생 지원서.docx"
+    },
+    {
+     "kind": "file",
+     "name": "(서식 2) 2027-2028 중국 정부초청 지원자 정보.xlsx"
+    },
+    {
+     "kind": "file",
+     "name": "(서식 3) 개인정보 수집, 이용 및 제3자 제공동의서.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "2027-2028 중국 정부초청 장학생을 선발하는 공지예요. 재학생이 2월 5일까지 온라인 지원하고, 학비·생활비 등 지원받으며 9월 입학해요.",
+    "en": "This is a notice for the selection of Chinese Government Scholarship students in 2027-2028. Current students can apply online until February 5th, and will receive support for tuition, living expenses, etc. , and will start classes in September.",
+    "zh": "这是2027-2028年中国政府奖学金留学生的选拔通知。在读学生可在2月5日前在线申请，可获得学费、生活费等支持，并于9月入学。",
+    "ja": "これは2027-2028年の中国政府奨学金留学生の選抜に関するお知らせです。在籍学生は2月5日までにオンラインで応募でき、授業料・生活費などの支援を受け、9月に入学します。"
+   },
+   "terms": [
+    "장학",
+    "선발",
+    "장학금",
+    "전공필수",
+    "기숙사",
+    "제출서류",
+    "접수",
+    "최종합격",
+    "마감",
+    "유학생"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-11-29"
+    }
+   },
+   "check": {
+    "deadline": "2027-02-05T23:59",
+    "line": "◦ 국립국제교육원 이메일 접수 마감: 2027. 2. 5.(금) 24:00 (한국시간 기준)",
+    "kind": "missing"
+   }
+  },
+  {
+   "id": "2-27-120997",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120997&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 2,
+   "bodyStatus": "poster",
+   "title": "2027 충청 유니버시아드대회 대학생 자원봉사자 모집",
+   "titleTr": {
+    "en": "Recruitment of University Volunteers for the 2027 Chungcheong Universiade",
+    "zh": "2027 感谢大学运动会大学生志愿者招募",
+    "ja": "2027年忠清ユニバーシアード大会大学生ボランティア募集"
+   },
+   "category": "contest",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "자원봉사 활동인증서 발급, 1365 봉사시간 인정, 유니폼 SET (30만원 상당), 대회 기념품 6종, 숙박 지원 (원거리 신청자)",
+     "en": "Certificate of Volunteer Activity, 1,365 volunteer hours recognized, Uniform SET (worth 300,000 won), 6 types of commemorative items, Accommodation support (for applicants from distant areas)",
+     "zh": "颁发志愿服务活动证书，1365小时志愿服务时长认可，制服套装（价值30万韩元），6种纪念品，住宿支持（远距离申请者）",
+     "ja": "ボランティア活動証明書発行、1,365時間のボランティア時間認定、ユニフォームSET（30万ウォン相当）、記念品6種類、宿泊支援（遠方からの応募者）"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "대학생",
+    "en": "University students",
+    "zh": "大学生",
+    "ja": "大学生"
+   },
+   "events": [],
+   "hours": 8.0,
+   "evidence": {
+    "benefit": "추가지원 및 혜택\n자원봉사 활동인증서 발급\n1365 봉사시간 인정",
+    "eligibility": "9,159명 ※ 국적, 성별 제한 없음"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    }
+   ],
+   "summary": {
+    "ko": "2027 충청 유니버시아드대회 자원봉사자 모집예요.",
+    "en": "We are recruiting volunteers for the 2027 Chungcheong Universiade.",
+    "zh": "我们正在招募2027年 Chungcheong 大学运动会的志愿者。",
+    "ja": "2027年忠清ユニバーシアード大会のボランティアを募っています。"
+   },
+   "terms": [
+    "봉사시간",
+    "봉사활동"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-18-120254",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120254&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 23,
+   "bodyStatus": "text",
+   "title": "2026학년도 동계 계절학기 개설과목 및 수업료 1차 납부 안내[11.30.(목) ~ 12.1.(화)]",
+   "titleTr": {
+    "en": "2026 Academic Year Winter Seasonal Session Courses and Tuition Payment Notice [November 30 (Thu) ~ December 1 (Tue)]",
+    "zh": "2026学年冬季季节学期开设课程及学费第一期缴纳通知[11.30（四）~12.1（二）]",
+    "ja": "2026年度冬季季節学期開講科目および授業料の第1回支払い案内[11月30日（木）～12月1日（火）]"
+   },
+   "category": "academic",
+   "deadline": "2026-12-01T16:00",
+   "benefit": null,
+   "eligibility": {
+    "ko": "2026학년도 동계 계절학기 수강신청 완료한 학생",
+    "en": "Students who have completed registration for the winter seasonal session of the 2026 academic year",
+    "zh": "2026学年冬季季节学期选课完成的学生",
+    "ja": "2026年度冬季季節学期に選択登録を完了した学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "다. 납부 기간 : 11. 30.(월) 10:00 ~ 12. 1.(화) 16:00",
+    "eligibility": "1. 2026학년도 동계 계절학기 개설과 수업료 납부 방법을 아래와 같이 안내하오니, 수강신청을 완료한 학생은 기한 내 수업료를 납부하여 주시기 바랍니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "계절학기 수업료 납부 일정을 안내해요. 2026학년도 동계 계절학기 수강신청 완료한 학생이 12월 1일까지 95,000원 x 학점의 수업료를 납부해야 해요.",
+    "en": "We are informing you about the tuition payment schedule for the seasonal session. Students who have completed registration for the winter seasonal session of the 2026 academic year must pay the tuition fee of 95,000 won x credit by December 1.",
+    "zh": "我们通知您关于季节学期学费的缴纳时间。2026学年冬季季节学期选课完成的学生需在12月1日前缴纳95,000韩元 x 学分的学费。",
+    "ja": "季節学期の授業料の支払い時期についてご案内いたします。2026年度冬季季節学期に選択登録を完了した学生は、12月1日までに95,000ウォン x 単位の授業料を支払う必要があります。"
+   },
+   "terms": [
+    "계절학기",
+    "학점",
+    "학사정보시스템",
+    "학번",
+    "수강신청",
+    "수료",
+    "고지서",
+    "유의사항"
+   ],
+   "regulation": {
+    "id": "seasonal",
+    "title": {
+     "ko": "계절학기 신청학점",
+     "en": "Seasonal session credit limit",
+     "zh": "季节学期申请学分",
+     "ja": "季節学期の申請単位"
+    },
+    "quote": "최대 6학점(초과학기가 아닌 휴학생은 최대 3학점)",
+    "tr": {
+     "en": "Up to 6 credits (up to 3 credits for students on leave who are not in an extra semester).",
+     "zh": "最多6学分(非超学期的休学生最多3学分)。",
+     "ja": "最大6単位(超過学期でない休学生は最大3単位)。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 12,
+    "year": 2026
+   }
+  },
+  {
+   "id": "2-18-120253",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120253&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 19,
+   "bodyStatus": "text",
+   "title": "2026학년도 동계 계절학기 폐강 교과목 안내",
+   "titleTr": {
+    "en": "2026 Academic Year Winter Seasonal Session Course Cancellation Notice",
+    "zh": "2026学年冬季季节学期课程停开通知",
+    "ja": "2026学年度冬季季節学期科目休講のお知らせ"
+   },
+   "category": "academic",
+   "deadline": "2026-12-01T16:00",
+   "benefit": null,
+   "eligibility": {
+    "ko": "동계 계절학기 수강 학생",
+    "en": "Students enrolled in the winter seasonal session",
+    "zh": "注册了冬季季节学期的学生",
+    "ja": "冬季季節学期に登録している学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "11. 30.(월) 10:00 ~ 12. 1.(화) 16:00 |",
+    "eligibility": "1. 폐강 교과목 목록 (총 1개)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "동계 계절학기 폐강 교과목을 안내해요. 동계 계절학기 수강 학생이 12월 1일까지 신청하면 수업료 납부 기간을 확인하고 수강할 수 있어요.",
+    "en": "We are informing you about the winter seasonal session course cancellations. Students enrolled in the winter seasonal session can apply by December 1st to confirm the tuition payment period and enroll.",
+    "zh": "我们通知您关于冬季季节学期课程的停开情况。注册了冬季季节学期的学生可在12月1日前申请，确认学费缴纳期限并进行选课。",
+    "ja": "冬季季節学期の科目休講についてお知らせします。冬季季節学期に登録している学生は12月1日までに申請を行い、授業料納付期間を確認して履修することが可能です。"
+   },
+   "terms": [
+    "계절학기",
+    "학수번호",
+    "중간고사",
+    "기말고사",
+    "성적이의신청",
+    "개강"
+   ],
+   "regulation": {
+    "id": "seasonal",
+    "title": {
+     "ko": "계절학기 신청학점",
+     "en": "Seasonal session credit limit",
+     "zh": "季节学期申请学分",
+     "ja": "季節学期の申請単位"
+    },
+    "quote": "최대 6학점(초과학기가 아닌 휴학생은 최대 3학점)",
+    "tr": {
+     "en": "Up to 6 credits (up to 3 credits for students on leave who are not in an extra semester).",
+     "zh": "最多6学分(非超学期的休学生最多3学分)。",
+     "ja": "最大6単位(超過学期でない休学生は最大3単位)。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 12,
+    "year": 2026
+   }
+  },
+  {
+   "id": "2-18-120252",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120252&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 25,
+   "bodyStatus": "text",
+   "title": "2026. 동계방학 서울 기숙사(쿨하우스) 신청 안내(~12. 3.)",
+   "titleTr": {
+    "en": "2026 Winter Break Seoul Dormitory (Coolhouse) Application Notice (~12. 3.)",
+    "zh": "2026 冬季假期首爾宿舍（Coolhouse）申請通知（~12. 3.）",
+    "ja": "2026 冬季休暇ソウル寮（クールハウス）申請案内（~12. 3.）"
+   },
+   "category": "dorm",
+   "deadline": "2026-12-03T23:59",
+   "benefit": {
+    "text": {
+     "ko": "기숙사비 및 식비 입금",
+     "en": "Payment of dormitory fee and meal fee",
+     "zh": "支付宿舍费及餐费",
+     "ja": "寮費および食費の支払い"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "글로컬캠퍼스 재학생 중 서울캠퍼스 쿨하우스 입사 희망자",
+    "en": "Current students at the Global Campus who wish to move into the Seoul Campus Coolhouse",
+    "zh": "全球校园在校生中希望入住首尔校区Coolhouse的学生",
+    "ja": "グローバルキャンパス在籍生でソウルキャンパスクールハウス入寮を希望する者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "다. 신청기간: ~ 2026. 12. 3.(목)까지 ※기한엄수",
+    "benefit": "2026년 12월 10일(목) ~ 12월 13일(일) 23시",
+    "eligibility": "가. 대상자 : 글로컬캠퍼스 재학생 중 서울캠퍼스 쿨하우스 입사희망자"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(첨부2)_2026년_동계방학_쿨하우스_입사안내[글로컬캠퍼스].hwp"
+    }
+   ],
+   "summary": {
+    "ko": "서울 쿨하우스 입주 신청을 안내해요. 재학생이 12월 3일까지 신청하면 기숙사비 및 식비를 입금할 수 있어요.",
+    "en": "We are informing you about the application for staying in the Seoul Coolhouse. Current students can pay the dormitory fee and meal fee if they apply by December 3rd.",
+    "zh": "我们通知您关于首尔Coolhouse入住申请的事宜。在12月3日前申请的在校生可以支付宿舍费及餐费。",
+    "ja": "ソウルクールハウスの入寮申請についてご案内いたします。12月3日までに申請した在籍生は、寮費および食費を支払うことができます。"
+   },
+   "terms": [
+    "기숙사",
+    "방학",
+    "입사",
+    "학번",
+    "재학생",
+    "고지서",
+    "접수",
+    "선발",
+    "최종합격",
+    "접수기간"
+   ],
+   "regulation": {
+    "id": "dorm",
+    "title": {
+     "ko": "생활관 입관 자격",
+     "en": "Dormitory eligibility",
+     "zh": "宿舍入住资格",
+     "ja": "寮の入寮資格"
+    },
+    "rule": {
+     "law": "건국대학교 생활관규정",
+     "no": "6",
+     "article": "입관자격",
+     "quote": "생활관은 재학생에 한하여 입관시키되 관장은 수용능력을 감안하여 대학 또는 학년별로 입관자격을 제한할 수 있다.",
+     "tr": {
+      "en": "Residence halls are available only for currently enrolled students, but the director may limit enrollment based on capacity and by university or grade level.",
+      "zh": "生活馆仅对在校生开放，但馆长可根据容纳能力按大学或年级限制入住资格。",
+      "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "2-19-120042",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120042&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 14,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 11월 4주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {
+    "en": "[Job Opening] Public Institution and Small & Medium Enterprise Recruitment Information for Week 4 of November 2026",
+    "zh": "[招聘信息] 2026年11月第四周 公共机构及中小企业的招聘信息",
+    "ja": "[採用情報] 2026年11月4週目 公共機関および中小企業の採用情報"
+   },
+   "category": "career",
+   "deadline": "2026-11-26T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "26. 11. 26. |"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "최근 공공기관 및 중소기업 채용정보를 안내해요. 재학생이 11월 26일까지 지원하면 관련 혜택을 받을 수 있어요.",
+    "en": "Recent recruitment information from public institutions and small & medium enterprises is provided. Students who apply by November 26th can receive related benefits.",
+    "zh": "最近公共机构及中小企业招聘信息发布。学生在11月26日前申请可享受相关福利。",
+    "ja": "最近の公共機関および中小企業の採用情報をご紹介します。11月26日までに応募すれば関連する特典を受けられます。"
+   },
+   "terms": [
+    "건국대",
+    "마감"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-19-120041",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120041&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 9,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 11월 4주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {
+    "en": "[Job Information] 2026. November 4th Week Employment-Related External Activity Information Notice",
+    "zh": "[招聘信息] 2026年11月第四周就业相关校外活动信息通知",
+    "ja": "[採用情報] 2026年11月4週目 就職関連の外部活動情報のお知らせ"
+   },
+   "category": "career",
+   "deadline": "2026-11-24T23:59",
+   "benefit": {
+    "text": {
+     "ko": "교육비 전액 무료",
+     "en": "Full tuition fee waiver",
+     "zh": "全额教育费用减免",
+     "ja": "教育費全額無料"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "34세 이하 미취업 졸업생 및 졸업예정자 (타교 졸업생 및 졸업예정자 참여 가능)",
+    "en": "Graduates and soon-to-graduate students under the age of 34 (including graduates and soon-to-graduates from other universities)",
+    "zh": "34岁以下未就业的毕业生及即将毕业者（包括其他大学的毕业生及即将毕业者均可参与）",
+    "ja": "34歳未満で未就職の卒業生および卒業予定者（他大学の卒業生および卒業予定者も参加可能です）"
+   },
+   "events": [
+    {
+     "date": "2026-11-23",
+     "start": "19:00",
+     "end": "21:00"
+    },
+    {
+     "date": "2026-11-24",
+     "start": "19:00",
+     "end": "21:00"
+    },
+    {
+     "date": "2026-11-25",
+     "start": "19:00",
+     "end": "21:00"
+    },
+    {
+     "date": "2026-11-25",
+     "start": "20:00",
+     "end": "22:00"
+    },
+    {
+     "date": "2026-11-26",
+     "start": "19:00",
+     "end": "21:00"
+    }
+   ],
+   "hours": 10.0,
+   "evidence": {
+    "deadline": "26. 11. 24. |",
+    "events": "1 11월23일(월) 19:00~21:00 온라인 취업특강 (ZOOM) 이력서/자소서 대기업 L사",
+    "benefit": "교육비 전액 무료",
+    "eligibility": "참여대상: 34세 이하 미취업 졸업생 및 졸업예정자 (타교 졸업생 및 졸업예정자 참여 가능)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "첨부 이미지: 붙임1. 잡(JOB)담 한잔 - 현직자편 홍보 포스터.jpg"
+    }
+   ],
+   "summary": {
+    "ko": "취업 관련 대외활동 참여자를 모집해요. 34세 이하 미취업 졸업생이 11월 24일까지 신청하면 교육비 전액 무료로 11월 23일부터 27일까지 활동에 참여할 수 있어요.",
+    "en": "We are recruiting participants for employment-related external activities. Graduates under the age of 34 who apply by November 24th can participate in the activity from November 23rd to 27th with full tuition fee waiver.",
+    "zh": "我们正在招募参与就业相关校外活动的人选。年龄在34岁以下、尚未就业的毕业生，若于11月24日前申请，可享受全额教育费用减免，并于11月23日至27日期间参加活动。",
+    "ja": "就職に関連する外部活動に参加する人を募っています。34歳未満で未就職の卒業生が11月24日までに申請すれば、教育費は全額無料となり、11月23日から27日にかけて活動に参加できます。"
+   },
+   "terms": [
+    "대외활동",
+    "특강",
+    "건국대",
+    "멘토링",
+    "면접",
+    "이력서"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-22-119930",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 4,
+   "bodyStatus": "text",
+   "title": "[ANCHOR] 평생교육학부 교내 공모전 안내",
+   "titleTr": {
+    "en": "[ANCHOR] Notice on the Internal Competition of the Department of Lifelong Education",
+    "zh": "[ANCHOR] 关于终身教育系校内竞赛的通知",
+    "ja": "[ANCHOR] ライフロング教育学科の学内コンテストについて"
+   },
+   "category": "contest",
+   "deadline": "2026-12-16T23:59",
+   "benefit": {
+    "text": {
+     "ko": "시상금: 대상(50만원) 1팀, 최우수상(30만원) 2팀, 우수상(20만원) 3팀, 장려상(10만원) 5팀 내외",
+     "en": "Prize: Grand Prize (500,000 won) 1 team, First Prize (300,000 won) 2 teams, Excellent Award (200,000 won) 3 teams, Encouragement Award (100,000 won) around 5 teams",
+     "zh": "奖金：一等奖（50万韩元）1组，二等奖（30万韩元）2组，优秀奖（20万韩元）3组，鼓励奖（10万韩元）约5组",
+     "ja": "賞金：大賞（50万ウォン）1チーム、最優秀賞（30万ウォン）2チーム、優秀賞（20万ウォン）3チーム、奨励賞（10万ウォン）5チーム程度"
+    },
+    "points": null,
+    "won": null,
+    "prize": 500000
+   },
+   "eligibility": {
+    "ko": "본교 전임교원 및 비전임교원, 우리대학 재학생 및 대학원생",
+    "en": "Full-time professors and non-full-time professors of this university, current undergraduate students and graduate students",
+    "zh": "本校全职教授及非全职教授、本大学在校生及研究生",
+    "ja": "本学の正教授および非常勤講師、本大学の在学生および大学院生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "접수기간: 2026. 11. 25.(수) ~ 12. 16.(수)",
+    "benefit": "시상금: 대상(50만원) 1팀, 최우수상(30만원) 2팀, 우수상(20만원) 3팀, 장려상(10만원) 5팀 내외",
+    "eligibility": "공모대상: 본교 전임교원 및 비전임교원, 우리대학 재학생 및 대학원생"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "평생교육학부 홍보 공모전 안내.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "ANCHOR 평생교육학부 공모전 제출 양식.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "평생교육학부 교내 공모전 참여자를 모집해요. 전임교원 및 재학생이 12월 16일까지 신청하면 시상금 50만원 등 혜택을 받을 수 있어요.",
+    "en": "We are recruiting participants for the internal competition of the Department of Lifelong Education. Full-time professors and current students can apply until December 16th and receive benefits such as a prize of 500,000 won.",
+    "zh": "我们正在招募终身教育系校内竞赛的参与者。全职教授及在校生可在12月16日前申请，可获得50万韩元等奖励。",
+    "ja": "ライフロング教育学科の学内コンテストに参加者を募集しています。教員および在学生は12月16日までに申請すると、50万ウォンなどの奨励金を受け取ることができます。"
+   },
+   "terms": [
+    "공모전",
+    "건국대",
+    "제적",
+    "재학생",
+    "대학원생",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "외국인등록",
+    "개인정보"
+   ],
+   "regulation": {
+    "id": "expulsion",
+    "title": {
+     "ko": "제적",
+     "en": "Removal from enrollment",
+     "zh": "除籍",
+     "ja": "除籍"
+    },
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "45",
+     "article": "제적",
+     "quote": "학생으로서 다음 각 호의 1에 해당할 때에는 총장은 이를 제적한다. 다만, 수의과대학 및 의과대학은 유급에 의한 제적에 대하여 따로 정한다. 1. 매 학기 초 지정된 기일 내에 등록을 완료하지 않은 자 2. <삭 제(2024.12.17.)> 3. 휴학기간 만료 직후 학기 초 지정된 기간까지 복학하지 않는 자 4. 징계에 따른 퇴학 처분을 받은 자",
+     "tr": {
+      "en": "The President shall dismiss a student who falls under any of the following items: However, the Veterinary Medicine College and the Medical College may separately specify provisions regarding dismissal with deferment. 1. A student who does not complete registration within the designated period at the beginning of each semester. 2. <Revoked (2024.12.17.)> 3. A student who does not return to school within the specified period after the expiration of the leave period. 4. A student who has received a dismissal decision due to disciplinary action.",
+      "zh": "当学生符合下列任一情况时，校长应予以退学处分。但兽医学院及医学院对因有偿退学的处分另有规定。1. 未在每学期初指定日期内完成注册的学生。2. <2024年12月17日废止> 3. 在休学期满后，未在学期初指定期间内复学的学生。4. 因纪律处分而被退学的学生。",
+      "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "2-26-119691",
+   "boardName": "아르바이트",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119691&pageNo=1",
+   "date": "2026-11-26",
+   "hits": 5,
+   "bodyStatus": "text",
+   "title": "건국대학교 의학전문대학원 희귀질환 및 대사 연구실 연구원·대학원생 모집",
+   "titleTr": {
+    "en": "Gukje University School of Medicine Rare Disease and Metabolism Research Lab Research Fellow/Graduate Student Recruitment",
+    "zh": "韩国建国大学医学院罕见疾病及代谢研究室研究员/研究生招募",
+    "ja": "韓国建国大学医学部希少疾患および代謝研究室 研究員・大学院生募集"
+   },
+   "category": "academic",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "독립적인 연구자로 성장할 기회, BK21 사업 연계 지원, 국내외 학술대회 참여 및 국제학술지 논문 발표 지원",
+     "en": "Opportunity to grow as an independent researcher, support linked to the BK21 project, participation in domestic and international academic conferences, and support for publishing papers in international academic journals",
+     "zh": "成长为独立研究者的机会，与BK21项目联结的支持，参加国内外学术会议以及在国际学术期刊发表论文的支持",
+     "ja": "独立研究者として成長する機会、BK21事業連携支援、国内外学術大会への参加および国際学術誌論文発表支援"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "박사과정 진학 희망자 우선(석사학위 소지자 또는 취득예정자), 석사과정 진학 희망자, 대학원 진학을 희망하는 지원자",
+    "en": "Priority to those wishing to pursue a PhD (Master's degree holders or expected to obtain one), those wishing to pursue a Master's degree, and applicants wishing to enter graduate school",
+    "zh": "优先考虑希望攻读博士学位的人（持有硕士学位或即将取得学位者），希望攻读硕士学位的人，以及希望进入研究生院的申请人",
+    "ja": "博士課程進学希望者（修士号保有者または取得予定者）を優先し、修士課程進学希望者、大学院進学を希望する応募者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "benefit": "개인별 독립적인 연구 주제 및 학위 연구 지도\n국내외 학술대회 참여 및 국제학술지 논문 발표 지원\nBK21 사업 연계 지원 가능(지원 자격 충족 시)",
+    "eligibility": "박사과정 진학 희망자 우선 모집(석사학위 소지자 또는 취득예정자)\n석사과정 진학 희망자 지원 가능\n대학원 진학을 희망하는 지원자를 대상으로 입학 전 유급 연구원(인턴) 근무 기간을 거친 후 2027년 2학기 대학원 진학 예정"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "희귀질환 및 대사 연구 참여자를 모집해요.",
+    "en": "We are recruiting participants for research on rare diseases and metabolism.",
+    "zh": "我们正在招募参与罕见疾病和代谢研究的人员。",
+    "ja": "希少疾患および代謝に関する研究参加者を募っています。"
+   },
+   "terms": [
+    "건국대",
+    "대학원생",
+    "인턴",
+    "이력서",
+    "제출서류",
+    "지원자격"
+   ],
+   "regulation": null
+  },
   {
    "id": "2-27-120996",
    "boardName": "외부행사/공모전",
@@ -259,7 +1294,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -940,7 +1975,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -1035,7 +2070,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -1238,7 +2273,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -1507,7 +2542,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -2184,7 +3219,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -2739,7 +3774,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -2818,7 +3853,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -2904,7 +3939,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -3714,7 +4749,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -3862,7 +4897,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -4044,7 +5079,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -4366,7 +5401,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -4439,7 +5474,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -4633,7 +5668,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -4864,7 +5899,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -5283,7 +6318,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -5825,7 +6860,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -5977,7 +7012,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -6182,7 +7217,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -6613,7 +7648,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -7221,7 +8256,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -7525,7 +8560,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -7605,7 +8640,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -7803,7 +8838,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -7977,7 +9012,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -8578,7 +9613,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -8690,7 +9725,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -9029,7 +10064,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -9473,7 +10508,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -9539,7 +10574,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -10168,7 +11203,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -10408,7 +11443,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "alsoIn": [
@@ -10602,7 +11637,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -10778,7 +11813,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -10892,7 +11927,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -11120,7 +12155,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -11181,7 +12216,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -11285,7 +12320,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -11380,7 +12415,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "alsoIn": [
@@ -11613,7 +12648,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -12216,7 +13251,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -12847,7 +13882,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -12995,7 +14030,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -13312,7 +14347,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -13749,7 +14784,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -13994,7 +15029,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -14081,7 +15116,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -14315,7 +15350,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -14454,7 +15489,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -15358,7 +16393,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -15439,7 +16474,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -15520,7 +16555,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -15601,7 +16636,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -15730,7 +16765,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -15820,7 +16855,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -16067,7 +17102,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -16316,7 +17351,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -16484,7 +17519,7 @@
       "ja": "入学時に韓国語能力試験（TOPIK）4級以上の証明書を提出しなかった外国人学生は、卒業までにTOPIK 4級以上の証明書を提出するか、国際教育院が主催する韓国語卒業試験に合格しなければ卒業することが出来ない。ただし、KUグローバルイノベーション大学国際学部所属の外国人学生は、校内指定の韓国語コースを修了した場合、卒業に関する韓国語基準を満たしているものと認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=146&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -17537,7 +18572,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -18348,7 +19383,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -18818,7 +19853,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -19405,7 +20440,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -19490,7 +20525,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -19584,7 +20619,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -19804,7 +20839,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -19971,7 +21006,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -20196,7 +21231,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -20300,7 +21335,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -20517,7 +21552,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -20747,7 +21782,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -20816,7 +21851,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "alsoIn": [
@@ -20927,7 +21962,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -21139,7 +22174,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -21295,7 +22330,7 @@
       "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -21635,7 +22670,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -22435,7 +23470,7 @@
       "ja": "② 前期の学業注意を受けていた学生は、次の学期に登録可能な最大単位数から2単位を減らした範囲内で授業を履修することが許可される。ただし、未卒者および卒業保留者は例外とし、学業注意を受ける学生向けの科目を履修する場合は、単位制限には含めない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -22873,7 +23908,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -22958,7 +23993,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23228,7 +24263,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23466,7 +24501,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23646,7 +24681,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23701,7 +24736,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23771,7 +24806,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23897,7 +24932,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -23960,7 +24995,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -24114,7 +25149,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -24238,7 +25273,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -24760,7 +25795,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -24864,7 +25899,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25397,7 +26432,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25487,7 +26522,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25572,7 +26607,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25662,7 +26697,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25742,7 +26777,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25825,7 +26860,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -25929,7 +26964,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -26033,7 +27068,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -26225,7 +27260,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -26374,7 +27409,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -26511,7 +27546,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -26773,7 +27808,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -26874,7 +27909,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -27294,7 +28329,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -27363,7 +28398,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -27514,7 +28549,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -27638,7 +28673,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -27860,7 +28895,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -28133,7 +29168,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -28187,7 +29222,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -28473,7 +29508,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -28614,7 +29649,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -28700,7 +29735,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -28940,7 +29975,7 @@
       "ja": "休学者は、復学申請期間中に規定された復学手続きを完了して登録を終了することで復学することができる。第43条 <2017年9月11日に廃止>"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "alsoIn": [
@@ -29051,7 +30086,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -29311,7 +30346,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -29477,7 +30512,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -31158,7 +32193,7 @@
       "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -31478,7 +32513,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -31605,7 +32640,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -31688,7 +32723,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -31954,7 +32989,7 @@
       "ja": "入学時に韓国語能力試験（TOPIK）4級以上の証明書を提出しなかった外国人学生は、卒業までにTOPIK 4級以上の証明書を提出するか、国際教育院が主催する韓国語卒業試験に合格しなければ卒業することが出来ない。ただし、KUグローバルイノベーション大学国際学部所属の外国人学生は、校内指定の韓国語コースを修了した場合、卒業に関する韓国語基準を満たしているものと認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=146&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -32421,7 +33456,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -32477,7 +33512,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -32558,7 +33593,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -32708,7 +33743,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -33202,7 +34237,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -33406,7 +34441,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -33547,7 +34582,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -33772,7 +34807,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -33936,7 +34971,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -34118,7 +35153,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -34209,7 +35244,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -34390,7 +35425,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -35155,7 +36190,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -36379,7 +37414,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -36487,7 +37522,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -36746,7 +37781,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -37039,7 +38074,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -37153,7 +38188,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -37572,7 +38607,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -38227,7 +39262,7 @@
       "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -38448,7 +39483,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -38801,7 +39836,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -38887,7 +39922,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -39430,7 +40465,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -39945,7 +40980,7 @@
       "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -40209,7 +41244,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -40290,7 +41325,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -40451,7 +41486,7 @@
       "ja": "② 前期の学業注意を受けていた学生は、次の学期に登録可能な最大単位数から2単位を減らした範囲内で授業を履修することが許可される。ただし、未卒者および卒業保留者は例外とし、学業注意を受ける学生向けの科目を履修する場合は、単位制限には含めない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -40524,7 +41559,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -40679,7 +41714,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -41295,7 +42330,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "alsoIn": []
@@ -41441,7 +42476,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -41591,7 +42626,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -41672,7 +42707,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -41748,7 +42783,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -41975,7 +43010,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -42061,7 +43096,7 @@
       "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -42155,7 +43190,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -42308,7 +43343,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -42943,7 +43978,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -43910,7 +44945,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -44740,7 +45775,7 @@
       "ja": "休学者は、復学申請期間中に規定された復学手続きを完了して登録を終了することで復学することができる。第43条 <2017年9月11日に廃止>"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -44885,7 +45920,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -45717,7 +46752,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -45825,7 +46860,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -46453,7 +47488,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -47847,7 +48882,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -48069,7 +49104,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -49052,7 +50087,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -49539,7 +50574,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -49594,7 +50629,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -49803,7 +50838,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -49863,7 +50898,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -50370,7 +51405,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -50453,7 +51488,7 @@
       "ja": "休学者は、復学申請期間中に規定された復学手続きを完了して登録を終了することで復学することができる。第43条 <2017年9月11日に廃止>"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -50522,7 +51557,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -50591,7 +51626,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -50931,7 +51966,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -51067,7 +52102,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -51144,7 +52179,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -51553,7 +52588,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -51922,7 +52957,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -52413,7 +53448,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -52495,7 +53530,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -52575,7 +53610,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -52685,7 +53720,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -53010,7 +54045,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -53335,7 +54370,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -53471,7 +54506,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -53554,7 +54589,7 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -54040,7 +55075,7 @@
       "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -55284,7 +56319,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -55623,7 +56658,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -55713,7 +56748,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -56089,7 +57124,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -56153,7 +57188,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -56393,7 +57428,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -56762,7 +57797,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -57072,7 +58107,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -57574,7 +58609,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -57672,7 +58707,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -57743,7 +58778,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -57829,7 +58864,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -58030,7 +59065,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -58352,7 +59387,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -58512,7 +59547,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -58602,7 +59637,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -58683,7 +59718,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -58865,7 +59900,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -59903,7 +60938,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -60450,7 +61485,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -60637,7 +61672,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -60803,7 +61838,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -60998,7 +62033,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -61102,7 +62137,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -61204,7 +62239,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -61525,7 +62560,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -61633,7 +62668,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -61817,7 +62852,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -62117,7 +63152,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -62260,7 +63295,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -62350,7 +63385,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -62680,7 +63715,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -62953,7 +63988,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -63250,7 +64285,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -63783,7 +64818,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -63931,7 +64966,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -64474,7 +65509,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -64581,7 +65616,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -64667,7 +65702,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -65120,7 +66155,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -65210,7 +66245,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -65442,7 +66477,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    },
    "check": {
@@ -66059,7 +67094,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -66153,7 +67188,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -66234,7 +67269,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -66320,7 +67355,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -66804,7 +67839,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -66859,7 +67894,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -66949,7 +67984,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67104,7 +68139,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67260,7 +68295,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67422,7 +68457,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67513,7 +68548,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67617,7 +68652,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67672,7 +68707,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -67770,7 +68805,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68022,7 +69057,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68158,7 +69193,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68309,7 +69344,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68463,7 +69498,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68548,7 +69583,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68603,7 +69638,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -68808,7 +69843,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69002,7 +70037,7 @@
       "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69061,7 +70096,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69142,7 +70177,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69205,7 +70240,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69260,7 +70295,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69326,7 +70361,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69532,7 +70567,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69728,7 +70763,7 @@
       "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69895,7 +70930,7 @@
       "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -69975,7 +71010,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -70031,7 +71066,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -70264,7 +71299,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -70358,7 +71393,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -70434,7 +71469,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -70729,7 +71764,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -70943,7 +71978,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -71020,7 +72055,7 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -71221,7 +72256,7 @@
       "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -71323,7 +72358,7 @@
       "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -71405,7 +72440,7 @@
       "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
   },
@@ -71500,183 +72535,9 @@
       "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-11-26"
+     "checked": "2026-11-29"
     }
    }
-  },
-  {
-   "id": "7-5-36209",
-   "boardName": "유학생 공지 (留学生公告栏)",
-   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36209&pageNo=1",
-   "date": "2025-11-28",
-   "hits": 830,
-   "bodyStatus": "poster",
-   "title": "2025년도 2학기 외국인 유학생의 밤 행사 개최 안내 (Int'l Students Night, 留学生晚会)",
-   "titleTr": {
-    "en": "2025 Second Semester International Students' Night Event Notice (Int'l Students Night, 留学生晚会)",
-    "zh": "2025学年第二学期外国留学生之夜活动通知（国际学生之夜，留学生晚会）",
-    "ja": "2025年度第2学期外国人留学生ナイトイベント開催のお知らせ（Int'l Students Night, 留学生晚会）"
-   },
-   "category": "contest",
-   "deadline": "2025-12-02T23:59",
-   "benefit": {
-    "text": {
-     "ko": "기념품(야구 점퍼), 간식",
-     "en": "Souvenir (baseball jacket), snacks",
-     "zh": "纪念品（棒球夹克）、零食",
-     "ja": "記念品（野球ジャケット）、お菓子"
-    },
-    "points": null,
-    "won": null
-   },
-   "eligibility": {
-    "ko": "전체 외국인 유학생 (학부, 대학원, 교환학생, 어학연수)",
-    "en": "All international students (undergraduate, graduate, exchange student, language program participants)",
-    "zh": "所有外国留学生（本科生、研究生、交换生、语言课程参与者）",
-    "ja": "すべての外国人留学生（学部生、大学院生、交換留学生、語学プログラム参加者）"
-   },
-   "events": [],
-   "hours": null,
-   "evidence": {
-    "deadline": "2025.12.2.(화)\n18:30 PM",
-    "benefit": "기념품(야구 점퍼)수령 및 간식 파티가 곧 시작된다! 절대 놓치지 마세요!\n맛있는 간식이 기다려요 😊\nDelicious snacks are waiting for you! 🍭",
-    "eligibility": "대상\n(학부, 대학원, 교환학생, 어학연수)\nEligible Participants"
-   },
-   "evidenceVerified": true,
-   "readFrom": [
-    {
-     "kind": "poster",
-     "name": "본문 이미지 1"
-    },
-    {
-     "kind": "poster",
-     "name": "본문 이미지 2"
-    },
-    {
-     "kind": "poster",
-     "name": "본문 이미지 3"
-    }
-   ],
-   "summary": {
-    "ko": "외국인 유학생의 밤 행사가 열립니다. 외국인 유학생이 12월 2일까지 신청하면 기념품과 간식을 받을 수 있어요.",
-    "en": "International Students' Night event will be held. International students can receive souvenirs and snacks by applying before December 2nd.",
-    "zh": "外国留学生之夜活动将举行。外国留学生在12月2日前申请可获得纪念品和零食。",
-    "ja": "外国人留学生ナイトイベントが行われます。12月2日までに申請すれば、記念品とお菓子をもらえます。"
-   },
-   "terms": [
-    "유학생",
-    "교환학생",
-    "어학연수"
-   ],
-   "regulation": null
-  },
-  {
-   "id": "7-5-36208",
-   "boardName": "유학생 공지 (留学生公告栏)",
-   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36208&pageNo=1",
-   "date": "2025-11-28",
-   "hits": 594,
-   "bodyStatus": "file",
-   "title": "외국인 유학생 마약예방 안내 / Drug Prevention Guide for International Students / 外国留学生禁毒预防指南",
-   "titleTr": {
-    "en": "Drug Prevention Guide for International Students",
-    "zh": "外国留学生禁毒预防指南",
-    "ja": "外国留学生薬物防止ガイド"
-   },
-   "category": "global",
-   "deadline": null,
-   "benefit": null,
-   "eligibility": {
-    "ko": "외국인 유학생",
-    "en": "International students",
-    "zh": "国际学生",
-    "ja": "外国人留学生"
-   },
-   "events": [],
-   "hours": null,
-   "evidence": {
-    "eligibility": "[첨부: 외국인 마약예방 다국어 안내자료.pdf]"
-   },
-   "evidenceVerified": true,
-   "readFrom": [
-    {
-     "kind": "file",
-     "name": "외국인 마약예방 다국어 안내자료.pdf"
-    }
-   ],
-   "summary": {
-    "ko": "외국인 유학생을 위한 마약예방 안내를 해요.",
-    "en": "We provide a drug prevention guide for international students.",
-    "zh": "我们为国际学生提供毒品预防指南。",
-    "ja": "私たちは国際学生向けに薬物防止ガイドを提供します。"
-   },
-   "terms": [
-    "유학생"
-   ],
-   "regulation": null
-  },
-  {
-   "id": "45-1-36585",
-   "boardName": "AX융합학부 공지사항",
-   "link": "https://ids.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=950&CONTENTS_NO=&SITE_NO=45&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36585&pageNo=1",
-   "date": "2025-11-26",
-   "hits": 136,
-   "bodyStatus": "text",
-   "title": "[홍보] 2025학년도 2학기 노동인권 특강 홍보 요청",
-   "titleTr": {
-    "en": "[Promotion] Recruitment for the Labor Human Rights Special Lecture in the Second Semester of 2025",
-    "zh": "[宣传] 2025学年第二学期劳动人权特别讲座招募",
-    "ja": "[広報] 2025学年第二学期労働人権特別講義の募集"
-   },
-   "category": "dadream",
-   "deadline": "2025-12-02T23:59",
-   "benefit": {
-    "text": {
-     "ko": "다드림포인트 10,000p 지급(대상자에 한함)",
-     "en": "Grant of 10,000 Dadream points (limited to eligible applicants)",
-     "zh": "给予10,000韩元积分（仅限符合条件者）",
-     "ja": "ダドリームポイント10,000ポイントの支給（対象者に限る）"
-    },
-    "points": 10000,
-    "won": null
-   },
-   "eligibility": {
-    "ko": "재학생 30명",
-    "en": "30 current students",
-    "zh": "30名在读学生",
-    "ja": "在籍生30名"
-   },
-   "events": [],
-   "hours": null,
-   "evidence": {
-    "deadline": "- 신청방법: 이음시스템( ~ 12. 2.까지)",
-    "benefit": "- 혜 택: 다드림포인트 10,000p 지급(대상자에 한함)（대학원생 및 초과학기자 미부여）",
-    "eligibility": "- 대 상: 재학생 30명"
-   },
-   "evidenceVerified": true,
-   "readFrom": [
-    {
-     "kind": "poster",
-     "name": "본문 이미지 1"
-    }
-   ],
-   "summary": {
-    "ko": "노동인권 특강 참여자를 모집해요. 재학생 30명이 12월 2일까지 신청하면 다드림포인트 10,000p를 받을 수 있어요.",
-    "en": "We are recruiting participants for the Labor Human Rights Special Lecture. As a current student, if you apply by December 2nd, you can receive 10,000 Dadream points.",
-    "zh": "我们正在招募参加劳动人权特别讲座的人选。作为在读学生，如果在12月2日之前申请，可以获得10,000韩元积分。",
-    "ja": "労働人権特別講義への参加者を募っています。在籍生が12月2日までに申請すると、ダドリームポイント10,000ポイントをもらえます。"
-   },
-   "terms": [
-    "특강",
-    "다드림 포인트",
-    "이음교육시스템",
-    "재학생",
-    "대학원생",
-    "아르바이트",
-    "접수기간",
-    "방학"
-   ],
-   "regulation": null
   }
  ]
 }/*JSON-END*/;

@@ -5195,6 +5195,7 @@ mark.kw-hl {
   padding-top: 18px !important;
   padding-bottom: 24px !important;
 }
+.setup-banner[hidden] { display: none !important; }
 .sync-bar {
   display: flex !important;
   align-items: center !important;
