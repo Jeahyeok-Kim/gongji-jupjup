@@ -5049,14 +5049,14 @@
     const sum = K.summary(cols, now);
     const go = () => { location.hash = '#/track'; setTab('track', true); };
     if (!(sum.interest + sum.prep + sum.done + sum.result)) {
-      return sec('sec-board is-empty-mini', T.boardTitle, null, { label: '보드 열기 ↗', run: go },
+      return sec('sec-board is-empty-mini', T.boardTitle, null, { label: T.boardOpen || T.homeMore, run: go },
         h('div', { class: 'bm-empty-card', onclick: () => goList({ due: 'soon', sort: 'deadline' }) },
           h('span', { class: 'bm-empty-icon' }, '⭐'),
           h('div', { class: 'bm-empty-text' },
-            h('strong', null, '챙길 공지를 보관해보세요'),
-            h('p', null, '공지에서 ★를 누르면 관심 칸에 모이고 마감을 놓치지 않아요.')
+            h('strong', null, T.boardEmptyTitle || '챙길 공지를 보관해보세요'),
+            h('p', null, T.boardEmptyDesc || '공지에서 ★를 누르면 관심 칸에 모이고 마감을 놓치지 않아요.')
           ),
-          h('span', { class: 'bm-empty-badge' }, '공지 둘러보기 →')
+          h('span', { class: 'bm-empty-badge' }, T.boardEmptyCta || '공지 둘러보기 →')
         )
       );
     }
