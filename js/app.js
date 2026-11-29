@@ -5053,7 +5053,7 @@
         h('div', { class: 'bm-empty-card', onclick: () => goList({ due: 'soon', sort: 'deadline' }) },
           h('span', { class: 'bm-empty-icon' }, '⭐'),
           h('div', { class: 'bm-empty-text' },
-            h('strong', null, T.boardEmptyTitle || '챙길 공지를 보관해보세요'),
+            h('strong', null, T.boardMiniTitle || '챙길 공지를 보관해보세요'),
             h('p', null, T.boardEmptyDesc || '공지에서 ★를 누르면 관심 칸에 모이고 마감을 놓치지 않아요.')
           ),
           h('span', { class: 'bm-empty-badge' }, T.boardEmptyCta || '공지 둘러보기 →')
