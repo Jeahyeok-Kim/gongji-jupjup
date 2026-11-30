@@ -146,10 +146,9 @@ select:focus-visible {
 .card.is-read::after {
   display: none; /* 별도 선 없이 타이틀 색으로만 구분 (현행 유지) */
 }
-/* 저장된 공지: 왼쪽 금선 더 굵게 (기존 3px → 4px, 모바일에서도 보이게) */
-.card.is-pinned { box-shadow: inset 4px 0 0 var(--gold) !important; }
-/* 시간 충돌: 왼쪽 주황선 더 명확히 */
-.card.has-conflict { box-shadow: inset 4px 0 0 #d47b20 !important; }
+/* 저장된 공지·시간 충돌 카드의 왼쪽 세로줄이 날짜 텍스트('오늘 마감')를 가리지 않도록 제거 (뱃지로 구분) */
+.card.is-pinned { box-shadow: none !important; }
+.card.has-conflict { box-shadow: none !important; }
 
 /* ---- 7. 빈 상태(empty state) 개선 ---- */
 .empty {

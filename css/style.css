@@ -540,8 +540,8 @@ body[data-tab="settings"] [data-view="settings"] { display: block; }
 .fit-badge.no { color: var(--faint); }
 .fit-why { color: var(--muted); font-size: 13.5px; font-weight: 500; }
 .fit-setup { font-size: 13px; }
-.card.has-conflict { box-shadow: inset 3px 0 0 #e8892b; }
-.card.is-pinned { box-shadow: inset 0 3px 0 var(--gold); }
+.card.has-conflict { box-shadow: none; }
+.card.is-pinned { box-shadow: none; }
 .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-right: 40px; font-size: 12.5px; color: var(--faint); }
 .card .card-top .dday { order: -1; }
 .card-title { margin: 8px 0 0; font-size: 17px; line-height: 1.45; }
