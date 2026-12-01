@@ -6,7 +6,7 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-01 00:58",
+  "generatedAt": "2026-12-01 10:13",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
@@ -15,9 +15,9 @@
    "since": "2025-12-01"
   },
   "stats": {
-   "collected": 1758,
-   "processed": 1115,
-   "fromCache": 1107,
+   "collected": 1760,
+   "processed": 1116,
+   "fromCache": 1115,
    "failed": 0,
    "imageOnly": 7,
    "droppedValues": 1705,
@@ -26,7 +26,7 @@
    "summaryComposed": 40,
    "translationLost": 58,
    "aiPending": 0,
-   "needsCheck": 42
+   "needsCheck": 43
   }
  },
  "categories": [
@@ -113,6 +113,46 @@
   }
  ],
  "notices": [
+  {
+   "id": "2-22-119932",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
+   "date": "2026-12-01",
+   "hits": 10,
+   "bodyStatus": "text",
+   "title": "중원도서관 후면도로 통제 안내",
+   "titleTr": {
+    "en": "Notice on the Rear Road Closure of Chungwon Library",
+    "zh": "中元图书馆后路管制通知",
+    "ja": "中元図書館後方道路の制限について"
+   },
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "중원도서관 후면도로 통제 안내예요. 재학생이 2027년 1월 15일까지 우회도로 이용해 주세요.",
+    "en": "Notice on the Rear Road Closure of Chungwon Library. Current students, please use the detour road until January 15, 2027.",
+    "zh": "中元图书馆后路管制通知。在校生请于2027年1月15日前使用绕行道路。",
+    "ja": "中元図書館後方道路の制限について。在学生は2027年1月15日まで繞道をご利用ください。"
+   },
+   "terms": [
+    "도서관",
+    "건국대",
+    "보강"
+   ],
+   "regulation": null,
+   "check": {
+    "deadline": "2027-01-15T23:59",
+    "line": "중원도서관 외벽 석재 보수·보강공사로 인해 안전사고 예방을 위하여 중원도서관 후면도로를 아래와 같이 2027. 1. 15. (금)까지 폐쇄함에 따라 주변 우회도로를 이용하여 주시기 바라며, 다소 불편하시더라도 양해하여 주시기 바랍니다. 시설안전팀에서는 최대한 서둘러 공사를 완료하도록 노",
+    "kind": "missing"
+   }
+  },
   {
    "id": "2-27-121001",
    "boardName": "외부행사/공모전",
