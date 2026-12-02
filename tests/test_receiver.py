@@ -216,6 +216,35 @@ class ReceiverTest(unittest.TestCase):
         time.sleep(0.4)
         self.assertEqual(self.runner.status()['runs'], 0)
 
+    def test_syllabi_ingest_and_honey_route(self):
+        # 1) 리포트 파일이 없을 때 /honey 는 대기 페이지(200)
+        code, raw, _ = call(self.base + '/honey')
+        self.assertEqual(code, 200)
+        self.assertIn('꿀과목', raw.decode('utf-8'))
+
+        # 2) honey Runner 를 연결해 /ingest?kind=syllabi 수신 시 즉시 트리거 + /status 에 honey 포함
+        h_runner = receiver.Runner(self.root, debounce=0.1, command=[sys.executable, '-c', 'print("honey-ran")'], label='꿀과목')
+        self.httpd.RequestHandlerClass.honey = h_runner
+        syl_payload = {'schema': 1, 'kind': 'kku-syllabi', 'count': 1, 'syllabuses': [{'sbjtId': 'A093', 'name': '테스트과목'}]}
+        code, body, _ = call(self.base + '/ingest?kind=syllabi', syl_payload)
+        self.assertEqual(code, 200)
+        info = json.loads(body)
+        self.assertTrue(info['queued'])
+        self.assertEqual(info['honeyUrl'], '/honey')
+        for _ in range(30):
+            if h_runner.status()['runs'] >= 1:
+                break
+            time.sleep(0.1)
+        self.assertEqual(h_runner.status()['runs'], 1)
+        (self.root / 'honey_courses_report.html').write_text('<!doctype html><h1>HONEY_OK</h1>', encoding='utf-8')
+        code, raw, _ = call(self.base + '/honey')
+        self.assertEqual(code, 200)
+        self.assertIn('HONEY_OK', raw.decode('utf-8'))
+        code, st_raw, _ = call(self.base + '/status')
+        self.assertEqual(code, 200)
+        st = json.loads(st_raw)
+        self.assertEqual(st['honey']['url'], '/honey')
+
 
 if __name__ == '__main__':
     unittest.main()

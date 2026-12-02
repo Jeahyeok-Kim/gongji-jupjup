@@ -11,7 +11,7 @@ importScripts('config.js');
 
 const JOB_MAX_MS = 25 * 60 * 1000;        // 한 번의 수집이 이보다 오래 걸리면 멈춘 것으로 본다
 const SITE_MAX_MS = 15 * 60 * 1000;       // 사이트 하나에 쓰는 최대 시간
-const KINDS = ['notices', 'lectures', 'reference'];
+const KINDS = ['notices', 'lectures', 'syllabi', 'reference'];
 const WATCH_MAX_MS = 60 * 60 * 1000;      // 서버 처리 완료를 기다리는 최대 시간
 const NOTE_ID = 'gongji-new';
 
@@ -222,6 +222,14 @@ async function openWebApp(hash = '#/home') {
   const s = await kkuSettings();
   const ping = await pingServer();
   const url = ping.ok ? `${s.server.replace(/\/+$/, '')}/${hash}` : chrome.runtime.getURL('popup/popup.html');
+  try {
+    const existing = await chrome.tabs.query({ url: url.split('#')[0] + '*' });
+    const hit = existing.find((t) => hash === 'honey' ? /\/honey\b/.test(t.url || '') : !/\/honey\b/.test(t.url || ''));
+    if (hit?.id != null) {
+      await chrome.tabs.update(hit.id, { active: true, url });
+      return;
+    }
+  } catch {}
   await chrome.tabs.create({ url });
 }
 
@@ -265,12 +273,24 @@ function toDataUrl(text) {
   return 'data:application/json;base64,' + btoa(bin);
 }
 
-async function downloadJson(kind, body) {
-  const day = new Date().toISOString().slice(0, 10);
-  await chrome.downloads.download({ url: toDataUrl(body), filename: `kku-${kind}-${day}.json`, conflictAction: 'overwrite', saveAs: false });
+const downloadNames = new Map();
+if (chrome.downloads?.onDeterminingFilename) {
+  chrome.downloads.onDeterminingFilename.addListener((item, suggest) => {
+    const name = downloadNames.get(item.id);
+    if (name) {
+      downloadNames.delete(item.id);
+      suggest({ filename: name, conflictAction: 'uniquify' });
+    }
+  });
 }
 
-const countOf = (kind, p) => (kind === 'notices' ? p.count : kind === 'lectures' ? p.terms.reduce((n, t) => n + (t.rows?.length ?? 0), 0) : (p.calendar.length + p.rules.length));
+async function downloadJson(kind, body, payload = null) {
+  const filename = globalThis.kkuExportFilename ? globalThis.kkuExportFilename(kind, payload) : `kku-${kind}-${new Date().toISOString().slice(0, 10)}.json`;
+  const id = await chrome.downloads.download({ url: toDataUrl(body), filename, conflictAction: 'uniquify', saveAs: false });
+  if (id != null) downloadNames.set(id, filename);
+}
+
+const countOf = (kind, p) => (kind === 'notices' ? p.count : kind === 'lectures' ? p.terms.reduce((n, t) => n + (t.rows?.length ?? 0), 0) : kind === 'syllabi' ? (p.count ?? p.syllabuses?.length ?? 0) : (p.calendar.length + p.rules.length));
 
 // force: 바뀐 것이 없어도 가진 자료를 모두 보낸다 (팝업의 "지금 보내기"). only: 그 종류만. downloadOnly: 서버를 거치지 않고 파일로만.
 async function deliver(force, only = null, downloadOnly = false) {
@@ -296,7 +316,7 @@ async function deliver(force, only = null, downloadOnly = false) {
       }
     }
     if (!via) {
-      try { await downloadJson(kind, body); via = 'download'; } catch (e) { error = errText(e); }
+      try { await downloadJson(kind, body, payload); via = 'download'; } catch (e) { error = errText(e); }
     }
     items.push({ kind, via, error: via ? null : error, note: via === 'download' && !downloadOnly ? error : null, count: countOf(kind, payload) });
     if (via) pending[kind] = false;
@@ -352,10 +372,39 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   if (cs && !cs.running && changes.crawlState.oldValue?.running && (cs.finished || cs.stopped || cs.error)) await serial(() => siteDone(cs));
   const keys = Object.keys(changes);
   if (keys.some((k) => k.startsWith('lec:'))) await markPending('lectures');
+  const sylNew = changes['syl:status']?.newValue;
+  const sylOld = changes['syl:status']?.oldValue;
+  if (sylOld?.state === 'running' && (sylNew?.state === 'ok' || (sylNew?.state === 'stopped' && (sylNew?.okCount || 0) > 0))) {
+    await markPending('syllabi', false);
+    await serial(async () => {
+      const out = await deliver(false, 'syllabi');
+      const hit = out?.items?.find((i) => i.kind === 'syllabi');
+      if (hit?.via === 'server') {
+        await openWebApp('honey');
+        if (chrome.notifications) {
+          try {
+            await chrome.notifications.create('honey', {
+              type: 'basic',
+              iconUrl: 'icons/icon-128.png',
+              title: '🍯 강의계획서 서버 전송 완료',
+              message: `${hit.count}과목을 로컬 AI가 분석 중입니다. 꿀과목 리포트를 열었습니다.`
+            });
+          } catch {}
+        }
+      }
+    });
+  } else if (sylNew?.state === 'ok') {
+    await markPending('syllabi');
+  }
   if (keys.includes('ref:kku') || keys.includes('ref:rule')) await markPending('reference');
 });
 
 chrome.notifications?.onClicked.addListener(async (id) => {
+  if (id === 'honey') {
+    await chrome.notifications.clear(id);
+    await openWebApp('honey');
+    return;
+  }
   if (id.startsWith('remind:')) {
     await chrome.notifications.clear(id);
     const nid = id.slice(7);
@@ -416,6 +465,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       } else if (msg?.type === 'openApp') {
         await openWebApp();
         sendResponse({ ok: true });
+      } else if (msg?.type === 'openHoney') {
+        await openWebApp('honey');
+        sendResponse({ ok: true });
       } else if (msg?.type === 'pingServer') {
         sendResponse(await pingServer());
       } else if (msg?.type === 'everytimeSync') {
@@ -438,6 +490,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         await setLocal({ badgeSeen: Date.now() });
         await refreshBadge();
         sendResponse({ ok: true });
+      } else if (msg?.type === 'getFallbackCatalog') {
+        const res = await fetch(chrome.runtime.getURL('kis-catalog-fallback.json'));
+        const data = await res.json();
+        sendResponse({ ok: true, data });
       } else {
         sendResponse({ ok: false, error: '알 수 없는 요청' });
       }

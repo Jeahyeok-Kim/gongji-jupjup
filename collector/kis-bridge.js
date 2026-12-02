@@ -48,6 +48,72 @@
   };
 
   const setStatus = (patch) => chrome.storage.local.set({ 'kis:status': { ...patch, at: Date.now() } });
+  const setSylStatus = (patch) => chrome.storage.local.set({ 'syl:status': { ...patch, at: Date.now() } });
+
+  function buildSyllabusRecord(msg, metaFallback) {
+    const main = msg.main || {};
+    const m = metaFallback || msg.meta || {};
+    const yr = String(msg.year || main.LT_YY || m.year || currentTerm().year);
+    const sm = String(msg.term || main.LT_SHTM || m.term || currentTerm().term);
+    const sbjt = String(msg.sbjtId || main.SBJT_ID || m.id || '').trim();
+    if (!sbjt) return null;
+
+    const cleanProf = String(main.KOR_NM || m.p || '').replace(/\(.*?\)/g, '').replace(/\[.*?\]/g, '').trim();
+    const weeks = Array.isArray(msg.weeks) ? msg.weeks.map((w) => ({
+      week: w.WEEK_NO ?? w.WEEK ?? '',
+      theme: String(w.THEME ?? '').trim(),
+      goal: String(w.LT_PURP ?? '').trim(),
+      content: String(w.LT_CTNT ?? '').trim(),
+      method: String(w.LT_MTHD ?? '').trim(),
+      ref: String(w.PRJT_REF_DATA ?? '').trim(),
+      prep: String(w.PREP_GD ?? '').trim()
+    })) : [];
+
+    const hasMain = Boolean(msg.main);
+    return {
+      key: `syl:${yr}:${sm}:${sbjt}`,
+      year: yr,
+      term: sm,
+      sbjtId: sbjt,
+      hasMain,
+      record: {
+        sbjtId: sbjt,
+        year: yr,
+        term: sm,
+        haksuId: String(main.HAKSU_ID || m.h || '').trim(),
+        bunban: String(main.BUNBAN || main.CLSS_NO || m.s || '').trim(),
+        name: String(main.CORS_KOR_NM || m.n || '').trim(),
+        prof: cleanProf,
+        sprfNo: String(main.SPRF_NO || main.RPST_SPRF_NO || m.sprfNo || '').trim(),
+        dept: String(main.OPEN_SUST_NM || main.DEPT_NM || m.d || '').trim(),
+        kind: String(main.POBT_DIV_NM || main.COMP_DIV_NM || m.k || '').trim(),
+        grade: String(main.OPEN_SHYR || main.SHYR || m.y || '').trim(),
+        credit: Number(main.PNT ?? main.CDT ?? m.c) || 0,
+        time: String(main.LT_DAY_TIME || main.ROOM_NM || m.t || '').trim(),
+        mode: String(m.m || '').trim(),
+        rank: String(main.WKGD_NM || '').trim(),
+        tel: String(main.SPRF_TEL || '').trim(),
+        evalType: String(main.GRD_EVAL_DIV_NM || main.EVAL_MTHD_NM || main.EVAL_DIV_NM || '').trim(),
+        method: String(main.LT_MTHD_NM || main.LSSN_MTHD_NM || main.LSSN_FORM_NM || '').trim(),
+        desc: String(main.LT_DESC || '').trim(),
+        goal: String(main.LT_PURP || '').trim(),
+        pre: String(main.PRE_LT_CTNT || '').trim(),
+        book: String(main.MAIN_BOOK || main.TEXTBOOK || main.REF_BOOK || '').trim(),
+        rules: [main.RULE_MANNR, main.RULE_ETC].filter(Boolean).join('\n').trim(),
+        rates: {
+          examMid: main.RATE_B ?? null,
+          examFinal: main.RATE_E ?? null,
+          attend: main.RATE_JS ?? main.RATE_ATND ?? null,
+          task: main.RATE_F ?? main.RATE_ASGN ?? null,
+          prac: main.RATE_PRAC ?? null,
+          discuss: main.RATE_DISCUSS ?? null,
+          etc: main.RATE_ETC ?? null
+        },
+        weeks,
+        collectedAt: Date.now()
+      }
+    };
+  }
 
   // 지금 학기 (2~7월 1학기, 8~1월 2학기). 코드는 학교 시스템 값: B01011=1학기(추정), B01012=2학기
   function currentTerm() {
@@ -71,52 +137,75 @@
   }
 
   window.addEventListener('message', async (ev) => {
-    if (ev.source !== window || ev.data?.source !== 'kku-collector') return;
+    if (window !== window.top) return;
+    if (ev.data?.source !== 'kku-collector') return;
     const msg = ev.data;
+    if (msg.type === 'sylTemplate') {
+      const k = msg.kind === 'sub' ? 'kis:sylSubTemplate' : 'kis:sylMainTemplate';
+      await chrome.storage.local.set({ [k]: msg.template });
+      return;
+    }
+    if (msg.type === 'debugLogs') {
+      await chrome.storage.local.set({ 'kis:debugLogs': msg.logs });
+      return;
+    }
     if (msg.type === 'lecturesError') {
       clearTimeout(waiting);
       await setStatus({ state: 'error', message: msg.message });
+      await setSylStatus({ state: 'error', message: msg.message });
       return;
     }
     if (msg.type === 'syllabus') {
-      const main = msg.main;
-      if (!main) return;
-      const yr = main.LT_YY || '2026';
-      const sm = main.LT_SHTM || 'B01012';
-      const sbjt = main.SBJT_ID || '';
-      const key = `syl:${yr}:${sm}:${sbjt}`;
-      const syllabusData = {
-        sbjtId: sbjt,
-        haksuId: main.HAKSU_ID,
-        name: main.CORS_KOR_NM,
-        prof: main.KOR_NM,
-        rank: main.WKGD_NM,
-        tel: main.SPRF_TEL,
-        desc: main.LT_DESC,
-        goal: main.LT_PURP,
-        pre: main.PRE_LT_CTNT,
-        rules: [main.RULE_MANNR, main.RULE_ETC].filter(Boolean).join('\n'),
-        rates: {
-          examMid: main.RATE_B,
-          examFinal: main.RATE_E,
-          attend: main.RATE_JS,
-          task: main.RATE_F,
-          prac: main.RATE_PRAC,
-          discuss: main.RATE_DISCUSS
-        },
-        weeks: (msg.weeks || []).map(w => ({
-          week: w.WEEK_NO,
-          theme: w.THEME,
-          goal: w.LT_PURP,
-          content: w.LT_CTNT,
-          method: w.LT_MTHD,
-          ref: w.PRJT_REF_DATA,
-          prep: w.PREP_GD
-        })),
-        collectedAt: Date.now()
-      };
-      await chrome.storage.local.set({ [key]: syllabusData });
-      await setStatus({ state: 'ok', message: `강의계획서 상세 저장: ${main.CORS_KOR_NM} (${main.KOR_NM} 교수)` });
+      const built = buildSyllabusRecord(msg);
+      if (!built) return;
+      const existing = (await chrome.storage.local.get(built.key))[built.key] || {};
+      const merged = built.hasMain
+        ? { ...built.record, weeks: built.record.weeks.length ? built.record.weeks : (existing.weeks || []) }
+        : { ...existing, ...built.record, weeks: built.record.weeks.length ? built.record.weeks : (existing.weeks || []) };
+      await chrome.storage.local.set({ [built.key]: merged });
+      await setStatus({ state: 'ok', message: `강의계획서 상세 저장: ${merged.name || built.sbjtId}${merged.prof ? ' (' + merged.prof + ' 교수)' : ''}` });
+      return;
+    }
+
+    if (msg.type === 'syllabusBatch' && Array.isArray(msg.items)) {
+      const batchObj = {};
+      for (const item of msg.items) {
+        const built = buildSyllabusRecord(item, item.meta);
+        if (built) batchObj[built.key] = built.record;
+      }
+      if (Object.keys(batchObj).length > 0) {
+        await chrome.storage.local.set(batchObj);
+      }
+      return;
+    }
+
+    if (msg.type === 'syllabusProgress') {
+      await setSylStatus({
+        state: 'running',
+        year: msg.year,
+        term: msg.term,
+        done: msg.done,
+        total: msg.total,
+        okCount: msg.okCount,
+        failCount: msg.failCount,
+        currentName: msg.currentName || ''
+      });
+      return;
+    }
+
+    if (msg.type === 'syllabusDone') {
+      await setSylStatus({
+        state: msg.stopped ? 'stopped' : 'ok',
+        year: msg.year,
+        term: msg.term,
+        done: msg.done,
+        total: msg.total,
+        okCount: msg.okCount,
+        failCount: msg.failCount,
+        message: msg.stopped
+          ? `수집 일시중지 (${msg.done}/${msg.total}건 확인 · ${msg.okCount}건 저장됨)`
+          : `전체 강의계획서 수집 완료 (${msg.okCount}/${msg.total}건 저장 · 미제공 ${msg.failCount}건)`
+      });
       return;
     }
 
@@ -125,9 +214,12 @@
     const key = `lec:${msg.year}:${msg.term}`;
     const cleanedRows = msg.rows.map(slim).filter((r) => r.n);
     const profCount = cleanedRows.filter((r) => r.p).length;
-    const saveObj = {
-      [key]: { year: msg.year, term: msg.term, count: cleanedRows.length, rows: cleanedRows, collectedAt: Date.now() }
-    };
+    const prev = (await chrome.storage.local.get(key))[key];
+    const saveObj = {};
+    // 개인 수강시간표(7과목 등)가 이미 받아둔 전체 개설 과목(1,500+과목)을 덮어쓰지 않도록 보호
+    if (!msg.isPersonal || !prev?.rows?.length || cleanedRows.length >= prev.rows.length) {
+      saveObj[key] = { year: msg.year, term: msg.term, count: cleanedRows.length, rows: cleanedRows, collectedAt: Date.now() };
+    }
     if (msg.isPersonal) {
       saveObj['timetable:kis_mine'] = {
         source: 'kis_personal',
@@ -138,13 +230,170 @@
         collectedAt: Date.now()
       };
     }
-    await chrome.storage.local.set(saveObj);
+    if (Object.keys(saveObj).length) await chrome.storage.local.set(saveObj);
     const label = msg.isPersonal ? '내 수강 시간표' : '개설 강의';
     await setStatus({ state: 'ok', message: `${msg.year}년 ${cleanedRows.length}개 ${label}(담당 교수 ${profCount}명 매칭 완료)을 저장했습니다.` });
   });
 
+  function matchesScope(r, scope) {
+    if (scope !== 'mine') return true;
+    const kind = String(r.k || '').trim();
+    const dept = String(r.d || '').trim();
+    if (/컴퓨터/.test(dept)) return true;
+    if (/^(기초|심화|소양|교양|교필|교선)/.test(kind) || /교양|기초|심화|소양/.test(dept)) return true;
+    return false;
+  }
+
+  async function startBulkSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all') {
+    if (window !== window.top) return;
+    const def = currentTerm();
+    const year = String(targetYear || def.year);
+    const term = String(targetTerm || def.term);
+    const lecKey = `lec:${year}:${term}`;
+    let stored = await chrome.storage.local.get(null);
+    let rows = stored[lecKey]?.rows || [];
+    let withIdCount = rows.filter((r) => r.id).length;
+
+    // 1) 선택 학기에 과목 목록이 없거나 개인시간표(소수)만 있거나 sbjtId가 없으면 -> 전체 개설과목 API를 먼저 자동 조회
+    if (rows.length < 50 || withIdCount < 20) {
+      await setSylStatus({
+        state: 'running', year, term, done: 0, total: 0, okCount: 0, failCount: 0,
+        currentName: `${year}년 ${term === 'B01011' ? '1학기' : '2학기'} 전체 개설 과목(과목번호) 조회 중…`
+      });
+      window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term, catalogOnly: true }, location.origin);
+      for (let i = 0; i < 30; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        const cur = await chrome.storage.local.get(lecKey);
+        const curRows = cur[lecKey]?.rows || [];
+        if (curRows.length >= 20 && curRows.some((r) => r.id)) {
+          rows = curRows;
+          break;
+        }
+      }
+      stored = await chrome.storage.local.get(null);
+    }
+
+    // 2) 여전히 해당 학기에 id 있는 목록이 없다면, 저장된 다른 학기 -> 그래도 없으면 내장 카탈로그(1,589과목) 폴백
+    let activeYear = year;
+    let activeTerm = term;
+    if (!rows.some((r) => r.id)) {
+      const alt = Object.entries(stored)
+        .filter(([k, v]) => k.startsWith('lec:') && Array.isArray(v?.rows) && v.rows.some((r) => r.id))
+        .sort((a, b) => b[1].rows.length - a[1].rows.length)[0];
+      if (alt) {
+        rows = alt[1].rows;
+        activeYear = alt[1].year;
+        activeTerm = alt[1].term;
+      } else {
+        try {
+          const fb = await chrome.runtime.sendMessage({ type: 'getFallbackCatalog' });
+          if (fb?.ok && Array.isArray(fb.data?.rows) && fb.data.rows.length) {
+            rows = fb.data.rows;
+            activeYear = year;
+            activeTerm = term;
+            await chrome.storage.local.set({
+              [`lec:${activeYear}:${activeTerm}`]: {
+                year: activeYear, term: activeTerm, count: rows.length, rows, collectedAt: Date.now()
+              }
+            });
+          }
+        } catch {}
+      }
+    }
+
+    const seen = new Set();
+    const targets = [];
+    for (const r of rows) {
+      if (!matchesScope(r, scope)) continue;
+      const sbjtId = String(r.id || '').trim();
+      if (!sbjtId || seen.has(sbjtId)) continue;
+      seen.add(sbjtId);
+      const sylKey = `syl:${activeYear}:${activeTerm}:${sbjtId}`;
+      if (!force && stored[sylKey]?.collectedAt) continue;
+      targets.push(r);
+    }
+
+    if (seen.size === 0) {
+      await setSylStatus({
+        state: 'error',
+        message: '과목번호(sbjtId)가 포함된 전체 강의 목록을 찾지 못했습니다. KIS [종합강의시간표조회] 또는 [강의계획서조회]에서 [조회] 버튼을 한 번 누른 뒤 다시 시도해 주세요.'
+      });
+      return;
+    }
+
+    if (targets.length === 0) {
+      await setSylStatus({
+        state: 'ok', year: activeYear, term: activeTerm, done: seen.size, total: seen.size, okCount: seen.size, failCount: 0,
+        message: `이미 ${activeYear}년 ${activeTerm === 'B01011' ? '1학기' : '2학기'} 전 과목(${seen.size}개) 강의계획서를 모두 보유 중입니다.`
+      });
+      return;
+    }
+
+    const tpls = await chrome.storage.local.get(['kis:sylMainTemplate', 'kis:sylSubTemplate']);
+    const mainTpl = tpls['kis:sylMainTemplate'] || null;
+    const subTpl = tpls['kis:sylSubTemplate'] || null;
+    const targetWin = findSyllabusTargetWindow(mainTpl?.frameHref || subTpl?.frameHref || '');
+    await setSylStatus({
+      state: 'running', year: activeYear, term: activeTerm, done: 0, total: targets.length, okCount: 0, failCount: 0,
+      currentName: `${activeYear} ${activeTerm === 'B01011' ? '1학기' : '2학기'} · ${targets.length}과목 수집 시작…`
+    });
+    targetWin.postMessage({
+      source: 'kku-collector-cmd',
+      type: 'fetchAllSyllabi',
+      year: activeYear,
+      term: activeTerm,
+      targets,
+      sylMainTemplate: mainTpl,
+      sylSubTemplate: subTpl
+    }, location.origin);
+  }
+
+  function listSameOriginWindows() {
+    const out = [];
+    const seen = new Set();
+    const walk = (w) => {
+      if (!w || seen.has(w)) return;
+      seen.add(w);
+      try {
+        if (w.location?.origin === location.origin) out.push(w);
+      } catch {
+        return;
+      }
+      try {
+        for (let i = 0; i < w.frames.length; i++) walk(w.frames[i]);
+      } catch {}
+    };
+    walk(window.top || window);
+    return out;
+  }
+
+  function findSyllabusTargetWindow(targetHref) {
+    const wins = listSameOriginWindows();
+    if (targetHref) {
+      const exact = wins.find((w) => { try { return w.location.href === targetHref; } catch { return false; } });
+      if (exact) return exact;
+      try {
+        const tp = new URL(targetHref).pathname;
+        const byPath = wins.find((w) => { try { return w.location.pathname === tp; } catch { return false; } });
+        if (byPath) return byPath;
+      } catch {}
+    }
+    const subFrames = wins.filter((w) => w !== window.top && !/^(?:\/|\/index\.do|blank)$/i.test(w.location.pathname));
+    const lecFrame = subFrames.find((w) => /Plan|Syllabus|Cour|Lec/i.test(w.location.href));
+    return lecFrame || subFrames[subFrames.length - 1] || window;
+  }
+
   chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
     if (msg?.type === 'kisFetch') { requestFetch(true); sendResponse({ ok: true }); }
+    else if (msg?.type === 'kisFetchAllSyllabi') { startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all'); sendResponse({ ok: true }); }
+    else if (msg?.type === 'kisStopSyllabi') {
+      if (window === window.top) {
+        for (const w of listSameOriginWindows()) {
+          try { w.postMessage({ source: 'kku-collector-cmd', type: 'stopSyllabi' }, location.origin); } catch {}
+        }
+      }
+      sendResponse({ ok: true });
+    }
     return false;
   });
 

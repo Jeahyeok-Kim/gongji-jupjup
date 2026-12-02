@@ -39,12 +39,12 @@ from urllib.parse import parse_qs, unquote, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 VERSION = '1.2.0'
-KINDS = ('notices', 'lectures', 'reference')
+KINDS = ('notices', 'lectures', 'syllabi', 'reference')
 MAX_BYTES = 200 * 1024 * 1024
 DEBOUNCE_SEC = 60
 STATIC_DIRS = ('css', 'js', 'data', 'icons')
-STATIC_FILES = ('index.html', 'sw.js', 'manifest.webmanifest')
-STAGE_RE = re.compile(r'^=== *([\d-]+)\. *(.+?) *===')       # run_all.py 의 단계 제목
+STATIC_FILES = ('index.html', 'honey_courses_report.html', 'sw.js', 'manifest.webmanifest')
+STAGE_RE = re.compile(r'^=== *(?:([\d-]+)\.\s*)?(.+?) *===')       # run_all.py / analyze_syllabi.py 단계 제목
 ITEM_RE = re.compile(r'^\[(\d+)/(\d+)\]')                      # build_notices.py 의 공지 한 건 처리 줄
 
 
@@ -79,6 +79,9 @@ def validate(kind: str, data) -> str | None:
     elif kind == 'lectures':
         if data.get('kind') != 'kku-lectures' or not isinstance(data.get('terms'), list):
             return '강의 시간표 모양이 맞지 않습니다'
+    elif kind == 'syllabi':
+        if data.get('kind') != 'kku-syllabi' or not isinstance(data.get('syllabuses'), list):
+            return '강의계획서 묶음 모양이 맞지 않습니다'
     elif kind == 'reference':
         if data.get('kind') != 'kku-reference':
             return '학교 기본 정보 모양이 맞지 않습니다'
@@ -105,6 +108,8 @@ def count_items(kind: str, data: dict) -> int:
         return len(data.get('notices') or [])
     if kind == 'lectures':
         return sum(len(t.get('rows') or []) for t in data.get('terms') or [] if isinstance(t, dict))
+    if kind == 'syllabi':
+        return len(data.get('syllabuses') or [])
     return len(data.get('calendar') or []) + len(data.get('rules') or [])
 
 
@@ -215,24 +220,29 @@ def origin_allowed(origin: str | None) -> bool:
 # 파이프라인 실행기: 자료가 들어오면 잠깐 기다렸다가 한 번만 실행, 실행 중에 또 들어오면 끝난 뒤 한 번 더
 # ------------------------------------------------------------------
 class Runner:
-    def __init__(self, root: Path, debounce: float = DEBOUNCE_SEC, command: list[str] | None = None, enabled: bool = True):
+    def __init__(self, root: Path, debounce: float = DEBOUNCE_SEC, command: list[str] | None = None,
+                 enabled: bool = True, label: str = '파이프라인'):
         self.root = Path(root)
         self.debounce = debounce
         # 자료가 들어올 때마다 도는 실행은 AI 시간을 20분으로 묶는다: 새 공지는 먼저 보이고, 남은 것은 다음 실행·매일 예약 실행이 마저 한다
         self.command = command or [sys.executable, str(self.root / 'pipeline' / 'run_all.py'), '--auto', '--max-minutes', '20']
         self.enabled = enabled
+        self.label = label
         self.lock = threading.Lock()
         self.timer: threading.Timer | None = None
         self.busy = False
         self.again = False
+        self.next_args: list[str] = []
         self.last: dict | None = None
         self.runs = 0
         self.progress: dict | None = None      # 실행 중일 때 {'stage': 단계 이름, 'done': n, 'total': n}
 
-    def request(self) -> None:
+    def request(self, extra_args: list[str] | None = None) -> None:
         if not self.enabled:
             return
         with self.lock:
+            if extra_args is not None:
+                self.next_args = list(extra_args)
             if self.busy:
                 self.again = True
                 return
@@ -249,6 +259,8 @@ class Runner:
                 return
             self.busy = True
             self.timer = None
+            cmd = list(self.command) + list(self.next_args)
+            self.next_args = []
         started = time.time()
         log_dir = self.root / 'logs'
         log_dir.mkdir(parents=True, exist_ok=True)
@@ -258,11 +270,11 @@ class Runner:
             env = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
             env['PYTHONUNBUFFERED'] = '1'          # 진행 줄을 바로바로 읽기 위해
             with open(log_path, 'a', encoding='utf-8') as log:
-                log.write(f'\n===== {datetime.now():%Y-%m-%d %H:%M:%S} 자료가 들어와 파이프라인 실행 =====\n')
+                log.write(f'\n===== {datetime.now():%Y-%m-%d %H:%M:%S} 자료가 들어와 {self.label} 실행 =====\n')
                 log.flush()
                 # 창 없이 켜진 서버(pythonw)에서도 검은 창이 뜨지 않게
                 flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
-                with subprocess.Popen(self.command, cwd=str(self.root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
+                with subprocess.Popen(cmd, cwd=str(self.root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
                                       creationflags=flags, text=True, encoding='utf-8', errors='replace') as proc:
                     for line in proc.stdout:
                         log.write(line)
@@ -270,7 +282,7 @@ class Runner:
                     code = proc.wait()
         except OSError as e:
             code = -1
-            note(self.root, f'  파이프라인을 실행하지 못했습니다: {e}')
+            note(self.root, f'  {self.label}을(를) 실행하지 못했습니다: {e}')
         finally:
             took = time.time() - started
             with self.lock:
@@ -279,7 +291,7 @@ class Runner:
                 self.runs += 1
                 self.last = {'at': datetime.now().strftime('%Y-%m-%d %H:%M'), 'code': code, 'seconds': round(took, 1), 'log': log_path.name}
                 again, self.again = self.again, False
-            note(self.root, f'  파이프라인 {"완료" if code == 0 else f"종료 코드 {code}"} ({took / 60:.1f}분)')
+            note(self.root, f'  {self.label} {"완료" if code == 0 else f"종료 코드 {code}"} ({took / 60:.1f}분)')
             if again:
                 self.request()
 
@@ -312,6 +324,21 @@ def data_info(root: Path) -> dict | None:
         return None
 
 
+def honey_info(root: Path) -> dict | None:
+    """꿀과목 분석 데이터(data/honey_courses.json)의 과목 건수·상태"""
+    try:
+        h = json.loads((Path(root) / 'data' / 'honey_courses.json').read_text(encoding='utf-8'))
+        return {
+            'count': int(h.get('count') or 0),
+            'generatedAt': str(h.get('generatedAt') or ''),
+            'model': str(h.get('model') or ''),
+            'analyzing': bool(h.get('analyzing')),
+            'aiDone': int(h.get('aiDone') or 0),
+        }
+    except (OSError, ValueError, TypeError):
+        return None
+
+
 # ------------------------------------------------------------------
 # HTTP
 # ------------------------------------------------------------------
@@ -321,6 +348,7 @@ class Handler(BaseHTTPRequestHandler):
     root: Path = ROOT
     inbox: Path = ROOT / 'collected'
     runner: Runner | None = None
+    honey: Runner | None = None
     received: list = []
 
     def log_message(self, fmt, *args):          # 기본 접속 기록은 끄고 필요한 것만 직접 출력
@@ -396,6 +424,14 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._json(200, {'ok': True, **res})
             return
+        if url.path == '/analyze-honey':
+            if not (origin_allowed(self.headers.get('Origin')) or same_origin(self.headers.get('Origin'), self.headers.get('Host'))):
+                self._json(403, {'ok': False, 'error': '허용되지 않은 출처'})
+                return
+            if self.honey:
+                self.honey.request([])
+            self._json(200, {'ok': True, 'queued': bool(self.honey and self.honey.enabled)})
+            return
         if url.path != '/ingest':
             self._json(404, {'ok': False, 'error': '없는 주소'})
             return
@@ -441,6 +477,12 @@ class Handler(BaseHTTPRequestHandler):
                 note(self.root, '  강의 시간표(data/timetable.js)를 즉시 빌드했습니다.')
             except Exception as e:
                 note(self.root, f'  강의 시간표 자동 빌드 실패: {e}')
+        if kind == 'syllabi':
+            if self.honey:
+                self.honey.request(['--input', str(path)])
+                note(self.root, '  강의계획서 수신 완료 → 로컬 AI 꿀과목 분석을 바로 시작합니다.')
+            self._json(200, {'ok': True, 'saved': path.name, 'count': n, 'queued': bool(self.honey and self.honey.enabled), 'honeyUrl': '/honey'})
+            return
         if self.runner:
             self.runner.request()
         self._json(200, {'ok': True, 'saved': path.name, 'count': n, 'queued': bool(self.runner and self.runner.enabled)})
@@ -458,10 +500,46 @@ class Handler(BaseHTTPRequestHandler):
             return
         if url.path == '/status':
             st = self.runner.status() if self.runner else {'busy': False, 'waiting': False, 'last': None, 'runs': 0, 'progress': None}
-            self._json(200, {'ok': True, 'app': 'gongji-jupjup', 'version': VERSION, **st, 'received': self.received[-5:],
-                             'data': data_info(self.root)})
+            hst = self.honey.status() if self.honey else {'busy': False, 'waiting': False, 'last': None, 'runs': 0, 'progress': None}
+            self._json(200, {
+                'ok': True, 'app': 'gongji-jupjup', 'version': VERSION, **st,
+                'received': self.received[-5:], 'data': data_info(self.root),
+                'honey': {**hst, 'data': honey_info(self.root), 'url': '/honey'},
+            })
+            return
+        if url.path in ('/honey', '/honey/'):
+            self._serve_honey()
             return
         self._static(url.path)
+
+    def _serve_honey(self) -> None:
+        report = self.root / 'honey_courses_report.html'
+        if report.is_file():
+            self._static('honey_courses_report.html')
+            return
+        wait_html = (
+            '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>꿀과목 AI 분석 준비 중</title>'
+            '<style>body{margin:0;background:#0d1310;color:#ecf5f0;font-family:"Noto Sans KR",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}'
+            '.card{max-width:520px;width:100%;background:#141e19;border:1px solid #25382e;border-radius:16px;padding:28px;text-align:center;}'
+            'h1{margin:0 0 10px;font-size:22px;color:#34d399;}p{color:#9bb5a6;font-size:14px;line-height:1.6;}'
+            '.bar{height:8px;background:#0b100d;border-radius:99px;overflow:hidden;margin:18px 0;}.bar>i{display:block;height:100%;width:10%;background:#34d399;transition:width .3s;}'
+            'button{background:#34d399;color:#06281a;border:0;border-radius:9px;padding:10px 18px;font-weight:700;cursor:pointer;}</style></head>'
+            '<body><div class="card"><h1>🍯 로컬 AI 꿀과목 분석 준비 중</h1><p id="msg">상태를 확인하고 있습니다…</p>'
+            '<div class="bar"><i id="b"></i></div><button id="btn" hidden onclick="startNow()">지금 바로 분석 시작</button>'
+            '<script>async function tick(){try{const r=await fetch("/status");const d=await r.json();const h=d.honey||{};'
+            'if(h.data&&h.data.count>0){location.reload();return;}'
+            'if(h.busy){const p=h.progress;document.getElementById("msg").textContent=p&&p.total?`로컬 AI가 과목별 강의계획서를 분석하고 있습니다 (${p.done}/${p.total})…`:"강의계획서를 불러오는 중입니다…";'
+            'if(p&&p.total)document.getElementById("b").style.width=Math.max(8,Math.round(p.done*100/p.total))+"%";}else if(h.waiting){document.getElementById("msg").textContent="잠시 후 AI 분석을 시작합니다…";}'
+            'else{document.getElementById("msg").textContent="수집된 강의계획서가 서버에 도착하면 자동으로 AI 분석이 시작됩니다.";document.getElementById("btn").hidden=false;}}'
+            'catch{}setTimeout(tick,1800);}async function startNow(){await fetch("/analyze-honey",{method:"POST"});document.getElementById("btn").hidden=true;}tick();</script>'
+            '</div></body></html>'
+        ).encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(wait_html)))
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(wait_html)
 
     def _static(self, path: str) -> None:
         rel = unquote(path).lstrip('/') or 'index.html'
@@ -484,10 +562,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(port: int = 8765, root: Path | None = None, runner: Runner | None = None, inbox: Path | None = None,
-                ask_fn=None) -> ThreadingHTTPServer:
+                ask_fn=None, honey: Runner | None = None) -> ThreadingHTTPServer:
     root = Path(root or ROOT)
     handler = type('BoundHandler', (Handler,), {
-        'root': root, 'inbox': Path(inbox or root / 'collected'), 'runner': runner, 'received': [],
+        'root': root, 'inbox': Path(inbox or root / 'collected'), 'runner': runner, 'honey': honey, 'received': [],
         'ask_fn': staticmethod(ask_fn or ask_ai)
     })
     return ThreadingHTTPServer(('127.0.0.1', port), handler)
@@ -500,14 +578,16 @@ def main(argv=None) -> int:
     ap.add_argument('--wait', type=int, default=DEBOUNCE_SEC, help='자료가 들어온 뒤 파이프라인을 돌리기까지 기다리는 시간(초)')
     args = ap.parse_args(argv)
     runner = Runner(ROOT, debounce=args.wait, enabled=not args.no_run)
+    honey = Runner(ROOT, debounce=1.0, command=[sys.executable, str(ROOT / 'pipeline' / 'analyze_syllabi.py')],
+                   enabled=not args.no_run, label='꿀과목 AI 분석')
     try:
-        httpd = make_server(args.port, ROOT, runner)
+        httpd = make_server(args.port, ROOT, runner, honey=honey)
     except OSError as e:
         print(f'포트 {args.port} 을(를) 열지 못했습니다. 서버가 이미 켜져 있는지 확인하세요. ({e})')
         return 1
     print(f'공지 줍줍 수신 서버 {VERSION}: http://127.0.0.1:{args.port}')
-    print(f'  웹 앱 미리보기: http://127.0.0.1:{args.port}/   ·   끄려면 이 창을 닫거나 Ctrl+C')
-    print('  크롬 확장이 자료를 보내면 1분 뒤 공지 처리가 자동으로 시작됩니다.' if runner.enabled else '  받기만 합니다 (--no-run).')
+    print(f'  웹 앱: http://127.0.0.1:{args.port}/   ·   꿀과목 리포트: http://127.0.0.1:{args.port}/honey')
+    print('  크롬 확장이 강의계획서를 보내면 즉시 AI 꿀과목 분석이 실행됩니다.' if runner.enabled else '  받기만 합니다 (--no-run).')
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

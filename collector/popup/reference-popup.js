@@ -25,8 +25,13 @@ function renderRefState(st) {
   box.textContent = st.running ? `받는 중: ${st.current ?? ''}` : (st.finished ? '받았습니다.' : '');
 }
 
-// 파일로 저장: 서비스 워커가 다운로드 폴더에 kku-reference-날짜.json 으로 저장한다
+// 파일로 저장: 팝업에서 Blob URL 로 한글 파일명 그대로 저장한다
 async function exportReference() {
+  if (typeof globalThis.kkuExportFromPopup === 'function') {
+    const fn = await globalThis.kkuExportFromPopup('reference');
+    document.getElementById('refStatus').textContent = fn ? `저장 완료: ${fn}` : '저장할 기본 정보가 없습니다.';
+    return;
+  }
   await chrome.runtime.sendMessage({ type: 'export', kind: 'reference' });
 }
 

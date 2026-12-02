@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const send = (msg) => chrome.runtime.sendMessage(msg);
 const fmtTime = (t) => new Date(t).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-const KIND_NAME = { notices: '공지', lectures: '강의 시간표', reference: '학교 기본 정보' };
+const KIND_NAME = { notices: '공지', lectures: '강의 시간표', syllabi: '강의계획서', reference: '학교 기본 정보' };
 const siteName = (host) => globalThis.KKU_SITES.find((s) => s.host === host)?.name ?? host;
 
 let tab = null;
@@ -17,28 +17,33 @@ async function loadStored() {
   const all = await chrome.storage.local.get(null);
   const notices = [];
   let lectures = 0;
+  let syllabi = 0;
   for (const [key, value] of Object.entries(all)) {
     if (key.startsWith('n:')) notices.push(value);
     else if (key.startsWith('lec:')) lectures += value?.rows?.length ?? 0;
+    else if (key.startsWith('syl:') && key !== 'syl:status' && value?.sbjtId) syllabi += 1;
   }
-  return { notices, lectures, hasRef: !!(all['ref:kku'] || all['ref:rule']) };
+  return { notices, lectures, syllabi, hasRef: !!(all['ref:kku'] || all['ref:rule']) };
 }
 
 const shortDate = (ymd) => { const [, m, d] = String(ymd).split('-').map(Number); return `${m}월 ${d}일`; };
 
 async function renderCounts() {
-  const { notices, lectures, hasRef } = await loadStored();
+  const { notices, lectures, syllabi, hasRef } = await loadStored();
   const s = await globalThis.kkuSettings();
   const since = globalThis.kkuSince(s.keepMonths);
   const inWindow = notices.filter((n) => !n?.date || String(n.date).slice(0, 10) >= since).length;
   $('keepInfo').textContent = `최근 ${s.keepMonths === 12 ? '1년' : s.keepMonths + '개월'} · ${shortDate(since)} 이후 글 ${inWindow.toLocaleString('ko-KR')}건`;
   const parts = [`공지 ${notices.length.toLocaleString('ko-KR')}건`];
   if (lectures) parts.push(`강의 ${lectures.toLocaleString('ko-KR')}과목`);
+  if (syllabi) parts.push(`계획서 ${syllabi.toLocaleString('ko-KR')}건`);
   parts.push(hasRef ? '학교 기본 정보 있음' : '학교 기본 정보 없음');
   $('counts').textContent = '모아 둔 자료: ' + parts.join(' · ');
   $('export').disabled = notices.length === 0;
   $('lecExport').disabled = lectures === 0;
-  $('sendNow').disabled = notices.length === 0 && lectures === 0 && !hasRef;
+  if ($('sylExport')) $('sylExport').disabled = syllabi === 0;
+  if ($('advSylExport')) $('advSylExport').disabled = syllabi === 0;
+  $('sendNow').disabled = notices.length === 0 && lectures === 0 && syllabi === 0 && !hasRef;
 }
 
 // ---------- 위쪽 상태 ----------
@@ -109,11 +114,13 @@ let serverTimer = null;
 async function renderServer() {
   const res = await send({ type: 'pingServer' }).catch(() => ({ ok: false }));
   const info = res?.info ?? {};
+  const h = info.honey ?? {};
   const dot = document.querySelector('#server .dot');
-  const busy = !!(res?.ok && (info.busy || info.waiting));
+  const busy = !!(res?.ok && (info.busy || info.waiting || h.busy || h.waiting));
   dot.className = 'dot ' + (res?.ok ? (busy ? 'busy' : 'on') : 'off');
   $('serverText').textContent = res?.ok ? '켜짐' : '꺼짐 (파일로 저장해요)';
   $('openApp').disabled = !res?.ok;
+  if ($('openHoney')) $('openHoney').disabled = !res?.ok;
 
   let text = '서버가 켜지면 보여요';
   const pr = info.progress;
@@ -133,6 +140,24 @@ async function renderServer() {
   }
   $('appInfo').textContent = text;
   $('appInfo').title = info.last ? `마지막 처리: ${info.last.at} (${info.last.code === 0 ? '성공' : '종료 코드 ' + info.last.code}) · 기록 logs/${info.last.log}` : '';
+
+  const honeyEl = $('honeyInfo');
+  if (honeyEl) {
+    if (!res?.ok) {
+      honeyEl.textContent = '💡 내 컴퓨터 서버(run_server.bat)가 켜져 있으면 수집 후 자동 AI 분석 & 꿀과목 사이트가 열립니다.';
+    } else if (h.busy) {
+      const hp = h.progress;
+      honeyEl.textContent = hp?.total
+        ? `🤖 로컬 AI 꿀과목 분석 중 (${hp.done}/${hp.total})… 지금 [🍯 꿀과목 사이트]를 열면 먼저 완료된 과목부터 볼 수 있어요.`
+        : '🤖 로컬 AI 꿀과목 분석을 준비 중입니다…';
+    } else if (h.waiting) {
+      honeyEl.textContent = '🤖 곧 로컬 AI 꿀과목 분석을 시작합니다…';
+    } else if (h.data?.count) {
+      honeyEl.textContent = `🍯 꿀과목 리포트 준비 완료 · ${h.data.count.toLocaleString('ko-KR')}과목 (${h.data.model || 'AI'})`;
+    } else {
+      honeyEl.textContent = '';
+    }
+  }
   // 처리 중이면 팝업을 열어 둔 동안 2초마다 다시 확인
   clearTimeout(serverTimer);
   if (busy) serverTimer = setTimeout(renderServer, 2000);
@@ -277,6 +302,34 @@ async function renderLectures() {
   const box = $('lecStatus');
   box.className = 'status' + (st?.state === 'error' ? ' error' : '');
   box.textContent = st ? st.message : '';
+
+  const sylItems = Object.entries(all).filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId);
+  const uniqueIds = new Set();
+  terms.forEach((t) => (t.rows || []).forEach((r) => { if (r.id) uniqueIds.add(r.id); }));
+  const totalTargets = uniqueIds.size;
+  const sylSt = all['syl:status'];
+  const sylRunning = sylSt?.state === 'running';
+  if ($('sylFetchAll')) $('sylFetchAll').disabled = sylRunning;
+  if ($('sylStop')) $('sylStop').hidden = !sylRunning;
+  if ($('sylProgress')) $('sylProgress').hidden = !sylRunning;
+  if (sylRunning && sylSt?.total) {
+    const pct = Math.min(100, Math.round((sylSt.done / Math.max(1, sylSt.total)) * 100));
+    $('sylBar').style.width = `${pct}%`;
+    $('sylProgText').textContent = `${sylSt.done.toLocaleString('ko-KR')} / ${sylSt.total.toLocaleString('ko-KR')} (${pct}%) · ${sylSt.currentName || ''}`;
+  } else if (sylRunning) {
+    $('sylBar').style.width = '5%';
+    $('sylProgText').textContent = sylSt?.currentName || '준비 중…';
+  }
+  const sylBox = $('sylStatus');
+  if (sylBox) {
+    sylBox.className = 'status' + (sylSt?.state === 'error' ? ' error' : '');
+    sylBox.textContent = !sylRunning && sylSt?.message ? sylSt.message : '';
+  }
+  if ($('sylSummary')) {
+    $('sylSummary').textContent = sylItems.length
+      ? `📄 저장된 강의계획서: ${sylItems.length.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}과목`
+      : '아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 과목을 자동으로 받습니다)';
+  }
 }
 
 // ---------- 지우기 ----------
@@ -291,7 +344,7 @@ async function onClear() {
   $('clear').textContent = '모은 자료 지우기';
   // 설정은 남기고 모은 자료와 진행 기록만 지운다
   const all = await chrome.storage.local.get(null);
-  const keys = Object.keys(all).filter((k) => /^(n:|s:|lec:|ref:|auto:|kis:)/.test(k) || ['crawlState', 'refState', 'lastRun', 'delivery', 'pending', 'badgeSeen'].includes(k));
+  const keys = Object.keys(all).filter((k) => /^(n:|s:|lec:|syl:|ref:|auto:|kis:)/.test(k) || ['crawlState', 'refState', 'lastRun', 'delivery', 'pending', 'badgeSeen'].includes(k));
   await chrome.storage.local.remove(keys);
   await refreshAll();
 }
@@ -300,6 +353,30 @@ async function refreshAll() {
   await Promise.all([renderHero(), renderCounts(), renderLectures()]);
   if (boards.length) await renderBoards();
 }
+
+async function exportViaBlob(kind) {
+  const payload = await globalThis.kkuPayload(kind);
+  if (!payload) return null;
+  const filename = globalThis.kkuExportFilename(kind, payload);
+  const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json;charset=utf-8' });
+  const blobUrl = URL.createObjectURL(blob);
+  try {
+    if (chrome.downloads?.download) {
+      await chrome.downloads.download({ url: blobUrl, filename, conflictAction: 'uniquify', saveAs: false });
+    } else {
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.append(a);
+      a.click();
+      a.remove();
+    }
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 8000);
+  }
+  return filename;
+}
+globalThis.kkuExportFromPopup = exportViaBlob;
 
 async function init() {
   $('ver').textContent = 'v' + globalThis.KKU_VERSION;
@@ -323,6 +400,7 @@ async function init() {
   $('notify').checked = s.notify !== false;
   $('notify').addEventListener('change', async () => { await saveSettings({ notify: $('notify').checked }); });
   $('openApp').addEventListener('click', async () => { await send({ type: 'openApp' }); window.close(); });
+  $('openHoney')?.addEventListener('click', async () => { await send({ type: 'openHoney' }); window.close(); });
 
   $('auto').addEventListener('change', async () => { await saveSettings({ auto: $('auto').checked }); });
   $('interval').addEventListener('change', async () => { await saveSettings({ intervalHours: Number($('interval').value) }); });
@@ -340,8 +418,22 @@ async function init() {
     heroStatus(items.length ? '' : '보낼 자료가 없습니다.');
     await renderServer();
   });
-  $('export').addEventListener('click', () => send({ type: 'export', kind: 'notices' }));
-  $('lecExport').addEventListener('click', () => send({ type: 'export', kind: 'lectures' }));
+  $('export').addEventListener('click', async () => {
+    const fn = await exportViaBlob('notices');
+    heroStatus(fn ? `저장 완료: ${fn}` : '저장할 공지가 없습니다.', !fn);
+  });
+  $('lecExport').addEventListener('click', async () => {
+    const fn = await exportViaBlob('lectures');
+    $('lecStatus').textContent = fn ? `저장 완료: ${fn}` : '저장할 시간표가 없습니다.';
+  });
+  $('sylExport')?.addEventListener('click', async () => {
+    const fn = await exportViaBlob('syllabi');
+    $('sylStatus').textContent = fn ? `저장 완료: ${fn}` : '저장할 강의계획서가 없습니다.';
+  });
+  $('advSylExport')?.addEventListener('click', async () => {
+    const fn = await exportViaBlob('syllabi');
+    heroStatus(fn ? `저장 완료: ${fn}` : '저장할 강의계획서가 없습니다.', !fn);
+  });
   $('clear').addEventListener('click', onClear);
 
   await renderSites();
@@ -352,27 +444,45 @@ async function init() {
   await initReference(tab, currentHost);      // 학교 기본 정보 (reference-popup.js)
 
   if (currentHost === 'kis.kku.ac.kr') $('semBox').open = true;
-  $('lecFetch')?.addEventListener('click', async () => {
-    if (currentHost === 'kis.kku.ac.kr' && tab?.id) {
-      try {
-        await chrome.tabs.sendMessage(tab.id, { type: 'kisFetch' });
-        $('lecStatus').textContent = '강의 목록을 요청했습니다. 잠시만 기다려 주세요…';
-      } catch {
-        $('lecStatus').textContent = 'KIS 탭을 새로고침(F5)한 뒤 다시 눌러 주세요.';
-      }
-    } else {
-      const tabs = await chrome.tabs.query({ url: '*://kis.kku.ac.kr/*' });
-      if (tabs.length && tabs[0].id) {
-        try {
-          await chrome.tabs.sendMessage(tabs[0].id, { type: 'kisFetch' });
-          $('lecStatus').textContent = '열려 있는 KIS 탭에서 강의 목록을 요청했습니다…';
-        } catch {
-          $('lecStatus').textContent = '열려 있는 KIS 탭을 새로고침(F5)한 뒤 다시 시도해 주세요.';
-        }
-      } else {
-        $('lecStatus').textContent = 'KIS(학사정보시스템) 탭을 열고 로그인한 뒤 눌러 주세요.';
-      }
+  async function sendToKisTab(payload, waitText, missingText) {
+    const targetTab = (currentHost === 'kis.kku.ac.kr' && tab?.id)
+      ? tab
+      : (await chrome.tabs.query({ url: '*://kis.kku.ac.kr/*' }))[0];
+    if (!targetTab?.id) return missingText;
+    try {
+      await chrome.tabs.sendMessage(targetTab.id, payload);
+      return waitText;
+    } catch {
+      return 'KIS 탭을 새로고침(F5)한 뒤 다시 눌러 주세요.';
     }
+  }
+
+  $('lecFetch')?.addEventListener('click', async () => {
+    $('lecStatus').textContent = await sendToKisTab(
+      { type: 'kisFetch' },
+      '강의 목록을 요청했습니다. 잠시만 기다려 주세요…',
+      'KIS(학사정보시스템) 탭을 열고 로그인한 뒤 눌러 주세요.'
+    );
+  });
+
+  $('sylFetchAll')?.addEventListener('click', async () => {
+    const force = !!$('sylForce')?.checked;
+    const [year, term] = String($('sylTerm')?.value || '2026:B01012').split(':');
+    const scope = String($('sylScope')?.value || 'all');
+    const scopeLabel = scope === 'mine' ? ' (교양+컴공)' : '';
+    $('sylStatus').textContent = await sendToKisTab(
+      { type: 'kisFetchAllSyllabi', force, year, term, scope },
+      `${year}년 ${term === 'B01011' ? '1학기' : '2학기'}${scopeLabel} 강의계획서 일괄 수집을 시작합니다…`,
+      'KIS(학사정보시스템) 탭을 열고 로그인한 뒤 눌러 주세요.'
+    );
+  });
+
+  $('sylStop')?.addEventListener('click', async () => {
+    $('sylStatus').textContent = await sendToKisTab(
+      { type: 'kisStopSyllabi' },
+      '수집 중지를 요청했습니다…',
+      '열려 있는 KIS 탭이 없습니다.'
+    );
   });
   if (currentHost === 'rule.konkuk.ac.kr') $('semBox').open = true;
 
@@ -393,7 +503,7 @@ async function init() {
       if (changes.crawlState.newValue && !changes.crawlState.newValue.running) { await renderBoards(); await renderCounts(); }
     }
     if (changes.lastRun || changes.delivery) await renderCounts();
-    if (Object.keys(changes).some((k) => k.startsWith('lec:') || k === 'kis:status')) { await renderLectures(); await renderCounts(); }
+    if (Object.keys(changes).some((k) => k.startsWith('lec:') || k.startsWith('syl:') || k === 'kis:status')) { await renderLectures(); await renderCounts(); }
     if (changes.settings) await renderSites();
   });
 }

@@ -83,3 +83,15 @@ test('내보내기: 보관 기간에 올라온 공지만, 보관 기간 정보�
   assert.deepStrictEqual(p12.notices.map((n) => n.id), ['a', 'b', 'c'], '1년으로 늘리면 함께 보냄');
   delete mem.settings;
 });
+
+test('강의계획서 내보내기: syl:status 제외, 학과·과목·분반 정렬 및 파일명 생성', async () => {
+  mem['syl:status'] = { state: 'running', done: 1, total: 2 };
+  mem['syl:2026:B01012:102'] = { sbjtId: '102', year: '2026', term: 'B01012', dept: '컴퓨터공학과', name: '자료구조', bunban: '02' };
+  mem['syl:2026:B01012:101'] = { sbjtId: '101', year: '2026', term: 'B01012', dept: '교양학부', name: '글쓰기1', bunban: '01' };
+  const p = await globalThis.kkuPayload('syllabi');
+  assert.strictEqual(p.kind, 'kku-syllabi');
+  assert.strictEqual(p.count, 2);
+  assert.deepStrictEqual(p.syllabuses.map((s) => s.sbjtId), ['101', '102']);
+  const fn = globalThis.kkuExportFilename('syllabi', p, new Date(2026, 11, 2, 22, 19));
+  assert.strictEqual(fn, '강의계획서_2026년2학기_2026-12-02_22시19분.json');
+});

@@ -65,7 +65,7 @@ globalThis.KKU_REFERENCE = {
 };
 
 // ---- 공통 설정·도우미 (서비스 워커 · 콘텐츠 스크립트 · 팝업이 함께 사용) ----
-globalThis.KKU_VERSION = '1.4.0';
+globalThis.KKU_VERSION = '1.7.0';
 
 // 자동 수집이 백그라운드 탭으로 여는 주소 (login: 로그인해야 보이는 곳이라 기본으로는 꺼 둠)
 globalThis.KKU_SITES = [
@@ -162,4 +162,61 @@ globalThis.kkuReferencePayload = async () => {
     rules: rule?.rules ?? [], collected: { kku: kku?.collectedAt ?? null, rule: rule?.collectedAt ?? null }
   };
 };
-globalThis.kkuPayload = (kind) => ({ notices: globalThis.kkuNoticesPayload, lectures: globalThis.kkuLecturesPayload, reference: globalThis.kkuReferencePayload })[kind]();
+globalThis.kkuSyllabiPayload = async () => {
+  const all = await chrome.storage.local.get(null);
+  const syllabuses = Object.entries(all)
+    .filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId)
+    .map(([, v]) => v);
+  if (syllabuses.length === 0) return null;
+  syllabuses.sort((a, b) =>
+    String(a.dept || '').localeCompare(String(b.dept || ''), 'ko') ||
+    String(a.name || '').localeCompare(String(b.name || ''), 'ko') ||
+    String(a.bunban || '').localeCompare(String(b.bunban || ''))
+  );
+  return {
+    schema: 1,
+    kind: 'kku-syllabi',
+    generator: kkuGenerator(),
+    generatedAt: new Date().toISOString(),
+    count: syllabuses.length,
+    syllabuses
+  };
+};
+globalThis.kkuPayload = (kind) => ({
+  notices: globalThis.kkuNoticesPayload,
+  lectures: globalThis.kkuLecturesPayload,
+  syllabi: globalThis.kkuSyllabiPayload,
+  reference: globalThis.kkuReferencePayload
+})[kind]?.() ?? null;
+
+globalThis.kkuExportFilename = (kind, payload, now = new Date()) => {
+  const p2 = (n) => String(n).padStart(2, '0');
+  const stamp = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}_${p2(now.getHours())}시${p2(now.getMinutes())}분`;
+  const termName = (t) => (t === 'B01011' ? '1학기' : t === 'B01012' ? '2학기' : String(t || ''));
+  const formatTerms = (pairs) => {
+    const uniq = [];
+    const seen = new Set();
+    for (const [y, t] of pairs) {
+      if (!y && !t) continue;
+      const k = `${y}:${t}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      uniq.push(`${y ? y + '년 ' : ''}${termName(t)}`.trim());
+    }
+    return uniq.join('_').replace(/\s+/g, '');
+  };
+  let tag = '';
+  if (kind === 'syllabi') {
+    const pairs = (payload?.syllabuses || []).map((s) => [s.year, s.term]);
+    tag = formatTerms(pairs);
+    return `강의계획서_${tag ? tag + '_' : ''}${stamp}.json`;
+  }
+  if (kind === 'lectures') {
+    const pairs = (payload?.terms || []).map((t) => [t.year, t.term]);
+    tag = formatTerms(pairs);
+    return `강의시간표_${tag ? tag + '_' : ''}${stamp}.json`;
+  }
+  if (kind === 'notices') return `공지사항_${stamp}.json`;
+  if (kind === 'reference') return `학교기본정보_${stamp}.json`;
+  return `공지줍줍_${kind}_${stamp}.json`;
+};

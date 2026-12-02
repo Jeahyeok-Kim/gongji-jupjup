@@ -1,0 +1,814 @@
+# -*- coding: utf-8 -*-
+"""공지 줍줍 · KIS 강의계획서 로컬 AI(Ollama) 꿀과목/꿀전공·교양 분석기
+
+사용법:
+  python pipeline/analyze_syllabi.py
+  python pipeline/analyze_syllabi.py --input "C:/Users/.../Downloads/강의계획서_2026년2학기_...json"
+  python pipeline/analyze_syllabi.py --scope mine --model qwen3:8b
+  python pipeline/analyze_syllabi.py --no-ai   (규칙/비율 기반 즉시 분석)
+
+동작:
+  1) Downloads / collected 에서 가장 최근에 받은 강의계획서 JSON을 자동 탐색합니다.
+  2) data/timetable.js 와 대조해 학과·이수구분(전필/전선/기초/심화/소양)·시간표·이러닝 여부를 보강합니다.
+  3) 로컬 Ollama(qwen3:8b)로 평가비율·수업규칙·강의개요·1~15주차 계획을 분석해
+     꿀지수(0~100), 등급(S/A/B/C), 시험/과제/팀플/발표 부담, 추천 이유·주의점을 추출합니다. (과목별 캐시 지원)
+  4) data/honey_courses.json, data/honey_courses.js, 그리고 브라우저에서 바로 여는
+     honey_courses_report.html 대시보드를 생성합니다.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+PIPELINE_DIR = Path(__file__).resolve().parent
+ROOT = PIPELINE_DIR.parent
+sys.path.insert(0, str(PIPELINE_DIR))
+
+import gongji_pipeline as gp  # noqa: E402
+
+SYL_CACHE_DIR = PIPELINE_DIR / 'cache' / 'syllabi'
+
+HONEY_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'hasTeamProject': {'type': 'boolean'},
+        'hasPresentation': {'type': 'boolean'},
+        'examBurden': {'type': 'string', 'enum': ['없음', '낮음', '보통', '높음']},
+        'taskBurden': {'type': 'string', 'enum': ['없음', '낮음', '보통', '높음']},
+        'difficulty': {'type': 'string', 'enum': ['쉬움', '보통', '어려움']},
+        'isAbsoluteOrPF': {'type': 'boolean'},
+        'aiAdj': {'type': 'integer', 'minimum': -10, 'maximum': 10},
+        'pros': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 3},
+        'cons': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 2},
+        'oneLine': {'type': 'string'},
+    },
+    'required': [
+        'hasTeamProject', 'hasPresentation', 'examBurden', 'taskBurden',
+        'difficulty', 'isAbsoluteOrPF', 'aiAdj', 'pros', 'cons', 'oneLine',
+    ],
+}
+
+HONEY_SYSTEM = (
+    '너는 건국대학교 GLOCAL캠퍼스 학생의 수강신청을 돕는 강의계획서 분석 전문가다. '
+    '오직 입력으로 주어진 [평가비율], [평가방식], [강의개요/목표], [수업규칙], [주차별 계획] 내용만 바탕으로 사실대로 판정한다. '
+    '없는 내용을 지어내지 마라. 팀플(조별과제/팀프로젝트/협동프로젝트/그룹과제)과 발표(구두발표/프레젠테이션/세미나발표)는 '
+    '규칙이나 주차 계획에 실제로 적혀 있을 때만 true로 판정한다. '
+    '팀플이 없고 발표가 없고 시험이 없는 것은 학생에게 엄청난 장점(꿀요소)이지 절대 단점이 아니다. '
+    'pros(장점 1~3개, 14자 이내 짧은 태그: 예 "시험 없음", "팀플 없음", "출석 위주"), '
+    'cons(실제 부담·단점만 0~2개, 15자 이내: 예 "팀플 필수", "기말 60%", "발표 2회". 부담이 없으면 반드시 빈 배열 []로 둘 것), '
+    'oneLine(학생 입장에서 왜 편하거나/힘든 과목인지 핵심만 자연스러운 1문장 한국어 요약)을 작성한다. '
+    'aiAdj는 평가비율 외에 실제 강의계획서 텍스트에서 느껴지는 체감 난이도 보정치(-10=매우 빡셈 ~ +10=매우 편함/꿀)다.'
+)
+
+
+def load_timetable_index() -> tuple[dict[tuple[str, str], dict], dict[str, dict]]:
+    """data/timetable.js 및 collector/kis-catalog-fallback.json 에서 (학수번호, 분반) 및 (학수번호) 색인 생성"""
+    by_hb: dict[tuple[str, str], dict] = {}
+    by_h: dict[str, dict] = {}
+
+    fb_path = ROOT / 'collector' / 'kis-catalog-fallback.json'
+    if fb_path.exists():
+        try:
+            fb = json.loads(fb_path.read_text(encoding='utf-8'))
+            for c in fb.get('rows') or []:
+                h = str(c.get('h') or '').strip()
+                s = str(c.get('s') or '').strip().zfill(2)
+                if h:
+                    by_hb[(h, s)] = c
+                    by_h.setdefault(h, c)
+        except Exception:
+            pass
+
+    tt_path = ROOT / 'data' / 'timetable.js'
+    if tt_path.exists():
+        text = tt_path.read_text(encoding='utf-8')
+        i = text.find('{')
+        j = text.rfind('}')
+        if i >= 0 and j >= 0:
+            data = json.loads(text[i:j + 1])
+            for c in data.get('courses') or []:
+                h = str(c.get('h') or '').strip()
+                s = str(c.get('s') or '').strip().zfill(2)
+                if h:
+                    by_hb[(h, s)] = c
+                    by_h.setdefault(h, c)
+    return by_hb, by_h
+
+
+def find_latest_syllabi_json() -> Path | None:
+    candidates: list[Path] = []
+    search_dirs = [Path.home() / 'Downloads', ROOT / 'collected']
+    for d in search_dirs:
+        if not d.exists():
+            continue
+        for pat in ('강의계획서*.json', 'kku-syllabi*.json', '다운로드*.json'):
+            for p in d.glob(pat):
+                candidates.append(p)
+    # kind == 'kku-syllabi' 이고 count > 0 인 파일 중 (count, 수정시각) 최우선
+    valid: list[tuple[int, float, Path]] = []
+    for p in candidates:
+        try:
+            obj = json.loads(p.read_text(encoding='utf-8'))
+            if isinstance(obj, dict) and obj.get('kind') == 'kku-syllabi' and isinstance(obj.get('syllabuses'), list):
+                cnt = len(obj['syllabuses'])
+                if cnt > 0:
+                    valid.append((cnt, p.stat().st_mtime, p))
+        except Exception:
+            continue
+    if not valid:
+        return None
+    # 가장 최근(mtime) 이면서 1건 초과인 파일 우선 (단, 전부 1건이면 가장 최신)
+    valid.sort(key=lambda x: (x[0] > 1, x[1], x[0]), reverse=True)
+    return valid[0][2]
+
+
+def classify_course(s: dict) -> str:
+    """강좌를 '교양', '전공', '기타'(일선 등) 대분류로 구분"""
+    kind = str(s.get('kind') or '').strip()
+    dept = str(s.get('dept') or '').strip()
+    if any(k in kind for k in ('기초', '심화', '소양', '교양', '교필', '교선', '창의', '융합')):
+        return '교양'
+    if any(k in dept for k in ('교양', '기초', '심화', '소양')):
+        return '교양'
+    if any(k in kind for k in ('전필', '전선', '전기', '전공', '전탐')):
+        return '전공'
+    return '기타'
+
+
+def is_target_course(s: dict, scope: str, dept_kw: str) -> bool:
+    if scope == 'all':
+        return True
+    dept = str(s.get('dept') or '').strip()
+    if dept_kw and dept_kw in dept:
+        return True
+    return classify_course(s) == '교양'
+
+
+def format_time_slots(t_val) -> str:
+    if isinstance(t_val, str):
+        return t_val
+    if isinstance(t_val, list):
+        days = ['일', '월', '화', '수', '목', '금', '토']
+        parts = []
+        for slot in t_val:
+            if isinstance(slot, list) and len(slot) >= 3:
+                d = days[slot[0]] if isinstance(slot[0], int) and 0 <= slot[0] < 7 else ''
+                room = f' ({slot[3]})' if len(slot) >= 4 and slot[3] else ''
+                parts.append(f'{d} {slot[1]}~{slot[2]}{room}')
+        return ', '.join(parts)
+    return ''
+
+
+def enrich_syllabus(raw: dict, by_hb: dict, by_h: dict) -> dict:
+    s = dict(raw)
+    h = str(s.get('haksuId') or '').strip()
+    bun = str(s.get('bunban') or '').strip().zfill(2) if s.get('bunban') else ''
+    meta = by_hb.get((h, bun)) or by_h.get(h) or {}
+    if meta:
+        s.setdefault('dept', '')
+        if not s['dept']:
+            s['dept'] = meta.get('d', '')
+        if not s.get('kind'):
+            s['kind'] = meta.get('k', '')
+        if not s.get('grade'):
+            s['grade'] = meta.get('y', '')
+        if not s.get('credit'):
+            s['credit'] = meta.get('c', 0)
+        if not s.get('bunban'):
+            s['bunban'] = meta.get('s', '')
+        if not s.get('prof'):
+            s['prof'] = meta.get('p', '')
+        if not s.get('time') and meta.get('t'):
+            s['time'] = format_time_slots(meta.get('t'))
+        if not s.get('mode') and meta.get('m'):
+            s['mode'] = meta.get('m', '')
+    return s
+
+
+def heuristic_analyze(s: dict) -> dict:
+    """AI 꺼짐/폴백 또는 기본 정량 신호 추출"""
+    rates = s.get('rates') or {}
+    mid = int(rates.get('examMid') or 0)
+    fin = int(rates.get('examFinal') or 0)
+    exam_sum = mid + fin
+    task = int(rates.get('task') or 0)
+    attend = int(rates.get('attend') or 0)
+    prac = int(rates.get('prac') or 0)
+    disc = int(rates.get('discuss') or 0)
+
+    weeks_text = ' '.join(
+        f"{w.get('theme', '')} {w.get('goal', '')} {w.get('content', '')} {w.get('method', '')}"
+        for w in (s.get('weeks') or []) if isinstance(w, dict)
+    )
+    full_text = ' '.join([
+        str(s.get('name') or ''), str(s.get('desc') or ''), str(s.get('goal') or ''),
+        str(s.get('rules') or ''), str(s.get('evalType') or ''), str(s.get('method') or ''),
+        weeks_text,
+    ])
+
+    has_team = bool(re.search(r'팀\s*플|팀\s*과제|팀\s*프로젝트|조별|그룹\s*과제|모둠|협동\s*프로젝트', full_text))
+    has_pres = bool(re.search(r'발표|프레젠테이션|피피티|PPT|세미나\s*발표', full_text))
+    is_abs = bool(re.search(r'절대\s*평가|P\s*/?\s*F|PASS|패스', full_text, re.I)) or str(s.get('kind') or '') in ('소양', '일선') and exam_sum == 0
+
+    if exam_sum == 0:
+        exam_burden = '없음'
+    elif exam_sum <= 40:
+        exam_burden = '낮음'
+    elif exam_sum <= 65:
+        exam_burden = '보통'
+    else:
+        exam_burden = '높음'
+
+    if task == 0 and prac == 0:
+        task_burden = '없음'
+    elif task <= 15:
+        task_burden = '낮음'
+    elif task <= 35:
+        task_burden = '보통'
+    else:
+        task_burden = '높음'
+
+    pros = []
+    cons = []
+    if exam_sum == 0:
+        pros.append('중간·기말 시험 없음')
+    elif mid == 0 and fin > 0:
+        pros.append('중간고사 없음')
+    if not has_team:
+        pros.append('팀플 없음')
+    if s.get('mode') == 'elearn' or '이러닝' in str(s.get('method') or ''):
+        pros.append('이러닝(비대면)')
+    if is_abs:
+        pros.append('절대평가/PF 가능성')
+    if attend >= 20:
+        pros.append(f'출석 비중 높음({attend}%)')
+
+    if has_team:
+        cons.append('팀플/조별활동 있음')
+    if has_pres:
+        cons.append('발표 포함')
+    if exam_sum >= 70:
+        cons.append(f'시험 비중 높음({exam_sum}%)')
+    if disc >= 30:
+        cons.append(f'참여/토론 비중({disc}%)')
+
+    summary_parts = []
+    if exam_sum == 0:
+        summary_parts.append('시험 부담이 없고')
+    else:
+        summary_parts.append(f'시험 {exam_sum}%(중간 {mid}·기말 {fin})이며')
+    if has_team:
+        summary_parts.append('팀플이 포함되어 주의가 필요합니다.')
+    elif not has_pres:
+        summary_parts.append('팀플·발표 부담이 적어 무난한 과목입니다.')
+    else:
+        summary_parts.append('발표 요소가 있는 과목입니다.')
+
+    return {
+        'hasTeamProject': has_team,
+        'hasPresentation': has_pres,
+        'examBurden': exam_burden,
+        'taskBurden': task_burden,
+        'difficulty': '쉬움' if exam_sum == 0 and not has_team else ('어려움' if exam_sum >= 70 and has_team else '보통'),
+        'isAbsoluteOrPF': is_abs,
+        'aiAdj': 0,
+        'pros': pros[:3],
+        'cons': cons[:2],
+        'oneLine': ' '.join(summary_parts),
+    }
+
+
+def build_prompt(s: dict) -> str:
+    rates = s.get('rates') or {}
+    week_lines = []
+    for w in (s.get('weeks') or [])[:16]:
+        if not isinstance(w, dict):
+            continue
+        wtxt = f"{w.get('week', '')}주: {w.get('theme', '')} | {w.get('content', '')[:80]} | 방법:{w.get('method', '')}"
+        week_lines.append(wtxt.strip())
+
+    lines = [
+        f"과목명: {s.get('name', '')} ({s.get('dept', '')} · {s.get('kind', '')} · {s.get('credit', '')}학점)",
+        f"담당교수: {s.get('prof', '')}",
+        f"강의방식: {s.get('method', '') or ('이러닝' if s.get('mode') == 'elearn' else '대면')} / 평가방식: {s.get('evalType', '미표기')}",
+        (f"평가비율(%): 중간={rates.get('examMid', 0)}, 기말={rates.get('examFinal', 0)}, "
+         f"출석={rates.get('attend', 0)}, 과제={rates.get('task', 0)}, "
+         f"실습/발표={rates.get('prac', 0)}, 토론={rates.get('discuss', 0)}, 기타={rates.get('etc', 0)}"),
+        f"수업규칙: {(s.get('rules') or '없음')[:400]}",
+        f"선수학습: {(s.get('pre') or '없음')[:200]}",
+        f"강의개요: {(s.get('desc') or '')[:500]}",
+        f"강의목표: {(s.get('goal') or '')[:350]}",
+        '주차별 계획:',
+        *week_lines,
+    ]
+    return '\n'.join(lines)
+
+
+def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True) -> tuple[dict, bool]:
+    """(분석딕셔너리, AI실행여부) 반환"""
+    h_res = heuristic_analyze(s)
+    if ai is None:
+        return h_res, False
+
+    SYL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    prompt = build_prompt(s)
+    key_hash = hashlib.sha256(f"{ai.model}|{prompt}".encode('utf-8')).hexdigest()[:16]
+    cache_file = SYL_CACHE_DIR / f"{s.get('sbjtId', 'x')}_{key_hash}.json"
+    if use_cache and cache_file.exists():
+        try:
+            return json.loads(cache_file.read_text(encoding='utf-8')), False
+        except Exception:
+            pass
+
+    out = ai.chat_json(HONEY_SYSTEM, prompt, HONEY_SCHEMA, num_predict=512)
+    # 원문 숫자 기준(examTotal == 0 등)은 휴리스틱으로 안전 보정 + cons에 '없음' 오기입 필터링
+    rates = s.get('rates') or {}
+    exam_sum = int(rates.get('examMid') or 0) + int(rates.get('examFinal') or 0)
+    if exam_sum == 0:
+        out['examBurden'] = '없음'
+    out['cons'] = [c for c in (out.get('cons') or []) if isinstance(c, str) and c.strip() and not re.search(r'(없음|없어|적음)', c)]
+    out['pros'] = [p for p in (out.get('pros') or []) if isinstance(p, str) and p.strip()]
+    if '없' in str(out.get('oneLine') or '') and '단점' in str(out.get('oneLine') or ''):
+        out['oneLine'] = h_res['oneLine']
+    try:
+        cache_file.write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+    except OSError:
+        pass
+    return out, True
+
+
+def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
+    """객관 평가비율 + AI 정성 판정을 합산해 0~100 꿀과목 점수 & 등급 산출"""
+    rates = s.get('rates') or {}
+    mid = int(rates.get('examMid') or 0)
+    fin = int(rates.get('examFinal') or 0)
+    exam_sum = mid + fin
+    attend = int(rates.get('attend') or 0)
+    task = int(rates.get('task') or 0)
+
+    score = 52
+    # 시험 비중
+    if exam_sum == 0:
+        score += 22
+    elif exam_sum <= 30:
+        score += 12
+    elif exam_sum <= 50:
+        score += 4
+    elif exam_sum >= 70:
+        score -= 12
+
+    if mid == 0 and fin > 0:
+        score += 6
+
+    # 출석·참여·과제
+    if attend >= 20:
+        score += 6
+    if task == 0:
+        score += 5
+    elif task >= 40:
+        score -= 8
+
+    # 팀플·발표 패널티/보너스
+    if a.get('hasTeamProject'):
+        score -= 18
+    else:
+        score += 9
+
+    if a.get('hasPresentation'):
+        score -= 7
+    else:
+        score += 4
+
+    # 이러닝·절대평가/PF 보너스
+    if s.get('mode') == 'elearn' or '이러닝' in str(s.get('method') or ''):
+        score += 10
+    if a.get('isAbsoluteOrPF'):
+        score += 10
+
+    # AI 보정 (-10 ~ +10)
+    adj = int(a.get('aiAdj') or 0)
+    score += max(-10, min(10, adj))
+    score = max(0, min(100, score))
+
+    if score >= 80:
+        tier = 'S급 꿀과목'
+    elif score >= 65:
+        tier = 'A급 추천'
+    elif score >= 48:
+        tier = 'B급 무난'
+    else:
+        tier = 'C급 빡셈'
+    return score, tier
+
+
+def generate_html_report(result: dict, out_path: Path) -> None:
+    payload_json = json.dumps(result, ensure_ascii=False).replace('</', '<\\/')
+    doc = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공지 줍줍 · 로컬 AI 꿀전공·꿀교양 분석 리포트</title>
+<style>
+  :root {{ --bg:#0d1310; --card:#141e19; --line:#25382e; --accent:#34d399; --blue:#60a5fa; --amber:#fbbf24; --text:#ecf5f0; --muted:#9bb5a6; --danger:#f87171; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; font-family:"Noto Sans KR",system-ui,sans-serif; background:var(--bg); color:var(--text); }}
+  .wrap {{ max-width:1240px; margin:0 auto; padding:26px 20px 64px; }}
+  .topbar {{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; }}
+  h1 {{ margin:0 0 6px; font-size:26px; color:var(--accent); }}
+  .sub {{ color:var(--muted); font-size:13.5px; }}
+  .navbtn {{ text-decoration:none; padding:8px 14px; border-radius:9px; border:1px solid var(--line); color:var(--text); background:var(--card); font-size:13px; font-weight:600; }}
+  .navbtn:hover {{ border-color:var(--accent); color:var(--accent); }}
+  .banner {{ background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.35); border-radius:11px; padding:10px 14px; font-size:13px; color:#a7f3d0; margin-bottom:16px; display:none; }}
+  .cats {{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }}
+  .cat {{ background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:11px; padding:9px 16px; font-size:14px; font-weight:700; cursor:pointer; }}
+  .cat.on {{ background:var(--accent); color:#06281a; border-color:var(--accent); }}
+  .toolbar {{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:var(--card); padding:14px; border-radius:14px; border:1px solid var(--line); }}
+  input[type=search], select {{ background:#0b100d; color:var(--text); border:1px solid var(--line); border-radius:9px; padding:9px 12px; font-size:13.5px; }}
+  input[type=search] {{ flex:1; min-width:220px; }}
+  select {{ max-width:260px; }}
+  .chips {{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }}
+  .chip {{ background:#16231c; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; }}
+  .chip.on {{ background:var(--accent); color:#06281a; border-color:var(--accent); }}
+  .dept-chips {{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; align-items:center; }}
+  .dept-chips .lbl {{ font-size:12px; color:var(--muted); margin-right:4px; }}
+  .dchip {{ background:#101914; color:#cbd5e1; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:12px; cursor:pointer; }}
+  .dchip.on {{ background:rgba(96,165,250,.18); border-color:var(--blue); color:#93c5fd; font-weight:700; }}
+  .summary-bar {{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:13px; color:var(--muted); }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:14px; }}
+  .card {{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:9px; }}
+  .head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }}
+  .title {{ font-size:16.5px; font-weight:700; line-height:1.35; }}
+  .meta {{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }}
+  .cattag {{ display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px; margin-right:5px; }}
+  .cattag.lib {{ background:rgba(96,165,250,.16); color:#93c5fd; }}
+  .cattag.maj {{ background:rgba(52,211,153,.16); color:#6ee7b7; }}
+  .cattag.etc {{ background:rgba(251,191,36,.16); color:#fcd34d; }}
+  .score-box {{ text-align:right; flex:none; }}
+  .score {{ font-size:22px; font-weight:800; color:var(--accent); }}
+  .tier {{ font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(52,211,153,.15); color:var(--accent); display:inline-block; }}
+  .tier.B {{ background:rgba(148,163,184,.15); color:#cbd5e1; }}
+  .tier.C {{ background:rgba(248,113,113,.15); color:var(--danger); }}
+  .badges {{ display:flex; flex-wrap:wrap; gap:6px; }}
+  .b {{ font-size:11.5px; padding:3px 8px; border-radius:6px; background:#0f1713; border:1px solid var(--line); }}
+  .b.ok {{ border-color:rgba(52,211,153,.4); color:#6ee7b7; }}
+  .b.no {{ border-color:rgba(248,113,113,.45); color:#fca5a5; }}
+  .rates {{ display:flex; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted); background:#0f1612; padding:8px 10px; border-radius:8px; }}
+  .oneline {{ font-size:13.5px; line-height:1.5; color:#d1fae5; margin:0; }}
+  details {{ font-size:12.5px; color:var(--muted); }}
+  summary {{ cursor:pointer; color:var(--accent); font-weight:600; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>🍯 공지 줍줍 · 로컬 AI 꿀과목 분석 리포트</h1>
+      <div class="sub" id="metaLine"></div>
+    </div>
+    <a class="navbtn" href="/" id="homeLink">← 공지 줍줍 홈</a>
+  </div>
+  <div class="banner" id="aiBanner"></div>
+  <div class="cats" id="catTabs"></div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="과목명 · 교수명 · 학과 · 키워드 검색…">
+    <select id="deptSelect"><option value="all">전체 학과/학부</option></select>
+    <select id="kindSelect"><option value="all">이수구분 전체</option></select>
+    <select id="sort">
+      <option value="score">꿀지수 높은 순</option>
+      <option value="exam">시험 비중 낮은 순</option>
+      <option value="name">과목명 순</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="dept-chips" id="deptChips"></div>
+  <div class="summary-bar"><span id="shownCount"></span><span id="resetBtn" style="cursor:pointer;color:var(--accent);display:none" onclick="resetFilters()">필터 초기화 ↺</span></div>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const DATA = {payload_json};
+let cat = 'all';
+let deptVal = 'all';
+let kindVal = 'all';
+let cond = 'all';
+
+const CONDS = [
+  ['all', '전체 조건'],
+  ['top', 'S·A급 꿀과목'],
+  ['noexam', '시험 없음(0%)'],
+  ['noteam', '팀플 없음'],
+  ['nopres', '발표 없음'],
+  ['elearn', '이러닝/비대면']
+];
+
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const courseCat = (c) => c.category || (/기초|심화|소양|교양|교필|교선|창의|융합/.test((c.kind||'') + (c.dept||'')) ? '교양' : (/전필|전선|전기|전공|전탐/.test(c.kind||'') ? '전공' : '기타'));
+
+if (location.protocol === 'file:') document.getElementById('homeLink').style.display = 'none';
+document.getElementById('metaLine').textContent =
+  `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}과목 · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+
+if (DATA.analyzing && location.protocol.startsWith('http')) {{
+  const b = document.getElementById('aiBanner');
+  b.style.display = 'block';
+  b.textContent = `🤖 로컬 AI가 과목별 강의계획서를 정밀 분석 중입니다 (${{DATA.aiDone || 0}}/${{DATA.count}} 완료 · 비율/기본 점수는 먼저 확인 가능하며 10초마다 자동 새로고침됩니다).`;
+  setTimeout(() => location.reload(), 10000);
+}}
+
+function renderCatTabs() {{
+  const counts = {{ all: DATA.courses.length, '교양': 0, '전공': 0, '기타': 0 }};
+  for (const c of DATA.courses) counts[courseCat(c)] = (counts[courseCat(c)] || 0) + 1;
+  const tabs = [['all','전체'], ['교양','교양'], ['전공','전공'], ['기타','일선·기타']];
+  document.getElementById('catTabs').innerHTML = tabs.map(([k, l]) =>
+    `<button class="cat ${{cat===k?'on':''}}" onclick="setCat('${{k}}')">${{l}} (${{counts[k]||0}})</button>`
+  ).join('');
+}}
+
+function setCat(next) {{
+  cat = next;
+  deptVal = 'all';
+  kindVal = 'all';
+  renderCatTabs();
+  rebuildSelects();
+  render();
+}}
+
+function rebuildSelects() {{
+  const inCat = DATA.courses.filter(c => cat === 'all' || courseCat(c) === cat);
+  const deptMap = new Map();
+  const kindMap = new Map();
+  for (const c of inCat) {{
+    const d = (c.dept || '미분류').trim();
+    deptMap.set(d, (deptMap.get(d) || 0) + 1);
+    const k = (c.kind || '기타').trim();
+    kindMap.set(k, (kindMap.get(k) || 0) + 1);
+  }}
+  const depts = [...deptMap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ko'));
+  const kinds = [...kindMap.entries()].sort((a, b) => b[1] - a[1]);
+
+  const dSel = document.getElementById('deptSelect');
+  dSel.innerHTML = `<option value="all">학과/학부 전체 (${{depts.length}}개)</option>` +
+    depts.map(([d, n]) => `<option value="${{esc(d)}}">${{esc(d)}} (${{n}})</option>`).join('');
+  dSel.value = deptMap.has(deptVal) ? deptVal : 'all';
+  deptVal = dSel.value;
+
+  const kSel = document.getElementById('kindSelect');
+  kSel.innerHTML = `<option value="all">이수구분 전체</option>` +
+    kinds.map(([k, n]) => `<option value="${{esc(k)}}">${{esc(k)}} (${{n}})</option>`).join('');
+  kSel.value = kindMap.has(kindVal) ? kindVal : 'all';
+  kindVal = kSel.value;
+
+  // 상위/주요 학과 빠른 칩
+  const topDepts = [...deptMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const box = document.getElementById('deptChips');
+  box.innerHTML = topDepts.length > 1
+    ? `<span class="lbl">학과 빠른 선택:</span>` + topDepts.map(([d, n]) =>
+        `<button class="dchip ${{deptVal===d?'on':''}}" onclick="pickDept(this.dataset.d)" data-d="${{esc(d)}}">${{esc(d)}} (${{n}})</button>`
+      ).join('')
+    : '';
+}}
+
+function pickDept(d) {{
+  deptVal = deptVal === d ? 'all' : d;
+  document.getElementById('deptSelect').value = deptVal;
+  rebuildSelects();
+  render();
+}}
+
+function renderChips() {{
+  document.getElementById('chips').innerHTML = CONDS.map(([k, l]) =>
+    `<button class="chip ${{cond===k?'on':''}}" onclick="cond='${{k}}';renderChips();render();">${{l}}</button>`
+  ).join('');
+}}
+
+function resetFilters() {{
+  cat = 'all'; deptVal = 'all'; kindVal = 'all'; cond = 'all';
+  document.getElementById('q').value = '';
+  renderCatTabs(); rebuildSelects(); renderChips(); render();
+}}
+
+function matches(c) {{
+  if (cat !== 'all' && courseCat(c) !== cat) return false;
+  const d = (c.dept || '미분류').trim();
+  if (deptVal !== 'all' && d !== deptVal) return false;
+  const k = (c.kind || '기타').trim();
+  if (kindVal !== 'all' && k !== kindVal) return false;
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}}`.toLowerCase().includes(q)) return false;
+  if (cond === 'top') return c.honeyScore >= 65;
+  if (cond === 'noexam') return (c.examTotal || 0) === 0;
+  if (cond === 'noteam') return !c.hasTeamProject;
+  if (cond === 'nopres') return !c.hasPresentation;
+  if (cond === 'elearn') return c.mode === 'elearn' || /이러닝/.test(c.method || '');
+  return true;
+}}
+
+function render() {{
+  const mode = document.getElementById('sort').value;
+  const list = DATA.courses.filter(matches).sort((a, b) => {{
+    if (mode === 'exam') return (a.examTotal - b.examTotal) || (b.honeyScore - a.honeyScore);
+    if (mode === 'name') return a.name.localeCompare(b.name, 'ko');
+    return (b.honeyScore - a.honeyScore) || (a.examTotal - b.examTotal);
+  }});
+  document.getElementById('shownCount').textContent = `표시 중: ${{list.length.toLocaleString('ko-KR')}}개 과목`;
+  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || cond !== 'all' || document.getElementById('q').value.trim() !== '';
+  document.getElementById('resetBtn').style.display = hasFilter ? 'inline' : 'none';
+
+  const g = document.getElementById('grid');
+  if (!list.length) {{ g.innerHTML = '<p style="color:var(--muted)">조건에 맞는 과목이 없습니다.</p>'; return; }}
+  g.innerHTML = list.map(c => {{
+    const tierCls = c.honeyTier.startsWith('B') ? 'B' : c.honeyTier.startsWith('C') ? 'C' : '';
+    const r = c.rates || {{}};
+    const cc = courseCat(c);
+    const ccCls = cc === '교양' ? 'lib' : (cc === '전공' ? 'maj' : 'etc');
+    return `<div class="card">
+      <div class="head">
+        <div>
+          <div class="title">${{esc(c.name)}} <small style="color:var(--muted);font-weight:500">${{c.bunban ? '('+esc(c.bunban)+')' : ''}}</small></div>
+          <div class="meta">
+            <span class="cattag ${{ccCls}}">${{cc}}</span>${{esc(c.dept || '미분류')}} · ${{esc(c.kind || '기타')}} · ${{c.credit || 0}}학점 · ${{esc(c.prof || '교수미상')}}
+            ${{c.time ? `<br>🕒 ${{esc(c.time)}}` : ''}}
+          </div>
+        </div>
+        <div class="score-box">
+          <div class="score">${{c.honeyScore}}</div>
+          <span class="tier ${{tierCls}}">${{esc(c.honeyTier)}}</span>
+        </div>
+      </div>
+      <div class="rates">
+        <span>중간 ${{r.examMid??0}}%</span><span>기말 ${{r.examFinal??0}}%</span>
+        <span>출석 ${{r.attend??0}}%</span><span>과제 ${{r.task??0}}%</span>
+        ${{(r.prac||0)?`<span>실습 ${{r.prac}}%</span>`:''}}
+        ${{(r.discuss||0)?`<span>토론 ${{r.discuss}}%</span>`:''}}
+      </div>
+      <div class="badges">
+        <span class="b ${{c.hasTeamProject?'no':'ok'}}">${{c.hasTeamProject?'⚠ 팀플 있음':'✓ 팀플 없음'}}</span>
+        <span class="b ${{c.hasPresentation?'no':'ok'}}">${{c.hasPresentation?'🎤 발표 있음':'✓ 발표 없음'}}</span>
+        ${{(c.pros||[]).map(p=>`<span class="b ok">${{esc(p)}}</span>`).join('')}}
+        ${{(c.cons||[]).map(p=>`<span class="b no">${{esc(p)}}</span>`).join('')}}
+      </div>
+      <p class="oneline">${{esc(c.oneLine)}}</p>
+      ${{c.rules ? `<details><summary>수업규칙·강의개요 보기</summary><p style="white-space:pre-line">${{esc(c.rules)}}\n\n${{esc(c.desc||'')}}</p></details>` : ''}}
+    </div>`;
+  }}).join('');
+}}
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('deptSelect').addEventListener('change', (e) => {{ deptVal = e.target.value; rebuildSelects(); render(); }});
+document.getElementById('kindSelect').addEventListener('change', (e) => {{ kindVal = e.target.value; render(); }});
+document.getElementById('sort').addEventListener('change', render);
+renderCatTabs(); rebuildSelects(); renderChips(); render();
+</script>
+</body>
+</html>"""
+    tmp = out_path.with_suffix('.tmp')
+    tmp.write_text(doc, encoding='utf-8')
+    tmp.replace(out_path)
+
+
+def build_course_row(s: dict, analysis: dict) -> dict:
+    score, tier = compute_honey_score(s, analysis)
+    rates = s.get('rates') or {}
+    exam_total = int(rates.get('examMid') or 0) + int(rates.get('examFinal') or 0)
+    return {
+        'sbjtId': s.get('sbjtId', ''),
+        'haksuId': s.get('haksuId', ''),
+        'bunban': s.get('bunban', ''),
+        'name': s.get('name', ''),
+        'prof': s.get('prof', ''),
+        'dept': s.get('dept', ''),
+        'kind': s.get('kind', ''),
+        'category': classify_course(s),
+        'grade': s.get('grade', ''),
+        'credit': s.get('credit', 0),
+        'time': s.get('time', ''),
+        'mode': s.get('mode', ''),
+        'method': s.get('method', ''),
+        'evalType': s.get('evalType', ''),
+        'rates': rates,
+        'examTotal': exam_total,
+        'rules': s.get('rules', ''),
+        'desc': s.get('desc', ''),
+        'honeyScore': score,
+        'honeyTier': tier,
+        **analysis,
+    }
+
+
+def _atomic_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    tmp.write_text(text, encoding='utf-8')
+    tmp.replace(path)
+
+
+def write_honey_outputs(payload: dict, out_json: Path, out_js: Path, out_html: Path) -> None:
+    _atomic_write(out_json, json.dumps(payload, ensure_ascii=False, indent=2))
+    _atomic_write(
+        out_js,
+        '// 공지 줍줍 · 로컬 AI 꿀과목 분석 데이터\nwindow.GONGJI_HONEY = ' + json.dumps(payload, ensure_ascii=False) + ';\n',
+    )
+    generate_html_report(payload, out_html)
+    site_dir = out_html.parent / '_site'
+    if site_dir.is_dir():
+        import shutil
+        if (site_dir / 'data').is_dir():
+            shutil.copy2(out_json, site_dir / 'data' / out_json.name)
+            shutil.copy2(out_js, site_dir / 'data' / out_js.name)
+        shutil.copy2(out_html, site_dir / out_html.name)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description='KIS 강의계획서 로컬 AI 꿀과목 분석기')
+    ap.add_argument('--input', '-i', default='', help='강의계획서 JSON 경로 (미지정 시 Downloads/collected 자동 탐색)')
+    ap.add_argument('--scope', choices=['all', 'mine'], default='all', help='all=전체, mine=교양+컴공만 필터')
+    ap.add_argument('--dept', default='컴퓨터', help='전공 필터 키워드 (기본: 컴퓨터)')
+    ap.add_argument('--model', default=os.environ.get('GONGJI_MODEL', 'qwen3:8b'), help='Ollama 모델명')
+    ap.add_argument('--no-ai', action='store_true', help='Ollama 없이 규칙/평가비율 기반만으로 분석')
+    ap.add_argument('--no-cache', action='store_true', help='캐시 무시하고 다시 AI 호출')
+    args = ap.parse_args(argv)
+
+    in_path = Path(args.input) if args.input else find_latest_syllabi_json()
+    if not in_path or not in_path.exists():
+        print('! 강의계획서 JSON 파일을 찾지 못했습니다. --input 경로를 지정하거나 확장에서 먼저 저장하세요.')
+        return 1
+
+    raw_data = json.loads(in_path.read_text(encoding='utf-8'))
+    raw_list = raw_data.get('syllabuses') if isinstance(raw_data, dict) else raw_data
+    if not isinstance(raw_list, list) or not raw_list:
+        print(f'! {in_path} 안에 syllabuses 목록이 비어 있습니다.')
+        return 1
+
+    by_hb, by_h = load_timetable_index()
+    enriched = [enrich_syllabus(item, by_hb, by_h) for item in raw_list if isinstance(item, dict)]
+    targets = [s for s in enriched if is_target_course(s, args.scope, args.dept)]
+
+    ai = None
+    if not args.no_ai:
+        cand = gp.Ollama(args.model, think=False, timeout=180)
+        if cand.alive() and cand.has_model():
+            ai = cand
+        elif cand.alive():
+            models = cand.installed_models()
+            if models:
+                print(f'! 지정 모델 {args.model} 없음 -> {models[0]} 사용')
+                ai = gp.Ollama(models[0], think=False, timeout=180)
+        if ai is None:
+            print('! Ollama 서버가 꺼져 있어 정량·규칙 기반 분석으로 진행합니다. (Ollama 실행 후 다시 돌리면 AI 정밀 분석 추가)')
+
+    out_json = ROOT / 'data' / 'honey_courses.json'
+    out_js = ROOT / 'data' / 'honey_courses.js'
+    out_html = ROOT / 'honey_courses_report.html'
+
+    print(f'=== 강의계획서 분석 시작: {in_path.name} ({len(targets)}/{len(enriched)}과목 · 모델={ai.model if ai else "규칙"}) ===', flush=True)
+    # 1차 즉시 정량/규칙 결과 출력 → 사용자가 AI 진행 중에도 바로 /honey에서 과별·교양 필터로 확인 가능
+    results = [build_course_row(s, heuristic_analyze(s)) for s in targets]
+    def save_snapshot(analyzing: bool, ai_done: int) -> None:
+        ordered = sorted(results, key=lambda x: (-x['honeyScore'], x['examTotal'], x['name']))
+        payload = {
+            'schema': 1,
+            'generatedAt': datetime.now().isoformat(timespec='seconds'),
+            'sourceFile': in_path.name,
+            'model': ai.model if ai else 'rules-only',
+            'scope': args.scope,
+            'analyzing': analyzing,
+            'aiDone': ai_done,
+            'count': len(ordered),
+            'courses': ordered,
+        }
+        write_honey_outputs(payload, out_json, out_js, out_html)
+
+    save_snapshot(analyzing=bool(ai and targets), ai_done=0)
+
+    ai_calls = 0
+    if ai:
+        for idx, s in enumerate(targets, 1):
+            analysis, called = ai_analyze(s, ai, use_cache=not args.no_cache)
+            if called:
+                ai_calls += 1
+            results[idx - 1] = build_course_row(s, analysis)
+            row = results[idx - 1]
+            print(f"[{idx}/{len(targets)}] {s.get('name', '')} -> {row['honeyScore']}점 ({row['honeyTier']})", flush=True)
+            if idx % 10 == 0 and idx < len(targets):
+                save_snapshot(analyzing=True, ai_done=idx)
+
+    save_snapshot(analyzing=False, ai_done=len(targets))
+    ordered = sorted(results, key=lambda x: (-x['honeyScore'], x['examTotal'], x['name']))
+
+    print(f'\n완료! ({len(ordered)}과목 · 신규 AI 호출 {ai_calls}건)')
+    print(f'- 리포트: {out_html}')
+    print(f'- JSON:   {out_json}')
+    print('\n[꿀과목 TOP 10]')
+    for i, c in enumerate(ordered[:10], 1):
+        print(f" {i:2d}. [{c['honeyScore']:3d}점 {c['honeyTier']}] {c['name']} ({c['prof'] or '-'}) | {c['category']}/{c['dept']}/{c['kind']} | {c['oneLine']}")
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
