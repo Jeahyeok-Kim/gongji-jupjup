@@ -93,22 +93,30 @@
         mode: String(m.m || '').trim(),
         rank: String(main.WKGD_NM || '').trim(),
         tel: String(main.SPRF_TEL || '').trim(),
-        evalType: String(main.GRD_EVAL_DIV_NM || main.EVAL_MTHD_NM || main.EVAL_DIV_NM || '').trim(),
-        method: String(main.LT_MTHD_NM || main.LSSN_MTHD_NM || main.LSSN_FORM_NM || '').trim(),
+        evalType: String(
+          main.GRD_EVAL_DIV_NM || main.GRD_DIV_NM || main.EVL_DIV_NM || main.EVAL_MTHD_NM ||
+          main.EVAL_DIV_NM || main.SCOR_EVAL_DIV_NM || main.PASS_FAIL_YN || main.PN_YN || ''
+        ).trim(),
+        method: String(main.LT_MTHD_NM || main.LT_TYPE_NM || main.LSSN_MTHD_NM || main.LSSN_FORM_NM || main.LSSN_DIV_NM || '').trim(),
         desc: String(main.LT_DESC || '').trim(),
         goal: String(main.LT_PURP || '').trim(),
         pre: String(main.PRE_LT_CTNT || '').trim(),
         book: String(main.MAIN_BOOK || main.TEXTBOOK || main.REF_BOOK || '').trim(),
         rules: [main.RULE_MANNR, main.RULE_ETC].filter(Boolean).join('\n').trim(),
         rates: {
-          examMid: main.RATE_B ?? null,
-          examFinal: main.RATE_E ?? null,
-          attend: main.RATE_JS ?? main.RATE_ATND ?? null,
-          task: main.RATE_F ?? main.RATE_ASGN ?? null,
+          examMid: main.RATE_B ?? main.RATE_MID ?? main.MID_RATE ?? null,
+          examFinal: main.RATE_E ?? main.RATE_FIN ?? main.RATE_END ?? main.FIN_RATE ?? null,
+          attend: main.RATE_JS ?? main.RATE_ATND ?? main.RATE_ATTEND ?? main.RATE_ATD ?? main.ATEND_RATE ?? null,
+          task: main.RATE_F ?? main.RATE_ASGN ?? main.RATE_TASK ?? main.RATE_HW ?? main.RATE_REPORT ?? null,
           prac: main.RATE_PRAC ?? null,
-          discuss: main.RATE_DISCUSS ?? null,
+          discuss: main.RATE_DISCUSS ?? main.RATE_PART ?? null,
           etc: main.RATE_ETC ?? null
         },
+        extraMeta: Object.fromEntries(
+          Object.entries(main).filter(([k, v]) =>
+            v !== null && v !== '' && /^(?:RATE_|.*(?:EVAL|EVL|GRD|GRADE|PASS|PNP|SCOR|MTHD|TYPE))/i.test(k)
+          )
+        ),
         weeks,
         collectedAt: Date.now()
       }

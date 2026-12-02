@@ -22,7 +22,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;                     // 다른 서버(깃허브 raw·구글 시트)는 건드리지 않음
-  if (/^\/(status|reminders|ask|mine|ingest)$/.test(url.pathname)) return;   // 내 컴퓨터 서버의 API 는 언제나 새로 묻는다
+  if (/^\/(status|reminders|ask|mine|ingest|analyze-honey)$/.test(url.pathname)) return;   // 내 컴퓨터 서버의 API 는 언제나 새로 묻는다
 
   if (DATA_JSON.test(url.pathname)) {
     e.respondWith(fetch(req).then((res) => {

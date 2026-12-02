@@ -151,6 +151,27 @@ def is_target_course(s: dict, scope: str, dept_kw: str) -> bool:
     return classify_course(s) == '교양'
 
 
+PNP_TEXT_RE = re.compile(
+    r'(?:\bP\s*/\s*N(?:P)?\b|\bP\s*/\s*F\b|Pass\s*/\s*Non-?Pass|Pass\s*/\s*Fail|'
+    r'패스\s*/\s*논패스|논패스|학점이\s*부여되지\s*않|과목\s*PASS\s*조건|P\(Pass\)|N\(Non-?pass\)|'
+    r'합격\s*/\s*불합격|취득\s*시\s*Pass)',
+    re.I,
+)
+PNP_NAME_RE = re.compile(r'사회봉사|현장실습|인턴십|대학생활지도|전공설계|^LC[12]$|마음의성장과행복|대학생창업실습')
+
+
+def detect_grade_scale(s: dict) -> str:
+    """성적 평가 구분을 'P/NP' 또는 'ABCD' 로 판별"""
+    extra = ' '.join(str(v) for v in (s.get('extraMeta') or {}).values())
+    eval_txt = str(s.get('evalType') or '').strip()
+    txt = ' '.join([eval_txt, extra, str(s.get('rules') or ''), str(s.get('desc') or ''), str(s.get('goal') or '')])
+    if PNP_TEXT_RE.search(txt):
+        return 'P/NP'
+    if PNP_NAME_RE.search(str(s.get('name') or '').strip()):
+        return 'P/NP'
+    return 'ABCD'
+
+
 def format_time_slots(t_val) -> str:
     if isinstance(t_val, str):
         return t_val
@@ -192,16 +213,33 @@ def enrich_syllabus(raw: dict, by_hb: dict, by_h: dict) -> dict:
     return s
 
 
-def heuristic_analyze(s: dict) -> dict:
-    """AI 꺼짐/폴백 또는 기본 정량 신호 추출"""
+def rate_summary(s: dict) -> dict:
+    """평가비율 합계 및 시험비중 명시 여부 계산"""
     rates = s.get('rates') or {}
-    mid = int(rates.get('examMid') or 0)
-    fin = int(rates.get('examFinal') or 0)
-    exam_sum = mid + fin
-    task = int(rates.get('task') or 0)
+    mid_raw = rates.get('examMid')
+    fin_raw = rates.get('examFinal')
+    mid = int(mid_raw or 0)
+    fin = int(fin_raw or 0)
     attend = int(rates.get('attend') or 0)
+    task = int(rates.get('task') or 0)
     prac = int(rates.get('prac') or 0)
     disc = int(rates.get('discuss') or 0)
+    etc = int(rates.get('etc') or 0)
+    known_sum = mid + fin + attend + task + prac + disc + etc
+    has_explicit_exam = (mid_raw is not None or fin_raw is not None) or known_sum >= 95
+    return {
+        'mid': mid, 'fin': fin, 'examSum': mid + fin,
+        'attend': attend, 'task': task, 'prac': prac, 'disc': disc, 'etc': etc,
+        'knownSum': known_sum, 'hasExplicitExam': has_explicit_exam,
+    }
+
+
+def heuristic_analyze(s: dict) -> dict:
+    """AI 꺼짐/폴백 또는 기본 정량 신호 추출"""
+    rs = rate_summary(s)
+    mid, fin, exam_sum = rs['mid'], rs['fin'], rs['examSum']
+    task, attend, disc = rs['task'], rs['attend'], rs['disc']
+    prac, has_explicit_exam = rs['prac'], rs['hasExplicitExam']
 
     weeks_text = ' '.join(
         f"{w.get('theme', '')} {w.get('goal', '')} {w.get('content', '')} {w.get('method', '')}"
@@ -215,9 +253,12 @@ def heuristic_analyze(s: dict) -> dict:
 
     has_team = bool(re.search(r'팀\s*플|팀\s*과제|팀\s*프로젝트|조별|그룹\s*과제|모둠|협동\s*프로젝트', full_text))
     has_pres = bool(re.search(r'발표|프레젠테이션|피피티|PPT|세미나\s*발표', full_text))
-    is_abs = bool(re.search(r'절대\s*평가|P\s*/?\s*F|PASS|패스', full_text, re.I)) or str(s.get('kind') or '') in ('소양', '일선') and exam_sum == 0
+    grade_scale = detect_grade_scale(s)
+    is_abs = grade_scale == 'P/NP' or bool(re.search(r'절대\s*평가', full_text))
 
-    if exam_sum == 0:
+    if not has_explicit_exam:
+        exam_burden = '보통'
+    elif exam_sum == 0:
         exam_burden = '없음'
     elif exam_sum <= 40:
         exam_burden = '낮음'
@@ -237,30 +278,26 @@ def heuristic_analyze(s: dict) -> dict:
 
     pros = []
     cons = []
-    if exam_sum == 0:
+    if has_explicit_exam and exam_sum == 0:
         pros.append('중간·기말 시험 없음')
-    elif mid == 0 and fin > 0:
+    elif has_explicit_exam and mid == 0 and fin > 0:
         pros.append('중간고사 없음')
-    if not has_team:
-        pros.append('팀플 없음')
     if s.get('mode') == 'elearn' or '이러닝' in str(s.get('method') or ''):
         pros.append('이러닝(비대면)')
-    if is_abs:
-        pros.append('절대평가/PF 가능성')
+    if grade_scale == 'ABCD' and is_abs:
+        pros.append('절대평가 가능성')
     if attend >= 20:
         pros.append(f'출석 비중 높음({attend}%)')
 
-    if has_team:
-        cons.append('팀플/조별활동 있음')
-    if has_pres:
-        cons.append('발표 포함')
     if exam_sum >= 70:
         cons.append(f'시험 비중 높음({exam_sum}%)')
     if disc >= 30:
         cons.append(f'참여/토론 비중({disc}%)')
 
     summary_parts = []
-    if exam_sum == 0:
+    if not has_explicit_exam:
+        summary_parts.append(f'일부 평가비율만 공개({rs["knownSum"]}%)되었으며')
+    elif exam_sum == 0:
         summary_parts.append('시험 부담이 없고')
     else:
         summary_parts.append(f'시험 {exam_sum}%(중간 {mid}·기말 {fin})이며')
@@ -276,7 +313,7 @@ def heuristic_analyze(s: dict) -> dict:
         'hasPresentation': has_pres,
         'examBurden': exam_burden,
         'taskBurden': task_burden,
-        'difficulty': '쉬움' if exam_sum == 0 and not has_team else ('어려움' if exam_sum >= 70 and has_team else '보통'),
+        'difficulty': '쉬움' if (has_explicit_exam and exam_sum == 0 and not has_team) else ('어려움' if exam_sum >= 70 and has_team else '보통'),
         'isAbsoluteOrPF': is_abs,
         'aiAdj': 0,
         'pros': pros[:3],
@@ -346,31 +383,30 @@ def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True) -> tuple[d
 
 def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
     """객관 평가비율 + AI 정성 판정을 합산해 0~100 꿀과목 점수 & 등급 산출"""
-    rates = s.get('rates') or {}
-    mid = int(rates.get('examMid') or 0)
-    fin = int(rates.get('examFinal') or 0)
-    exam_sum = mid + fin
-    attend = int(rates.get('attend') or 0)
-    task = int(rates.get('task') or 0)
+    rs = rate_summary(s)
+    mid, fin, exam_sum = rs['mid'], rs['fin'], rs['examSum']
+    attend, task = rs['attend'], rs['task']
+    has_explicit_exam = rs['hasExplicitExam']
 
     score = 52
-    # 시험 비중
-    if exam_sum == 0:
-        score += 22
-    elif exam_sum <= 30:
-        score += 12
-    elif exam_sum <= 50:
-        score += 4
-    elif exam_sum >= 70:
-        score -= 12
+    # 시험 비중 (명시된 경우에만 무시험 보너스 반영)
+    if has_explicit_exam:
+        if exam_sum == 0:
+            score += 22
+        elif exam_sum <= 30:
+            score += 12
+        elif exam_sum <= 50:
+            score += 4
+        elif exam_sum >= 70:
+            score -= 12
 
-    if mid == 0 and fin > 0:
-        score += 6
+        if mid == 0 and fin > 0:
+            score += 6
 
     # 출석·참여·과제
     if attend >= 20:
         score += 6
-    if task == 0:
+    if has_explicit_exam and task == 0:
         score += 5
     elif task >= 40:
         score -= 8
@@ -441,16 +477,20 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   .dept-chips .lbl {{ font-size:12px; color:var(--muted); margin-right:4px; }}
   .dchip {{ background:#101914; color:#cbd5e1; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:12px; cursor:pointer; }}
   .dchip.on {{ background:rgba(96,165,250,.18); border-color:var(--blue); color:#93c5fd; font-weight:700; }}
-  .summary-bar {{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:13px; color:var(--muted); }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:14px; }}
+  .summary-bar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; font-size:13px; color:var(--muted); }}
+  .grp-opt {{ display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text); cursor:pointer; user-select:none; }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:14px; }}
   .card {{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:9px; }}
   .head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }}
   .title {{ font-size:16.5px; font-weight:700; line-height:1.35; }}
-  .meta {{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }}
+  .sec-pill {{ display:inline-block; font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:999px; background:rgba(148,163,184,.16); color:#cbd5e1; margin-left:4px; vertical-align:middle; }}
+  .meta {{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }}
   .cattag {{ display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px; margin-right:5px; }}
   .cattag.lib {{ background:rgba(96,165,250,.16); color:#93c5fd; }}
   .cattag.maj {{ background:rgba(52,211,153,.16); color:#6ee7b7; }}
   .cattag.etc {{ background:rgba(251,191,36,.16); color:#fcd34d; }}
+  .cattag.pnp {{ background:rgba(192,132,252,.18); color:#d8b4fe; border:1px solid rgba(192,132,252,.35); }}
+  .cattag.abcd {{ background:rgba(45,212,191,.14); color:#5eead4; border:1px solid rgba(45,212,191,.28); }}
   .score-box {{ text-align:right; flex:none; }}
   .score {{ font-size:22px; font-weight:800; color:var(--accent); }}
   .tier {{ font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(52,211,153,.15); color:var(--accent); display:inline-block; }}
@@ -464,6 +504,9 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   .oneline {{ font-size:13.5px; line-height:1.5; color:#d1fae5; margin:0; }}
   details {{ font-size:12.5px; color:var(--muted); }}
   summary {{ cursor:pointer; color:var(--accent); font-weight:600; }}
+  .sec-list {{ list-style:none; margin:8px 0 0; padding:8px 10px; background:#0b100d; border-radius:8px; border:1px solid var(--line); max-height:220px; overflow:auto; }}
+  .sec-list li {{ padding:4px 0; border-bottom:1px dashed rgba(37,56,46,.6); display:flex; justify-content:space-between; gap:8px; font-size:12px; }}
+  .sec-list li:last-child {{ border-bottom:0; }}
 </style>
 </head>
 <body>
@@ -473,7 +516,7 @@ def generate_html_report(result: dict, out_path: Path) -> None:
       <h1>🍯 공지 줍줍 · 로컬 AI 꿀과목 분석 리포트</h1>
       <div class="sub" id="metaLine"></div>
     </div>
-    <a class="navbtn" href="/" id="homeLink">← 공지 줍줍 홈</a>
+    <a class="navbtn" href="./" id="homeLink">← 공지 줍줍 홈</a>
   </div>
   <div class="banner" id="aiBanner"></div>
   <div class="cats" id="catTabs"></div>
@@ -481,6 +524,11 @@ def generate_html_report(result: dict, out_path: Path) -> None:
     <input type="search" id="q" placeholder="과목명 · 교수명 · 학과 · 키워드 검색…">
     <select id="deptSelect"><option value="all">전체 학과/학부</option></select>
     <select id="kindSelect"><option value="all">이수구분 전체</option></select>
+    <select id="gradeSelect">
+      <option value="all">평가방식 전체</option>
+      <option value="ABCD">ABCD 학점만</option>
+      <option value="P/NP">P/NP (패스/논패스)</option>
+    </select>
     <select id="sort">
       <option value="score">꿀지수 높은 순</option>
       <option value="exam">시험 비중 낮은 순</option>
@@ -489,7 +537,13 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   </div>
   <div class="chips" id="chips"></div>
   <div class="dept-chips" id="deptChips"></div>
-  <div class="summary-bar"><span id="shownCount"></span><span id="resetBtn" style="cursor:pointer;color:var(--accent);display:none" onclick="resetFilters()">필터 초기화 ↺</span></div>
+  <div class="summary-bar">
+    <span id="shownCount"></span>
+    <span style="display:inline-flex;align-items:center;gap:14px;">
+      <label class="grp-opt"><input type="checkbox" id="groupSame" checked> 같은 과목(분반) 묶어서 보기</label>
+      <span id="resetBtn" style="cursor:pointer;color:var(--accent);display:none" onclick="resetFilters()">필터 초기화 ↺</span>
+    </span>
+  </div>
   <div class="grid" id="grid"></div>
 </div>
 <script>
@@ -497,6 +551,7 @@ const DATA = {payload_json};
 let cat = 'all';
 let deptVal = 'all';
 let kindVal = 'all';
+let gradeVal = 'all';
 let cond = 'all';
 
 const CONDS = [
@@ -510,10 +565,12 @@ const CONDS = [
 
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const courseCat = (c) => c.category || (/기초|심화|소양|교양|교필|교선|창의|융합/.test((c.kind||'') + (c.dept||'')) ? '교양' : (/전필|전선|전기|전공|전탐/.test(c.kind||'') ? '전공' : '기타'));
+const courseGrade = (c) => c.gradeScale || 'ABCD';
+const fmtRate = (v, explicit) => (v !== null && v !== undefined) ? `${{v}}%` : (explicit ? '0%' : '-');
 
 if (location.protocol === 'file:') document.getElementById('homeLink').style.display = 'none';
 document.getElementById('metaLine').textContent =
-  `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}과목 · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+  `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반 · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
 
 if (DATA.analyzing && location.protocol.startsWith('http')) {{
   const b = document.getElementById('aiBanner');
@@ -565,7 +622,6 @@ function rebuildSelects() {{
   kSel.value = kindMap.has(kindVal) ? kindVal : 'all';
   kindVal = kSel.value;
 
-  // 상위/주요 학과 빠른 칩
   const topDepts = [...deptMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
   const box = document.getElementById('deptChips');
   box.innerHTML = topDepts.length > 1
@@ -589,8 +645,9 @@ function renderChips() {{
 }}
 
 function resetFilters() {{
-  cat = 'all'; deptVal = 'all'; kindVal = 'all'; cond = 'all';
+  cat = 'all'; deptVal = 'all'; kindVal = 'all'; gradeVal = 'all'; cond = 'all';
   document.getElementById('q').value = '';
+  document.getElementById('gradeSelect').value = 'all';
   renderCatTabs(); rebuildSelects(); renderChips(); render();
 }}
 
@@ -600,41 +657,89 @@ function matches(c) {{
   if (deptVal !== 'all' && d !== deptVal) return false;
   const k = (c.kind || '기타').trim();
   if (kindVal !== 'all' && k !== kindVal) return false;
+  if (gradeVal !== 'all' && courseGrade(c) !== gradeVal) return false;
   const q = document.getElementById('q').value.trim().toLowerCase();
   if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}}`.toLowerCase().includes(q)) return false;
   if (cond === 'top') return c.honeyScore >= 65;
-  if (cond === 'noexam') return (c.examTotal || 0) === 0;
+  if (cond === 'noexam') return (c.hasExplicitExam !== false) && (c.examTotal || 0) === 0;
   if (cond === 'noteam') return !c.hasTeamProject;
   if (cond === 'nopres') return !c.hasPresentation;
   if (cond === 'elearn') return c.mode === 'elearn' || /이러닝/.test(c.method || '');
   return true;
 }}
 
-function render() {{
-  const mode = document.getElementById('sort').value;
-  const list = DATA.courses.filter(matches).sort((a, b) => {{
+function groupRows(list) {{
+  const map = new Map();
+  for (const c of list) {{
+    const key = `${{(c.name || '').trim()}}|${{(c.kind || '').trim()}}|${{c.credit || 0}}`;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(c);
+  }}
+  return [...map.values()].map((secs) => {{
+    const sorted = [...secs].sort((a, b) => (b.honeyScore - a.honeyScore) || String(a.bunban || '').localeCompare(String(b.bunban || '')));
+    const rep = sorted[0];
+    const withRules = sorted.find(x => x.rules || x.desc) || rep;
+    const profs = [...new Set(sorted.map(x => x.prof).filter(Boolean))];
+    const depts = [...new Set(sorted.map(x => x.dept).filter(Boolean))];
+    return {{ rep, secs: sorted, withRules, profs, depts }};
+  }});
+}}
+
+function sortGroups(groups, mode) {{
+  return groups.sort((A, B) => {{
+    const a = A.rep, b = B.rep;
     if (mode === 'exam') return (a.examTotal - b.examTotal) || (b.honeyScore - a.honeyScore);
     if (mode === 'name') return a.name.localeCompare(b.name, 'ko');
     return (b.honeyScore - a.honeyScore) || (a.examTotal - b.examTotal);
   }});
-  document.getElementById('shownCount').textContent = `표시 중: ${{list.length.toLocaleString('ko-KR')}}개 과목`;
-  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || cond !== 'all' || document.getElementById('q').value.trim() !== '';
+}}
+
+function render() {{
+  const mode = document.getElementById('sort').value;
+  const grouped = document.getElementById('groupSame').checked;
+  const filtered = DATA.courses.filter(matches);
+  const items = grouped
+    ? sortGroups(groupRows(filtered), mode)
+    : sortGroups(filtered.map(c => ({{ rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [] }})), mode);
+
+  document.getElementById('shownCount').textContent = grouped
+    ? `표시 중: ${{items.length.toLocaleString('ko-KR')}}개 과목 (총 ${{filtered.length.toLocaleString('ko-KR')}}분반)`
+    : `표시 중: ${{filtered.length.toLocaleString('ko-KR')}}개 분반`;
+  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || gradeVal !== 'all' || cond !== 'all' || document.getElementById('q').value.trim() !== '';
   document.getElementById('resetBtn').style.display = hasFilter ? 'inline' : 'none';
 
   const g = document.getElementById('grid');
-  if (!list.length) {{ g.innerHTML = '<p style="color:var(--muted)">조건에 맞는 과목이 없습니다.</p>'; return; }}
-  g.innerHTML = list.map(c => {{
+  if (!items.length) {{ g.innerHTML = '<p style="color:var(--muted)">조건에 맞는 과목이 없습니다.</p>'; return; }}
+  g.innerHTML = items.map(({{ rep: c, secs, withRules, profs, depts }}) => {{
     const tierCls = c.honeyTier.startsWith('B') ? 'B' : c.honeyTier.startsWith('C') ? 'C' : '';
     const r = c.rates || {{}};
+    const explicit = c.hasExplicitExam !== false;
     const cc = courseCat(c);
     const ccCls = cc === '교양' ? 'lib' : (cc === '전공' ? 'maj' : 'etc');
+    const gs = courseGrade(c);
+    const gsCls = gs === 'P/NP' ? 'pnp' : 'abcd';
+    const gsLabel = gs === 'P/NP' ? 'P/NP' : 'ABCD 학점';
+    const multi = secs.length > 1;
+    const profText = profs.length > 2 ? `${{profs.slice(0,2).join(', ')}} 외 ${{profs.length - 2}}명` : (profs.join(', ') || '교수미상');
+    const deptText = depts.length > 2 ? `${{depts[0]}} 외 ${{depts.length - 1}}개 학과` : (depts.join(', ') || '미분류');
+    const titleSub = multi
+      ? `<span class="sec-pill">총 ${{secs.length}}개 분반</span>`
+      : (c.bunban ? `<small style="color:var(--muted);font-weight:500">(${{esc(c.bunban)}})</small>` : '');
+    const extraPros = (c.pros || []).filter(p => !/^(?:팀플|발표)\s*없음$/.test(String(p).trim()));
+    const extraCons = (c.cons || []).filter(p => !/^(?:팀플\/조별활동\s*있음|발표\s*포함)$/.test(String(p).trim()));
+    const secHtml = multi ? `<details><summary>📋 전체 ${{secs.length}}개 분반·교수·시간표 보기</summary><ul class="sec-list">${{
+      [...secs].sort((x, y) => String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
+        `<li><span><b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · ${{esc(s.prof || '미상')}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
+      ).join('')
+    }}</ul></details>` : '';
+
     return `<div class="card">
       <div class="head">
         <div>
-          <div class="title">${{esc(c.name)}} <small style="color:var(--muted);font-weight:500">${{c.bunban ? '('+esc(c.bunban)+')' : ''}}</small></div>
+          <div class="title">${{esc(c.name)}} ${{titleSub}}</div>
           <div class="meta">
-            <span class="cattag ${{ccCls}}">${{cc}}</span>${{esc(c.dept || '미분류')}} · ${{esc(c.kind || '기타')}} · ${{c.credit || 0}}학점 · ${{esc(c.prof || '교수미상')}}
-            ${{c.time ? `<br>🕒 ${{esc(c.time)}}` : ''}}
+            <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{esc(deptText)}} · ${{esc(c.kind || '기타')}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
+            ${{!multi && c.time ? `<br>🕒 ${{esc(c.time)}}` : ''}}
           </div>
         </div>
         <div class="score-box">
@@ -643,25 +748,29 @@ function render() {{
         </div>
       </div>
       <div class="rates">
-        <span>중간 ${{r.examMid??0}}%</span><span>기말 ${{r.examFinal??0}}%</span>
-        <span>출석 ${{r.attend??0}}%</span><span>과제 ${{r.task??0}}%</span>
+        <span>중간 ${{fmtRate(r.examMid, explicit)}}</span><span>기말 ${{fmtRate(r.examFinal, explicit)}}</span>
+        <span>출석 ${{fmtRate(r.attend, explicit)}}</span><span>과제 ${{fmtRate(r.task, explicit)}}</span>
         ${{(r.prac||0)?`<span>실습 ${{r.prac}}%</span>`:''}}
         ${{(r.discuss||0)?`<span>토론 ${{r.discuss}}%</span>`:''}}
+        ${{!explicit ? `<span style="color:#fcd34d">· 비율 일부 미표기(합계 ${{c.rateSum ?? 0}}%)</span>` : ''}}
       </div>
       <div class="badges">
         <span class="b ${{c.hasTeamProject?'no':'ok'}}">${{c.hasTeamProject?'⚠ 팀플 있음':'✓ 팀플 없음'}}</span>
         <span class="b ${{c.hasPresentation?'no':'ok'}}">${{c.hasPresentation?'🎤 발표 있음':'✓ 발표 없음'}}</span>
-        ${{(c.pros||[]).map(p=>`<span class="b ok">${{esc(p)}}</span>`).join('')}}
-        ${{(c.cons||[]).map(p=>`<span class="b no">${{esc(p)}}</span>`).join('')}}
+        ${{extraPros.map(p=>`<span class="b ok">${{esc(p)}}</span>`).join('')}}
+        ${{extraCons.map(p=>`<span class="b no">${{esc(p)}}</span>`).join('')}}
       </div>
       <p class="oneline">${{esc(c.oneLine)}}</p>
-      ${{c.rules ? `<details><summary>수업규칙·강의개요 보기</summary><p style="white-space:pre-line">${{esc(c.rules)}}\n\n${{esc(c.desc||'')}}</p></details>` : ''}}
+      ${{secHtml}}
+      ${{(withRules.rules || withRules.desc) ? `<details><summary>수업규칙·강의개요 보기</summary><p style="white-space:pre-line">${{esc((withRules.rules || '') + (withRules.desc ? '\\n\\n' + withRules.desc : '')).trim()}}</p></details>` : ''}}
     </div>`;
   }}).join('');
 }}
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('deptSelect').addEventListener('change', (e) => {{ deptVal = e.target.value; rebuildSelects(); render(); }});
 document.getElementById('kindSelect').addEventListener('change', (e) => {{ kindVal = e.target.value; render(); }});
+document.getElementById('gradeSelect').addEventListener('change', (e) => {{ gradeVal = e.target.value; render(); }});
+document.getElementById('groupSame').addEventListener('change', render);
 document.getElementById('sort').addEventListener('change', render);
 renderCatTabs(); rebuildSelects(); renderChips(); render();
 </script>
@@ -674,8 +783,8 @@ renderCatTabs(); rebuildSelects(); renderChips(); render();
 
 def build_course_row(s: dict, analysis: dict) -> dict:
     score, tier = compute_honey_score(s, analysis)
+    rs = rate_summary(s)
     rates = s.get('rates') or {}
-    exam_total = int(rates.get('examMid') or 0) + int(rates.get('examFinal') or 0)
     return {
         'sbjtId': s.get('sbjtId', ''),
         'haksuId': s.get('haksuId', ''),
@@ -685,6 +794,7 @@ def build_course_row(s: dict, analysis: dict) -> dict:
         'dept': s.get('dept', ''),
         'kind': s.get('kind', ''),
         'category': classify_course(s),
+        'gradeScale': detect_grade_scale(s),
         'grade': s.get('grade', ''),
         'credit': s.get('credit', 0),
         'time': s.get('time', ''),
@@ -692,7 +802,9 @@ def build_course_row(s: dict, analysis: dict) -> dict:
         'method': s.get('method', ''),
         'evalType': s.get('evalType', ''),
         'rates': rates,
-        'examTotal': exam_total,
+        'rateSum': rs['knownSum'],
+        'hasExplicitExam': rs['hasExplicitExam'],
+        'examTotal': rs['examSum'],
         'rules': s.get('rules', ''),
         'desc': s.get('desc', ''),
         'honeyScore': score,

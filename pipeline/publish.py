@@ -29,7 +29,7 @@ from gongji_pipeline import load_marked_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / 'data'
-FILES = ['notices.js', 'notices.json', 'calendar.js', 'calendar.json', 'glossary.json', 'gongji.ics', 'overrides.json', 'version.json', 'timetable.js', 'courses.js']
+FILES = ['notices.js', 'notices.json', 'calendar.js', 'calendar.json', 'glossary.json', 'gongji.ics', 'overrides.json', 'version.json', 'timetable.js', 'courses.js', 'honey_courses.json', 'honey_courses.js']
 
 
 def _dump(path: Path, obj) -> None:
@@ -78,6 +78,8 @@ def publish_git(root: Path | None = None, run=subprocess.run) -> str:
     if not (root / '.git').exists():
         return 'git: 이 폴더는 git 저장소가 아닙니다 (README 의 "웹에 올리기" 순서대로 git init 과 GitHub 연결을 먼저 하세요)'
     files = [f'data/{f}' for f in FILES if (root / 'data' / f).is_file()]
+    if (root / 'honey_courses_report.html').is_file():
+        files.append('honey_courses_report.html')
     try:
         r = _git(root, 'add', '--', *files, run=run)
         if r.returncode:

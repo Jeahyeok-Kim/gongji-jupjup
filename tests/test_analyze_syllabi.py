@@ -24,6 +24,11 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertEqual(ans.classify_course({'dept': '컴퓨터공학과', 'kind': '전필'}), '전공')
         self.assertEqual(ans.classify_course({'dept': '창업융합', 'kind': '일선'}), '기타')
 
+    def test_detect_grade_scale_distinguishes_pnp_and_abcd(self):
+        self.assertEqual(ans.detect_grade_scale({'name': '건학정신과대학생활', 'rules': '본 교과목은 P/ NP 로만 처리됩니다.'}), 'P/NP')
+        self.assertEqual(ans.detect_grade_scale({'name': '성신의대학생활지도', 'rules': ''}), 'P/NP')
+        self.assertEqual(ans.detect_grade_scale({'name': '자료구조', 'kind': '전필', 'rules': '중간 35 기말 35'}), 'ABCD')
+
     def test_honey_score_distinguishes_easy_vs_heavy(self):
         easy_syl = {
             'name': '대학생활세미나',
@@ -67,6 +72,8 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('S급 꿀과목', txt)
             self.assertIn('deptSelect', txt)
             self.assertIn('catTabs', txt)
+            self.assertIn('gradeSelect', txt)
+            self.assertIn('groupSame', txt)
 
 
 if __name__ == '__main__':

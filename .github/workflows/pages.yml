@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html sw.js manifest.webmanifest css js data icons _site/
+          if [ -f honey_courses_report.html ]; then cp honey_courses_report.html _site/ && cp honey_courses_report.html _site/honey.html; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
