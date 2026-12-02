@@ -83,6 +83,8 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('catTabs', txt)
             self.assertIn('gradeSelect', txt)
             self.assertIn('groupSame', txt)
+            self.assertIn('excludeSports', txt)
+            self.assertIn('isSportsCourse', txt)
 
     def test_build_course_row_merges_everytime_reviews(self):
         syl = {'sbjtId': 'C001', 'name': '자료구조', 'prof': '홍길동', 'dept': '컴퓨터공학과', 'kind': '전필', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}

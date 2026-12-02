@@ -489,9 +489,10 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {'ok': True, 'saved': path.name, 'count': n, 'queued': bool(self.honey and self.honey.enabled), 'honeyUrl': '/honey'})
             return
         if kind == 'reviews':
+            want_ai = (parse_qs(url.query).get('ai') or ['0'])[0] == '1'
             if self.honey:
-                self.honey.request(['--cached-only'] if not self.honey.busy else None)
-                note(self.root, '  에브리타임 강의평 수신 완료 → 추천 교수·평점을 꿀과목 리포트에 반영합니다.')
+                self.honey.request([] if want_ai else (['--cached-only'] if not self.honey.busy else None))
+                note(self.root, f'  에브리타임 강의평 수신 완료 → {"AI 정밀 재분석을 시작합니다" if want_ai else "추천 교수·평점을 꿀과목 리포트에 반영합니다"}.')
             self._json(200, {'ok': True, 'saved': path.name, 'count': n, 'queued': bool(self.honey and self.honey.enabled), 'honeyUrl': '/honey'})
             return
         if self.runner:

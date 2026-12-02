@@ -6,7 +6,7 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-03 00:17",
+  "generatedAt": "2026-12-03 00:48",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
@@ -15,7 +15,7 @@
    "since": "2026-06-03"
   },
   "stats": {
-   "collected": 1315,
+   "collected": 1305,
    "processed": 865,
    "fromCache": 865,
    "failed": 0,
@@ -175,7 +175,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121004&pageNo=1",
    "date": "2026-12-02",
-   "hits": 4,
+   "hits": 5,
    "bodyStatus": "poster",
    "title": "한국도로교통공단 대국민 친환경·탄소중립 아이디어 공모전 안내",
    "titleTr": {
@@ -401,7 +401,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120259&pageNo=1",
    "date": "2026-12-02",
-   "hits": 41,
+   "hits": 42,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전 수상자 안내",
    "titleTr": {
@@ -461,7 +461,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120043&pageNo=1",
    "date": "2026-12-02",
-   "hits": 138,
+   "hits": 139,
    "bodyStatus": "text",
    "title": "2026년 모두의 창업 Reboot Camp(재도전 캠프) 참가자 모집",
    "titleTr": {
@@ -621,7 +621,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120258&pageNo=1",
    "date": "2026-12-01",
-   "hits": 146,
+   "hits": 147,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 개설과목 및 수업료 2차(최종) 납부 안내[12.9.(수) ~ 12.10.(목)]",
    "titleTr": {
@@ -834,7 +834,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120257&pageNo=1",
    "date": "2026-11-30",
-   "hits": 127,
+   "hits": 128,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 E-포트폴리오 공모전_기간연장~12/3(목)",
    "titleTr": {
@@ -7041,7 +7041,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119926&pageNo=1",
    "date": "2026-11-09",
-   "hits": 67,
+   "hits": 68,
    "bodyStatus": "text",
    "title": "충북 PRIDE 공유대학 뷰티케어 현장실무역량 강화프로그램(헤어·네일) 수강생 모집(세명대학교)",
    "titleTr": {
@@ -11421,7 +11421,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119914&pageNo=1",
    "date": "2026-10-26",
-   "hits": 72,
+   "hits": 73,
    "bodyStatus": "poster",
    "title": "학생상담센터 프로그램 안내",
    "titleTr": {
@@ -11607,7 +11607,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119913&pageNo=1",
    "date": "2026-10-23",
-   "hits": 400,
+   "hits": 401,
    "bodyStatus": "text",
    "title": "2027학년도 1학기 모시래ㆍ해오름 관생모집",
    "titleTr": {
@@ -12795,7 +12795,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119517&pageNo=1",
    "date": "2026-10-21",
-   "hits": 133,
+   "hits": 134,
    "bodyStatus": "text",
    "title": "[RISE] 청년이 빛나는 봉방 공모전(사진/영상)",
    "titleTr": {
@@ -51756,7 +51756,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120110&pageNo=1",
    "date": "2026-06-15",
-   "hits": 5984,
+   "hits": 5985,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 재입학 안내",
    "titleTr": {
@@ -52532,7 +52532,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120104&pageNo=1",
    "date": "2026-06-11",
-   "hits": 2884,
+   "hits": 2885,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 휴·복학 신청 안내",
    "titleTr": {

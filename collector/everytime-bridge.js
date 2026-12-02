@@ -294,6 +294,23 @@
     let stopBtn = null;
     let scopeSel = null;
     let busyBatch = false;
+    let apiModeFailed = false;
+    const etTpl = { hasSearch: false, hasDetail: false };
+    const pendingApiReqs = new Map();
+    let apiSeq = 0;
+
+    const callHookApi = (type, payload) => new Promise((resolve) => {
+      const reqId = `et_${++apiSeq}_${Date.now()}`;
+      const timer = setTimeout(() => {
+        pendingApiReqs.delete(reqId);
+        resolve({ ok: false, timeout: true });
+      }, 12000);
+      pendingApiReqs.set(reqId, (res) => {
+        clearTimeout(timer);
+        resolve(res);
+      });
+      window.postMessage({ source: 'kku-et-cmd', type, reqId, ...payload }, location.origin);
+    });
 
     const hasChallengeOrLogin = () => {
       const txt = String(document.body?.innerText || '');
@@ -305,14 +322,16 @@
     const refreshPanel = async () => {
       if (!statusEl) return;
       const all = await chrome.storage.local.get(null);
-      const cnt = Object.keys(all).filter((k) => k.startsWith('rev:')).length;
+      const revEntries = Object.entries(all).filter(([k, v]) => k.startsWith('rev:') && v?.name && !INVALID_ET_NAMES.has(String(v.name).trim()));
+      const cnt = revEntries.length;
+      const detailCnt = revEntries.filter(([, v]) => (v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0).length;
       const crawl = all.etCrawl;
       if (crawl?.active && !isAddCampus) {
-        statusEl.textContent = `🔍 에타 탐색 중 (${crawl.idx}/${crawl.queue.length}) · 누적 ${cnt}건`;
+        statusEl.textContent = `🔍 에타 탐색 (${crawl.idx}/${crawl.queue.length}) · 평점 ${cnt} / 상세평가 ${detailCnt}`;
         if (startBtn) startBtn.hidden = true;
         if (stopBtn) stopBtn.hidden = false;
       } else {
-        statusEl.textContent = cnt ? `⭐ 수집된 강의평 ${cnt}건` : '⭐ 강의평 자동 감지 대기';
+        statusEl.textContent = cnt ? `⭐ 에타 평점 ${cnt}과목 · 상세평가 ${detailCnt}과목` : '⭐ 강의평 자동 감지 대기';
         if (startBtn) startBtn.hidden = false;
         if (stopBtn) stopBtn.hidden = true;
       }
@@ -340,8 +359,14 @@
       inp.dispatchEvent(new Event('input', { bubbles: true }));
       inp.dispatchEvent(new Event('change', { bubbles: true }));
       const form = inp.closest('form');
+      const submitBtn = form?.querySelector('button[type="submit"], input[type="submit"], button.submit, button');
+      if (submitBtn) {
+        submitBtn.click();
+        return true;
+      }
       if (form) {
-        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        if (typeof form.requestSubmit === 'function') form.requestSubmit();
+        else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
         return true;
       }
       inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true }));
@@ -364,11 +389,22 @@
         const m = href.match(/\/lecture\/view\/(\d+)/);
         if (!m || seenId.has(m[1]) || doneIds.has(m[1])) return;
         const txt = String(a.textContent || '').replace(/\s+/g, '').toLowerCase();
-        if (normKw && !txt.includes(normKw) && !normKw.includes(txt.slice(0, 4))) return;
+        const prefix = normKw.slice(0, Math.min(4, normKw.length));
+        if (normKw && !txt.includes(normKw) && !(prefix.length >= 2 && txt.includes(prefix))) return;
         seenId.add(m[1]);
         links.push(`https://everytime.kr/lecture/view/${m[1]}`);
       });
-      return links.slice(0, 3);
+      return links.slice(0, 6);
+    }
+
+    async function markKwSearched(kw) {
+      const norm = String(kw || '').replace(/\s+/g, '').trim();
+      if (!norm) return;
+      const { etSearched = [] } = await chrome.storage.local.get('etSearched');
+      if (!etSearched.includes(norm)) {
+        etSearched.push(norm);
+        await chrome.storage.local.set({ etSearched: etSearched.slice(-3000) });
+      }
     }
 
     async function stepBatch() {
@@ -395,7 +431,7 @@
           if (!etCrawl?.active || (!viewQueue.length && (!Array.isArray(etCrawl.queue) || etCrawl.idx >= etCrawl.queue.length))) {
             if (etCrawl?.active) {
               await chrome.storage.local.set({ etCrawl: { ...etCrawl, active: false, viewQueue: [], needsSearchScan: false } });
-              chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: etCrawl.queue?.length || 0, immediate: true }).catch(() => {});
+              chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: etCrawl.queue?.length || 0, immediate: true, runAi: true }).catch(() => {});
             }
             await refreshPanel();
             break;
@@ -427,7 +463,59 @@
           const kw = etCrawl.queue[etCrawl.idx];
           const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1, viewQueue: [], needsSearchScan: true };
           await chrome.storage.local.set({ etCrawl: nextCrawl });
+          await markKwSearched(kw);
           await refreshPanel();
+
+          // Fast API path (사용자 로그인 세션에서 가로챈 읽기 전용 검색·상세 템플릿 활용)
+          if (etTpl.hasSearch && !apiModeFailed) {
+            const sRes = await callHookApi('etApiSearch', { keyword: kw });
+            if (sRes?.blocked) {
+              await chrome.storage.local.set({ etCrawl: { ...nextCrawl, active: false, needsSearchScan: false } });
+              if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${sRes.status || 429}) 감지로 일시중지했습니다.`;
+              chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true }).catch(() => {});
+              await refreshPanel();
+              break;
+            }
+            if (sRes?.ok) {
+              const allNow = await chrome.storage.local.get(null);
+              const doneIds = new Set(
+                Object.entries(allNow)
+                  .filter(([k, v]) => k.startsWith('rev:') && v?.id && ((v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0))
+                  .map(([, v]) => String(v.id))
+              );
+              const detailTargets = (sRes.items || []).filter((it) => it.id && !doneIds.has(String(it.id))).slice(0, 6);
+              if (etTpl.hasDetail) {
+                for (const dt of detailTargets) {
+                  await sleep(250);
+                  const dRes = await callHookApi('etApiDetail', { id: dt.id, name: dt.name, prof: dt.prof });
+                  if (dRes?.blocked) {
+                    await chrome.storage.local.set({ etCrawl: { ...nextCrawl, active: false, needsSearchScan: false } });
+                    if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${dRes.status || 429}) 감지로 일시중지했습니다.`;
+                    chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true }).catch(() => {});
+                    await refreshPanel();
+                    return;
+                  }
+                }
+              } else if (detailTargets.length > 0) {
+                // 첫 상세 페이지 1건만 UI로 열어 상세 API 템플릿을 확보
+                await chrome.storage.local.set({
+                  etCrawl: {
+                    ...nextCrawl,
+                    needsSearchScan: false,
+                    viewQueue: [`https://everytime.kr/lecture/view/${detailTargets[0].id}`]
+                  }
+                });
+                continue;
+              }
+              if (nextCrawl.idx % 15 === 0) {
+                chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: 15, immediate: false }).catch(() => {});
+              }
+              await sleep(260);
+              continue;
+            } else {
+              apiModeFailed = true;
+            }
+          }
 
           const usedSpa = await trySpaSearch(kw);
           if (!usedSpa) {
@@ -445,9 +533,24 @@
     }
 
     window.addEventListener('message', async (ev) => {
-      if (ev.source !== window || ev.data?.source !== 'kku-everytime' || ev.data.type !== 'reviews') return;
-      await saveReviewsToStorage(ev.data.items, 'debounce');
-      await refreshPanel();
+      if (ev.source !== window || ev.data?.source !== 'kku-everytime') return;
+      if (ev.data.type === 'tplStatus') {
+        if (ev.data.hasSearch) etTpl.hasSearch = true;
+        if (ev.data.hasDetail) etTpl.hasDetail = true;
+        return;
+      }
+      if (ev.data.type === 'etApiResult') {
+        const fn = pendingApiReqs.get(ev.data.reqId);
+        if (fn) {
+          pendingApiReqs.delete(ev.data.reqId);
+          fn(ev.data);
+        }
+        return;
+      }
+      if (ev.data.type === 'reviews') {
+        await saveReviewsToStorage(ev.data.items, 'debounce');
+        await refreshPanel();
+      }
     });
 
     const mount = async () => {
@@ -478,24 +581,30 @@
       if (!isAddCampus) {
         scopeSel = document.createElement('select');
         scopeSel.style.cssText = 'background:#0b100d;color:#ecf5f0;border:1px solid #2d4438;border-radius:8px;padding:5px 7px;font-size:11.5px;';
-        scopeSel.innerHTML = '<option value="mine">교양+컴공</option><option value="all">전체과목</option>';
+        scopeSel.innerHTML = '<option value="all">전체과목 (교양+전공)</option><option value="mine">교양+컴공만</option>';
         row.append(scopeSel);
 
         startBtn = document.createElement('button');
         startBtn.type = 'button';
-        startBtn.textContent = '▶ KIS 과목 순회';
+        startBtn.textContent = '▶ 에타 전체 강의평 수집';
         startBtn.style.cssText = 'background:#10b981;color:#06281a;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;';
         startBtn.addEventListener('click', async () => {
           startBtn.textContent = '목록 확인 중…';
-          const res = await chrome.runtime.sendMessage({ type: 'getReviewTargets', scope: scopeSel.value });
-          const names = res?.names || [];
+          let res = await chrome.runtime.sendMessage({ type: 'getReviewTargets', scope: scopeSel.value });
+          let names = res?.names || [];
           if (!names.length) {
-            statusEl.textContent = '✓ KIS 대상 과목이 이미 모두 수집되었습니다!';
-            startBtn.textContent = '▶ KIS 과목 순회';
-            return;
+            // 이미 다 탐색했는데 사용자가 다시 눌렀다면 미수집 평가 보완용 재탐색 여부 확인
+            await chrome.storage.local.remove('etSearched');
+            res = await chrome.runtime.sendMessage({ type: 'getReviewTargets', scope: scopeSel.value, resetSearched: true });
+            names = res?.names || [];
+            if (!names.length) {
+              statusEl.textContent = '✓ KIS 대상 과목 상세평가까지 이미 모두 수집되었습니다!';
+              startBtn.textContent = '▶ 에타 전체 강의평 수집';
+              return;
+            }
           }
-          await chrome.storage.local.set({ etCrawl: { active: true, queue: names, idx: 0 } });
-          startBtn.textContent = '▶ KIS 과목 순회';
+          await chrome.storage.local.set({ etCrawl: { active: true, queue: names, idx: 0, viewQueue: [], needsSearchScan: false } });
+          startBtn.textContent = '▶ 에타 전체 강의평 수집';
           stepBatch();
         });
         row.append(startBtn);

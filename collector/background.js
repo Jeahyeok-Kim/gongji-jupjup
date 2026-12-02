@@ -306,7 +306,8 @@ async function deliver(force, only = null, downloadOnly = false) {
     let error = null;
     if (!downloadOnly) {
       try {
-        const res = await fetch(`${s.server}/ingest?kind=${kind}`, {
+        const qs = kind === 'reviews' && only === 'reviews' && force === 'ai' ? '&ai=1' : '';
+        const res = await fetch(`${s.server}/ingest?kind=${kind}${qs}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gongji-Collector': KKU_VERSION }, body, signal: AbortSignal.timeout(30000)
         });
         if (res.ok) via = 'server';
@@ -489,7 +490,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       } else if (msg?.type === 'everytimeReviewSync') {
         const ping = await pingServer();
         if (ping.ok && msg.immediate) {
-          await serial(() => deliver(false, 'reviews'));
+          await serial(() => deliver(msg.runAi ? 'ai' : false, 'reviews'));
         } else {
           await markPending('reviews', ping.ok);
         }
@@ -516,18 +517,22 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             .filter(([k, v]) => k.startsWith('rev:') && v?.name && (v.reviews?.length > 0 || Object.keys(v.details || {}).length > 0))
             .map(([, v]) => String(v.name || '').replace(/\s+/g, '').trim())
         );
-        const scope = msg.scope || 'mine';
+        const searched = new Set(msg.resetSearched ? [] : (all.etSearched || []));
+        const scope = msg.scope || 'all';
         const mineSet = new Set();
         const otherSet = new Set();
+        const totalAll = new Set();
         for (const r of rows) {
           const n = String(r.n || '').trim();
           const norm = n.replace(/\s+/g, '');
-          if (!n || haveNames.has(norm)) continue;
+          if (!n) continue;
+          totalAll.add(norm);
+          if (haveNames.has(norm) || searched.has(norm)) continue;
           const isLibOrCs = /컴퓨터/.test(r.d || '') || /^(기초|심화|소양|교양|교필|교선)/.test(r.k || '') || /교양/.test(r.d || '');
           if (isLibOrCs) mineSet.add(n);
           else if (scope === 'all') otherSet.add(n);
         }
-        sendResponse({ ok: true, names: [...mineSet, ...otherSet], haveCount: haveNames.size });
+        sendResponse({ ok: true, names: [...mineSet, ...otherSet], haveCount: haveNames.size, totalUnique: totalAll.size });
       } else if (msg?.type === 'getFallbackCatalog') {
         const res = await fetch(chrome.runtime.getURL('kis-catalog-fallback.json'));
         const data = await res.json();

@@ -639,7 +639,8 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   <div class="dept-chips" id="deptChips"></div>
   <div class="summary-bar">
     <span id="shownCount"></span>
-    <span style="display:inline-flex;align-items:center;gap:14px;">
+    <span style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <label class="grp-opt"><input type="checkbox" id="excludeSports"> 운동·구기 과목 제외</label>
       <label class="grp-opt"><input type="checkbox" id="groupSame" checked> 같은 과목(분반) 묶어서 보기</label>
       <span id="resetBtn" style="cursor:pointer;color:var(--accent);display:none" onclick="resetFilters()">필터 초기화 ↺</span>
     </span>
@@ -667,6 +668,11 @@ const CONDS = [
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const courseCat = (c) => c.category || (/기초|심화|소양|교양|교필|교선|창의|융합/.test((c.kind||'') + (c.dept||'')) ? '교양' : (/전필|전선|전기|전공|전탐/.test(c.kind||'') ? '전공' : '기타'));
 const courseGrade = (c) => c.gradeScale || 'ABCD';
+const isSportsCourse = (c) => {{
+  const n = String(c.name || '');
+  if (!n || /바이오헬스|머신러닝|딥러닝|대학생활지도/.test(n)) return false;
+  return /(?:구기스포츠|라켓스포츠|레저스포츠|수상스키|스키|스노우|스케이트|빙상|농구|배구|축구|야구|풋살|테니스|스쿼시|배드민턴|탁구|볼링|수영|요가|필라테스|클라이밍|헬스앤휘트니스|휘트니스|웨이트|조깅|트레이닝|골프(?!산업론|심리학|학개론|규칙|이벤트|분석장비|스윙분석)|운동과다이어트|등산및캠핑|호신술|무도\d*|태권도|유도|검도|체력육성|실전골프|숏게임)/.test(n);
+}};
 const fmtRate = (v, explicit) => (v !== null && v !== undefined) ? `${{v}}%` : (explicit ? '0%' : '-');
 
 if (location.protocol === 'file:') document.getElementById('homeLink').style.display = 'none';
@@ -749,10 +755,12 @@ function resetFilters() {{
   cat = 'all'; deptVal = 'all'; kindVal = 'all'; gradeVal = 'all'; cond = 'all';
   document.getElementById('q').value = '';
   document.getElementById('gradeSelect').value = 'all';
+  document.getElementById('excludeSports').checked = false;
   renderCatTabs(); rebuildSelects(); renderChips(); render();
 }}
 
 function matches(c) {{
+  if (document.getElementById('excludeSports').checked && isSportsCourse(c)) return false;
   if (cat !== 'all' && courseCat(c) !== cat) return false;
   const d = (c.dept || '미분류').trim();
   if (deptVal !== 'all' && d !== deptVal) return false;
@@ -819,7 +827,7 @@ function render() {{
   document.getElementById('shownCount').textContent = grouped
     ? `표시 중: ${{items.length.toLocaleString('ko-KR')}}개 과목 (총 ${{filtered.length.toLocaleString('ko-KR')}}분반)`
     : `표시 중: ${{filtered.length.toLocaleString('ko-KR')}}개 분반`;
-  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || gradeVal !== 'all' || cond !== 'all' || document.getElementById('q').value.trim() !== '';
+  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || gradeVal !== 'all' || cond !== 'all' || document.getElementById('excludeSports').checked || document.getElementById('q').value.trim() !== '';
   document.getElementById('resetBtn').style.display = hasFilter ? 'inline' : 'none';
 
   const g = document.getElementById('grid');
@@ -900,6 +908,7 @@ document.getElementById('q').addEventListener('input', render);
 document.getElementById('deptSelect').addEventListener('change', (e) => {{ deptVal = e.target.value; rebuildSelects(); render(); }});
 document.getElementById('kindSelect').addEventListener('change', (e) => {{ kindVal = e.target.value; render(); }});
 document.getElementById('gradeSelect').addEventListener('change', (e) => {{ gradeVal = e.target.value; render(); }});
+document.getElementById('excludeSports').addEventListener('change', render);
 document.getElementById('groupSame').addEventListener('change', render);
 document.getElementById('sort').addEventListener('change', render);
 renderCatTabs(); rebuildSelects(); renderChips(); render();

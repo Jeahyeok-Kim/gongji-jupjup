@@ -9,9 +9,57 @@
     return /everytime\.kr/i.test(u) || /^\/(find|lecture|api|v\d)/i.test(u);
   };
 
+  let etSearchTpl = null;
+  let etDetailTpl = null;
+
   function postReviews(items) {
     if (!Array.isArray(items) || items.length === 0) return;
     window.postMessage({ source: 'kku-everytime', type: 'reviews', items }, location.origin);
+  }
+
+  function postTplStatus() {
+    window.postMessage({
+      source: 'kku-everytime',
+      type: 'tplStatus',
+      hasSearch: Boolean(etSearchTpl),
+      hasDetail: Boolean(etDetailTpl)
+    }, location.origin);
+  }
+
+  function bodyToText(b) {
+    if (!b) return '';
+    if (typeof b === 'string') return b;
+    if (b instanceof URLSearchParams) return b.toString();
+    try {
+      if (typeof FormData !== 'undefined' && b instanceof FormData) {
+        const p = new URLSearchParams();
+        for (const [k, v] of b.entries()) {
+          if (typeof v === 'string') p.append(k, v);
+        }
+        return p.toString();
+      }
+    } catch {}
+    return '';
+  }
+
+  function recordTemplate(url, method, headers, bodyStr) {
+    try {
+      const u = new URL(url, location.href);
+      const low = u.href + ' ' + bodyStr;
+      const cleanHdr = {};
+      for (const [k, v] of Object.entries(headers || {})) {
+        if (!/^(host|content-length|origin|referer|cookie)$/i.test(k)) cleanHdr[k] = v;
+      }
+      if (/(?:^|[?&])keyword=/.test(low) || /"keyword"\s*:/.test(bodyStr)) {
+        etSearchTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
+        postTplStatus();
+      } else if (/(?:^|[?&])(?:id|lecture_?id|subject_?id)=\d+/i.test(low) || /"(?:id|lecture_?id|lectureId|subject_?id)"\s*:\s*\d+/i.test(bodyStr) || /\/lecture\/\d+/i.test(u.pathname)) {
+        if (/article|review|info|lecture|eval|subject/i.test(u.pathname)) {
+          etDetailTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
+          postTplStatus();
+        }
+      }
+    } catch {}
   }
 
   function normalizeNum(v) {
@@ -166,49 +214,166 @@
     return out;
   }
 
-  function inspectBody(url, text) {
-    if (!text || !isReviewUrl(url)) return;
+  function inspectBody(url, text, meta = null) {
+    if (!text || !isReviewUrl(url)) return [];
     const trimmed = String(text).trim();
-    if (!trimmed) return;
+    if (!trimmed) return [];
+    let items = [];
     if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
       try {
-        const parsed = JSON.parse(trimmed);
-        postReviews(extractFromJson(parsed));
+        items = extractFromJson(JSON.parse(trimmed));
       } catch {}
     } else if (trimmed.startsWith('<')) {
-      postReviews(extractFromXml(trimmed));
+      items = extractFromXml(trimmed);
     }
+    if (items.length > 0) {
+      postReviews(items);
+      if (meta) recordTemplate(url, meta.method, meta.headers, meta.bodyStr);
+    }
+    return items;
   }
 
   const origOpen = XMLHttpRequest.prototype.open;
   const origSend = XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.open = function (_m, url) {
+  const origSetHeader = XMLHttpRequest.prototype.setRequestHeader;
+  XMLHttpRequest.prototype.open = function (m, url) {
     this.__kkuEtUrl = String(url || '');
+    this.__kkuEtMethod = String(m || 'GET').toUpperCase();
+    this.__kkuEtHeaders = {};
     return origOpen.apply(this, arguments);
   };
-  XMLHttpRequest.prototype.send = function () {
+  XMLHttpRequest.prototype.setRequestHeader = function (k, v) {
+    if (this.__kkuEtHeaders) this.__kkuEtHeaders[k] = v;
+    return origSetHeader.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function (body) {
     const u = this.__kkuEtUrl || '';
+    const method = this.__kkuEtMethod || 'GET';
+    const headers = this.__kkuEtHeaders || {};
+    const bodyStr = bodyToText(body);
     this.addEventListener('load', () => {
       try {
-        if (!this.responseType || this.responseType === 'text') inspectBody(u, this.responseText);
-        else if (this.responseType === 'json' && this.response) postReviews(extractFromJson(this.response));
+        if (this.status < 200 || this.status >= 300) return;
+        const meta = this.__kkuInternal ? null : { method, headers, bodyStr };
+        if (!this.responseType || this.responseType === 'text') inspectBody(u, this.responseText, meta);
+        else if (this.responseType === 'json' && this.response) {
+          const items = extractFromJson(this.response);
+          if (items.length > 0) {
+            postReviews(items);
+            if (meta) recordTemplate(u, method, headers, bodyStr);
+          }
+        }
       } catch {}
     });
     return origSend.apply(this, arguments);
   };
 
-  if (typeof window.fetch === 'function') {
-    const origFetch = window.fetch;
-    window.fetch = async function (input) {
-      const res = await origFetch.apply(this, arguments);
+  const rawFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+  if (rawFetch) {
+    window.fetch = async function (input, init) {
+      const res = await rawFetch.apply(this, arguments);
       try {
         const u = typeof input === 'string' ? input : (input?.url || '');
-        if (isReviewUrl(u) && res.ok) {
+        if (!init?.__kkuInternal && isReviewUrl(u) && res.ok) {
           const txt = await res.clone().text().catch(() => '');
-          inspectBody(u, txt);
+          const hdrs = {};
+          if (init?.headers && typeof init.headers === 'object') {
+            if (typeof init.headers.forEach === 'function') init.headers.forEach((v, k) => { hdrs[k] = v; });
+            else Object.assign(hdrs, init.headers);
+          }
+          inspectBody(u, txt, { method: init?.method || 'GET', headers: hdrs, bodyStr: bodyToText(init?.body) });
         }
       } catch {}
       return res;
     };
   }
+
+  function patchReqParams(tpl, keyPattern, newVal, pathNumRegex) {
+    const u = new URL(tpl.url, location.href);
+    let body = tpl.body || '';
+    let changed = false;
+    for (const k of Array.from(u.searchParams.keys())) {
+      if (keyPattern.test(k)) { u.searchParams.set(k, newVal); changed = true; }
+    }
+    if (body) {
+      if (body.trim().startsWith('{')) {
+        try {
+          const obj = JSON.parse(body);
+          const patchObj = (o) => {
+            if (!o || typeof o !== 'object') return;
+            for (const [k, v] of Object.entries(o)) {
+              if (keyPattern.test(k)) { o[k] = /^\d+$/.test(newVal) && typeof v === 'number' ? Number(newVal) : newVal; changed = true; }
+              else if (v && typeof v === 'object') patchObj(v);
+            }
+          };
+          patchObj(obj);
+          body = JSON.stringify(obj);
+        } catch {}
+      } else {
+        const p = new URLSearchParams(body);
+        for (const k of Array.from(p.keys())) {
+          if (keyPattern.test(k)) { p.set(k, newVal); changed = true; }
+        }
+        body = p.toString();
+      }
+    }
+    if (!changed && pathNumRegex && pathNumRegex.test(u.pathname)) {
+      u.pathname = u.pathname.replace(pathNumRegex, `/lecture/${newVal}`);
+      changed = true;
+    }
+    return changed ? { url: u.href, body } : null;
+  }
+
+  async function replayTemplate(tpl, patched, fallbackMeta = null) {
+    if (!rawFetch || !patched) return { ok: false, unsupported: true };
+    try {
+      const opts = {
+        method: tpl.method,
+        credentials: 'include',
+        headers: tpl.headers || {},
+        __kkuInternal: true
+      };
+      if (tpl.method !== 'GET' && tpl.method !== 'HEAD' && patched.body) opts.body = patched.body;
+      if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opts.signal = AbortSignal.timeout(10000);
+      const res = await rawFetch(patched.url, opts);
+      if (res.status === 401 || res.status === 403 || res.status === 429) {
+        return { ok: false, blocked: true, status: res.status };
+      }
+      if (!res.ok) return { ok: false, status: res.status };
+      const text = await res.text();
+      if (/<html/i.test(text) && /captcha|로봇|로그인|비정상/i.test(text)) {
+        return { ok: false, blocked: true, status: 403 };
+      }
+      let items = [];
+      const t = text.trim();
+      if (t.startsWith('{') || t.startsWith('[')) items = extractFromJson(JSON.parse(t));
+      else if (t.startsWith('<')) items = extractFromXml(t);
+      if (fallbackMeta) {
+        items = items.map((it) => ({
+          ...it,
+          id: it.id || fallbackMeta.id || '',
+          name: it.name || fallbackMeta.name || '',
+          prof: it.prof || fallbackMeta.prof || ''
+        }));
+      }
+      if (items.length > 0) postReviews(items);
+      return { ok: true, items };
+    } catch (e) {
+      return { ok: false, error: String(e?.message || e) };
+    }
+  }
+
+  window.addEventListener('message', async (ev) => {
+    if (ev.source !== window || ev.data?.source !== 'kku-et-cmd') return;
+    const { type, reqId } = ev.data;
+    if (type === 'etApiSearch') {
+      const patched = etSearchTpl ? patchReqParams(etSearchTpl, /^keyword$/i, String(ev.data.keyword || '')) : null;
+      const res = await replayTemplate(etSearchTpl, patched);
+      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res }, location.origin);
+    } else if (type === 'etApiDetail') {
+      const patched = etDetailTpl ? patchReqParams(etDetailTpl, /^(?:id|lecture_?id|lectureId|subject_?id)$/i, String(ev.data.id || ''), /\/lecture\/\d+/i) : null;
+      const res = await replayTemplate(etDetailTpl, patched, { id: ev.data.id, name: ev.data.name, prof: ev.data.prof });
+      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res }, location.origin);
+    }
+  });
 })();

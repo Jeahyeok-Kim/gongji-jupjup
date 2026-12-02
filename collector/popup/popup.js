@@ -358,7 +358,10 @@ async function renderLectures() {
     } else {
       parts.push('아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 과목을 자동으로 받습니다)');
     }
-    if (revItems.length) parts.push(`⭐ 수집된 에타·강의평: ${revItems.length.toLocaleString('ko-KR')}과목 교수평`);
+    if (revItems.length) {
+      const revDetailCnt = revItems.filter(([, v]) => (v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0).length;
+      parts.push(`⭐ 수집된 에타·강의평: 평점 ${revItems.length.toLocaleString('ko-KR')}건 · 상세평가 ${revDetailCnt.toLocaleString('ko-KR')}건`);
+    }
     $('sylSummary').textContent = parts.join('\n');
   }
 }
