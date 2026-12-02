@@ -59,7 +59,11 @@
     return courses;
   }
 
-  const INVALID_ET_NAMES = new Set(['내 강의', '내강의', '강의평가', '최근 강의평', '인기 강의', '강의 검색', '에브리타임']);
+  const INVALID_ET_NAMES = new Set([
+    '내 강의', '내강의', '강의평가', '강의평', '최근 강의평', '인기 강의',
+    '강의 검색', '에브리타임', '교재', '교재 정보', '시험', '시험 정보', '책', '과목명', '개요', '별점'
+  ]);
+  const INVALID_REVIEW_RE = /아직 등록된 강의평이 없습니다|등록된 강의평이 없|첫 번째 강의평|작성된 강의평이 없/i;
 
   // 에브리타임 강의평가 DOM 파싱 (검색 결과 목록 & 상세 페이지 모두 대응)
   function parseEverytimeReviewsDom() {
@@ -102,26 +106,35 @@
     // 과제·조모임·성적·출결·시험 요약 태그 추출
     const details = {};
     const detailKeys = /^(과제|조모임|팀플|학점|성적|출결|시험|시험\s*횟수)$/;
+    const detailValRe = /^(없음|보통|많음|너그러움|깐깐함|잘\s*줌|직접호명|전자출결|혼합|지정좌석|반영안함|한\s*번|두\s*번|세\s*번|네\s*번(?:\s*이상)?)(?:\s*\(\d+%\))?$/;
     document.querySelectorAll('dt, th, .label, [class*="label"], [class*="title"], [class*="key"]').forEach((lblEl) => {
       if (isBoilerplate(lblEl)) return;
       const k = String(lblEl.textContent || '').replace(/\s+/g, ' ').trim();
       if (!detailKeys.test(k)) return;
       const valEl = lblEl.nextElementSibling || lblEl.parentElement?.querySelector('dd, td, .value, [class*="value"], span:last-child');
       const v = String(valEl?.textContent || '').replace(/\s+/g, ' ').trim();
-      if (v && v !== k && v.length <= 30) details[k.replace(/\s*횟수$/, '').replace('학점', '성적').replace('팀플', '조모임')] = v;
+      const vm = v.match(detailValRe);
+      if (vm) details[k.replace(/\s*횟수$/, '').replace('학점', '성적').replace('팀플', '조모임')] = vm[1];
     });
-    const detailText = String(document.querySelector('main, .pane, .section, #container, body')?.innerText || '');
-    for (const line of detailText.split(/\n+/)) {
-      const m = line.trim().match(/^(과제|조모임|팀플|성적|학점|출결|시험(?:\s*횟수)?)\s*[:·]?\s*(없음|보통|많음|너그러움|깐깐함|잘줌|직접호명|전자출결|혼합|지정좌석|반영안함|한\s*번|두\s*번|세\s*번|네\s*번\s*이상)$/);
+    const detailLines = String(document.querySelector('main, .pane, .section, #container, body')?.innerText || '')
+      .split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    for (let li = 0; li < detailLines.length; li++) {
+      const m = detailLines[li].match(/^(과제|조모임|팀플|성적|학점|출결|시험(?:\s*횟수)?)\s*[:·]?\s*(없음|보통|많음|너그러움|깐깐함|잘\s*줌|직접호명|전자출결|혼합|지정좌석|반영안함|한\s*번|두\s*번|세\s*번|네\s*번(?:\s*이상)?)(?:\s*\(\d+%\))?$/);
       if (m) {
         const nk = m[1].replace(/\s*횟수$/, '').replace('학점', '성적').replace('팀플', '조모임');
         if (!details[nk]) details[nk] = m[2];
+      } else if (detailKeys.test(detailLines[li]) && li + 1 < detailLines.length) {
+        const vm = detailLines[li + 1].match(detailValRe);
+        if (vm) {
+          const nk = detailLines[li].replace(/\s*횟수$/, '').replace('학점', '성적').replace('팀플', '조모임');
+          if (!details[nk]) details[nk] = vm[1];
+        }
       }
     }
     const detailReviews = [...document.querySelectorAll('.articles .article .text, .articles .article p, [class*="review"] p, [class*="article"] p')]
       .filter((p) => !isBoilerplate(p))
       .map((p) => p.textContent.replace(/\s+/g, ' ').trim())
-      .filter((t) => t.length >= 6 && t.length <= 350 && t !== headName && t !== headProf)
+      .filter((t) => t.length >= 6 && t.length <= 350 && t !== headName && t !== headProf && !INVALID_REVIEW_RE.test(t))
       .slice(0, 8);
     if ((headName && !INVALID_ET_NAMES.has(headName)) && (headProf || headRate != null || detailReviews.length || Object.keys(details).length)) {
       const k = `${headName}|${headProf}`;
@@ -207,12 +220,21 @@
       prof = prof || prev.prof || '';
       if (!name || INVALID_ET_NAMES.has(name)) continue;
 
-      const mergedReviews = [...new Set([...(it.reviews || []), ...(prev.reviews || [])])].slice(0, 8);
+      const mergedAll = [...new Set([...(it.reviews || []), ...(prev.reviews || [])])].filter((t) => t && !INVALID_REVIEW_RE.test(t));
+      const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜/;
+      const crit = mergedAll.filter((t) => critRe.test(t));
+      const rest = mergedAll.filter((t) => !critRe.test(t));
+      const mergedReviews = [...crit.slice(0, 4), ...rest.slice(0, 6)];
+      for (const t of mergedAll) {
+        if (mergedReviews.length >= 10) break;
+        if (!mergedReviews.includes(t)) mergedReviews.push(t);
+      }
+      const nextRate = (it.rating != null && it.rating > 0) ? it.rating : ((prev.rating != null && prev.rating > 0) ? prev.rating : null);
       saveObj[k] = {
         id: id || prev.id || '',
         name,
         prof,
-        rating: it.rating != null ? it.rating : (prev.rating ?? null),
+        rating: nextRate,
         details: { ...(prev.details || {}), ...(it.details || {}) },
         reviews: mergedReviews,
         source: it.source || prev.source || 'everytime',

@@ -64,7 +64,20 @@
 
   function normalizeNum(v) {
     const n = Number(v);
-    return Number.isFinite(n) && n >= 0 && n <= 5 ? Math.round(n * 100) / 100 : null;
+    return Number.isFinite(n) && n > 0 && n <= 5 ? Math.round(n * 100) / 100 : null;
+  }
+
+  function pickBalancedReviews(list, cap = 10) {
+    const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜/;
+    const unique = [...new Set(list)];
+    const crit = unique.filter((t) => critRe.test(t));
+    const rest = unique.filter((t) => !critRe.test(t));
+    const picked = [...crit.slice(0, 4), ...rest.slice(0, 6)];
+    for (const t of unique) {
+      if (picked.length >= cap) break;
+      if (!picked.includes(t)) picked.push(t);
+    }
+    return picked.slice(0, cap);
   }
 
   function extractFromJson(parsed) {
@@ -82,10 +95,10 @@
 
     const collectArticles = (arr) => {
       if (!Array.isArray(arr)) return [];
-      return arr
+      const texts = arr
         .map((a) => String(a?.text || a?.comment || a?.content || a?.review || a?.body || '').replace(/\s+/g, ' ').trim())
-        .filter((t) => t.length >= 4)
-        .slice(0, 8);
+        .filter((t) => t.length >= 4 && !/아직 등록된 강의평이 없습니다|등록된 강의평이 없/.test(t));
+      return pickBalancedReviews(texts, 10);
     };
 
     const pickDetails = (node, target) => {

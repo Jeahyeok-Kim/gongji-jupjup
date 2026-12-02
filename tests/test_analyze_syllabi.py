@@ -85,6 +85,8 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('groupSame', txt)
             self.assertIn('excludeSports', txt)
             self.assertIn('isSportsCourse', txt)
+            self.assertIn('applyFreshBtn', txt)
+            self.assertNotIn('location.reload()', txt)
 
     def test_build_course_row_merges_everytime_reviews(self):
         syl = {'sbjtId': 'C001', 'name': '자료구조', 'prof': '홍길동', 'dept': '컴퓨터공학과', 'kind': '전필', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
@@ -112,7 +114,22 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertLess(row_h['honeyScore'], base_score - 10)
         self.assertTrue(row_h['hasTeamProject'])
         self.assertIn('에타 조모임 많음', row_h['cons'])
-        self.assertIn('에타 부담 후기', row_h['cons'])
+        self.assertIn('⚠ 에타 비추/주의', row_h['cons'])
+
+        # 별점 1.0 + 최악/비추 후기는 강의계획서상 시험 0%여도 S/A급 불가(47점 이하 C급)
+        easy_syl = {'sbjtId': 'C003', 'name': '테스트교양', 'prof': '강교수', 'kind': '소양', 'credit': 2,
+                    'rates': {'examMid': 0, 'examFinal': 0, 'attend': 50, 'task': 0}}
+        eh = ans.heuristic_analyze(easy_syl)
+        bad_rev = {('테스트교양', '강교수'): {'rating': 1.0, 'reviews': ['최악의 수업 등록금 아깝다'], 'details': {}}}
+        row_bad = ans.build_course_row(easy_syl, eh, bad_rev, {})
+        self.assertLessEqual(row_bad['honeyScore'], 47)
+        self.assertEqual(row_bad['honeyTier'], 'C급 빡셈')
+
+        # 에타 미평가(0점)는 별점 0으로 감점하거나 0점으로 표시하지 않음
+        zero_rev = {('테스트교양', '강교수'): {'rating': 0, 'reviews': [], 'details': {}}}
+        row_zero = ans.build_course_row(easy_syl, eh, zero_rev, {})
+        self.assertIsNone(row_zero['etRating'])
+        self.assertGreaterEqual(row_zero['honeyScore'], 80)
 
     def test_build_prompt_and_cache_include_everytime_reviews(self):
         syl = {'sbjtId': 'C002', 'name': '알고리즘', 'prof': '이몽룡', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}

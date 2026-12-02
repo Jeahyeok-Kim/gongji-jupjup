@@ -103,6 +103,14 @@ def save_export(kind: str, data: dict, folder: Path) -> Path:
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     tmp.replace(path)
+    if kind == 'reviews':
+        # 강의평 스냅샷은 누적 전체분을 담으므로 최신 3개만 유지해 디렉토리 비대화·로딩 지연을 방지
+        old_revs = sorted(folder.glob('kku-reviews-*.json'), key=lambda p: p.stat().st_mtime, reverse=True)
+        for stale in old_revs[3:]:
+            try:
+                stale.unlink()
+            except OSError:
+                pass
     return path
 
 

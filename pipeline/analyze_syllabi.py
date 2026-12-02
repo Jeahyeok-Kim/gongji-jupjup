@@ -58,14 +58,14 @@ HONEY_SCHEMA = {
 HONEY_SYSTEM = (
     '너는 건국대학교 GLOCAL캠퍼스 학생의 수강신청을 돕는 강의계획서 및 에브리타임 강의평 분석 전문가다. '
     '입력으로 주어진 [평가비율], [평가방식], [강의개요/목표], [수업규칙], [주차별 계획]과 [에브리타임 강의평](있을 경우)만 바탕으로 사실대로 판정한다. '
-    '없는 내용을 지어내지 마라. 팀플(조별과제/팀프로젝트/협동프로젝트/그룹과제)과 발표(구두발표/프레젠테이션/세미나발표)는 '
+    '없는 내용을 지어내지 마라. 좋은 평가만 편향해 골라 담지 말고, 낮은 별점(<3.5)이나 비판적 수강평(지각, 불친절, 편파, 매주 과제, 매일 발표, 퀴즈, 학점 깐깐, 비추)이 있으면 반드시 cons와 oneLine 경고에 솔직하게 반영하고 aiAdj를 크게 낮춰라(-5 ~ -10). '
+    '팀플(조별과제/팀프로젝트/협동프로젝트/그룹과제)과 발표(구두발표/프레젠테이션/세미나발표)는 '
     '규칙·주차계획 또는 실제 수강평에 실제로 적혀 있을 때만 true로 판정한다. '
     '팀플이 없고 발표가 없고 시험이 없는 것은 학생에게 엄청난 장점(꿀요소)이지 절대 단점이 아니다. '
-    '에브리타임 강의평이 함께 주어지면 교수님 강의력·학점 너그러움·실제 과제/시험 체감 난이도를 종합 반영한다. '
     'pros(장점 1~3개, 14자 이내 짧은 태그: 예 "시험 없음", "팀플 없음", "학점 잘 줌"), '
-    'cons(실제 부담·단점만 0~2개, 15자 이내: 예 "팀플 필수", "기말 60%", "과제 많음". 부담이 없으면 반드시 빈 배열 []로 둘 것), '
-    'oneLine(학생 입장에서 왜 편하거나/추천·비추천인지 핵심만 자연스러운 1문장 한국어 요약)을 작성한다. '
-    'aiAdj는 강의계획서 텍스트와 에브리타임 실제 수강평에서 느껴지는 체감 난이도·만족도 보정치(-10=매우 빡셈/비추 ~ +10=매우 편함/강추)다.'
+    'cons(실제 부담·단점·비판만 0~3개, 15자 이내: 예 "팀플 필수", "과제·퀴즈 부담", "학점 깐깐·비추". 부담이 없으면 반드시 빈 배열 []로 둘 것), '
+    'oneLine(학생 입장에서 장점과 주의할 단점을 균형 있게 짚은 자연스러운 1문장 한국어 요약)을 작성한다. '
+    'aiAdj는 강의계획서 텍스트와 에브리타임 실제 수강평의 장·단점을 모두 고려한 체감 보정치(-10=매우 빡셈/비추 ~ +10=매우 편함/강추)다.'
 )
 
 
@@ -112,12 +112,17 @@ def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[di
     by_np: dict[tuple[str, str], dict] = {}
     by_n: dict[str, list[dict]] = {}
     files: list[Path] = []
-    for d in (ROOT / 'collected', Path.home() / 'Downloads'):
-        if not d.exists():
-            continue
+    col_dir = ROOT / 'collected'
+    if col_dir.exists():
+        # 누적 스냅샷이므로 최신 5개만 읽어 수천 개 중복 파일 I/O 병목 방지
+        files.extend(sorted(col_dir.glob('kku-reviews*.json'), key=lambda p: p.stat().st_mtime)[-5:])
+    dl_dir = Path.home() / 'Downloads'
+    if dl_dir.exists():
         for pat in ('kku-reviews*.json', '에타강의평*.json'):
-            files.extend(d.glob(pat))
+            files.extend(sorted(dl_dir.glob(pat), key=lambda p: p.stat().st_mtime)[-5:])
     files.sort(key=lambda p: p.stat().st_mtime)
+    bad_names = {'내강의', '강의평가', '강의평', '최근강의평', '인기강의', '강의검색', '에브리타임', '교재', '교재정보', '시험', '시험정보', '책', '과목명', '개요', '별점'}
+    bad_rev_re = re.compile(r'아직 등록된 강의평이 없습니다|등록된 강의평이 없|첫 번째 강의평|작성된 강의평이 없')
     for p in files:
         try:
             obj = json.loads(p.read_text(encoding='utf-8'))
@@ -129,18 +134,20 @@ def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[di
                     continue
                 nn = _norm_course_name(it.get('name', ''))
                 np = re.sub(r'\s+', '', str(it.get('prof') or '')).strip()
-                if not nn or nn in {'내강의', '강의평가', '최근강의평', '인기강의', '강의검색', '에브리타임'}:
+                if not nn or nn in bad_names:
                     continue
                 cur = by_np.get((nn, np), {'name': it.get('name', ''), 'prof': it.get('prof', ''), 'rating': None, 'reviews': [], 'details': {}})
-                if it.get('rating') is not None:
-                    cur['rating'] = it['rating']
+                rat = it.get('rating')
+                if rat is not None and float(rat) > 0:
+                    cur['rating'] = float(rat)
                 cur['details'] = {**cur.get('details', {}), **(it.get('details') or {})}
                 seen_r = set(cur['reviews'])
                 for r in it.get('reviews') or []:
-                    if isinstance(r, str) and r.strip() and r.strip() not in seen_r:
-                        seen_r.add(r.strip())
-                        cur['reviews'].append(r.strip())
-                cur['reviews'] = cur['reviews'][:8]
+                    rt = str(r).strip() if isinstance(r, str) else ''
+                    if rt and rt not in seen_r and not bad_rev_re.search(rt):
+                        seen_r.add(rt)
+                        cur['reviews'].append(rt)
+                cur['reviews'] = cur['reviews'][:10]
                 by_np[(nn, np)] = cur
         except Exception:
             continue
@@ -473,33 +480,36 @@ def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
     mid, fin, exam_sum = rs['mid'], rs['fin'], rs['examSum']
     attend, task, prac, disc = rs['attend'], rs['task'], rs['prac'], rs['disc']
     has_explicit_exam = rs['hasExplicitExam']
+    is_pf = bool(a.get('isAbsoluteOrPF')) or detect_grade_scale(s) == 'P/NP'
 
-    score = 52
-    # 시험 비중 (명시된 경우에만 무시험 보너스 반영)
+    score = 48
+    # 시험 비중 (명시된 경우에만 무시험 보너스 반영; 미표기 과목의 과대평가 방지)
     if has_explicit_exam:
         if exam_sum == 0:
-            score += 22
+            score += 20
         elif exam_sum <= 30:
-            score += 12
+            score += 11
         elif exam_sum <= 50:
             score += 4
         elif exam_sum >= 70:
-            score -= 12
+            score -= 14
 
         if mid == 0 and fin > 0:
-            score += 6
+            score += 5
+    else:
+        score -= 4
 
     # 출석·참여·과제·실습·토론 비중 모두 반영
     if attend >= 20:
-        score += 6
-    if has_explicit_exam and task == 0:
         score += 5
+    if has_explicit_exam and task == 0:
+        score += 4
     elif task >= 40:
-        score -= 8
+        score -= 9
     elif task >= 25:
-        score -= 4
+        score -= 5
     if prac >= 45 and not (has_explicit_exam and exam_sum == 0):
-        score -= 4
+        score -= 5
     if disc >= 30:
         score -= 3
 
@@ -507,25 +517,27 @@ def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
     if a.get('hasTeamProject'):
         score -= 18
     else:
-        score += 9
+        score += 7
 
     if a.get('hasPresentation'):
-        score -= 7
+        score -= 8
     else:
-        score += 4
+        score += 3
 
     # 이러닝·실시간온라인·절대평가/PF 보너스
     method_str = str(s.get('method') or '')
     if s.get('mode') == 'elearn' or '이러닝' in method_str:
-        score += 10
+        score += 8
     elif s.get('mode') == 'live' or re.search(r'실시간\s*온라인', method_str):
-        score += 5
-    if a.get('isAbsoluteOrPF') or detect_grade_scale(s) == 'P/NP':
-        score += 10
+        score += 4
+    if is_pf:
+        score += 9
 
     # AI 보정 (-10 ~ +10)
     adj = int(a.get('aiAdj') or 0)
     score += max(-10, min(10, adj))
+    if not has_explicit_exam and not is_pf:
+        score = min(score, 78)
     score = max(0, min(100, score))
 
     if score >= 80:
@@ -631,6 +643,7 @@ def generate_html_report(result: dict, out_path: Path) -> None:
     </select>
     <select id="sort">
       <option value="score">꿀지수 높은 순</option>
+      <option value="et">⭐ 에타 평점·후기 순</option>
       <option value="exam">시험 비중 낮은 순</option>
       <option value="name">과목명 순</option>
     </select>
@@ -662,7 +675,8 @@ const CONDS = [
   ['noteam', '팀플 없음'],
   ['nopres', '발표 없음'],
   ['elearn', '이러닝/비대면'],
-  ['rated', '⭐ 에타 평점 연동']
+  ['rated', '⭐ 에타 연동'],
+  ['reviews', '💬 수강평(후기) 있음']
 ];
 
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -679,11 +693,58 @@ if (location.protocol === 'file:') document.getElementById('homeLink').style.dis
 document.getElementById('metaLine').textContent =
   `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반${{DATA.etCount ? ` · 에타 평점 ${{DATA.etCount}}건 반영` : ''}} · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
 
+function applyFreshData(fresh) {{
+  if (!fresh || !Array.isArray(fresh.courses)) return;
+  DATA.courses = fresh.courses;
+  DATA.count = fresh.count;
+  DATA.etCount = fresh.etCount;
+  DATA.model = fresh.model;
+  DATA.generatedAt = fresh.generatedAt;
+  DATA.analyzing = fresh.analyzing;
+  DATA.aiDone = fresh.aiDone;
+  document.getElementById('metaLine').textContent =
+    `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반${{DATA.etCount ? ` · 에타 ${{DATA.etCount}}건 반영` : ''}} · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+  renderCatTabs();
+  rebuildSelects();
+  render();
+  const b = document.getElementById('aiBanner');
+  if (!DATA.analyzing) b.style.display = 'none';
+}}
+
 if (DATA.analyzing && location.protocol.startsWith('http')) {{
   const b = document.getElementById('aiBanner');
-  b.style.display = 'block';
-  b.textContent = `🤖 로컬 AI가 과목별 강의계획서를 정밀 분석 중입니다 (${{DATA.aiDone || 0}}/${{DATA.count}} 완료 · 비율/기본 점수는 먼저 확인 가능하며 10초마다 자동 새로고침됩니다).`;
-  setTimeout(() => location.reload(), 10000);
+  let latestFresh = null;
+  const drawBanner = (analyzing, done, total, readyToApply) => {{
+    b.style.display = 'flex';
+    b.style.justifyContent = 'space-between';
+    b.style.alignItems = 'center';
+    b.style.gap = '10px';
+    b.style.flexWrap = 'wrap';
+    const msg = analyzing
+      ? `🤖 로컬 AI가 강의계획서+에타 수강평을 정밀 분석 중입니다 (${{done || 0}}/${{total}} 완료 · 검색/필터는 방해 없이 그대로 이용하세요)`
+      : `✅ 최신 AI·에타 강의평 분석이 완료되었습니다 (${{total}}건)`;
+    b.innerHTML = `<span>${{msg}}</span>` + (readyToApply
+      ? `<button type="button" id="applyFreshBtn" style="background:var(--accent);color:#06281a;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:12.5px">🔄 최신 결과 적용</button>`
+      : '');
+    const btn = document.getElementById('applyFreshBtn');
+    if (btn && latestFresh) btn.onclick = () => applyFreshData(latestFresh);
+  }};
+  drawBanner(true, DATA.aiDone || 0, DATA.count, false);
+  const poll = async () => {{
+    try {{
+      const res = await fetch('data/honey_courses.json?_=' + Date.now(), {{ cache: 'no-store' }});
+      if (res.ok) {{
+        const fresh = await res.json();
+        if (fresh && Array.isArray(fresh.courses)) {{
+          latestFresh = fresh;
+          drawBanner(Boolean(fresh.analyzing), fresh.aiDone || 0, fresh.count, true);
+          if (!fresh.analyzing) return;
+        }}
+      }}
+    }} catch {{}}
+    setTimeout(poll, 15000);
+  }};
+  setTimeout(poll, 15000);
 }}
 
 function renderCatTabs() {{
@@ -775,6 +836,7 @@ function matches(c) {{
   if (cond === 'nopres') return !c.hasPresentation;
   if (cond === 'elearn') return c.mode === 'elearn' || /이러닝/.test(c.method || '');
   if (cond === 'rated') return (c.etRating != null) || ((c.etReviews || []).length > 0) || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
+  if (cond === 'reviews') return (c.etReviews || []).length > 0;
   return true;
 }}
 
@@ -802,13 +864,22 @@ function groupRows(list) {{
       ((b.etRating ?? -1) - (a.etRating ?? -1)) ||
       ((b.etReviews || []).length - (a.etReviews || []).length)
     );
-    return {{ rep, secs: sorted, withRules, profs, depts, kinds, bestRated: ratedSecs[0] || null }};
+    const ratedWithNum = ratedSecs.filter(x => x.etRating != null && x.etRating > 0);
+    const lowestRated = ratedWithNum.length > 1 ? ratedWithNum[ratedWithNum.length - 1] : null;
+    return {{ rep, secs: sorted, withRules, profs, depts, kinds, bestRated: ratedSecs[0] || null, lowestRated }};
   }});
 }}
 
 function sortGroups(groups, mode) {{
   return groups.sort((A, B) => {{
     const a = A.rep, b = B.rep;
+    if (mode === 'et') {{
+      const ar = A.bestRated?.etRating ?? a.etRating ?? -1;
+      const br = B.bestRated?.etRating ?? b.etRating ?? -1;
+      const ac = (A.bestRated?.etReviews || a.etReviews || []).length;
+      const bc = (B.bestRated?.etReviews || b.etReviews || []).length;
+      return (br - ar) || (bc - ac) || (b.honeyScore - a.honeyScore);
+    }}
     if (mode === 'exam') return (a.examTotal - b.examTotal) || (b.honeyScore - a.honeyScore);
     if (mode === 'name') return a.name.localeCompare(b.name, 'ko');
     return (b.honeyScore - a.honeyScore) || ((b.etRating ?? -1) - (a.etRating ?? -1)) || (a.examTotal - b.examTotal);
@@ -822,7 +893,7 @@ function render() {{
   const hasEval = c => c.etRating != null || (c.etReviews || []).length > 0 || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
   const items = grouped
     ? sortGroups(groupRows(filtered), mode)
-    : sortGroups(filtered.map(c => ({{ rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: hasEval(c) ? c : null }})), mode);
+    : sortGroups(filtered.map(c => ({{ rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: hasEval(c) ? c : null, lowestRated: null }})), mode);
 
   document.getElementById('shownCount').textContent = grouped
     ? `표시 중: ${{items.length.toLocaleString('ko-KR')}}개 과목 (총 ${{filtered.length.toLocaleString('ko-KR')}}분반)`
@@ -832,7 +903,8 @@ function render() {{
 
   const g = document.getElementById('grid');
   if (!items.length) {{ g.innerHTML = '<p style="color:var(--muted)">조건에 맞는 과목이 없습니다.</p>'; return; }}
-  g.innerHTML = items.map(({{ rep: c, secs, withRules, profs, depts, kinds, bestRated }}) => {{
+  const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제.{0,6}많|매주\s*과제|팀플.{0,6}많|발표.{0,6}많|매일\s*발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜게/;
+  g.innerHTML = items.map(({{ rep: c, secs, withRules, profs, depts, kinds, bestRated, lowestRated }}) => {{
     const tierCls = c.honeyTier.startsWith('B') ? 'B' : c.honeyTier.startsWith('C') ? 'C' : '';
     const r = c.rates || {{}};
     const explicit = c.hasExplicitExam !== false;
@@ -850,19 +922,24 @@ function render() {{
       : (c.bunban ? `<small style="color:var(--muted);font-weight:500">(${{esc(c.bunban)}})</small>` : '');
     const extraPros = (c.pros || []).filter(p => !/^(?:팀플|발표)\s*없음$/.test(String(p).trim()));
     const extraCons = (c.cons || []).filter(p => !/^(?:팀플\/조별활동\s*있음|발표\s*포함)$/.test(String(p).trim()));
-    const etReviews = (bestRated?.etReviews || c.etReviews || []).slice(0, 3);
+    const allCardReviews = [...new Set([...(bestRated?.etReviews || c.etReviews || []), ...(lowestRated?.etReviews || [])])];
+    const critReviews = allCardReviews.filter(t => critRe.test(t)).slice(0, 2);
+    const posReviews = allCardReviews.filter(t => !critRe.test(t)).slice(0, critReviews.length ? 2 : 3);
     const etMetaObj = (bestRated?.etMeta && Object.keys(bestRated.etMeta).length ? bestRated.etMeta : c.etMeta) || {{}};
     const etMetaText = Object.entries(etMetaObj).filter(([k, v]) => k !== 'origin' && v).map(([k, v]) => `${{k}}:${{v}}`).join(' · ');
     const etTag = bestRated
-      ? `<span class="cattag et">${{bestRated.etRating != null ? '⭐ 에타 ' + bestRated.etRating : '💬 에타 평가 ' + Math.max(etReviews.length, 1) + '건'}}${{multi && bestRated.prof ? ' · ' + esc(bestRated.prof) + ' 추천' : ''}}</span>`
+      ? `<span class="cattag et">${{bestRated.etRating != null ? '⭐ 에타 ' + bestRated.etRating : '💬 에타 평가 ' + Math.max(allCardReviews.length, 1) + '건'}}${{multi && bestRated.prof ? ' · ' + esc(bestRated.prof) + ' 추천' : ''}}</span>`
       : '';
+    const hasProfSplit = Boolean(lowestRated && bestRated && bestRated.etRating >= 3.8 && lowestRated.etRating <= 2.9);
+    const splitBadge = hasProfSplit ? `<span class="b no">⚠ 교수 편차 큼 (최저 ${{esc(lowestRated.prof || '미상')}} ⭐${{lowestRated.etRating}})</span>` : '';
     const etParts = [];
     if (etMetaText) etParts.push(`<div style="color:#fde68a;margin-bottom:4px">📊 ${{esc(etMetaText)}}</div>`);
-    if (etReviews.length) etParts.push(`💬 ${{etReviews.map(t => `"${{esc(t.slice(0,110))}}"`).join(' / ')}}`);
+    if (posReviews.length) etParts.push(`<div>💬 ${{posReviews.map(t => `"${{esc(t.slice(0,115))}}"`).join(' / ')}}</div>`);
+    if (critReviews.length) etParts.push(`<div style="color:#fca5a5;margin-top:4px">⚠ 주의/비판 후기: ${{critReviews.map(t => `"${{esc(t.slice(0,115))}}"`).join(' / ')}}</div>`);
     const etBox = etParts.length ? `<div class="et-box">${{etParts.join('')}}</div>` : '';
     const secHtml = multi ? `<details><summary>👨‍🏫 전체 ${{secs.length}}개 분반 · 교수별 비교 (${{profs.length}}명)</summary><ul class="sec-list">${{
-      [...secs].sort((x, y) => ((y.etRating ?? -1) - (x.etRating ?? -1)) || (y.honeyScore - x.honeyScore) || String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
-        `<li><span><b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' <span style="color:#fde68a">⭐' + s.etRating + '</span>' : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
+      [...secs].sort((x, y) => ((y.etRating ?? -1) - (x.etRating ?? -1)) || (y.honeyScore - x.honeyScore) || String(x.term||'').localeCompare(String(y.term||'')) || String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
+        `<li><span>${{s.term ? '<small style="color:var(--muted)">[' + (s.term==='B01011'?'1학기':'2학기') + ']</small> ' : ''}}<b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' <span style="color:#fde68a">⭐' + s.etRating + '</span>' : ''}}${{(s.etReviews||[]).length ? ' <span style="color:#93c5fd">💬' + s.etReviews.length + '</span>' : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
       ).join('')
     }}</ul></details>` : '';
     const etSearchUrl = `https://everytime.kr/lecture/search?keyword=${{encodeURIComponent(c.name || '')}}`;
@@ -891,6 +968,7 @@ function render() {{
       <div class="badges">
         <span class="b ${{c.hasTeamProject?'no':'ok'}}">${{c.hasTeamProject?'⚠ 팀플 있음':'✓ 팀플 없음'}}</span>
         <span class="b ${{c.hasPresentation?'no':'ok'}}">${{c.hasPresentation?'🎤 발표 있음':'✓ 발표 없음'}}</span>
+        ${{splitBadge}}
         ${{extraPros.map(p=>`<span class="b ok">${{esc(p)}}</span>`).join('')}}
         ${{extraCons.map(p=>`<span class="b no">${{esc(p)}}</span>`).join('')}}
       </div>
@@ -929,19 +1007,33 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
     pros = list(out.get('pros') or [])
     cons = list(out.get('cons') or [])
     et_rating = rev.get('rating')
+    if et_rating is not None and float(et_rating) <= 0:
+        et_rating = None
     details = rev.get('details') or {}
     reviews = [str(r) for r in (rev.get('reviews') or []) if r]
     joined = ' '.join(reviews)
 
+    score_cap = 100
     if et_rating is not None:
-        if et_rating >= 4.2:
+        r_val = float(et_rating)
+        if r_val >= 4.5:
+            adj += 8
+        elif r_val >= 4.2:
             adj += 5
-        elif et_rating >= 3.8:
+        elif r_val >= 3.8:
             adj += 2
-        elif et_rating <= 2.5:
-            adj -= 5
-        elif et_rating <= 3.0:
-            adj -= 2
+        elif r_val <= 1.5:
+            adj -= 28
+            score_cap = min(score_cap, 47)
+        elif r_val <= 2.2:
+            adj -= 20
+            score_cap = min(score_cap, 55)
+        elif r_val <= 2.8:
+            adj -= 12
+            score_cap = min(score_cap, 63)
+        elif r_val <= 3.2:
+            adj -= 6
+            score_cap = min(score_cap, 72)
 
     def _add_unique(lst: list[str], item: str, cap: int) -> None:
         if item not in lst and len(lst) < cap:
@@ -952,7 +1044,7 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
         adj += 2
         _add_unique(pros, '에타 조모임 없음', 4)
     elif '많음' in d_team:
-        adj -= 4
+        adj -= 5
         out['hasTeamProject'] = True
         _add_unique(cons, '에타 조모임 많음', 4)
 
@@ -961,7 +1053,7 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
         adj += 2
         _add_unique(pros, '에타 과제 없음', 4)
     elif '많음' in d_hw:
-        adj -= 4
+        adj -= 5
         _add_unique(cons, '에타 과제 많음', 4)
 
     d_grade = str(details.get('성적') or details.get('grade') or '')
@@ -969,7 +1061,7 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
         adj += 3
         _add_unique(pros, '에타 학점 너그러움', 4)
     elif re.search(r'깐깐|짜', d_grade):
-        adj -= 4
+        adj -= 5
         _add_unique(cons, '에타 학점 깐깐', 4)
 
     d_exam = str(details.get('시험') or details.get('exam') or '')
@@ -977,21 +1069,46 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
         adj += 3
         _add_unique(pros, '에타 시험 없음', 4)
     elif re.search(r'세\s*번|네\s*번|3번|4번', d_exam):
-        adj -= 3
+        adj -= 4
         _add_unique(cons, '에타 시험 잦음', 4)
 
-    pos_hits = len(re.findall(r'꿀강|꿀과목|학점\s*잘|성적\s*잘|시험\s*없|팀플\s*없|조모임\s*없|과제\s*없|강추|수월|무난|최고', joined))
-    neg_hits = len(re.findall(r'매주\s*과제|과제\s*많|팀플\s*많|조별\s*과제|감점|눈치|빡세|빡셈|헬강|비추|학점\s*짜|시험\s*어렵', joined))
-    if pos_hits >= 1:
-        adj += min(4, pos_hits * 2)
-        _add_unique(pros, '에타 꿀강/호평', 4)
-    if neg_hits >= 1:
-        adj -= min(4, neg_hits * 2)
-        _add_unique(cons, '에타 부담 후기', 4)
+    neg_strong_hits = len(re.findall(
+        r'최악|다시는\s*듣고\s*싶지|시간이?\s*아깝|등록금.{0,6}아깝|말릴|도망|거르|거름|지뢰|헬강|비추|절대\s*듣지|편파|불친절|성의\s*없|감점|눈치',
+        joined,
+    ))
+    neg_work_hits = len(re.findall(
+        r'매주\s*과제|과제.{0,6}많|밤을.{0,6}샜|밤샘|팀플.{0,6}많|조별\s*과제|발표.{0,6}많|매일\s*발표|발표\s*시킵|퀴즈|쪽지시험|스피드퀴즈|빡세|빡셈|깐깐|학점.{0,6}짜|성적.{0,6}짜|안\s*찝어|시험.{0,6}어렵|난이도.{0,6}장난|늦으시|지각|지루|단조|호불호|힘들었',
+        joined,
+    ))
+    pos_hits = len(re.findall(
+        r'꿀강|꿀과목|학점\s*잘|성적\s*잘|너그러|시험\s*없|시험\s*쉽|만점|팀플\s*없|조모임\s*없|과제\s*없|강추|추천합니다|손에\s*꼽',
+        joined,
+    ))
+    teach_hits = len(re.findall(r'친절|열정|설명.{0,8}잘|이해.{0,6}잘|꼼꼼히\s*봐|좋으십니다', joined))
+
+    if neg_strong_hits >= 1:
+        adj -= min(16, neg_strong_hits * 8)
+        score_cap = min(score_cap, 64)
+        _add_unique(cons, '⚠ 에타 비추/주의', 4)
+    if neg_work_hits >= 1:
+        adj -= min(12, neg_work_hits * 4)
+        _add_unique(cons, '에타 과제·부담 후기', 4)
+    if re.search(r'매일\s*발표|발표\s*많|발표\s*필수|발표\s*시킵', joined):
+        out['hasPresentation'] = True
+
+    if (et_rating is None or float(et_rating) >= 3.4) and neg_strong_hits == 0:
+        if pos_hits >= 1:
+            adj += min(4, pos_hits * 2)
+            _add_unique(pros, '에타 꿀강/호평', 4)
+        if teach_hits >= 2:
+            adj += 2
+            _add_unique(pros, '에타 강의력·친절', 4)
+    elif et_rating is not None and float(et_rating) <= 2.5:
+        _add_unique(cons, f'에타 저평점(⭐{et_rating})', 4)
 
     out['pros'] = pros
     out['cons'] = cons
-    new_score = max(0, min(100, score + adj))
+    new_score = max(0, min(score_cap, score + adj))
     return new_score, out
 
 
@@ -1000,14 +1117,18 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
     rs = rate_summary(s)
     rates = s.get('rates') or {}
     rev = match_review(s, reviews_by_np, reviews_by_n)
-    et_rating = rev.get('rating') if rev else None
-    et_reviews = list(rev.get('reviews') or []) if rev else []
+    raw_rat = rev.get('rating') if rev else None
+    et_rating = float(raw_rat) if (raw_rat is not None and float(raw_rat) > 0) else None
+    bad_rev_re = re.compile(r'아직 등록된 강의평이 없습니다|등록된 강의평이 없|첫 번째 강의평|작성된 강의평이 없')
+    et_reviews = [r for r in (rev.get('reviews') or []) if isinstance(r, str) and r.strip() and not bad_rev_re.search(r)] if rev else []
     if rev:
-        score, analysis = apply_everytime_evaluation(score, analysis, rev)
+        score, analysis = apply_everytime_evaluation(score, analysis, {**rev, 'reviews': et_reviews})
         tier = 'S급 꿀과목' if score >= 80 else ('A급 추천' if score >= 65 else ('B급 무난' if score >= 48 else 'C급 빡셈'))
     return {
         'sbjtId': s.get('sbjtId', ''),
         'haksuId': s.get('haksuId', ''),
+        'year': s.get('year', ''),
+        'term': s.get('term', ''),
         'bunban': s.get('bunban', ''),
         'name': s.get('name', ''),
         'prof': s.get('prof', ''),
