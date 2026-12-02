@@ -49,6 +49,13 @@
 
   const setStatus = (patch) => chrome.storage.local.set({ 'kis:status': { ...patch, at: Date.now() } });
   const setSylStatus = (patch) => chrome.storage.local.set({ 'syl:status': { ...patch, at: Date.now() } });
+  if (window === window.top) {
+    chrome.storage.local.get('syl:status').then(({ 'syl:status': st }) => {
+      if (st?.state === 'running' && Date.now() - (st.at || 0) > 45000) {
+        setSylStatus({ ...st, state: 'stopped', message: '이전 강의계획서 수집이 중단되었습니다. 다시 누르면 못 받은 과목만 이어서 받습니다.' });
+      }
+    }).catch(() => {});
+  }
 
   function buildSyllabusRecord(msg, metaFallback) {
     const main = msg.main || {};
@@ -57,6 +64,17 @@
     const sm = String(msg.term || main.LT_SHTM || m.term || currentTerm().term);
     const sbjt = String(msg.sbjtId || main.SBJT_ID || m.id || '').trim();
     if (!sbjt) return null;
+    if (msg.unavailable) {
+      return {
+        key: `syl:${yr}:${sm}:${sbjt}`,
+        year: yr,
+        term: sm,
+        sbjtId: sbjt,
+        hasMain: false,
+        unavailable: true,
+        record: { sbjtId: sbjt, year: yr, term: sm, unavailable: true, collectedAt: Date.now() }
+      };
+    }
 
     const cleanProf = String(main.KOR_NM || m.p || '').replace(/\(.*?\)/g, '').replace(/\[.*?\]/g, '').trim();
     const weeks = Array.isArray(msg.weeks) ? msg.weeks.map((w) => ({
@@ -202,17 +220,21 @@
     }
 
     if (msg.type === 'syllabusDone') {
+      const errCount = msg.errCount || 0;
       await setSylStatus({
-        state: msg.stopped ? 'stopped' : 'ok',
+        state: msg.stopped ? 'stopped' : (errCount > 0 && msg.okCount === 0 ? 'error' : 'ok'),
         year: msg.year,
         term: msg.term,
         done: msg.done,
         total: msg.total,
         okCount: msg.okCount,
         failCount: msg.failCount,
+        errCount,
         message: msg.stopped
           ? `수집 일시중지 (${msg.done}/${msg.total}건 확인 · ${msg.okCount}건 저장됨)`
-          : `전체 강의계획서 수집 완료 (${msg.okCount}/${msg.total}건 저장 · 미제공 ${msg.failCount}건)`
+          : errCount > 0
+            ? `일부 누락 있음 (${msg.okCount}건 저장 · 미제공 ${msg.failCount}건 · 일시오류 ${errCount}건 — 다시 누르면 재시도)`
+            : `전체 강의계획서 수집 완료 (${msg.okCount}/${msg.total}건 저장 · 미제공 ${msg.failCount}건)`
       });
       return;
     }

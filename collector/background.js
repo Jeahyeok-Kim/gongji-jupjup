@@ -11,7 +11,7 @@ importScripts('config.js');
 
 const JOB_MAX_MS = 25 * 60 * 1000;        // 한 번의 수집이 이보다 오래 걸리면 멈춘 것으로 본다
 const SITE_MAX_MS = 15 * 60 * 1000;       // 사이트 하나에 쓰는 최대 시간
-const KINDS = ['notices', 'lectures', 'syllabi', 'reference'];
+const KINDS = ['notices', 'lectures', 'syllabi', 'reviews', 'reference'];
 const WATCH_MAX_MS = 60 * 60 * 1000;      // 서버 처리 완료를 기다리는 최대 시간
 const NOTE_ID = 'gongji-new';
 
@@ -290,7 +290,7 @@ async function downloadJson(kind, body, payload = null) {
   if (id != null) downloadNames.set(id, filename);
 }
 
-const countOf = (kind, p) => (kind === 'notices' ? p.count : kind === 'lectures' ? p.terms.reduce((n, t) => n + (t.rows?.length ?? 0), 0) : kind === 'syllabi' ? (p.count ?? p.syllabuses?.length ?? 0) : (p.calendar.length + p.rules.length));
+const countOf = (kind, p) => (kind === 'notices' ? p.count : kind === 'lectures' ? p.terms.reduce((n, t) => n + (t.rows?.length ?? 0), 0) : kind === 'syllabi' ? (p.count ?? p.syllabuses?.length ?? 0) : kind === 'reviews' ? (p.count ?? p.reviews?.length ?? 0) : (p.calendar.length + p.rules.length));
 
 // force: 바뀐 것이 없어도 가진 자료를 모두 보낸다 (팝업의 "지금 보내기"). only: 그 종류만. downloadOnly: 서버를 거치지 않고 파일로만.
 async function deliver(force, only = null, downloadOnly = false) {
@@ -315,7 +315,7 @@ async function deliver(force, only = null, downloadOnly = false) {
         error = '내 컴퓨터 서버가 꺼져 있어요';
       }
     }
-    if (!via) {
+    if (!via && (downloadOnly || kind !== 'reviews')) {
       try { await downloadJson(kind, body, payload); via = 'download'; } catch (e) { error = errText(e); }
     }
     items.push({ kind, via, error: via ? null : error, note: via === 'download' && !downloadOnly ? error : null, count: countOf(kind, payload) });
@@ -486,10 +486,48 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         }
         await markPending('lectures', true);
         sendResponse({ ok: true });
+      } else if (msg?.type === 'everytimeReviewSync') {
+        const ping = await pingServer();
+        if (ping.ok && msg.immediate) {
+          await serial(() => deliver(false, 'reviews'));
+        } else {
+          await markPending('reviews', ping.ok);
+        }
+        sendResponse({ ok: true, delivered: Boolean(ping.ok && msg.immediate) });
       } else if (msg?.type === 'seen') {
         await setLocal({ badgeSeen: Date.now() });
         await refreshBadge();
         sendResponse({ ok: true });
+      } else if (msg?.type === 'getReviewTargets') {
+        const all = await getLocal(null);
+        let rows = [];
+        for (const [k, v] of Object.entries(all)) {
+          if (k.startsWith('lec:') && Array.isArray(v?.rows)) rows.push(...v.rows);
+        }
+        if (rows.length < 50) {
+          try {
+            const res = await fetch(chrome.runtime.getURL('kis-catalog-fallback.json'));
+            const fb = await res.json();
+            if (Array.isArray(fb?.rows)) rows.push(...fb.rows);
+          } catch {}
+        }
+        const haveNames = new Set(
+          Object.entries(all)
+            .filter(([k, v]) => k.startsWith('rev:') && v?.name && (v.reviews?.length > 0 || Object.keys(v.details || {}).length > 0))
+            .map(([, v]) => String(v.name || '').replace(/\s+/g, '').trim())
+        );
+        const scope = msg.scope || 'mine';
+        const mineSet = new Set();
+        const otherSet = new Set();
+        for (const r of rows) {
+          const n = String(r.n || '').trim();
+          const norm = n.replace(/\s+/g, '');
+          if (!n || haveNames.has(norm)) continue;
+          const isLibOrCs = /컴퓨터/.test(r.d || '') || /^(기초|심화|소양|교양|교필|교선)/.test(r.k || '') || /교양/.test(r.d || '');
+          if (isLibOrCs) mineSet.add(n);
+          else if (scope === 'all') otherSet.add(n);
+        }
+        sendResponse({ ok: true, names: [...mineSet, ...otherSet], haveCount: haveNames.size });
       } else if (msg?.type === 'getFallbackCatalog') {
         const res = await fetch(chrome.runtime.getURL('kis-catalog-fallback.json'));
         const data = await res.json();

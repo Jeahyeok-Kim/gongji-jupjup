@@ -56,15 +56,16 @@ HONEY_SCHEMA = {
 }
 
 HONEY_SYSTEM = (
-    '너는 건국대학교 GLOCAL캠퍼스 학생의 수강신청을 돕는 강의계획서 분석 전문가다. '
-    '오직 입력으로 주어진 [평가비율], [평가방식], [강의개요/목표], [수업규칙], [주차별 계획] 내용만 바탕으로 사실대로 판정한다. '
+    '너는 건국대학교 GLOCAL캠퍼스 학생의 수강신청을 돕는 강의계획서 및 에브리타임 강의평 분석 전문가다. '
+    '입력으로 주어진 [평가비율], [평가방식], [강의개요/목표], [수업규칙], [주차별 계획]과 [에브리타임 강의평](있을 경우)만 바탕으로 사실대로 판정한다. '
     '없는 내용을 지어내지 마라. 팀플(조별과제/팀프로젝트/협동프로젝트/그룹과제)과 발표(구두발표/프레젠테이션/세미나발표)는 '
-    '규칙이나 주차 계획에 실제로 적혀 있을 때만 true로 판정한다. '
+    '규칙·주차계획 또는 실제 수강평에 실제로 적혀 있을 때만 true로 판정한다. '
     '팀플이 없고 발표가 없고 시험이 없는 것은 학생에게 엄청난 장점(꿀요소)이지 절대 단점이 아니다. '
-    'pros(장점 1~3개, 14자 이내 짧은 태그: 예 "시험 없음", "팀플 없음", "출석 위주"), '
-    'cons(실제 부담·단점만 0~2개, 15자 이내: 예 "팀플 필수", "기말 60%", "발표 2회". 부담이 없으면 반드시 빈 배열 []로 둘 것), '
-    'oneLine(학생 입장에서 왜 편하거나/힘든 과목인지 핵심만 자연스러운 1문장 한국어 요약)을 작성한다. '
-    'aiAdj는 평가비율 외에 실제 강의계획서 텍스트에서 느껴지는 체감 난이도 보정치(-10=매우 빡셈 ~ +10=매우 편함/꿀)다.'
+    '에브리타임 강의평이 함께 주어지면 교수님 강의력·학점 너그러움·실제 과제/시험 체감 난이도를 종합 반영한다. '
+    'pros(장점 1~3개, 14자 이내 짧은 태그: 예 "시험 없음", "팀플 없음", "학점 잘 줌"), '
+    'cons(실제 부담·단점만 0~2개, 15자 이내: 예 "팀플 필수", "기말 60%", "과제 많음". 부담이 없으면 반드시 빈 배열 []로 둘 것), '
+    'oneLine(학생 입장에서 왜 편하거나/추천·비추천인지 핵심만 자연스러운 1문장 한국어 요약)을 작성한다. '
+    'aiAdj는 강의계획서 텍스트와 에브리타임 실제 수강평에서 느껴지는 체감 난이도·만족도 보정치(-10=매우 빡셈/비추 ~ +10=매우 편함/강추)다.'
 )
 
 
@@ -100,6 +101,52 @@ def load_timetable_index() -> tuple[dict[tuple[str, str], dict], dict[str, dict]
                     by_hb[(h, s)] = c
                     by_h.setdefault(h, c)
     return by_hb, by_h
+
+
+def _norm_course_name(name: str) -> str:
+    return re.sub(r'\s+', '', str(name or '')).strip().lower()
+
+
+def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[dict]]]:
+    """수집된 에브리타임/외부 강의평 JSON 을 읽어 (정규화과목명, 교수명) 색인을 생성"""
+    by_np: dict[tuple[str, str], dict] = {}
+    by_n: dict[str, list[dict]] = {}
+    files: list[Path] = []
+    for d in (ROOT / 'collected', Path.home() / 'Downloads'):
+        if not d.exists():
+            continue
+        for pat in ('kku-reviews*.json', '에타강의평*.json'):
+            files.extend(d.glob(pat))
+    files.sort(key=lambda p: p.stat().st_mtime)
+    for p in files:
+        try:
+            obj = json.loads(p.read_text(encoding='utf-8'))
+            items = obj.get('reviews') if isinstance(obj, dict) else None
+            if not isinstance(items, list):
+                continue
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                nn = _norm_course_name(it.get('name', ''))
+                np = re.sub(r'\s+', '', str(it.get('prof') or '')).strip()
+                if not nn or nn in {'내강의', '강의평가', '최근강의평', '인기강의', '강의검색', '에브리타임'}:
+                    continue
+                cur = by_np.get((nn, np), {'name': it.get('name', ''), 'prof': it.get('prof', ''), 'rating': None, 'reviews': [], 'details': {}})
+                if it.get('rating') is not None:
+                    cur['rating'] = it['rating']
+                cur['details'] = {**cur.get('details', {}), **(it.get('details') or {})}
+                seen_r = set(cur['reviews'])
+                for r in it.get('reviews') or []:
+                    if isinstance(r, str) and r.strip() and r.strip() not in seen_r:
+                        seen_r.add(r.strip())
+                        cur['reviews'].append(r.strip())
+                cur['reviews'] = cur['reviews'][:8]
+                by_np[(nn, np)] = cur
+        except Exception:
+            continue
+    for (nn, _), val in by_np.items():
+        by_n.setdefault(nn, []).append(val)
+    return by_np, by_n
 
 
 def find_latest_syllabi_json() -> Path | None:
@@ -251,8 +298,19 @@ def heuristic_analyze(s: dict) -> dict:
         weeks_text,
     ])
 
-    has_team = bool(re.search(r'팀\s*플|팀\s*과제|팀\s*프로젝트|조별|그룹\s*과제|모둠|협동\s*프로젝트', full_text))
-    has_pres = bool(re.search(r'발표|프레젠테이션|피피티|PPT|세미나\s*발표', full_text))
+    # 부정 표현("팀플 없음", "발표 미실시" 등)을 먼저 지워 오탐 방지
+    clean_text = re.sub(
+        r'(?:팀\s*플|팀\s*과제|팀\s*프로젝트|조별\s*(?:과제|활동|발표)?|그룹\s*과제|모둠|협동\s*프로젝트)\s*(?:은|는|이|가|:)?\s*(?:없음|없다|없습니다|없음\.|안\s*함|미실시|지양|불필요)',
+        ' ',
+        full_text,
+    )
+    clean_pres_text = re.sub(
+        r'(?:발표|구두발표|프레젠테이션|피피티|PPT|세미나\s*발표)\s*(?:은|는|이|가|:)?\s*(?:없음|없다|없습니다|없음\.|안\s*함|미실시|불필요)',
+        ' ',
+        full_text,
+    )
+    has_team = bool(re.search(r'팀\s*플|팀\s*과제|팀\s*프로젝트|조별|그룹\s*과제|모둠|협동\s*프로젝트', clean_text))
+    has_pres = bool(re.search(r'발표|프레젠테이션|피피티|PPT|세미나\s*발표', clean_pres_text))
     grade_scale = detect_grade_scale(s)
     is_abs = grade_scale == 'P/NP' or bool(re.search(r'절대\s*평가', full_text))
 
@@ -322,7 +380,23 @@ def heuristic_analyze(s: dict) -> dict:
     }
 
 
-def build_prompt(s: dict) -> str:
+def match_review(s: dict, reviews_by_np: dict | None = None, reviews_by_n: dict | None = None) -> dict | None:
+    """과목+교수명 기준으로 수집된 에브리타임/강의평 레코드를 매칭"""
+    if reviews_by_np is None and not reviews_by_n:
+        return None
+    nn = _norm_course_name(s.get('name', ''))
+    np = re.sub(r'\s+', '', str(s.get('prof') or '')).strip()
+    rev = reviews_by_np.get((nn, np)) if reviews_by_np is not None else None
+    if rev is None and np and reviews_by_np is not None:
+        # 공동교수 문자열('김철수, 이영희') 중 첫 교수명 부분 일치 지원
+        rev = reviews_by_np.get((nn, np.split(',')[0]))
+    if rev is None and not np and reviews_by_n:
+        cands = reviews_by_n.get(nn) or []
+        rev = cands[0] if cands else None
+    return rev
+
+
+def build_prompt(s: dict, rev: dict | None = None) -> str:
     rates = s.get('rates') or {}
     week_lines = []
     for w in (s.get('weeks') or [])[:16]:
@@ -345,17 +419,29 @@ def build_prompt(s: dict) -> str:
         '주차별 계획:',
         *week_lines,
     ]
+    if rev:
+        et_parts = []
+        if rev.get('rating') is not None:
+            et_parts.append(f"별점 {rev['rating']}/5.0")
+        details = rev.get('details') or {}
+        detail_str = ', '.join(f"{k}:{v}" for k, v in details.items() if k != 'origin' and v)
+        if detail_str:
+            et_parts.append(detail_str[:160])
+        if et_parts:
+            lines.append(f"[에브리타임 강의평] {' · '.join(et_parts)}")
+        for rv in (rev.get('reviews') or [])[:6]:
+            lines.append(f"- 수강평: {str(rv)[:220]}")
     return '\n'.join(lines)
 
 
-def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True) -> tuple[dict, bool]:
+def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True, rev: dict | None = None) -> tuple[dict, bool]:
     """(분석딕셔너리, AI실행여부) 반환"""
     h_res = heuristic_analyze(s)
     if ai is None:
         return h_res, False
 
     SYL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    prompt = build_prompt(s)
+    prompt = build_prompt(s, rev)
     key_hash = hashlib.sha256(f"{ai.model}|{prompt}".encode('utf-8')).hexdigest()[:16]
     cache_file = SYL_CACHE_DIR / f"{s.get('sbjtId', 'x')}_{key_hash}.json"
     if use_cache and cache_file.exists():
@@ -382,10 +468,10 @@ def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True) -> tuple[d
 
 
 def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
-    """객관 평가비율 + AI 정성 판정을 합산해 0~100 꿀과목 점수 & 등급 산출"""
+    """객관 평가비율 + 강의방식·성적유형 + AI 정성 판정을 합산해 0~100 꿀과목 점수 & 등급 산출"""
     rs = rate_summary(s)
     mid, fin, exam_sum = rs['mid'], rs['fin'], rs['examSum']
-    attend, task = rs['attend'], rs['task']
+    attend, task, prac, disc = rs['attend'], rs['task'], rs['prac'], rs['disc']
     has_explicit_exam = rs['hasExplicitExam']
 
     score = 52
@@ -403,13 +489,19 @@ def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
         if mid == 0 and fin > 0:
             score += 6
 
-    # 출석·참여·과제
+    # 출석·참여·과제·실습·토론 비중 모두 반영
     if attend >= 20:
         score += 6
     if has_explicit_exam and task == 0:
         score += 5
     elif task >= 40:
         score -= 8
+    elif task >= 25:
+        score -= 4
+    if prac >= 45 and not (has_explicit_exam and exam_sum == 0):
+        score -= 4
+    if disc >= 30:
+        score -= 3
 
     # 팀플·발표 패널티/보너스
     if a.get('hasTeamProject'):
@@ -422,10 +514,13 @@ def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
     else:
         score += 4
 
-    # 이러닝·절대평가/PF 보너스
-    if s.get('mode') == 'elearn' or '이러닝' in str(s.get('method') or ''):
+    # 이러닝·실시간온라인·절대평가/PF 보너스
+    method_str = str(s.get('method') or '')
+    if s.get('mode') == 'elearn' or '이러닝' in method_str:
         score += 10
-    if a.get('isAbsoluteOrPF'):
+    elif s.get('mode') == 'live' or re.search(r'실시간\s*온라인', method_str):
+        score += 5
+    if a.get('isAbsoluteOrPF') or detect_grade_scale(s) == 'P/NP':
         score += 10
 
     # AI 보정 (-10 ~ +10)
@@ -507,6 +602,11 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   .sec-list {{ list-style:none; margin:8px 0 0; padding:8px 10px; background:#0b100d; border-radius:8px; border:1px solid var(--line); max-height:220px; overflow:auto; }}
   .sec-list li {{ padding:4px 0; border-bottom:1px dashed rgba(37,56,46,.6); display:flex; justify-content:space-between; gap:8px; font-size:12px; }}
   .sec-list li:last-child {{ border-bottom:0; }}
+  .cattag.et {{ background:rgba(245,158,11,.18); color:#fde68a; border:1px solid rgba(245,158,11,.35); }}
+  .et-box {{ font-size:12px; color:#fde68a; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.25); border-radius:8px; padding:7px 10px; line-height:1.45; }}
+  .card-foot {{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:auto; padding-top:4px; }}
+  .et-btn {{ text-decoration:none; font-size:11.5px; font-weight:600; color:#9bb5a6; border:1px solid var(--line); border-radius:7px; padding:3px 9px; }}
+  .et-btn:hover {{ color:var(--accent); border-color:var(--accent); }}
 </style>
 </head>
 <body>
@@ -560,7 +660,8 @@ const CONDS = [
   ['noexam', '시험 없음(0%)'],
   ['noteam', '팀플 없음'],
   ['nopres', '발표 없음'],
-  ['elearn', '이러닝/비대면']
+  ['elearn', '이러닝/비대면'],
+  ['rated', '⭐ 에타 평점 연동']
 ];
 
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -570,7 +671,7 @@ const fmtRate = (v, explicit) => (v !== null && v !== undefined) ? `${{v}}%` : (
 
 if (location.protocol === 'file:') document.getElementById('homeLink').style.display = 'none';
 document.getElementById('metaLine').textContent =
-  `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반 · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+  `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반${{DATA.etCount ? ` · 에타 평점 ${{DATA.etCount}}건 반영` : ''}} · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
 
 if (DATA.analyzing && location.protocol.startsWith('http')) {{
   const b = document.getElementById('aiBanner');
@@ -659,29 +760,41 @@ function matches(c) {{
   if (kindVal !== 'all' && k !== kindVal) return false;
   if (gradeVal !== 'all' && courseGrade(c) !== gradeVal) return false;
   const q = document.getElementById('q').value.trim().toLowerCase();
-  if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}}`.toLowerCase().includes(q)) return false;
+  if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}} ${{(c.etReviews || []).join(' ')}}`.toLowerCase().includes(q)) return false;
   if (cond === 'top') return c.honeyScore >= 65;
   if (cond === 'noexam') return (c.hasExplicitExam !== false) && (c.examTotal || 0) === 0;
   if (cond === 'noteam') return !c.hasTeamProject;
   if (cond === 'nopres') return !c.hasPresentation;
   if (cond === 'elearn') return c.mode === 'elearn' || /이러닝/.test(c.method || '');
+  if (cond === 'rated') return (c.etRating != null) || ((c.etReviews || []).length > 0) || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
   return true;
 }}
 
 function groupRows(list) {{
   const map = new Map();
   for (const c of list) {{
-    const key = `${{(c.name || '').trim()}}|${{(c.kind || '').trim()}}|${{c.credit || 0}}`;
+    const normName = String(c.name || '').replace(/\s+/g, '').trim();
+    const key = `${{normName}}|${{c.credit || 0}}`;
     if (!map.has(key)) map.set(key, []);
     map.get(key).push(c);
   }}
   return [...map.values()].map((secs) => {{
-    const sorted = [...secs].sort((a, b) => (b.honeyScore - a.honeyScore) || String(a.bunban || '').localeCompare(String(b.bunban || '')));
+    const sorted = [...secs].sort((a, b) =>
+      ((b.etRating ?? -1) - (a.etRating ?? -1)) ||
+      (b.honeyScore - a.honeyScore) ||
+      String(a.bunban || '').localeCompare(String(b.bunban || ''))
+    );
     const rep = sorted[0];
     const withRules = sorted.find(x => x.rules || x.desc) || rep;
     const profs = [...new Set(sorted.map(x => x.prof).filter(Boolean))];
     const depts = [...new Set(sorted.map(x => x.dept).filter(Boolean))];
-    return {{ rep, secs: sorted, withRules, profs, depts }};
+    const kinds = [...new Set(sorted.map(x => x.kind).filter(Boolean))];
+    const hasEval = x => x.etRating != null || (x.etReviews || []).length > 0 || Object.keys(x.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
+    const ratedSecs = sorted.filter(hasEval).sort((a, b) =>
+      ((b.etRating ?? -1) - (a.etRating ?? -1)) ||
+      ((b.etReviews || []).length - (a.etReviews || []).length)
+    );
+    return {{ rep, secs: sorted, withRules, profs, depts, kinds, bestRated: ratedSecs[0] || null }};
   }});
 }}
 
@@ -690,7 +803,7 @@ function sortGroups(groups, mode) {{
     const a = A.rep, b = B.rep;
     if (mode === 'exam') return (a.examTotal - b.examTotal) || (b.honeyScore - a.honeyScore);
     if (mode === 'name') return a.name.localeCompare(b.name, 'ko');
-    return (b.honeyScore - a.honeyScore) || (a.examTotal - b.examTotal);
+    return (b.honeyScore - a.honeyScore) || ((b.etRating ?? -1) - (a.etRating ?? -1)) || (a.examTotal - b.examTotal);
   }});
 }}
 
@@ -698,9 +811,10 @@ function render() {{
   const mode = document.getElementById('sort').value;
   const grouped = document.getElementById('groupSame').checked;
   const filtered = DATA.courses.filter(matches);
+  const hasEval = c => c.etRating != null || (c.etReviews || []).length > 0 || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
   const items = grouped
     ? sortGroups(groupRows(filtered), mode)
-    : sortGroups(filtered.map(c => ({{ rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [] }})), mode);
+    : sortGroups(filtered.map(c => ({{ rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: hasEval(c) ? c : null }})), mode);
 
   document.getElementById('shownCount').textContent = grouped
     ? `표시 중: ${{items.length.toLocaleString('ko-KR')}}개 과목 (총 ${{filtered.length.toLocaleString('ko-KR')}}분반)`
@@ -710,7 +824,7 @@ function render() {{
 
   const g = document.getElementById('grid');
   if (!items.length) {{ g.innerHTML = '<p style="color:var(--muted)">조건에 맞는 과목이 없습니다.</p>'; return; }}
-  g.innerHTML = items.map(({{ rep: c, secs, withRules, profs, depts }}) => {{
+  g.innerHTML = items.map(({{ rep: c, secs, withRules, profs, depts, kinds, bestRated }}) => {{
     const tierCls = c.honeyTier.startsWith('B') ? 'B' : c.honeyTier.startsWith('C') ? 'C' : '';
     const r = c.rates || {{}};
     const explicit = c.hasExplicitExam !== false;
@@ -722,23 +836,35 @@ function render() {{
     const multi = secs.length > 1;
     const profText = profs.length > 2 ? `${{profs.slice(0,2).join(', ')}} 외 ${{profs.length - 2}}명` : (profs.join(', ') || '교수미상');
     const deptText = depts.length > 2 ? `${{depts[0]}} 외 ${{depts.length - 1}}개 학과` : (depts.join(', ') || '미분류');
+    const kindText = kinds.join('/') || c.kind || '기타';
     const titleSub = multi
-      ? `<span class="sec-pill">총 ${{secs.length}}개 분반</span>`
+      ? `<span class="sec-pill">총 ${{secs.length}}개 분반${{profs.length > 1 ? ' · 교수 ' + profs.length + '명' : ''}}</span>`
       : (c.bunban ? `<small style="color:var(--muted);font-weight:500">(${{esc(c.bunban)}})</small>` : '');
     const extraPros = (c.pros || []).filter(p => !/^(?:팀플|발표)\s*없음$/.test(String(p).trim()));
     const extraCons = (c.cons || []).filter(p => !/^(?:팀플\/조별활동\s*있음|발표\s*포함)$/.test(String(p).trim()));
-    const secHtml = multi ? `<details><summary>📋 전체 ${{secs.length}}개 분반·교수·시간표 보기</summary><ul class="sec-list">${{
-      [...secs].sort((x, y) => String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
-        `<li><span><b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · ${{esc(s.prof || '미상')}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
+    const etReviews = (bestRated?.etReviews || c.etReviews || []).slice(0, 3);
+    const etMetaObj = (bestRated?.etMeta && Object.keys(bestRated.etMeta).length ? bestRated.etMeta : c.etMeta) || {{}};
+    const etMetaText = Object.entries(etMetaObj).filter(([k, v]) => k !== 'origin' && v).map(([k, v]) => `${{k}}:${{v}}`).join(' · ');
+    const etTag = bestRated
+      ? `<span class="cattag et">${{bestRated.etRating != null ? '⭐ 에타 ' + bestRated.etRating : '💬 에타 평가 ' + Math.max(etReviews.length, 1) + '건'}}${{multi && bestRated.prof ? ' · ' + esc(bestRated.prof) + ' 추천' : ''}}</span>`
+      : '';
+    const etParts = [];
+    if (etMetaText) etParts.push(`<div style="color:#fde68a;margin-bottom:4px">📊 ${{esc(etMetaText)}}</div>`);
+    if (etReviews.length) etParts.push(`💬 ${{etReviews.map(t => `"${{esc(t.slice(0,110))}}"`).join(' / ')}}`);
+    const etBox = etParts.length ? `<div class="et-box">${{etParts.join('')}}</div>` : '';
+    const secHtml = multi ? `<details><summary>👨‍🏫 전체 ${{secs.length}}개 분반 · 교수별 비교 (${{profs.length}}명)</summary><ul class="sec-list">${{
+      [...secs].sort((x, y) => ((y.etRating ?? -1) - (x.etRating ?? -1)) || (y.honeyScore - x.honeyScore) || String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
+        `<li><span><b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' <span style="color:#fde68a">⭐' + s.etRating + '</span>' : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
       ).join('')
     }}</ul></details>` : '';
+    const etSearchUrl = `https://everytime.kr/lecture/search?keyword=${{encodeURIComponent(c.name || '')}}`;
 
     return `<div class="card">
       <div class="head">
         <div>
           <div class="title">${{esc(c.name)}} ${{titleSub}}</div>
           <div class="meta">
-            <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{esc(deptText)}} · ${{esc(c.kind || '기타')}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
+            <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{etTag}}${{esc(deptText)}} · ${{esc(kindText)}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
             ${{!multi && c.time ? `<br>🕒 ${{esc(c.time)}}` : ''}}
           </div>
         </div>
@@ -761,8 +887,12 @@ function render() {{
         ${{extraCons.map(p=>`<span class="b no">${{esc(p)}}</span>`).join('')}}
       </div>
       <p class="oneline">${{esc(c.oneLine)}}</p>
+      ${{etBox}}
       ${{secHtml}}
-      ${{(withRules.rules || withRules.desc) ? `<details><summary>수업규칙·강의개요 보기</summary><p style="white-space:pre-line">${{esc((withRules.rules || '') + (withRules.desc ? '\\n\\n' + withRules.desc : '')).trim()}}</p></details>` : ''}}
+      <div class="card-foot">
+        ${{(withRules.rules || withRules.desc) ? `<details><summary>수업규칙·강의개요 보기</summary><p style="white-space:pre-line">${{esc((withRules.rules || '') + (withRules.desc ? '\\n\\n' + withRules.desc : '')).trim()}}</p></details>` : '<span></span>'}}
+        <a class="et-btn" href="${{etSearchUrl}}" target="_blank" rel="noopener">에타 강의평 ↗</a>
+      </div>
     </div>`;
   }}).join('');
 }}
@@ -781,10 +911,91 @@ renderCatTabs(); rebuildSelects(); renderChips(); render();
     tmp.replace(out_path)
 
 
-def build_course_row(s: dict, analysis: dict) -> dict:
+def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> tuple[int, dict]:
+    """에브리타임 별점 + 평가항목(과제·조모임·성적·시험) + 실제 수강평 내용을 점수/태그에 반영"""
+    if not rev:
+        return score, analysis
+    adj = 0
+    out = dict(analysis)
+    pros = list(out.get('pros') or [])
+    cons = list(out.get('cons') or [])
+    et_rating = rev.get('rating')
+    details = rev.get('details') or {}
+    reviews = [str(r) for r in (rev.get('reviews') or []) if r]
+    joined = ' '.join(reviews)
+
+    if et_rating is not None:
+        if et_rating >= 4.2:
+            adj += 5
+        elif et_rating >= 3.8:
+            adj += 2
+        elif et_rating <= 2.5:
+            adj -= 5
+        elif et_rating <= 3.0:
+            adj -= 2
+
+    def _add_unique(lst: list[str], item: str, cap: int) -> None:
+        if item not in lst and len(lst) < cap:
+            lst.append(item)
+
+    d_team = str(details.get('조모임') or details.get('team') or '')
+    if '없음' in d_team:
+        adj += 2
+        _add_unique(pros, '에타 조모임 없음', 4)
+    elif '많음' in d_team:
+        adj -= 4
+        out['hasTeamProject'] = True
+        _add_unique(cons, '에타 조모임 많음', 4)
+
+    d_hw = str(details.get('과제') or details.get('homework') or '')
+    if '없음' in d_hw:
+        adj += 2
+        _add_unique(pros, '에타 과제 없음', 4)
+    elif '많음' in d_hw:
+        adj -= 4
+        _add_unique(cons, '에타 과제 많음', 4)
+
+    d_grade = str(details.get('성적') or details.get('grade') or '')
+    if re.search(r'너그러|잘\s*줌|꿀', d_grade):
+        adj += 3
+        _add_unique(pros, '에타 학점 너그러움', 4)
+    elif re.search(r'깐깐|짜', d_grade):
+        adj -= 4
+        _add_unique(cons, '에타 학점 깐깐', 4)
+
+    d_exam = str(details.get('시험') or details.get('exam') or '')
+    if '없음' in d_exam:
+        adj += 3
+        _add_unique(pros, '에타 시험 없음', 4)
+    elif re.search(r'세\s*번|네\s*번|3번|4번', d_exam):
+        adj -= 3
+        _add_unique(cons, '에타 시험 잦음', 4)
+
+    pos_hits = len(re.findall(r'꿀강|꿀과목|학점\s*잘|성적\s*잘|시험\s*없|팀플\s*없|조모임\s*없|과제\s*없|강추|수월|무난|최고', joined))
+    neg_hits = len(re.findall(r'매주\s*과제|과제\s*많|팀플\s*많|조별\s*과제|감점|눈치|빡세|빡셈|헬강|비추|학점\s*짜|시험\s*어렵', joined))
+    if pos_hits >= 1:
+        adj += min(4, pos_hits * 2)
+        _add_unique(pros, '에타 꿀강/호평', 4)
+    if neg_hits >= 1:
+        adj -= min(4, neg_hits * 2)
+        _add_unique(cons, '에타 부담 후기', 4)
+
+    out['pros'] = pros
+    out['cons'] = cons
+    new_score = max(0, min(100, score + adj))
+    return new_score, out
+
+
+def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None, reviews_by_n: dict | None = None) -> dict:
     score, tier = compute_honey_score(s, analysis)
     rs = rate_summary(s)
     rates = s.get('rates') or {}
+    rev = match_review(s, reviews_by_np, reviews_by_n)
+    et_rating = rev.get('rating') if rev else None
+    et_reviews = list(rev.get('reviews') or []) if rev else []
+    if rev:
+        score, analysis = apply_everytime_evaluation(score, analysis, rev)
+        tier = 'S급 꿀과목' if score >= 80 else ('A급 추천' if score >= 65 else ('B급 무난' if score >= 48 else 'C급 빡셈'))
     return {
         'sbjtId': s.get('sbjtId', ''),
         'haksuId': s.get('haksuId', ''),
@@ -805,6 +1016,9 @@ def build_course_row(s: dict, analysis: dict) -> dict:
         'rateSum': rs['knownSum'],
         'hasExplicitExam': rs['hasExplicitExam'],
         'examTotal': rs['examSum'],
+        'etRating': et_rating,
+        'etReviews': et_reviews,
+        'etMeta': rev.get('details', {}) if rev else {},
         'rules': s.get('rules', ''),
         'desc': s.get('desc', ''),
         'honeyScore': score,
@@ -836,10 +1050,10 @@ def write_honey_outputs(payload: dict, out_json: Path, out_js: Path, out_html: P
         shutil.copy2(out_html, site_dir / out_html.name)
 
 
-def load_cached_ai(s: dict, model: str) -> dict | None:
+def load_cached_ai(s: dict, model: str, rev: dict | None = None, allow_stale: bool = False) -> dict | None:
     if not SYL_CACHE_DIR.is_dir():
         return None
-    prompt = build_prompt(s)
+    prompt = build_prompt(s, rev)
     key_hash = hashlib.sha256(f"{model}|{prompt}".encode('utf-8')).hexdigest()[:16]
     exact = SYL_CACHE_DIR / f"{s.get('sbjtId', 'x')}_{key_hash}.json"
     if exact.is_file():
@@ -847,6 +1061,8 @@ def load_cached_ai(s: dict, model: str) -> dict | None:
             return json.loads(exact.read_text(encoding='utf-8'))
         except Exception:
             pass
+    if rev and not allow_stale:
+        return None
     sbjt = str(s.get('sbjtId') or '').strip()
     if sbjt:
         for p in SYL_CACHE_DIR.glob(f"{sbjt}_*.json"):
@@ -880,6 +1096,7 @@ def main(argv=None) -> int:
         return 1
 
     by_hb, by_h = load_timetable_index()
+    rev_np, rev_n = load_reviews_index()
     enriched = [enrich_syllabus(item, by_hb, by_h) for item in raw_list if isinstance(item, dict)]
     targets = [s for s in enriched if is_target_course(s, args.scope, args.dept)]
 
@@ -905,10 +1122,12 @@ def main(argv=None) -> int:
     cached_hits = 0
     results = []
     for s in targets:
-        cached = None if (args.no_ai or args.no_cache) else load_cached_ai(s, ai.model if ai else args.model)
+        rev = match_review(s, rev_np, rev_n)
+        cached = None if (args.no_ai or args.no_cache) else load_cached_ai(s, ai.model if ai else args.model, rev=rev, allow_stale=args.cached_only)
         if cached:
             cached_hits += 1
-        results.append(build_course_row(s, cached or heuristic_analyze(s)))
+        results.append(build_course_row(s, cached or heuristic_analyze(s), rev_np, rev_n))
+    et_matched = sum(1 for r in results if r.get('etRating') is not None or r.get('etReviews'))
     def save_snapshot(analyzing: bool, ai_done: int) -> None:
         ordered = sorted(results, key=lambda x: (-x['honeyScore'], x['examTotal'], x['name']))
         payload = {
@@ -919,6 +1138,7 @@ def main(argv=None) -> int:
             'scope': args.scope,
             'analyzing': analyzing,
             'aiDone': ai_done,
+            'etCount': et_matched,
             'count': len(ordered),
             'courses': ordered,
         }
@@ -929,10 +1149,11 @@ def main(argv=None) -> int:
     ai_calls = 0
     if ai:
         for idx, s in enumerate(targets, 1):
-            analysis, called = ai_analyze(s, ai, use_cache=not args.no_cache)
+            rev = match_review(s, rev_np, rev_n)
+            analysis, called = ai_analyze(s, ai, use_cache=not args.no_cache, rev=rev)
             if called:
                 ai_calls += 1
-            results[idx - 1] = build_course_row(s, analysis)
+            results[idx - 1] = build_course_row(s, analysis, rev_np, rev_n)
             row = results[idx - 1]
             print(f"[{idx}/{len(targets)}] {s.get('name', '')} -> {row['honeyScore']}점 ({row['honeyTier']})", flush=True)
             if idx % 10 == 0 and idx < len(targets):

@@ -588,6 +588,17 @@
     }
   }
 
+  function extractErrMsg(text) {
+    if (!text || typeof text !== 'string') return '';
+    try {
+      const p = JSON.parse(text);
+      return String(p?.ERRMSGINFO?.ERRMSG || '').replace(/\s+/g, ' ').trim();
+    } catch {
+      if (/<html/i.test(text) && /login|로그인|권한/i.test(text)) return '로그인 또는 권한 페이지 응답';
+      return '';
+    }
+  }
+
   let resolvedMainUrl = null;
   let resolvedSubUrl = null;
 
@@ -695,17 +706,23 @@
   async function postWithCandidates(cachedUrl, candidates, headers, bodyStr) {
     const list = cachedUrl ? [cachedUrl, ...candidates.filter((u) => u !== cachedUrl)] : candidates;
     const diags = [];
+    let lastErrMsg = '';
+    let isAuthErr = false;
     const doFetch = window.__kkuRawFetch || window.fetch;
     for (const raw of list) {
       try {
         const targetUrl = new URL(raw, location.href).href;
-        const res = await doFetch(targetUrl, {
+        const reqOpts = {
           method: 'POST',
           credentials: 'same-origin',
           headers: buildHeaders(headers),
           body: bodyStr,
           __kkuInternal: true
-        });
+        };
+        if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
+          reqOpts.signal = AbortSignal.timeout(12000);
+        }
+        const res = await doFetch(targetUrl, reqOpts);
         const text = await res.text();
         if (!res.ok) {
           diags.push(`${raw}:${res.status}`);
@@ -713,7 +730,12 @@
         }
         const parsed = parseJsonSafe(text);
         if (parsed && looksLikeSyllabusJson(parsed)) {
-          return { url: raw, parsed, diag: '' };
+          return { url: raw, parsed, errMsg: '', isAuthErr: false, diag: '' };
+        }
+        const errMsg = extractErrMsg(text);
+        if (errMsg) {
+          lastErrMsg = errMsg;
+          if (/접근권한|로그인|세션|AUTH/i.test(errMsg)) isAuthErr = true;
         }
         const preview = parsed ? Object.keys(parsed).slice(0, 4).join(',') : text.replace(/\s+/g, ' ').slice(0, 45);
         diags.push(`${raw}=>[${preview}]`);
@@ -721,7 +743,7 @@
         diags.push(`${raw}:ERR(${err?.message || err})`);
       }
     }
-    return { url: null, parsed: null, diag: diags.join(' | ') };
+    return { url: null, parsed: null, errMsg: lastErrMsg, isAuthErr, diag: diags.join(' | ') };
   }
 
   async function fetchOneSyllabus(year, term, target) {
@@ -758,13 +780,26 @@
     const weeks = dsS.weeks || dsM.weeks || [];
     const timeCount = dsM.timeCount || dsS.timeCount || null;
 
-    if (!main && (!Array.isArray(weeks) || weeks.length === 0)) return null;
+    if (!main && (!Array.isArray(weeks) || weeks.length === 0)) {
+      // 메인 조회가 오류 없이 정상 구조로 응답했는데 비어 있을 때만 'KIS 미제공' 확정
+      if (rMain?.parsed && !rMain.errMsg) {
+        return { year, term, sbjtId, unavailable: true, main: null, weeks: [] };
+      }
+      return {
+        year,
+        term,
+        sbjtId,
+        transientError: true,
+        isAuthErr: Boolean(rMain?.isAuthErr || rSub?.isAuthErr),
+        errMsg: rMain?.errMsg || rSub?.errMsg || ''
+      };
+    }
     return { year, term, sbjtId, main, weeks, timeCount };
   }
 
   async function fetchSyllabus(year, term, sbjtId) {
     const bundle = await fetchOneSyllabus(year, term, sbjtId);
-    if (bundle) {
+    if (bundle && !bundle.transientError) {
       post({ type: 'syllabus', ...bundle });
     }
   }
@@ -782,6 +817,9 @@
     let done = 0;
     let okCount = 0;
     let failCount = 0;
+    let errCount = 0;
+    let consecutiveErrors = 0;
+    const retryQueue = [];
     const CONCURRENCY = 3;
     const DELAY_MS = 140;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -794,30 +832,33 @@
           let bundle = null;
           for (let attempt = 0; attempt < 2; attempt++) {
             bundle = await fetchOneSyllabus(year, activeTerm, t);
-            if (bundle) break;
+            if (bundle && !bundle.transientError) break;
             await sleep(250 * (attempt + 1));
           }
           return { target: t, bundle };
         }));
 
-        // 첫 배치 전체가 실패하면 반대 학기 코드(B01011 <-> B01012)로 한 번 자동 재탐색
-        if (i === 0 && !probedAltTerm && batchResults.every((r) => !r.bundle)) {
+        // 첫 배치 전체가 실패하거나 전부 비어 있으면 반대 학기 코드(B01011 <-> B01012)로 한 번 자동 재탐색
+        if (i === 0 && !probedAltTerm && batchResults.every((r) => !r.bundle || r.bundle.unavailable || r.bundle.transientError)) {
           probedAltTerm = true;
           const altTerm = activeTerm === 'B01012' ? 'B01011' : 'B01012';
           const altResults = await Promise.all(slice.map(async (t) => ({
             target: t,
             bundle: await fetchOneSyllabus(year, altTerm, t)
           })));
-          if (altResults.some((r) => r.bundle)) {
+          if (altResults.some((r) => r.bundle && !r.bundle.unavailable && !r.bundle.transientError)) {
             activeTerm = altTerm;
             batchResults.splice(0, batchResults.length, ...altResults);
-          } else {
+          } else if (batchResults.every((r) => !r.bundle || r.bundle.transientError)) {
+            const authProblem = batchResults.some((r) => r.bundle?.isAuthErr);
             const tplInfo = sylMainTemplate
-              ? `tpl[${location.pathname}<-${(sylMainTemplate.frameHref || '').replace(location.origin, '')}] body=${String(sylMainTemplate.body || '').slice(0, 500)}${sylSubTemplate ? ' subBody=' + String(sylSubTemplate.body || '').slice(0, 300) : ''}`
+              ? `tpl[${location.pathname}<-${(sylMainTemplate.frameHref || '').replace(location.origin, '')}]`
               : `no-tpl@${location.pathname}`;
             post({
               type: 'lecturesError',
-              message: `[hook-v2] 강의계획서 API 응답 없음 (main: ${lastMainDiag || 'none'} || sub: ${lastSubDiag || 'none'}). ${tplInfo}. 최근 요청: ${recentDoLogs.map((l) => `${l.url}:${l.keys.slice(0, 2).join(',')}`).slice(-2).join(' | ') || 'none'}`
+              message: authProblem
+                ? 'KIS 강의계획서 메뉴 권한/세션 확인이 필요합니다. KIS 화면에서 [강의계획서조회] 메뉴를 한 번 열어 조회한 뒤 다시 눌러 주세요.'
+                : `[hook-v2] 강의계획서 API 응답 없음 (main: ${lastMainDiag || 'none'} || sub: ${lastSubDiag || 'none'}). ${tplInfo}.`
             });
             return;
           }
@@ -826,11 +867,18 @@
         const validItems = [];
         for (const r of batchResults) {
           done += 1;
-          if (r.bundle) {
+          if (r.bundle && !r.bundle.unavailable && !r.bundle.transientError) {
             okCount += 1;
+            consecutiveErrors = 0;
+            validItems.push({ ...r.bundle, meta: r.target });
+          } else if (r.bundle?.unavailable) {
+            failCount += 1;
+            consecutiveErrors = 0;
             validItems.push({ ...r.bundle, meta: r.target });
           } else {
-            failCount += 1;
+            errCount += 1;
+            consecutiveErrors += 1;
+            retryQueue.push(r.target);
           }
         }
         const lastTarget = slice[slice.length - 1];
@@ -838,10 +886,41 @@
         if (validItems.length > 0) {
           post({ type: 'syllabusBatch', year, term: activeTerm, items: validItems });
         }
-        post({ type: 'syllabusProgress', year, term: activeTerm, done, total, okCount, failCount, currentName });
+        post({ type: 'syllabusProgress', year, term: activeTerm, done, total, okCount, failCount, errCount, currentName });
+
+        if (consecutiveErrors >= 10) {
+          const authProblem = batchResults.some((r) => r.bundle?.isAuthErr);
+          post({
+            type: 'lecturesError',
+            message: authProblem
+              ? 'KIS 로그인 세션이 만료되었거나 권한 오류가 연속 발생했습니다. KIS에서 [강의계획서조회]를 한 번 연 뒤 다시 누르면 못 받은 과목만 이어서 받습니다.'
+              : 'KIS 서버 연결 오류가 연속으로 발생해 안전하게 중단했습니다. 잠시 후 다시 누르면 못 받은 과목만 이어서 받습니다.'
+          });
+          return;
+        }
         if (i + CONCURRENCY < total && !sylAbort) await sleep(DELAY_MS);
       }
-      post({ type: 'syllabusDone', year, term: activeTerm, stopped: sylAbort, done, total, okCount, failCount });
+
+      // 일시 오류 과목만 천천히 1회 자동 재시도
+      if (!sylAbort && retryQueue.length > 0) {
+        const recoverItems = [];
+        for (const t of retryQueue) {
+          if (sylAbort) break;
+          await sleep(350);
+          const b = await fetchOneSyllabus(year, activeTerm, t);
+          if (b && !b.transientError) {
+            errCount = Math.max(0, errCount - 1);
+            if (b.unavailable) failCount += 1;
+            else okCount += 1;
+            recoverItems.push({ ...b, meta: t });
+          }
+        }
+        if (recoverItems.length > 0) {
+          post({ type: 'syllabusBatch', year, term: activeTerm, items: recoverItems });
+        }
+      }
+
+      post({ type: 'syllabusDone', year, term: activeTerm, stopped: sylAbort, done, total, okCount, failCount, errCount });
     } finally {
       sylRunning = false;
       sylAbort = false;

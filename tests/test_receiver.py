@@ -245,6 +245,12 @@ class ReceiverTest(unittest.TestCase):
         st = json.loads(st_raw)
         self.assertEqual(st['honey']['url'], '/honey')
 
+        # 3) /ingest?kind=reviews 수신 및 즉시 honey 갱신 트리거
+        rev_payload = {'schema': 1, 'kind': 'kku-reviews', 'count': 1, 'reviews': [{'name': '자료구조', 'prof': '홍길동', 'rating': 4.8, 'reviews': ['추천']}]}
+        code, rev_body, _ = call(self.base + '/ingest?kind=reviews', rev_payload)
+        self.assertEqual(code, 200)
+        self.assertTrue(json.loads(rev_body)['queued'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -6,21 +6,21 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-02 23:46",
+  "generatedAt": "2026-12-03 00:17",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
    "months": 6,
    "days": null,
-   "since": "2026-06-02"
+   "since": "2026-06-03"
   },
   "stats": {
    "collected": 1315,
-   "processed": 869,
-   "fromCache": 869,
+   "processed": 865,
+   "fromCache": 865,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1341,
+   "droppedValues": 1334,
    "summaryRetried": 15,
    "summaryDraft": 19,
    "summaryComposed": 34,
@@ -175,7 +175,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121004&pageNo=1",
    "date": "2026-12-02",
-   "hits": 3,
+   "hits": 4,
    "bodyStatus": "poster",
    "title": "한국도로교통공단 대국민 친환경·탄소중립 아이디어 공모전 안내",
    "titleTr": {
@@ -401,7 +401,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120259&pageNo=1",
    "date": "2026-12-02",
-   "hits": 35,
+   "hits": 41,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전 수상자 안내",
    "titleTr": {
@@ -461,7 +461,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120043&pageNo=1",
    "date": "2026-12-02",
-   "hits": 136,
+   "hits": 138,
    "bodyStatus": "text",
    "title": "2026년 모두의 창업 Reboot Camp(재도전 캠프) 참가자 모집",
    "titleTr": {
@@ -515,7 +515,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119935&pageNo=1",
    "date": "2026-12-02",
-   "hits": 119,
+   "hits": 124,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 국가근로장학금 희망근로지 추가신청 안내 (일반교외:건국대 우편취급국)(~12/7)",
    "titleTr": {
@@ -621,7 +621,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120258&pageNo=1",
    "date": "2026-12-01",
-   "hits": 143,
+   "hits": 146,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 개설과목 및 수업료 2차(최종) 납부 안내[12.9.(수) ~ 12.10.(목)]",
    "titleTr": {
@@ -929,7 +929,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120256&pageNo=1",
    "date": "2026-11-30",
-   "hits": 179,
+   "hits": 181,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 기말 강의평가 실시 안내",
    "titleTr": {
@@ -969,7 +969,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119934&pageNo=1",
    "date": "2026-11-30",
-   "hits": 126,
+   "hits": 127,
    "bodyStatus": "text",
    "title": "[교외][등록금+학업장려금] 2027학년도 1학기 한국농어촌희망재단 농림축산식품부 청년창업농장학금 장학생 선발(2026. 12. 1. ~ 2017. 1. 5.)",
    "titleTr": {
@@ -1220,7 +1220,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119526&pageNo=1",
    "date": "2026-11-30",
-   "hits": 19,
+   "hits": 20,
    "bodyStatus": "text",
    "title": "[미디어콘텐츠학과] 2026학년도 2학기 과제전, 《저마다의 빛으로》",
    "titleTr": {
@@ -1412,7 +1412,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
    "date": "2026-11-27",
-   "hits": 120,
+   "hits": 121,
    "bodyStatus": "text",
    "title": "2027학년도 1학기 국가장학금 1차 신청 기간 안내(2026. 11. 24. (화) 09시 ~ 2027.1. 7.(목) 18시)",
    "titleTr": {
@@ -1891,7 +1891,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120252&pageNo=1",
    "date": "2026-11-26",
-   "hits": 108,
+   "hits": 110,
    "bodyStatus": "text",
    "title": "2026. 동계방학 서울 기숙사(쿨하우스) 신청 안내(~12. 3.)",
    "titleTr": {
@@ -4271,7 +4271,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119928&pageNo=1",
    "date": "2026-11-20",
-   "hits": 648,
+   "hits": 650,
    "bodyStatus": "poster",
    "title": "2026. 2학기 스텝업(STEP-UP)장학금 신청 안내",
    "titleTr": {
@@ -4491,7 +4491,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120039&pageNo=1",
    "date": "2026-11-19",
-   "hits": 81,
+   "hits": 82,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 3주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -5801,7 +5801,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36315&pageNo=1",
    "date": "2026-11-13",
-   "hits": 100,
+   "hits": 101,
    "bodyStatus": "file",
    "title": "2027-2028 이스라엘 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -6616,7 +6616,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120245&pageNo=1",
    "date": "2026-11-10",
-   "hits": 1863,
+   "hits": 1865,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 본수강신청 안내",
    "titleTr": {
@@ -6986,7 +6986,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120243&pageNo=1",
    "date": "2026-11-09",
-   "hits": 232,
+   "hits": 233,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 수업 사례 공모전 수상자 안내",
    "titleTr": {
@@ -8057,7 +8057,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120239&pageNo=1",
    "date": "2026-11-03",
-   "hits": 386,
+   "hits": 387,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 졸업대상자 예비졸업사정 결과 확인 안내",
    "titleTr": {
@@ -8099,7 +8099,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120238&pageNo=1",
    "date": "2026-11-03",
-   "hits": 242,
+   "hits": 243,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 수기 공모전 수상자 안내",
    "titleTr": {
@@ -8278,7 +8278,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119923&pageNo=1",
    "date": "2026-11-03",
-   "hits": 458,
+   "hits": 460,
    "bodyStatus": "text",
    "title": "학사정보시스템 2차 인증 의무화 시행 안내(대상: 교직원)",
    "titleTr": {
@@ -9839,7 +9839,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119920&pageNo=1",
    "date": "2026-10-29",
-   "hits": 1099,
+   "hits": 1101,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 집중근로 희망근로지 신청 안내(10/30~11/12 18:00)",
    "titleTr": {
@@ -12795,7 +12795,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119517&pageNo=1",
    "date": "2026-10-21",
-   "hits": 126,
+   "hits": 133,
    "bodyStatus": "text",
    "title": "[RISE] 청년이 빛나는 봉방 공모전(사진/영상)",
    "titleTr": {
@@ -15726,7 +15726,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120218&pageNo=1",
    "date": "2026-10-12",
-   "hits": 929,
+   "hits": 930,
    "bodyStatus": "poster",
    "title": "2026학년도 동계 계절학기 운영 계획 안내",
    "titleTr": {
@@ -20805,7 +20805,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120007&pageNo=1",
    "date": "2026-09-22",
-   "hits": 398,
+   "hits": 400,
    "bodyStatus": "text",
    "title": "[대일]30분만 진행하는 진로취업 특강",
    "titleTr": {
@@ -24812,7 +24812,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120000&pageNo=1",
    "date": "2026-09-10",
-   "hits": 731,
+   "hits": 734,
    "bodyStatus": "text",
    "title": "[대일]2026년 한미그룹 채용설명회",
    "titleTr": {
@@ -29295,7 +29295,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119890&pageNo=1",
    "date": "2026-08-31",
-   "hits": 6366,
+   "hits": 6369,
    "bodyStatus": "text",
    "title": "교내 Multi-LLM 생성형 AI 'KU LLM' 서비스 오픈 안내",
    "titleTr": {
@@ -30781,7 +30781,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36301&pageNo=1",
    "date": "2026-08-26",
-   "hits": 3232,
+   "hits": 3233,
    "bodyStatus": "text",
    "title": "2027. 1학기 국제화(해외파견) 프로그램 참가자 선발 안내_2026.8.26.~9.6.",
    "titleTr": {
@@ -31105,7 +31105,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119888&pageNo=1",
    "date": "2026-08-25",
-   "hits": 1390,
+   "hits": 1391,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 2학기 학기중 국가근로 선발발표 및 안내사항(교내·외)",
    "titleTr": {
@@ -35568,7 +35568,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119504&pageNo=1",
    "date": "2026-08-07",
-   "hits": 264,
+   "hits": 265,
    "bodyStatus": "text",
    "title": "[RISE 사업단] ESG 경영지원사 양성 교육생 모집",
    "titleTr": {
@@ -51756,7 +51756,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120110&pageNo=1",
    "date": "2026-06-15",
-   "hits": 5983,
+   "hits": 5984,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 재입학 안내",
    "titleTr": {
@@ -55996,249 +55996,6 @@
     "건국대",
     "재학생"
    ],
-   "regulation": null
-  },
-  {
-   "id": "2-27-120582",
-   "boardName": "외부행사/공모전",
-   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120582&pageNo=1",
-   "date": "2026-06-02",
-   "hits": 51,
-   "bodyStatus": "text",
-   "title": "「2026년도 제19회 국제기구 진출 설명회」",
-   "titleTr": {
-    "en": "International Organization Entry Expo 2026, 19th Edition",
-    "zh": "2026年第19届国际组织入职说明会",
-    "ja": "「2026年度第19回国際機関入職説明会」"
-   },
-   "category": "career",
-   "deadline": "2026-07-13T23:59",
-   "benefit": {
-    "text": {
-     "ko": "국제기구 진출 지원 프로그램 참여 기회",
-     "en": "Opportunity to participate in the International Organization Entry Support Program",
-     "zh": "参与国际组织入职支持计划的机会",
-     "ja": "国際機関入職支援プログラムへの参加機会"
-    },
-    "points": null,
-    "won": null
-   },
-   "eligibility": {
-    "ko": "국제기구 진출에 관심 있는 우리 국민",
-    "en": "Our citizens interested in entering international organizations",
-    "zh": "对进入国际组织感兴趣的我国国民",
-    "ja": "国際機関入職に興味のある我が国民"
-   },
-   "events": [
-    {
-     "date": "2026-07-22",
-     "start": "12:00",
-     "end": "17:50"
-    }
-   ],
-   "hours": 6.0,
-   "evidence": {
-    "deadline": "등록기간: 6. 1.(월) ~ 7. 13.(월) 자정(한국 표준시)",
-    "events": "7. 22.(수) 제주웰컴센터 (본관 1층 웰컴홀 등)\n※ 12:00부터 접수확인 및 입장 가능",
-    "benefit": "전체 세션\n유엔사무국, OECD, UNDP, UNICEF, UNESCO, IAEA\n외교부 국제기구 진출 지원 프로그램 설명",
-    "eligibility": "국제기구 진출에 관심 있는 우리 국민 등"
-   },
-   "evidenceVerified": true,
-   "readFrom": [],
-   "summary": {
-    "ko": "국제기구 진출 지원 프로그램 참여 기회를 안내하는 공지예요. 국제기구 진출에 관심 있는 국민이 7월 13일까지 신청하면 7월 22일 제주웰컴센터에서 상담 및 모의면접을 받을 수 있어요.",
-    "en": "This notice informs about an opportunity to participate in the International Organization Entry Support Program. Citizens interested in entering international organizations can apply until July 13th and will be able to receive counseling and mock interviews at Jeju Welcome Center on July 22nd.",
-    "zh": "本公告通知有关参与国际组织入职支持计划的机会。对进入国际组织感兴趣的国民可在7月13日前申请，并于7月22日在济州欢迎中心接受咨询及模拟面试。",
-    "ja": "国際機関入職支援プログラムへの参加機会を案内するお知らせです。国際機関入職に興味のある国民は7月13日までに申請すると、7月22日に濟州ウェルカムセンターで相談および模擬面接を受けられます。"
-   },
-   "terms": [
-    "면접",
-    "이력서",
-    "제출서류",
-    "접수",
-    "선발",
-    "마감",
-    "접수기간"
-   ],
-   "regulation": null
-  },
-  {
-   "id": "2-27-120580",
-   "boardName": "외부행사/공모전",
-   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120580&pageNo=1",
-   "date": "2026-06-02",
-   "hits": 86,
-   "bodyStatus": "poster",
-   "title": "2026년 대학언론 우수보도 공모전 개최 안내",
-   "titleTr": {
-    "en": "Notice of the Excellent Reporting Competition for University Media in 2026",
-    "zh": "2026年大学媒体优秀报道竞赛举办通知",
-    "ja": "2026年大学メディア優秀報道コンテスト開催のお知らせ"
-   },
-   "category": "contest",
-   "deadline": "2026-06-30T23:59",
-   "benefit": null,
-   "eligibility": {
-    "ko": "고등교육법에 의해 설립된 전국 대학 소속 언론사",
-    "en": "University media affiliated with universities established under the Higher Education Act nationwide",
-    "zh": "根据《高等教育法》设立的全国大学所属媒体",
-    "ja": "高等教育法に基づいて設立された全国の大学所属メディア"
-   },
-   "events": [],
-   "hours": null,
-   "evidence": {
-    "deadline": "공모 기간 | 2026. 5. 11. (월) ~ 6. 30. (화) 오후 2시",
-    "eligibility": "고등교육법에 의해 설립된 전국 대학 소속 언론사"
-   },
-   "evidenceVerified": true,
-   "readFrom": [
-    {
-     "kind": "poster",
-     "name": "본문 이미지 1"
-    }
-   ],
-   "summary": {
-    "ko": "대학언론 우수보도 공모전 참여자를 모집해요. 대학 언론사가 6월 30일까지 신청하면 시상금 총 1,500만원을 받을 수 있어요.",
-    "en": "We are recruiting participants for the Excellent Reporting Contest for University Media. If a university media office applies by June 30, they can receive a total prize money of 15,000,000 won.",
-    "zh": "我们正在招募大学媒体优秀报道竞赛的参与者。如果大学媒体在6月30日前申请，可以获得总计1500万韩元的奖金。",
-    "ja": "大学メディア優秀報道コンテストの参加者を募集しています。大学メディアが6月30日までに申請すれば、総額1500万ウォンの賞金を受け取ることができます。"
-   },
-   "terms": [
-    "공모전",
-    "접수"
-   ],
-   "regulation": null
-  },
-  {
-   "id": "2-27-120579",
-   "boardName": "외부행사/공모전",
-   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120579&pageNo=1",
-   "date": "2026-06-02",
-   "hits": 83,
-   "bodyStatus": "poster",
-   "title": "서울경제진흥원 쇼플루언서 자격검정시험(제6회)",
-   "titleTr": {
-    "en": "Seoul Economic Promotion Institute Show Influencer Qualification Examination (6th Session)",
-    "zh": "首尔经济振兴院Show网红资格考试（第6届）",
-    "ja": "ソウル経済振興院ショーインフルエンサー資格検定試験（第6回）"
-   },
-   "category": "contest",
-   "deadline": "2026-06-14T23:59",
-   "benefit": {
-    "text": {
-     "ko": "SNS 계정 AI 분석 및 성장 인사이트 제공 / 라이브커머스(그립) 실전 경험 지원",
-     "en": "SNS account AI analysis and growth insights provided / Practical experience support in live commerce (Grup)",
-     "zh": "提供SNS账号AI分析及成长洞察 / 支持直播电商（Grup）实战经验",
-     "ja": "SNSアカウントAI分析および成長インサイトの提供 / ライブコマース（グリップ）実戦経験支援"
-    },
-    "points": null,
-    "won": null
-   },
-   "eligibility": {
-    "ko": "라이브커머스 역량 보유 인플루언서, 쇼호스트 지망생 등 누구나",
-    "en": "Anyone who has the capability in live commerce, aspiring show hosts, etc.",
-    "zh": "拥有直播电商能力的网红、 aspiring show host 等任何人",
-    "ja": "ライブコマース能力を有するインフルエンサー、ショーホスト志望者など誰でも"
-   },
-   "events": [],
-   "hours": 0.5,
-   "evidence": {
-    "deadline": "모집기간 2026. 6.1.~2026. 6.14.\n신청방법 신청링크(QR코드) 품 제출\n신청방법 | 신청링크(QR코드) 폼 제출",
-    "benefit": "SNS 계정 AI 분석 및 성장 인사이트 제공 /\n라이브커머스(그립) 실전 경험 지원",
-    "eligibility": "응시대상 라이브커머스 역량 보유 인플루언서,"
-   },
-   "evidenceVerified": true,
-   "readFrom": [
-    {
-     "kind": "poster",
-     "name": "본문 이미지 1"
-    },
-    {
-     "kind": "file",
-     "name": "붙임1. [공고문]제6회 쇼플루언서 자격시험 응시생 모집.pdf"
-    }
-   ],
-   "summary": {
-    "ko": "쇼플루언서 자격검정시험 응시자를 모집해요. 재학생과 휴학생이 6월 14일까지 신청하면 SNS AI 분석 및 라이브커머스 실전 경험 혜택을 받을 수 있어요.",
-    "en": "We are recruiting applicants for the Show Influencer Qualification Examination. Current and suspended students who apply by June 14 can receive benefits such as SNS AI analysis and live commerce practical experience.",
-    "zh": "我们正在招募参加Show网红资格考试的申请人。在6月14日前申请的在校生和休学生可获得SNS AI分析及直播电商实战经验等福利。",
-    "ja": "ショーインフルエンサー資格検定試験の受験者を募集しています。6月14日までに在学中および休学者が申請すれば、SNS AI分析およびライブコマース実戦経験の特典を受けられます。"
-   },
-   "terms": [
-    "창업",
-    "수료",
-    "접수",
-    "마감",
-    "접수기간",
-    "비자",
-    "유의사항",
-    "지원자격"
-   ],
-   "regulation": {
-    "id": "refund",
-    "title": {
-     "ko": "등록금 반환",
-     "en": "Tuition refunds",
-     "zh": "学费退还",
-     "ja": "授業料の返還"
-    },
-    "rule": {
-     "law": "건국대학교 학칙",
-     "no": "53",
-     "article": "납입금의 반환",
-     "quote": "① 납입금이 과오납된 경우에는 그 금액을 전액 반환한다. 다만, 추가학기자의 경우 학칙시행세칙I 제29조에 따른 납입금을 기준으로 한다.",
-     "tr": {
-      "en": "① If tuition fees were overpaid, the full amount will be refunded. However, for students who take additional semesters, the refund is based on the tuition fee stipulated in Article 29 of the Implementation Rules I of the Student Regulations.",
-      "zh": "① 若学费被错误缴纳，将全额退还。但对额外学期的学生，以《学生规章施行细则I》第29条规定的缴费金额为基准。",
-      "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
-     },
-     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
-     "checked": "2026-12-02"
-    }
-   }
-  },
-  {
-   "id": "2-25-119721",
-   "boardName": "사회봉사",
-   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119721&pageNo=1",
-   "date": "2026-06-02",
-   "hits": 372,
-   "bodyStatus": "poster",
-   "title": "'제4회 배리어프리 함께하는 명랑 운동회' 자원봉사자 모집",
-   "titleTr": {
-    "en": "'4th Barrier-Free Happy Sports Festival' Volunteer Recruitment",
-    "zh": "'第四届无障碍欢乐运动会' 志愿者招募",
-    "ja": "'4回バリアフリーハッピースポーツフェスティバル' ボランティア募集"
-   },
-   "category": "contest",
-   "deadline": "2026-06-26T23:59",
-   "benefit": null,
-   "eligibility": {
-    "ko": "만 19세 이상 성인 누구나",
-    "en": "Anyone who is 19 years old or older",
-    "zh": "任何年满19岁的成年人",
-    "ja": "19歳以上の誰でも"
-   },
-   "events": [],
-   "hours": null,
-   "evidence": {
-    "deadline": "활동일시 1회차 : 26. 6. 26.(금) 17:00~20:00\n2회차 : 26. 6. 27.(토) 08:30~15:30",
-    "eligibility": "모집대상 만 19세 이상 성인 누구나"
-   },
-   "evidenceVerified": true,
-   "readFrom": [
-    {
-     "kind": "poster",
-     "name": "본문 이미지 1"
-    }
-   ],
-   "summary": {
-    "ko": "제4회 배리어프리 명랑 운동회 자원봉사자를 모집해요. 만 19세 이상 성인 누구나 6월 26일까지 신청하면 행사 전 준비와 진행 지원을 할 수 있어요.",
-    "en": "We are recruiting volunteers for the 4th Barrier-Free Happy Sports Festival. Anyone who is 19 years old or older can apply before June 26 and will be able to help with the preparation and execution of the event.",
-    "zh": "我们正在招募第四届无障碍欢乐运动会的志愿者。任何年满19岁的成年人，只要在6月26日前申请，都可以参与活动前的准备和进行中的支持。",
-    "ja": "4回目となるバリアフリーハッピースポーツフェスティバルのボランティアを募っています。19歳以上であれば、6月26日までに申請すれば、イベント前の準備や進行サポートができます。"
-   },
-   "terms": [],
    "regulation": null
   }
  ]

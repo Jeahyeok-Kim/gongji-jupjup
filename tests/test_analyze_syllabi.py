@@ -54,6 +54,15 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertLess(score_h, 48)
         self.assertEqual(tier_h, 'C급 빡셈')
 
+        no_team_syl = {
+            'name': '생활과법', 'kind': '소양', 'rules': '팀플 없음, 발표 없음, 절대평가',
+            'rates': {'examMid': 0, 'examFinal': 30, 'attend': 30, 'task': 30, 'prac': 0, 'discuss': 0},
+        }
+        h_nt = ans.heuristic_analyze(no_team_syl)
+        self.assertFalse(h_nt['hasTeamProject'])
+        self.assertFalse(h_nt['hasPresentation'])
+        self.assertTrue(h_nt['isAbsoluteOrPF'])
+
     def test_enrich_from_timetable_and_report_html(self):
         by_hb, by_h = ans.load_timetable_index()
         sample = {'sbjtId': 'A093', 'haksuId': 'BZZA62440', 'name': '성신의대학생활지도', 'prof': '최원주', 'rates': {}}
@@ -74,6 +83,70 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('catTabs', txt)
             self.assertIn('gradeSelect', txt)
             self.assertIn('groupSame', txt)
+
+    def test_build_course_row_merges_everytime_reviews(self):
+        syl = {'sbjtId': 'C001', 'name': '자료구조', 'prof': '홍길동', 'dept': '컴퓨터공학과', 'kind': '전필', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
+        h = ans.heuristic_analyze(syl)
+        base_score, _ = ans.compute_honey_score(syl, h)
+
+        rev_np = {('자료구조', '홍길동'): {
+            'rating': 4.7,
+            'reviews': ['학점 잘주시고 꿀강입니다'],
+            'details': {'과제': '없음', '조모임': '없음', '성적': '너그러움'},
+        }}
+        row = ans.build_course_row(syl, h, rev_np, {})
+        self.assertEqual(row['etRating'], 4.7)
+        self.assertIn('학점 잘주시고 꿀강입니다', row['etReviews'])
+        self.assertGreater(row['honeyScore'], base_score + 5)
+        self.assertIn('에타 조모임 없음', row['pros'])
+        self.assertIn('에타 학점 너그러움', row['pros'])
+
+        rev_heavy = {('자료구조', '홍길동'): {
+            'rating': 2.2,
+            'reviews': ['매주 과제 있고 은근 감점하며 빡셈'],
+            'details': {'과제': '많음', '조모임': '많음', '성적': '깐깐함'},
+        }}
+        row_h = ans.build_course_row(syl, h, rev_heavy, {})
+        self.assertLess(row_h['honeyScore'], base_score - 10)
+        self.assertTrue(row_h['hasTeamProject'])
+        self.assertIn('에타 조모임 많음', row_h['cons'])
+        self.assertIn('에타 부담 후기', row_h['cons'])
+
+    def test_build_prompt_and_cache_include_everytime_reviews(self):
+        syl = {'sbjtId': 'C002', 'name': '알고리즘', 'prof': '이몽룡', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
+        rev = {'rating': 4.5, 'details': {'과제': '적음', '팀플': '없음'}, 'reviews': ['시험이 깔끔하고 꿀강입니다']}
+        p_no = ans.build_prompt(syl)
+        p_rev = ans.build_prompt(syl, rev)
+        self.assertNotIn('[에브리타임 강의평]', p_no)
+        self.assertIn('[에브리타임 강의평] 별점 4.5/5.0', p_rev)
+        self.assertIn('시험이 깔끔하고 꿀강입니다', p_rev)
+
+        class FakeAI:
+            model = 'qwen3:8b'
+            def __init__(self):
+                self.prompts = []
+            def chat_json(self, system, prompt, schema, **kwargs):
+                self.prompts.append(prompt)
+                return {
+                    'hasTeamProject': False, 'hasPresentation': False, 'isAbsoluteOrPF': False,
+                    'examBurden': '보통', 'workload': '적음', 'aiAdj': 3,
+                    'pros': ['팀플 없음'], 'cons': [], 'oneLine': '에타 평이 좋은 편입니다.'
+                }
+
+        with tempfile.TemporaryDirectory() as td:
+            orig_cache = ans.SYL_CACHE_DIR
+            try:
+                ans.SYL_CACHE_DIR = Path(td)
+                fake = FakeAI()
+                ans.ai_analyze(syl, fake, use_cache=True, rev=None)
+                ans.ai_analyze(syl, fake, use_cache=True, rev=rev)
+                # 리뷰 유무에 따라 캐시 키가 분리되어 각각 AI가 호출되어야 함
+                self.assertEqual(len(fake.prompts), 2)
+                self.assertIn('시험이 깔끔하고 꿀강입니다', fake.prompts[1])
+                ans.ai_analyze(syl, fake, use_cache=True, rev=rev)
+                self.assertEqual(len(fake.prompts), 2)
+            finally:
+                ans.SYL_CACHE_DIR = orig_cache
 
 
 if __name__ == '__main__':

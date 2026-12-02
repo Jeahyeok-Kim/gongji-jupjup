@@ -165,7 +165,7 @@ globalThis.kkuReferencePayload = async () => {
 globalThis.kkuSyllabiPayload = async () => {
   const all = await chrome.storage.local.get(null);
   const syllabuses = Object.entries(all)
-    .filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId)
+    .filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId && !all[k]?.unavailable)
     .map(([, v]) => v);
   if (syllabuses.length === 0) return null;
   syllabuses.sort((a, b) =>
@@ -182,10 +182,27 @@ globalThis.kkuSyllabiPayload = async () => {
     syllabuses
   };
 };
+globalThis.kkuReviewsPayload = async () => {
+  const all = await chrome.storage.local.get(null);
+  const reviews = Object.entries(all)
+    .filter(([k]) => k.startsWith('rev:') && all[k]?.name)
+    .map(([, v]) => v);
+  if (reviews.length === 0) return null;
+  reviews.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+  return {
+    schema: 1,
+    kind: 'kku-reviews',
+    generator: kkuGenerator(),
+    generatedAt: new Date().toISOString(),
+    count: reviews.length,
+    reviews
+  };
+};
 globalThis.kkuPayload = (kind) => ({
   notices: globalThis.kkuNoticesPayload,
   lectures: globalThis.kkuLecturesPayload,
   syllabi: globalThis.kkuSyllabiPayload,
+  reviews: globalThis.kkuReviewsPayload,
   reference: globalThis.kkuReferencePayload
 })[kind]?.() ?? null;
 
@@ -216,6 +233,7 @@ globalThis.kkuExportFilename = (kind, payload, now = new Date()) => {
     tag = formatTerms(pairs);
     return `강의시간표_${tag ? tag + '_' : ''}${stamp}.json`;
   }
+  if (kind === 'reviews') return `에타강의평_${stamp}.json`;
   if (kind === 'notices') return `공지사항_${stamp}.json`;
   if (kind === 'reference') return `학교기본정보_${stamp}.json`;
   return `공지줍줍_${kind}_${stamp}.json`;

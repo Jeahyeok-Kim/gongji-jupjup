@@ -303,12 +303,22 @@ async function renderLectures() {
   box.className = 'status' + (st?.state === 'error' ? ' error' : '');
   box.textContent = st ? st.message : '';
 
-  const sylItems = Object.entries(all).filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId);
+  const sylAll = Object.entries(all).filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId);
+  const sylItems = sylAll.filter(([, v]) => !v?.unavailable);
+  const sylUnavail = sylAll.filter(([, v]) => v?.unavailable);
+  const sylIds = new Set(sylItems.map(([, v]) => String(v.sbjtId)));
+  const unavailIds = new Set(sylUnavail.map(([, v]) => String(v.sbjtId)).filter((id) => !sylIds.has(id)));
+  const revItems = Object.entries(all).filter(([k]) => k.startsWith('rev:') && all[k]?.name && !/^(내\s*강의|강의평가)$/.test(String(all[k].name).trim()));
+
+  const prefTerm = String($('sylTerm')?.value || '');
+  const matchedTerm = prefTerm ? terms.find((t) => `${t.year}:${t.term}` === prefTerm) : null;
+  const scopeTerms = matchedTerm ? [matchedTerm] : terms;
   const uniqueIds = new Set();
-  terms.forEach((t) => (t.rows || []).forEach((r) => { if (r.id) uniqueIds.add(r.id); }));
+  scopeTerms.forEach((t) => (t.rows || []).forEach((r) => { if (r.id) uniqueIds.add(String(r.id)); }));
   const totalTargets = uniqueIds.size;
   const sylSt = all['syl:status'];
-  const sylRunning = sylSt?.state === 'running';
+  const unavailKnown = Math.max(unavailIds.size, sylSt?.state === 'ok' ? (sylSt.failCount || 0) : 0);
+  const sylRunning = sylSt?.state === 'running' && (Date.now() - (sylSt.at || 0) <= 45000);
   if ($('sylFetchAll')) $('sylFetchAll').disabled = sylRunning;
   if ($('sylStop')) $('sylStop').hidden = !sylRunning;
   if ($('sylProgress')) $('sylProgress').hidden = !sylRunning;
@@ -323,12 +333,33 @@ async function renderLectures() {
   const sylBox = $('sylStatus');
   if (sylBox) {
     sylBox.className = 'status' + (sylSt?.state === 'error' ? ' error' : '');
-    sylBox.textContent = !sylRunning && sylSt?.message ? sylSt.message : '';
+    const staleRunning = sylSt?.state === 'running' && !sylRunning;
+    sylBox.textContent = staleRunning
+      ? '이전 수집이 중단되었습니다 — 다시 누르면 못 받은 과목만 이어서 받습니다.'
+      : (!sylRunning && sylSt?.message ? sylSt.message : '');
   }
   if ($('sylSummary')) {
-    $('sylSummary').textContent = sylItems.length
-      ? `📄 저장된 강의계획서: ${sylItems.length.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}과목`
-      : '아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 과목을 자동으로 받습니다)';
+    const parts = [];
+    const termSylItems = matchedTerm
+      ? sylItems.filter(([, v]) => `${v.year}:${v.term}` === prefTerm)
+      : sylItems;
+    const termUnavail = matchedTerm
+      ? sylUnavail.filter(([, v]) => `${v.year}:${v.term}` === prefTerm)
+      : sylUnavail;
+    const shownCount = termSylItems.length || sylItems.length;
+    const shownUnavail = termSylItems.length ? termUnavail.length : unavailKnown;
+    if (shownCount) {
+      const doneAll = (totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && `${sylSt.year}:${sylSt.term}` === prefTerm);
+      parts.push(
+        doneAll
+          ? `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}과목 (수집 완료${shownUnavail ? ` · KIS 미제공 ${shownUnavail}건 제외` : ''})`
+          : `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}과목${shownUnavail ? ` (미제공 ${shownUnavail}건)` : ''}`
+      );
+    } else {
+      parts.push('아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 과목을 자동으로 받습니다)');
+    }
+    if (revItems.length) parts.push(`⭐ 수집된 에타·강의평: ${revItems.length.toLocaleString('ko-KR')}과목 교수평`);
+    $('sylSummary').textContent = parts.join('\n');
   }
 }
 
@@ -430,11 +461,25 @@ async function init() {
     const fn = await exportViaBlob('syllabi');
     $('sylStatus').textContent = fn ? `저장 완료: ${fn}` : '저장할 강의계획서가 없습니다.';
   });
+  $('revExport')?.addEventListener('click', async () => {
+    const fn = await exportViaBlob('reviews');
+    $('sylStatus').textContent = fn ? `저장 완료: ${fn}` : '저장할 에타 강의평이 없습니다.';
+  });
   $('advSylExport')?.addEventListener('click', async () => {
     const fn = await exportViaBlob('syllabi');
     heroStatus(fn ? `저장 완료: ${fn}` : '저장할 강의계획서가 없습니다.', !fn);
   });
   $('clear').addEventListener('click', onClear);
+
+  const { sylPref } = await chrome.storage.local.get('sylPref');
+  if (sylPref?.term && $('sylTerm')) $('sylTerm').value = sylPref.term;
+  if (sylPref?.scope && $('sylScope')) $('sylScope').value = sylPref.scope;
+  const saveSylPref = async () => {
+    await chrome.storage.local.set({ sylPref: { term: $('sylTerm')?.value, scope: $('sylScope')?.value } });
+    await renderLectures();
+  };
+  $('sylTerm')?.addEventListener('change', saveSylPref);
+  $('sylScope')?.addEventListener('change', saveSylPref);
 
   await renderSites();
   await refreshAll();
@@ -503,7 +548,7 @@ async function init() {
       if (changes.crawlState.newValue && !changes.crawlState.newValue.running) { await renderBoards(); await renderCounts(); }
     }
     if (changes.lastRun || changes.delivery) await renderCounts();
-    if (Object.keys(changes).some((k) => k.startsWith('lec:') || k.startsWith('syl:') || k === 'kis:status')) { await renderLectures(); await renderCounts(); }
+    if (Object.keys(changes).some((k) => k.startsWith('lec:') || k.startsWith('syl:') || k.startsWith('rev:') || k === 'kis:status')) { await renderLectures(); await renderCounts(); }
     if (changes.settings) await renderSites();
   });
 }

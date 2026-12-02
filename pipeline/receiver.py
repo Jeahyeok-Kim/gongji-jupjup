@@ -39,7 +39,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 VERSION = '1.2.0'
-KINDS = ('notices', 'lectures', 'syllabi', 'reference')
+KINDS = ('notices', 'lectures', 'syllabi', 'reviews', 'reference')
 MAX_BYTES = 200 * 1024 * 1024
 DEBOUNCE_SEC = 60
 STATIC_DIRS = ('css', 'js', 'data', 'icons')
@@ -82,6 +82,9 @@ def validate(kind: str, data) -> str | None:
     elif kind == 'syllabi':
         if data.get('kind') != 'kku-syllabi' or not isinstance(data.get('syllabuses'), list):
             return '강의계획서 묶음 모양이 맞지 않습니다'
+    elif kind == 'reviews':
+        if data.get('kind') != 'kku-reviews' or not isinstance(data.get('reviews'), list):
+            return '강의평 묶음 모양이 맞지 않습니다'
     elif kind == 'reference':
         if data.get('kind') != 'kku-reference':
             return '학교 기본 정보 모양이 맞지 않습니다'
@@ -110,6 +113,8 @@ def count_items(kind: str, data: dict) -> int:
         return sum(len(t.get('rows') or []) for t in data.get('terms') or [] if isinstance(t, dict))
     if kind == 'syllabi':
         return len(data.get('syllabuses') or [])
+    if kind == 'reviews':
+        return len(data.get('reviews') or [])
     return len(data.get('calendar') or []) + len(data.get('rules') or [])
 
 
@@ -481,6 +486,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.honey:
                 self.honey.request(['--input', str(path)])
                 note(self.root, '  강의계획서 수신 완료 → 로컬 AI 꿀과목 분석을 바로 시작합니다.')
+            self._json(200, {'ok': True, 'saved': path.name, 'count': n, 'queued': bool(self.honey and self.honey.enabled), 'honeyUrl': '/honey'})
+            return
+        if kind == 'reviews':
+            if self.honey:
+                self.honey.request(['--cached-only'] if not self.honey.busy else None)
+                note(self.root, '  에브리타임 강의평 수신 완료 → 추천 교수·평점을 꿀과목 리포트에 반영합니다.')
             self._json(200, {'ok': True, 'saved': path.name, 'count': n, 'queued': bool(self.honey and self.honey.enabled), 'honeyUrl': '/honey'})
             return
         if self.runner:
