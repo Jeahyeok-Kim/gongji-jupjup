@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T23:03:35",
+  "generatedAt": "2026-12-02T23:17:17",
   "sourceFile": "kku-syllabi-2026-12-02-230010.json",
   "model": "qwen3:8b",
   "scope": "all",
   "analyzing": true,
-  "aiDone": 0,
+  "aiDone": 190,
   "count": 1589,
   "courses": [
     {
@@ -2084,17 +2084,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A106",
@@ -2130,17 +2128,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "수업 내용이 매우 쉬우며 부담이 전혀 없는 과목"
     },
     {
       "sbjtId": "A107",
@@ -2176,17 +2172,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "수업 내용이 매우 쉬우며 부담이 전혀 없는 과목"
     },
     {
       "sbjtId": "A108",
@@ -2222,17 +2216,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(100%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업과 진로에 대한 상담 및 소그룹 활동으로 편하게 수강할 수 있는 과목"
     },
     {
       "sbjtId": "A110",
@@ -2268,17 +2260,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "수업 내용이 매우 쉬우며 부담이 전혀 없는 과목"
     },
     {
       "sbjtId": "A111",
@@ -2314,17 +2304,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업과 진로에 대한 상담 및 소그룹 활동으로 편하게 수강할 수 있는 과목"
     },
     {
       "sbjtId": "A112",
@@ -2360,17 +2348,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A113",
@@ -2406,17 +2392,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(100%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "수업 내용이 매우 부담없이 진로 설계와 적응에 도움을 주는 과목"
     },
     {
       "sbjtId": "A115",
@@ -2452,63 +2436,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "A058",
-      "haksuId": "BZZA62440",
-      "bunban": "58",
-      "name": "성신의대학생활지도",
-      "prof": "김해룡",
-      "dept": "경영학과",
-      "kind": "소양",
-      "category": "교양",
-      "grade": "1",
-      "credit": 1,
-      "time": "수1500-1700(교수연구동 401)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 60,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": 40,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "",
-      "desc": "본 교과는 대학 신입생의 학교 적응을 돕고 진로 설계에 직접적은 도움을 주고자 개설된 과목이다. 지도교수는 이 교과를 통해 학생과 신뢰받는 유대관계 속에서 학생의 학업에 대한 상담이나 진로에 대한 조언을 제공하고, 학내의 다양한 비교과 프로그램을 연계시켜 학생들에게 실질적인 도움을 준다. 또, 본 교과를 수강하는 다른 친구들과의 소그룹 활동을 통해, 지도교수는 물론, 동료 학생들과 친밀한 관계를 형성하게 된다. 이러한 활동을 통해 학생은 대학이라는 변화된 환경에 잘 정착하며 관계 설정과 진로 설계를 잘 수행할 수 있다.",
-      "honeyScore": 100,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음",
-        "절대평가/PF 가능성"
-      ],
-      "cons": [
-        "참여/토론 비중(60%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A059",
@@ -2544,17 +2480,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업과 진로에 대한 상담 및 소그룹 활동으로 편한 수업"
     },
     {
       "sbjtId": "A060",
@@ -2590,17 +2524,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업과 진로에 대한 상담 및 소그룹 활동으로 편한 수업"
     },
     {
       "sbjtId": "A061",
@@ -2636,17 +2568,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업 상담과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A062",
@@ -2682,17 +2612,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "수업 내용이 매우 쉬우며 부담이 전혀 없는 과목"
     },
     {
       "sbjtId": "A063",
@@ -2728,17 +2656,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업과 진로에 대한 상담 및 소그룹 활동으로 편하게 수강할 수 있는 과목"
     },
     {
       "sbjtId": "A068",
@@ -2774,63 +2700,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "A069",
-      "haksuId": "BZZA62440",
-      "bunban": "69",
-      "name": "성신의대학생활지도",
-      "prof": "이기웅",
-      "dept": "경제통상학과",
-      "kind": "소양",
-      "category": "교양",
-      "grade": "1",
-      "credit": 1,
-      "time": "수1200-1400(교수연구동 412)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 50,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "상담시간 준수\n집단 면담 2회\n개인 면담 2회\n필수 과제부여 3회",
-      "desc": "대학 새내기의 대학생활을 도와주기 위해 상담 지도",
-      "honeyScore": 100,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음",
-        "절대평가/PF 가능성"
-      ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A070",
@@ -2866,17 +2744,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A071",
@@ -2912,17 +2788,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A072",
@@ -2958,17 +2832,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A073",
@@ -3004,17 +2876,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A064",
@@ -3050,17 +2920,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "학업과 진로에 대한 상담 및 소그룹 활동으로 편하게 수강할 수 있는 과목"
     },
     {
       "sbjtId": "A065",
@@ -3096,17 +2964,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 위한 쉬운 소양 과목"
     },
     {
       "sbjtId": "A066",
@@ -3142,17 +3008,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "대학생활 적응과 진로 설계를 도와주는 쉬운 소양 과목"
     },
     {
       "sbjtId": "A067",
@@ -3188,17 +3052,15 @@
       "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "진로 설계와 소그룹 활동을 통해 대학생활 적응하는 쉬운 과목"
     },
     {
       "sbjtId": "A139",
@@ -9043,6 +8905,50 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
+      "sbjtId": "7064",
+      "haksuId": "BVHG52727",
+      "bunban": "01",
+      "name": "성장과발달",
+      "prof": "지은선",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "1",
+      "credit": 2,
+      "time": "화0900-1100(생명과학관 504)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 30,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "갑작스럽게 수업에 불참하게 되는 경우 반드시 사전에 학과사무실(043-840-3958)을 통해 연락바랍니다.\n수업 중 토론에 적극적으로 참여하는 경우 수업참여도 점수에 반영합니다\n본 강의는 지은선교수와 이효진교수가 팀티칭합니다\n본 강의는 학과의 교과목 학습성과평가 체계에 따라 운영되며 관련 자료는 별도 배부합니다",
+      "desc": "본 강의를 수강한 학생은 다양한 인간발달이론을 중심으로 인간의 신체운동기능, 인지, 언어, 심리사회, 정서, 도덕성, 영적 발달을 이해할 수 있다. 또한 인간의 출생에서 죽음까지 전 생애에 걸쳐 발달단계별 특징과 건강문제 및 보건의료서비스를 활용한 건강증진 방법을 설명할 수 있다.",
+      "honeyScore": 100,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": true,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [],
+      "oneLine": "평가가 토론 중심으로 편한 과목"
+    },
+    {
       "sbjtId": "8176",
       "haksuId": "BUCA68869",
       "bunban": "01",
@@ -12048,17 +11954,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(30%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 시험과 팀플이 없는 쉬운 과목"
     },
     {
       "sbjtId": "7025",
@@ -12093,16 +11999,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(85%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7026",
@@ -12137,16 +12043,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(85%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7027",
@@ -12181,16 +12087,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(85%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7162",
@@ -12842,17 +12748,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(80%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7014",
@@ -12886,17 +12792,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(80%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7015",
@@ -12930,17 +12836,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(80%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 진행되는 실습 과목"
     },
     {
       "sbjtId": "7016",
@@ -12974,17 +12880,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(80%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 진행되는 실습 과목"
     },
     {
       "sbjtId": "7047",
@@ -13019,16 +12925,15 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음",
-        "출석 비중 높음(90%)"
+        "출석 위주",
+        "시험 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 진행되며 시험과 발표가 없는 과목"
     },
     {
       "sbjtId": "7048",
@@ -13063,16 +12968,15 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음",
-        "출석 비중 높음(90%)"
+        "출석 위주",
+        "시험 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 진행되며 시험과 발표가 없는 과목"
     },
     {
       "sbjtId": "7049",
@@ -13107,16 +13011,15 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음",
-        "출석 비중 높음(90%)"
+        "출석 위주",
+        "시험 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 진행되며 시험과 과제가 없는 수업"
     },
     {
       "sbjtId": "7168",
@@ -13722,17 +13625,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(70%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 수업"
     },
     {
       "sbjtId": "7008",
@@ -13766,17 +13669,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(70%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 수업"
     },
     {
       "sbjtId": "7009",
@@ -13810,17 +13713,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(70%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 수업"
     },
     {
       "sbjtId": "7010",
@@ -13854,17 +13757,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(50%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7011",
@@ -13898,17 +13801,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(50%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "7012",
@@ -13942,17 +13845,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "출석 비중 높음(50%)"
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "출석 중심으로 편한 실습 과목"
     },
     {
       "sbjtId": "H101",
@@ -14223,50 +14126,48 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
-      "sbjtId": "7110",
-      "haksuId": "BRIR65365",
-      "bunban": "01",
-      "name": "AI팩토리운영전략",
-      "prof": "이양희",
+      "sbjtId": "A057",
+      "haksuId": "BZZA62440",
+      "bunban": "57",
+      "name": "성신의대학생활지도",
+      "prof": "최병우",
       "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "수1030-1200(인문사회관 206), 금1030-1200(인문사회관 208)",
+      "kind": "소양",
+      "category": "교양",
+      "grade": "1",
+      "credit": 1,
+      "time": "수1500-1700(교수연구동 508)",
       "mode": "",
       "method": "",
       "evalType": "",
       "rates": {
-        "attend": 40,
-        "discuss": 10,
+        "attend": null,
+        "discuss": 30,
         "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 30,
-        "task": 0
+        "examFinal": 30,
+        "examMid": null,
+        "prac": 40,
+        "task": null
       },
-      "examTotal": 0,
-      "rules": "- 수업 중 팀활동 및 발표 토론에 적극적 참여\n- 지각, 조퇴, 결석시 출석점수 반영\n- 조퇴시 담당교수에게 사전양해 바라며, 무단 조퇴시 결석으로 처리\n- 현장학습 실시 내용 수업 중 별도 안내예정\n- 토론 발제자 및 수업 반장에게 가산점 부여\n-수업참여도 신설 (아래의 사유시 감점 처리)\n 1)수업 중 자주 화장실에 다니는 경우 등 / 온라인 수업 시 -화상카메라, 마이크 등 상태 불량한 경우 \n 2)수업 분위기 저해 및 수업 중 딴짓하거나 팀활동에 참여하지 않아 수업 방해하는 경우 \n 3)수업 중 핸드폰을 지속적으로 사용하는 학생 \n 4) 수업 중 졸거나 엎드려 자는 학생, 수업에 소극적 참여 및 수강태도가 불량한 경우 \n 5)수업에 자료 및 교재없이 참여하고(노트북, 필기구 및 수업관련 자료 미지참) 및 현장실습 활동시 지시사항이나  실습활동에 참여하지 않은 경우 등",
-      "desc": "- 인공지능 및 빅데이터, 협동 로봇, AR, VR 등 스마트 팩토리 분야에 접목된 기술을 이해하고, 스마트공장의 발전과정 및 기업도입에 대한 지식을 습득하 \n   는 과정이다.\n- 중소벤처기업진흥공단 충청연수원의 스마트공장 배움터를 활용한 집중 현장실습 교육을 포함하고 있다. \n  (충청연수원에서 실습, 참관 등 2박 3일 수업 진행)\n\n * 수업진행 : **수업은 수요일(10:30~12:00) 대면 수업 진행  * 금요일 수업은 6월 23일~25일까지 충청연수원 현장실습 집중교육으로 진행함 \n  (대면 수업 진행 날짜 및 집중이수 기간 꼭 확인 바랍니다. / 수업운영 방식 질문 있을시 담당교수께 꼭 문자로 질의해 주기 바랍니다.)\n \n- 오리엔테이션 진행시 자세히 설명 -꼭 OT에 참석하시기 바랍니다. \n- 자료조사, 발표, 토론, 보고서 작성이 기본적으로 수반되는 PASS/NONPASS 과목이다.",
-      "honeyScore": 97,
+      "examTotal": 30,
+      "rules": "",
+      "desc": "본 교과목은 대학 신입생이 새로운 환경에 잘 적응하여 학습 동기를 높이기 위한 면담 교과목이다. 학과 전공교수와의 개별 면담, 동급생과의 집단 면담을 통해 학교 생활에서의 문제를 해결하고, 본교에서 제공하는 다양한 프로그램에 참여함으로써 학업과 진로에 대한 길을 모색하는 시간을 갖도록 한다.",
+      "honeyScore": 98,
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
-      "hasPresentation": true,
+      "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
+      "taskBurden": "없음",
       "difficulty": "쉬움",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
       "pros": [
-        "중간·기말 시험 없음",
+        "시험 없음",
         "팀플 없음",
-        "절대평가/PF 가능성"
+        "출석 위주"
       ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+      "cons": [],
+      "oneLine": "면담 중심으로 진로와 대학생활 계획을 세우는 쉬운 수업"
     },
     {
       "sbjtId": "8159",
@@ -14311,6 +14212,94 @@
       ],
       "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7053",
+      "haksuId": "BVHG15993",
+      "bunban": "01",
+      "name": "아동간호학1",
+      "prof": "지은선",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "화1600-1800(생명과학관 504)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 5,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 5
+      },
+      "examTotal": 0,
+      "rules": "학생의 사정으로 지각이나 결석을 할 경우 학과 사무실(043-840-3958)로 미리 연락해야합니다.\n본 강의는 학과의 교과목학습성과체계에 따라 운영하며 관련자료는 별도배부합니다.\n본 강의는 임상실습일정 때문에 집중강의로 운영합니다\n수업에 관한 질문은 이메일(esji@kku.ac.kr)로 연락하세요.",
+      "desc": "이 교과목은 학생이 아동간호의 개념에 근거하여 신생아에서부터 청소년까지의 아동의 성장발달 특성과 이론을 이해하고, 아동의 성장발달단계별 건강유지, 증진을 위하여 아동과 그 가족에게 간호과정을 적용하는 것을 목적으로 한다",
+      "honeyScore": 97,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": true,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [],
+      "oneLine": "아동간호학 이론과 기본적인 간호과정을 배우는 쉬운 전필 과목"
+    },
+    {
+      "sbjtId": "7054",
+      "haksuId": "BVHG15993",
+      "bunban": "02",
+      "name": "아동간호학1",
+      "prof": "지은선",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "수1100-1300(생명과학관 504)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 5,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 5
+      },
+      "examTotal": 0,
+      "rules": "학생의 사정으로 지각이나 결석을 할 경우 학과 사무실(043-840-3958)로 미리 연락해야합니다.\n본 강의는 학과의 교과목학습성과체계에 따라 운영하며 관련자료는 별도배부합니다.\n본 강의는 임상실습일정 때문에 집중강의로 운영합니다\n수업에 관한 질문은 이메일(esji@kku.ac.kr)로 연락하세요.",
+      "desc": "이 교과목은 학생이 아동간호의 개념에 근거하여 신생아에서부터 청소년까지의 아동의 성장발달 특성과 이론을 이해하고, 아동의 성장발달단계별 건강유지, 증진을 위하여 아동과 그 가족에게 간호과정을 적용하는 것을 목적으로 한다",
+      "honeyScore": 97,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": true,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [],
+      "oneLine": "아동간호학 이론과 기본적인 간호과정을 배우는 쉬운 전필 과목"
     },
     {
       "sbjtId": "8171",
@@ -14399,6 +14388,94 @@
       ],
       "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7057",
+      "haksuId": "BVHG16005",
+      "bunban": "01",
+      "name": "지역사회간호학2",
+      "prof": "전미영",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "4",
+      "credit": 2,
+      "time": "화1400-1600(생명과학관 101)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 15,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "사전에 연락이 없는 결석시 공결 불가능\n프로그램 학습성과 및 교과목 학습성과 평가체계 추가 배부.\n본 강의는 강순환강사와 팀티칭으로 진행됨.",
+      "desc": "지역사회의 다양한 현장에서 지역사회 간호이론 및 방법을 적용하여 대상자의 건강 적정기능 수준을 향상시킨다.",
+      "honeyScore": 97,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": true,
+      "aiAdj": -5,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
+    },
+    {
+      "sbjtId": "7058",
+      "haksuId": "BVHG16005",
+      "bunban": "02",
+      "name": "지역사회간호학2",
+      "prof": "전미영",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "4",
+      "credit": 2,
+      "time": "수1400-1600(생명과학관 101)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 15,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "사전에 연락이 없는 결석시 공결 불가능\n프로그램 학습성과 및 교과목 학습성과 평가체계 추가 배부.\n본 강의는 강순환강사와 팀티칭으로 진행됨.",
+      "desc": "지역사회의 다양한 현장에서 지역사회 간호이론 및 방법을 적용하여 대상자의 건강 적정기능 수준을 향상시킨다.",
+      "honeyScore": 97,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": true,
+      "aiAdj": -5,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
     },
     {
       "sbjtId": "8173",
@@ -15432,17 +15509,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 없고 과제도 없는 쉬운 수업"
     },
     {
       "sbjtId": "8254",
@@ -17173,15 +17249,60 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
+    },
+    {
+      "sbjtId": "N003",
+      "haksuId": "BRIU67551",
+      "bunban": "03",
+      "name": "Nano-LAB기초1(경찰)",
+      "prof": "최병호",
+      "dept": "경찰학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "2",
+      "credit": 1,
+      "time": "수1600-1800(모시래학사(여동)-본관 115)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": null,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": 80,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "1. 팀구성 : 성별 및 기초체력을 고려한 3인 1조(총 5팀), 1주차 기초체력검사 후 팀 확정\n2. 수업구성 : 9~16주차 기간 동안 매주 실전 체력평가(4분 30초 이내 통과 여부 측정) 실시 / 1~8주는 조별 자체적인 체력훈련 및 전략수립\n3. PASS 기준 : 팀원 3명 모두가 4분 30초 이내 통과 시 조기 PASS, 단, 프로젝트 실패 시에도 성실성, 단합력, 개선도 등을 종합 반영해 평가 가능(PASS자도 마찬가지)\n4. 안전수칙 : 모든 체력 활동은 안전을 최우선으로 하며, 장비 사용 시 지도교수의 지침 준수\n5. 무단불참 : 2회 이상 무단 불참 시 F처리 가능 (팀 구성 활동 방해 및 평가 불가 사유)",
+      "desc": "이 교과목은 경찰공무원 진출을 희망하는 학생들이 필수적으로 준비해야 하는 경찰 순환식 체력검정을 실질 적으로 대비하는 전공 도제형 수업이다. \n학생들은 3~4인 1조로 팀을 이루어 한 학기 동안 체육관 내 실습장비를 활용한 순환식 체력단련 및 측정을 수행한다.\n* 기존에 순환식 체력단력 및 측정과 관련한  Nano-LAB기초2(경찰) 수업을 수강한 사람은 중복 수강 불가",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [],
+      "oneLine": "체력 훈련 중심으로 자기주도적 학습이 가능한 수업"
     },
     {
       "sbjtId": "N006",
@@ -18139,15 +18260,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플, 발표가 없는 쉬운 과목"
     },
     {
       "sbjtId": "N047",
@@ -18181,16 +18303,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
     },
     {
       "sbjtId": "N049",
@@ -19222,15 +19345,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "7024",
@@ -19265,15 +19389,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7028",
@@ -19308,15 +19433,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "이론 중심으로 편한 입문 과목"
     },
     {
       "sbjtId": "7029",
@@ -19351,15 +19477,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "이론 중심으로 편한 전필 과목"
     },
     {
       "sbjtId": "7030",
@@ -19394,15 +19521,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "이론 중심으로 편한 전필 과목"
     },
     {
       "sbjtId": "7485",
@@ -19523,15 +19651,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 모두 없어 매우 편한 과목"
     },
     {
       "sbjtId": "7166",
@@ -19652,17 +19781,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "출석 중심으로 중간과 기말이 없는 쉬운 수업"
     },
     {
       "sbjtId": "7077",
@@ -19697,17 +19825,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 전혀 없는 쉬운 과목"
     },
     {
       "sbjtId": "7078",
@@ -19742,17 +19869,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 전혀 없는 쉬운 과목"
     },
     {
       "sbjtId": "H014",
@@ -19918,62 +20044,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "출석 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7117",
-      "haksuId": "BRIS12961",
-      "bunban": "01",
-      "name": "경제학원론",
-      "prof": "박해선",
-      "dept": "경제통상학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "1",
-      "credit": 3,
-      "time": "월1500-1630(인문사회관 205), 목1630-1800(인문사회관 205)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "출석체크이후 30분내 이석 금지",
-      "desc": "경제학의 기본이론과 현실속에서 작동하는 경제학적 원리를 습득하도록 강의와 토론 및 질의 응답을 통해 학습한다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 시험과 과제가 없는 편한 강의"
     },
     {
       "sbjtId": "7159",
@@ -20007,16 +20087,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실무 중심으로 진행되나 평가 부담이 적은 과목"
     },
     {
       "sbjtId": "8322",
@@ -20051,15 +20132,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실무 중심으로 편한 특강"
     },
     {
       "sbjtId": "7151",
@@ -20094,60 +20176,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7148",
-      "haksuId": "BRIU54329",
-      "bunban": "01",
-      "name": "경찰학연구방법론",
-      "prof": "이웅혁",
-      "dept": "경찰학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "수0900-1030(인문사회관 302), 목0900-1030(인문사회관 302)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 10,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "적극적 토론에 참여하고, 상대방의 의견을 존중하는 태도를 견지한다.",
-      "desc": "경찰학 관련 연구는 어떻게 이루어 지고, 어떠한 과학적 방법을 활용하는가를 학습한다. 실제 연구논문에 사용된 방법을 구체적으로 이해한 후, 소규모 파일롯 스터디를 실제로 실행해 보는 경험을 한다. 선행연구의 검토, 이론 및 가설의 관계,가설 검정의 원리, 사회과학적 실험 설계의 원리를 살펴본다. 이같은 계량 분석이외에도, 질적 연구는 어떻게 수행하는가를 학습한다. 학기 초반에 연구질문(research question)을 팀별로 형성한 후, 강의 진행과정의 방법론을 점차적으로 적용하며, 팀의 연구질문에 대한 최종적 답을 사회과학적으로 학기말에 제시한다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "토론 중심으로 편한 과목"
     },
     {
       "sbjtId": "7155",
@@ -20182,15 +20220,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 부담없이 진행되는 기본 개념 강의"
     },
     {
       "sbjtId": "7152",
@@ -20225,15 +20264,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
     },
     {
       "sbjtId": "8144",
@@ -20999,17 +21039,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 부담없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7123",
@@ -21044,17 +21083,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 부담없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7112",
@@ -21088,18 +21126,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "이론 중심으로 실무 연계가 강조된 쉬운 과목"
     },
     {
       "sbjtId": "7113",
@@ -21133,18 +21170,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "이론 중심으로 실무 연계가 강조된 쉬운 과목"
     },
     {
       "sbjtId": "8028",
@@ -21445,17 +21481,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 이루어져 실무 법리 이해에 유리한 과목"
     },
     {
       "sbjtId": "7128",
@@ -21490,17 +21525,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "실무와 학문적 이해를 위한 국제운송 및 보험론 수업으로 부담이 적다."
     },
     {
       "sbjtId": "7135",
@@ -21535,62 +21569,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7131",
-      "haksuId": "BRIS59741",
-      "bunban": "01",
-      "name": "국제통상법규",
-      "prof": "이기웅",
-      "dept": "경제통상학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "화0900-1030(인문사회관 205), 목0900-1030(인문사회관 205)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업집중, 수업중 교수님과 소통하기\n결석이 1/3 이상인 경우 학점 F(기말고사, 과제 모두 0점 처리)\n결석은 공결증(학생자치기구 발행 제외)을 제출하는 경우만 출석으로 인정합니다.",
-      "desc": "무역관련 국내 기본 3법  가운데 외국환거래법과 대외무역법을 학습한다. 관련 법령의 조문을 중심으로 학습하며  판례 및 사례를 연구한다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 없고 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7458",
@@ -21728,96 +21716,6 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
-      "sbjtId": "7070",
-      "haksuId": "BVHG56742",
-      "bunban": "01",
-      "name": "근거기반간호",
-      "prof": "노은영",
-      "dept": "간호학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "목1100-1300(생명과학관 101)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 10,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "불필요한 스마트폰 사용 자제, 출석 후 자리비움 금지\n수업시간에 핸드폰은 무음으로 한다.\n질병, 생리, 예비군 등으로 인한 공결 처리 시 수업시작 전, 담당교수에게 미리 연락하고 필요 서류 제출해야 인정한다.",
-      "desc": "본 교과목은 근거기반간호의 개념, 원리 및 절차를 중심으로 임상 간호 문제 해결에 필요한 이론적 지식을 학습하는 교과목이다. 임상 질문 설정과 연구 근거 탐색·비판적 검토 과정을 통해 간호학 및 관련 학문 분야의 지식을 통합적으로 이해한다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7071",
-      "haksuId": "BVHG56742",
-      "bunban": "02",
-      "name": "근거기반간호",
-      "prof": "노은영",
-      "dept": "간호학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "목1400-1600(생명과학관 101)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 10,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "불필요한 스마트폰 사용 자제, 출석 후 자리비움 금지\n수업시간에 핸드폰은 무음으로 한다.\n질병, 생리, 예비군 등으로 인한 공결 처리 시 수업시작 전, 담당교수에게 미리 연락하고 필요 서류 제출해야 인정한다.",
-      "desc": "본 교과목은 근거기반간호의 개념, 원리 및 절차를 중심으로 임상 간호 문제 해결에 필요한 이론적 지식을 학습하는 교과목이다. 임상 질문 설정과 연구 근거 탐색·비판적 검토 과정을 통해 간호학 및 관련 학문 분야의 지식을 통합적으로 이해한다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
       "sbjtId": "7501",
       "haksuId": "BKSA64603",
       "bunban": "01",
@@ -21893,17 +21791,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 이루어져 비교적 부담이 적은 과목"
     },
     {
       "sbjtId": "7069",
@@ -21938,17 +21835,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 이루어져 비교적 부담이 적은 과목"
     },
     {
       "sbjtId": "8029",
@@ -22417,15 +22313,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 부담없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "8005",
@@ -22724,15 +22621,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "7032",
@@ -22767,15 +22665,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "8133",
@@ -22864,51 +22763,6 @@
       ],
       "cons": [
         "참여/토론 비중(60%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7108",
-      "haksuId": "BRIR57563",
-      "bunban": "01",
-      "name": "기업가정신과창업",
-      "prof": "남영호",
-      "dept": "경영학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "화1330-1630(KU-Station 103)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "도전과 혁신을 기본으로 하는 기업가정신이 절대적으로 필요함",
-      "desc": "창업의 기본개요를 익히되, 실제 창업을 전제로 한 기업가정신, 아이디어, 경영자원, 산업분석과 더불어 사업계획서, 신생벤처팀 및 재무, 자금조달, 지식재산 등을  배운다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
       ],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
@@ -23121,15 +22975,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 부담이 전혀 없는 쉬운 과목"
     },
     {
       "sbjtId": "H069",
@@ -23987,17 +23842,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
     },
     {
       "sbjtId": "7039",
@@ -24031,16 +23885,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 다양하고 부담이 적은 수업"
     },
     {
       "sbjtId": "7040",
@@ -24074,16 +23929,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 다양하고 부담이 적은 과목"
     },
     {
       "sbjtId": "7645",
@@ -24423,17 +24279,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 없고 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "H034",
@@ -27458,16 +27313,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 모두 과제와 토론으로 이루어져 부담이 적다."
     },
     {
       "sbjtId": "7075",
@@ -27501,16 +27357,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 모두 과제와 토론으로 이루어져 부담이 적다."
     },
     {
       "sbjtId": "7734",
@@ -27936,15 +27793,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 적은 편한 과목"
     },
     {
       "sbjtId": "7042",
@@ -27979,15 +27837,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 적은 편한 과목"
     },
     {
       "sbjtId": "7973",
@@ -28150,16 +28009,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "체력과 무도 기술 향상에 중점을 둔 수업으로 부담이 적다."
     },
     {
       "sbjtId": "7124",
@@ -28194,15 +28054,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 토론 위주로 이루어져 수업 참여가 중요하다."
     },
     {
       "sbjtId": "7116",
@@ -28237,17 +28098,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 편한 수업"
     },
     {
       "sbjtId": "7233",
@@ -29682,17 +29542,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "과제 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 경제적 직관을 기르는 쉬운 과목"
     },
     {
       "sbjtId": "7677",
@@ -29856,15 +29715,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "토론 위주",
+        "시험 없음",
         "팀플 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "토론 중심으로 팀플과 시험도 없는 쉬운 과목"
     },
     {
       "sbjtId": "8287",
@@ -30419,15 +30279,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플이 없는 반도체물리 수업으로 부담이 적다."
     },
     {
       "sbjtId": "H136",
@@ -30907,51 +30768,6 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
-      "sbjtId": "7153",
-      "haksuId": "BRIU62567",
-      "bunban": "01",
-      "name": "범죄예방종합설계",
-      "prof": "강소영",
-      "dept": "경찰학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "수1030-1200(인문사회관 207), 목1500-1630(인문사회관 207)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 35,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 35,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "현직 경찰관은 추가 수강신청이 가능함",
-      "desc": "범죄통계를 이용한 범죄유형별 HOT-Spot 분석, 112신고 유형별 범죄취약요소 분석, 경미범죄 유형 및 범죄자 특성분석을 통해, 주요범죄, 생활범죄, 경미범죄별 프로파일링을 통한 범죄예방전략을 모색한다.\r\n이를 통해 지역사회의 치안문제를 발굴하고, 지역사회에 적합한 범죄예방을 위한 구체적 대안을 도출한다. 이론적으로는 범죄학 및 경찰학 이론을 바탕으로 개발 가능한 모델을 구상하여, 실제 형사사법기관 등에서 활용할 수 있는 정책 및 시제품 등을 개발한다. 최종적으로 제안서 작성, 이론적 탐구, 정책개발 및 시제품 개발, 시연회 등에 대한 전과정에 팀원 모두가 참여하여 성과를 도출한다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(35%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
       "sbjtId": "7144",
       "haksuId": "BRIU48476",
       "bunban": "01",
@@ -30984,17 +30800,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
+        "토론 위주",
+        "시험 없음",
         "팀플 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 진행되며 시험과 팀플이 없는 학점은 매우 부담없는 과목"
     },
     {
       "sbjtId": "7059",
@@ -31029,15 +30844,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "7060",
@@ -31072,15 +30888,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "7019",
@@ -31115,15 +30932,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7020",
@@ -31158,15 +30976,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "8196",
@@ -31771,6 +31590,94 @@
       ],
       "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7072",
+      "haksuId": "BVHG59596",
+      "bunban": "01",
+      "name": "비판적사고와간호과정",
+      "prof": "신현선",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 2,
+      "time": "월1600-1800(생명과학관 504)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 50,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "·수업 중 핸드폰 사용 및 숙면을 취하는 경우 감점\n·잡담, 팀 발표시 경청하지 않을 경우 감점\n· 진단서 및 의사소견서 요함(단순 진료확인서는 허용하지 않음, 생리공결 1회이상 사용시 진단서 제출 필요함)\n·  수업 시작 후 10분까지는 지각으로 처리하지 않음(1시간이상 지각시 결석으로 처리함)",
+      "desc": "비판적 사고를 적용한 간호과정의 기초적이고 전반적인 내용을 학습하고자 한다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 이루어져 편한 과목"
+    },
+    {
+      "sbjtId": "7073",
+      "haksuId": "BVHG59596",
+      "bunban": "02",
+      "name": "비판적사고와간호과정",
+      "prof": "허경숙",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 2,
+      "time": "월1000-1200(생명과학관 504)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 50,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "·수업 중 핸드폰 사용 및 숙면을 취하는 경우 감점\n·잡담, 팀 발표시 경청하지 않을 경우 감점\n· 진단서 및 의사소견서 요함(단순 진료확인서는 허용하지 않음, 생리공결 1회이상 사용시 진단서 제출 필요함)\n·  수업 시작 후 10분까지는 지각으로 처리하지 않음(1시간이상 지각시 결석으로 처리함)",
+      "desc": "비판적 사고를 적용한 간호과정의 기초적이고 전반적인 내용을 학습하고자 한다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 이루어져 편한 과목"
     },
     {
       "sbjtId": "7722",
@@ -32766,16 +32673,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 적고 부담이 거의 없는 강의"
     },
     {
       "sbjtId": "7729",
@@ -33115,15 +33023,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
     },
     {
       "sbjtId": "7101",
@@ -33158,15 +33067,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
     },
     {
       "sbjtId": "H021",
@@ -33502,15 +33412,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7237",
@@ -33597,6 +33508,50 @@
       ],
       "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7088",
+      "haksuId": "BRIR13276",
+      "bunban": "01",
+      "name": "서비스운영관리",
+      "prof": "김수영",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "4",
+      "credit": 3,
+      "time": "월1330-1500(인문사회관 305), 화1330-1500(인문사회관 305)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "- 지각, 조퇴, 결석시 출석점수 반영\n- 공결증명 서류 제출시 출석으로 인정\n- 조퇴시 담당교수에게 사전양해 바라며, 무단 조퇴시 결석으로 처리\n- 현장학습 실시할 경우 수업중 별도 안내예정\n- 강의과제는 희망자에 한해 발표하며, 발표자에게는 가산점 차등부여\n- 반장은 선출을 통해 선발하며, 반장에게 가산점 부여",
+      "desc": "본 과목은 서비스 분야의 혁신과 성장이 필수적으로 요구되고 경쟁력을 향상시키는 방안을 찾아 실행을 할 수 있게 목적을 두고 있다. \n이를 위해  서비스운영관리의 운영 시스템 관점에서 서비스와 관련한 이슈를 다루고 있다. 서비스를 운영시스템 관점에서 기술한다는 것은 어떤 전략적 목표를 달성하기 위해 환경을 고려하면서 변환과정을 거쳐 투입물을 산출물로 만드는 반복 과정을 핵심 체계로 한다는 것을 의미한다. 이러한 체계에서 기초하여 서비스 경제와 특성에 대한 이해, 서비스 전략 수립, 서비스 산출물, 서비스 투입물, 서비스 프로세스 디자인 등을 포함하고 있다.\n앞으로 예상되는 신기술 트렌드를 통해 학생들의 미래대비역량을 향상할 수 있는 기회를 가져보고자 한다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 없고 과제도 없는 쉬운 수업"
     },
     {
       "sbjtId": "H015",
@@ -33805,15 +33760,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "7022",
@@ -33848,15 +33804,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 전필 수업"
     },
     {
       "sbjtId": "7043",
@@ -33891,15 +33848,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 적은 과목으로 부담이 적다."
     },
     {
       "sbjtId": "7044",
@@ -33934,15 +33892,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 적은 과목으로 부담이 적다."
     },
     {
       "sbjtId": "7045",
@@ -33977,15 +33936,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 수업 규칙이 엄격한 과목"
     },
     {
       "sbjtId": "7046",
@@ -34020,189 +33980,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7050",
-      "haksuId": "BVHG15990",
-      "bunban": "01",
-      "name": "성인간호학실습2",
-      "prof": "최진이",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "월0900-1300(생명과학관 부속동 403), 금1600-1800(생명과학관 부속동 403)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 80,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "용모, 복장을 단정하게 한다\n예의를 지키고 매사에 적극적인 태도로 임한다\n환자와 관련된 정보를 공공장소에서 화제로 삼지 않고, 절대 함부로 누출하지 않는다\n지각, 조퇴, 결석을 하지 않으며, 부득이한 경우 병동 수간호사와 지도교수에게 사전에 연락한다. 단, 지각, 조퇴, 결석을 한 경우 상황에 따른 보충실습을 한다(결석 시 진단서 제출 필수)\n\n본 수업은 조영미, 권정화와 팀티칭으로 진행됨",
-      "desc": "간호대상자인 성인을 올바르게 이해하고 호흡기계, 위장관계, 심혈관계, 내분비계, 신장계, 면역계, 비뇨기계 문제를 가진 대상자, 및 암 환자를 간호하는데 필요한 지식, 태도, 기술을 습득하여 체계적인 간호과정을 통해 전인간호를 할 수 있는 능력을 기른다.\nPO2. 대상자와 신뢰관계를 형성하여 간호상황에 적합한 간호를 수행한다(L2, 높음).\nPO5. 안전과 질향상의 원리를 적용하여 간호를 수행한다(L2, 높음).",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7051",
-      "haksuId": "BVHG15990",
-      "bunban": "02",
-      "name": "성인간호학실습2",
-      "prof": "최진이",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "화1800-2300(생명과학관 부속동 403), 목1300-1400(생명과학관 부속동 403)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 80,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "용모, 복장을 단정하게 한다\n예의를 지키고 매사에 적극적인 태도로 임한다\n환자와 관련된 정보를 공공장소에서 화제로 삼지 않고, 절대 함부로 누출하지 않는다\n지각, 조퇴, 결석을 하지 않으며, 부득이한 경우 병동 수간호사와 지도교수에게 사전에 연락한다. 단, 지각, 조퇴, 결석을 한 경우 상황에 따른 보충실습을 한다(결석 시 진단서 제출 필수)\n\n본 수업은 조영미, 권정화와 팀티칭으로 진행됨",
-      "desc": "간호대상자인 성인을 올바르게 이해하고 호흡기계, 위장관계, 심혈관계, 내분비계, 신장계, 면역계, 비뇨기계 문제를 가진 대상자, 및 암 환자를 간호하는데 필요한 지식, 태도, 기술을 습득하여 체계적인 간호과정을 통해 전인간호를 할 수 있는 능력을 기른다.\nPO2. 대상자와 신뢰관계를 형성하여 간호상황에 적합한 간호를 수행한다(L2, 높음).\nPO5. 안전과 질향상의 원리를 적용하여 간호를 수행한다(L2, 높음).",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7052",
-      "haksuId": "BVHG15990",
-      "bunban": "03",
-      "name": "성인간호학실습2",
-      "prof": "조영미",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "월0900-1300(생명과학관 부속동 406), 금1600-1800(생명과학관 부속동 406)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 80,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "용모, 복장을 단정하게 한다\n예의를 지키고 매사에 적극적인 태도로 임한다\n환자와 관련된 정보를 공공장소에서 화제로 삼지 않고, 절대 함부로 누출하지 않는다\n지각, 조퇴, 결석을 하지 않으며, 부득이한 경우 병동 수간호사와 지도교수에게 사전에 연락한다. 단, 지각, 조퇴, 결석을 한 경우 상황에 따른 보충실습을 한다(결석 시 진단서 제출 필수)\n\n본 수업은 최진이교수님, 권정화와 팀티칭으로 진행됨",
-      "desc": "간호대상자인 성인을 올바르게 이해하고 호흡기계, 위장관계, 심혈관계, 내분비계, 신장계, 면역계, 비뇨기계 문제를 가진 대상자, 및 암 환자를 간호하는데 필요한 지식, 태도, 기술을 습득하여 체계적인 간호과정을 통해 전인간호를 할 수 있는 능력을 기른다.\nPO2. 대상자와 신뢰관계를 형성하여 간호상황에 적합한 간호를 수행한다(L2, 높음).\nPO5. 안전과 질향상의 원리를 적용하여 간호를 수행한다(L2, 높음).",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7064",
-      "haksuId": "BVHG52727",
-      "bunban": "01",
-      "name": "성장과발달",
-      "prof": "지은선",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "1",
-      "credit": 2,
-      "time": "화0900-1100(생명과학관 504)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "갑작스럽게 수업에 불참하게 되는 경우 반드시 사전에 학과사무실(043-840-3958)을 통해 연락바랍니다.\n수업 중 토론에 적극적으로 참여하는 경우 수업참여도 점수에 반영합니다\n본 강의는 지은선교수와 이효진교수가 팀티칭합니다\n본 강의는 학과의 교과목 학습성과평가 체계에 따라 운영되며 관련 자료는 별도 배부합니다",
-      "desc": "본 강의를 수강한 학생은 다양한 인간발달이론을 중심으로 인간의 신체운동기능, 인지, 언어, 심리사회, 정서, 도덕성, 영적 발달을 이해할 수 있다. 또한 인간의 출생에서 죽음까지 전 생애에 걸쳐 발달단계별 특징과 건강문제 및 보건의료서비스를 활용한 건강증진 방법을 설명할 수 있다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 수업 규칙이 엄격한 과목"
     },
     {
       "sbjtId": "7065",
@@ -34237,17 +34024,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 중심으로 편한 과목"
     },
     {
       "sbjtId": "7534",
@@ -34777,17 +34563,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "이론 중심으로 토론 위주로 진행되는 쉬운 과목"
     },
     {
       "sbjtId": "7879",
@@ -36667,18 +36452,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "이론과 실습 중심으로 수업을 들으면서 과제와 토론에 집중하면 좋은 수업"
     },
     {
       "sbjtId": "8059",
@@ -38678,15 +38462,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 적은 편한 과목"
     },
     {
       "sbjtId": "7625",
@@ -40182,92 +39967,6 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7084",
-      "haksuId": "BRIR11876",
-      "bunban": "01",
-      "name": "운영전략",
-      "prof": "오광기",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "4",
-      "credit": 3,
-      "time": "화1030-1330(인문사회관 306)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 5,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업 중 스마트폰 사용금지 및 좌석 이탈 자제\n적극적인 수업 참여",
-      "desc": "제품/서비스 개발 및 생산을 위한 운영전략을 이해하기 위하여 전사적 품질경영(TQM)과 6시그마를 중심으로 기업의 품질운영전략을 다룬다. \n주요 강의내용은 품질 및 품질경영의 개념, 품질경영시스템, 품질경영 도구 및 방법론, 6시그마 등이다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7085",
-      "haksuId": "BRIR11876",
-      "bunban": "02",
-      "name": "운영전략",
-      "prof": "오광기",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "4",
-      "credit": 3,
-      "time": "화1330-1630(인문사회관 113-2)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 5,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업 중 스마트폰 사용금지 및 좌석 이탈 자제\n적극적인 수업 참여",
-      "desc": "제품/서비스 개발 및 생산을 위한 운영전략을 이해하기 위하여 전사적 품질경영(TQM)과 6시그마를 중심으로 기업의 품질운영전략을 다룬다. \n주요 강의내용은 품질 및 품질경영의 개념, 품질경영시스템, 품질경영 도구 및 방법론, 6시그마 등이다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
       "difficulty": "쉬움",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
@@ -42438,17 +42137,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "심리학 기초 이론을 배우는 쉬운 전필 과목"
     },
     {
       "sbjtId": "7062",
@@ -42483,17 +42181,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "심리학 기초 이론을 배우는 쉬운 전필 과목"
     },
     {
       "sbjtId": "7063",
@@ -42528,17 +42225,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "심리학 기초를 배우는 쉬운 전필 과목"
     },
     {
       "sbjtId": "7747",
@@ -42715,6 +42411,94 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
+      "sbjtId": "7089",
+      "haksuId": "BRIR13286",
+      "bunban": "01",
+      "name": "인적자원관리",
+      "prof": "최병우",
+      "dept": "경영학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "월1330-1500(인문사회관 306), 화1330-1500(인문사회관 306)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업에 적극적 참여 요망\n중간고사/기말고사 모두 open book.",
+      "desc": "인적자원관리에 대한 이론 및 실천적 방법에 대해서 연구한다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "이론 중심으로 편한 과목"
+    },
+    {
+      "sbjtId": "7090",
+      "haksuId": "BRIR13286",
+      "bunban": "02",
+      "name": "인적자원관리",
+      "prof": "최병우",
+      "dept": "경영학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "금1330-1630(실시간온라인)",
+      "mode": "live",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업에 적극적 참여 요망\n중간고사/기말고사 모두 open book.",
+      "desc": "인적자원관리에 대한 이론 및 실천적 방법에 대해서 연구한다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "이론 중심으로 편한 과목"
+    },
+    {
       "sbjtId": "7005",
       "haksuId": "BVCA48638",
       "bunban": "01",
@@ -42746,16 +42530,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 발표, 팀플이 모두 없어 매우 편한 과목"
     },
     {
       "sbjtId": "7006",
@@ -42789,16 +42574,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "시험과 팀플이 없어 부담이 적은 과목"
     },
     {
       "sbjtId": "7937",
@@ -43740,15 +43526,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 팀플도 없어 매우 편한 과목"
     },
     {
       "sbjtId": "7092",
@@ -43783,15 +43570,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 팀플도 없어 매우 편한 과목"
     },
     {
       "sbjtId": "7323",
@@ -44569,15 +44357,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 전부 토론으로 이루어져 부담이 적은 과목"
     },
     {
       "sbjtId": "7716",
@@ -44655,15 +44444,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 토론 위주로 간단한 과목"
     },
     {
       "sbjtId": "7056",
@@ -44698,15 +44488,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 토론 위주로 간단한 과목"
     },
     {
       "sbjtId": "7837",
@@ -44870,17 +44661,14 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 진행되는 편한 과목"
     },
     {
       "sbjtId": "7103",
@@ -44915,17 +44703,14 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 진행되는 편한 과목"
     },
     {
       "sbjtId": "7815",
@@ -46053,15 +45838,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "과제 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "토론 중심으로 편한 중급회계 수업"
     },
     {
       "sbjtId": "7094",
@@ -46096,15 +45882,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "과제 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "토론 중심으로 편한 중급회계 수업"
     },
     {
       "sbjtId": "H018",
@@ -46282,92 +46069,6 @@
       "cons": [
         "참여/토론 비중(30%)"
       ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7057",
-      "haksuId": "BVHG16005",
-      "bunban": "01",
-      "name": "지역사회간호학2",
-      "prof": "전미영",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "4",
-      "credit": 2,
-      "time": "화1400-1600(생명과학관 101)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 15,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "사전에 연락이 없는 결석시 공결 불가능\n프로그램 학습성과 및 교과목 학습성과 평가체계 추가 배부.\n본 강의는 강순환강사와 팀티칭으로 진행됨.",
-      "desc": "지역사회의 다양한 현장에서 지역사회 간호이론 및 방법을 적용하여 대상자의 건강 적정기능 수준을 향상시킨다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7058",
-      "haksuId": "BVHG16005",
-      "bunban": "02",
-      "name": "지역사회간호학2",
-      "prof": "전미영",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "4",
-      "credit": 2,
-      "time": "수1400-1600(생명과학관 101)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 15,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "사전에 연락이 없는 결석시 공결 불가능\n프로그램 학습성과 및 교과목 학습성과 평가체계 추가 배부.\n본 강의는 강순환강사와 팀티칭으로 진행됨.",
-      "desc": "지역사회의 다양한 현장에서 지역사회 간호이론 및 방법을 적용하여 대상자의 건강 적정기능 수준을 향상시킨다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
@@ -50143,17 +49844,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "출석 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 편한 전필 과목"
     },
     {
       "sbjtId": "7080",
@@ -50188,17 +49888,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
     },
     {
       "sbjtId": "7081",
@@ -50233,17 +49932,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
     },
     {
       "sbjtId": "7781",
@@ -50364,15 +50062,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7095",
@@ -50407,58 +50106,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7096",
-      "haksuId": "BRIR13302",
-      "bunban": "02",
-      "name": "투자론",
-      "prof": "김명애",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "목1400-1500(인문사회관 208)(b-러닝), 금1000-1200(실시간온라인)(b-러닝)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "*** 유의 사항: 중간고사와 기말고사는 학교 강의실에서 대면 방식으로 진행함. 대면 시험 응시가 곤란하면 이 강좌 수강이 불가능함.\n1. 항상 카메라와 마이크가 원활히 작동하도록 수업 전에 미리 각자의 기기를 준비해 놓기 바람.\n2. 수업 중간에 무단으로 접속을 중단하거나, 호명했을 때 카메라와 마이크가 연결되어 있지 않으면 결석 처리할 수 있음.\n<매우 중요>\n목요일은 대면수업, 금요일은 실시간온라인수업으로 진행됨에 유의.\n중간고사와 기말고사는 학교에 와서 강의실에서 시험을 치러야 함. 대면 시험에 응시하는 것이 곤란한 학생은 이 강좌 수강이 불가능함.\n\n<기타>\n1. 과제의 갯수는 학기 진행 상황에 따라서 변경될 수 있음.\n2. 과제들의 제출일시는 진도 상황을 반영하면서 수업시간 중에 공지할 예정임. \n3. 모든 과제는 제출 시한인 날의 수업시간 시작 전에 제출되어야 함.",
-      "desc": "투자론 분야의 기초 개념, 대표적 모형, 주요 논의들을 다룬다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 없고 과제도 없는 쉬운 수업"
     },
     {
       "sbjtId": "7914",
@@ -52334,6 +51991,50 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
+      "sbjtId": "7120",
+      "haksuId": "BRIS13376",
+      "bunban": "01",
+      "name": "해외시장조사론",
+      "prof": "임성수",
+      "dept": "경제통상학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "금1200-1500(실시간온라인)",
+      "mode": "live",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 25,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": 50,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "모든 강의자료 열람은 tls.kku.ac.kr",
+      "desc": "본 교과에서는 해외시장(수출입 시장)을 어떻게 공략하고 개척하는가에 대한 이론적 방법론과 이를 통해 실제 해외사업계획서를 작성해서 발표하는 방식으로 강의가 이루어진다. 국제무역과 국제경제 분야에 흥미가 있거나 특히, 글로벌기업의 해외사업부분 입사 및 해외 취.창업을 준비하는 학생들에게 실무적인 경험을 제공하기 위한 과정이라 할 수 있다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "실무 중심으로 해외시장 조사와 사업계획서 작성에 초점이 맞춰진 실용적인 과목"
+    },
+    {
       "sbjtId": "7812",
       "haksuId": "BVHE63961",
       "bunban": "01",
@@ -52506,6 +52207,94 @@
       ],
       "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7157",
+      "haksuId": "BRIU65455",
+      "bunban": "01",
+      "name": "헌법1",
+      "prof": "엄주희",
+      "dept": "경찰학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "화0900-1030(인문사회관 305), 수0900-1030(인문사회관 305)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": null,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "상호 존중 및 열정\n수강인원에 따라서 조별 토의와 발표를 병행한다. \n헌법 사례를 가지고 토의와 발표를 진행함으로써 헌법 응용 능력과 상호 소통 능력을 높인다.",
+      "desc": "1. 헌법은 사회적 공동체의 최종적 의사결정이자 국민의 삶 및 국가 운영의 출발점임\n2. 헌법을 통해 규율되는 기본원리 및 기본권 이론 및 사례를 살펴봄으로써 헌법의 기본적인 체계와  내용을 습득함\n3. 경찰 국가시험 기출문제 풀이와 헌법 판례 학습을 통하여 헌법 응용 능력과 실전 능력을 배양함.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
+    },
+    {
+      "sbjtId": "7158",
+      "haksuId": "BRIU65456",
+      "bunban": "01",
+      "name": "헌법2",
+      "prof": "엄주희",
+      "dept": "경찰학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "화1200-1330(인문사회관 305), 수1200-1330(인문사회관 305)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": null,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "- 수업 시간에 휴대폰을 보며 수업과 무관한 행동을 하지 않는다.\n\n수강인원에 따라 학습 몰입도와 응용력, 소통 능력을 키우기 위하여 조별 토의와 발표/ 개인 발표 를 병행할 수 있다.",
+      "desc": "1. 헌법의 통치구조와 기본권을 심화시켜 헌법학에 대한 이해를 넓힌다.\n2. 경찰 국가시험 기출문제 풀이와 헌법 판례 학습을 통하여 헌법 응용 능력과 실전 능력을 배양한다.",
+      "honeyScore": 92,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 없고 발표도 없는 편한 과목"
     },
     {
       "sbjtId": "7569",
@@ -52802,15 +52591,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "과제 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "토론 중심으로 편한 수업"
     },
     {
       "sbjtId": "7143",
@@ -52845,17 +52635,16 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "시험 없음",
+        "과제 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "토론 중심으로 진행되며 시험과 과제가 없는 편한 강의"
     },
     {
       "sbjtId": "7817",
@@ -53032,49 +52821,6 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
-      "sbjtId": "7133",
-      "haksuId": "BRIS59743",
-      "bunban": "01",
-      "name": "화폐와금융시장",
-      "prof": "서대교",
-      "dept": "경제통상학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "화1500-1630(인문사회관 205), 목1030-1200(인문사회관 307)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "결석 -1점, 지각 -0.5점\n무단결석 8회는 F 처리함",
-      "desc": "본 과목은 화폐금융의 이론과 실생활에서 적용되는 사례 및 정책집행에 대한 내용이다.",
-      "honeyScore": 92,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
       "sbjtId": "H011",
       "haksuId": "BVFK66536",
       "bunban": "01",
@@ -53149,16 +52895,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "이론 중심으로 편한 과목"
     },
     {
       "sbjtId": "7456",
@@ -53280,16 +53027,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 다양하고 부담이 적은 쉬운 과목"
     },
     {
       "sbjtId": "7098",
@@ -53323,16 +53071,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 다양하고 부담이 적은 쉬운 과목"
     },
     {
       "sbjtId": "H019",
@@ -54744,6 +54493,94 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
+      "sbjtId": "7096",
+      "haksuId": "BRIR13302",
+      "bunban": "02",
+      "name": "투자론",
+      "prof": "김명애",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "목1400-1500(인문사회관 208)(b-러닝), 금1000-1200(실시간온라인)(b-러닝)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "*** 유의 사항: 중간고사와 기말고사는 학교 강의실에서 대면 방식으로 진행함. 대면 시험 응시가 곤란하면 이 강좌 수강이 불가능함.\n1. 항상 카메라와 마이크가 원활히 작동하도록 수업 전에 미리 각자의 기기를 준비해 놓기 바람.\n2. 수업 중간에 무단으로 접속을 중단하거나, 호명했을 때 카메라와 마이크가 연결되어 있지 않으면 결석 처리할 수 있음.\n<매우 중요>\n목요일은 대면수업, 금요일은 실시간온라인수업으로 진행됨에 유의.\n중간고사와 기말고사는 학교에 와서 강의실에서 시험을 치러야 함. 대면 시험에 응시하는 것이 곤란한 학생은 이 강좌 수강이 불가능함.\n\n<기타>\n1. 과제의 갯수는 학기 진행 상황에 따라서 변경될 수 있음.\n2. 과제들의 제출일시는 진도 상황을 반영하면서 수업시간 중에 공지할 예정임. \n3. 모든 과제는 제출 시한인 날의 수업시간 시작 전에 제출되어야 함.",
+      "desc": "투자론 분야의 기초 개념, 대표적 모형, 주요 논의들을 다룬다.",
+      "honeyScore": 91,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -1,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
+    },
+    {
+      "sbjtId": "7133",
+      "haksuId": "BRIS59743",
+      "bunban": "01",
+      "name": "화폐와금융시장",
+      "prof": "서대교",
+      "dept": "경제통상학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "화1500-1630(인문사회관 205), 목1030-1200(인문사회관 307)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "결석 -1점, 지각 -0.5점\n무단결석 8회는 F 처리함",
+      "desc": "본 과목은 화폐금융의 이론과 실생활에서 적용되는 사례 및 정책집행에 대한 내용이다.",
+      "honeyScore": 91,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -1,
+      "pros": [
+        "토론 위주",
+        "시험 없음",
+        "출석 없음"
+      ],
+      "cons": [],
+      "oneLine": "토론 중심으로 편한 과목"
+    },
+    {
       "sbjtId": "7479",
       "haksuId": "BKSA62516",
       "bunban": "01",
@@ -54818,17 +54655,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
+      "examBurden": "없음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실습 중심으로 실수 위험이 적고 부담이 적은 과목"
     },
     {
       "sbjtId": "7034",
@@ -54861,17 +54699,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
+      "examBurden": "없음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실습 중심으로 실수 위험이 적은 과목"
     },
     {
       "sbjtId": "7035",
@@ -54904,17 +54743,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
+      "examBurden": "없음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실습 중심으로 실수 위험이 적고 부담이 적은 과목"
     },
     {
       "sbjtId": "7036",
@@ -54947,17 +54787,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
+      "examBurden": "없음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실습 중심으로 실수 위험이 적은 과목"
     },
     {
       "sbjtId": "7037",
@@ -54990,17 +54831,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
+      "examBurden": "없음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실습 중심으로 실수 위험이 적고 부담이 적은 과목"
     },
     {
       "sbjtId": "7038",
@@ -55033,17 +54875,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
+      "examBurden": "없음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "실습 중심으로 실수 위험이 적은 과목"
     },
     {
       "sbjtId": "7602",
@@ -55205,19 +55048,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
+      "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "시험과 팀플, 발표가 모두 없는 쉬운 과목"
     },
     {
       "sbjtId": "7132",
@@ -55250,17 +55092,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
+      "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
       "cons": [],
-      "oneLine": "시험 20%(중간 0·기말 20)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "평가가 부담없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7377",
@@ -55347,49 +55190,6 @@
       ],
       "cons": [],
       "oneLine": "시험 20%(중간 0·기말 20)이며 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "A109",
-      "haksuId": "BZZA62440",
-      "bunban": "109",
-      "name": "성신의대학생활지도",
-      "prof": "노은영",
-      "dept": "간호학과",
-      "kind": "소양",
-      "category": "교양",
-      "grade": "1",
-      "credit": 1,
-      "time": "수1800-2000(생명과학관 116)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 25,
-        "etc": null,
-        "examFinal": 25,
-        "examMid": null,
-        "prac": 25,
-        "task": null
-      },
-      "examTotal": 25,
-      "rules": "",
-      "desc": "본 교과는 대학 신입생의 학교 적응을 돕고 진로 설계에 직접적은 도움을 주고자 개설된 과목이다. 지도교수는 이 교과를 통해 학생과 신뢰받는 유대관계 속에서 학생의 학업에 대한 상담이나 진로에 대한 조언을 제공하고, 학내의 다양한 비교과 프로그램을 연계시켜 학생들에게 실질적인 도움을 준다. 또, 본 교과를 수강하는 다른 친구들과의 소그룹 활동을 통해, 지도교수는 물론, 동료 학생들과 친밀한 관계를 형성하게 된다. 이러한 활동을 통해 학생은 대학이라는 변화된 환경에 잘 정착하며 관계 설정과 진로 설계를 잘 수행할 수 있다.",
-      "honeyScore": 88,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간고사 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 25%(중간 0·기말 25)이며 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
       "sbjtId": "A143",
@@ -55551,64 +55351,18 @@
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
+      "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(70%)"
-      ],
-      "oneLine": "시험 30%(중간 0·기말 30)이며 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "A057",
-      "haksuId": "BZZA62440",
-      "bunban": "57",
-      "name": "성신의대학생활지도",
-      "prof": "최병우",
-      "dept": "경영학과",
-      "kind": "소양",
-      "category": "교양",
-      "grade": "1",
-      "credit": 1,
-      "time": "수1500-1700(교수연구동 508)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 30,
-        "etc": null,
-        "examFinal": 30,
-        "examMid": null,
-        "prac": 40,
-        "task": null
-      },
-      "examTotal": 30,
-      "rules": "",
-      "desc": "본 교과목은 대학 신입생이 새로운 환경에 잘 적응하여 학습 동기를 높이기 위한 면담 교과목이다. 학과 전공교수와의 개별 면담, 동급생과의 집단 면담을 통해 학교 생활에서의 문제를 해결하고, 본교에서 제공하는 다양한 프로그램에 참여함으로써 학업과 진로에 대한 길을 모색하는 시간을 갖도록 한다.",
-      "honeyScore": 88,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "낮음",
-      "taskBurden": "낮음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간고사 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 30%(중간 0·기말 30)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 적은 쉬운 수업"
     },
     {
       "sbjtId": "7704",
@@ -55789,6 +55543,50 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
+      "sbjtId": "7117",
+      "haksuId": "BRIS12961",
+      "bunban": "01",
+      "name": "경제학원론",
+      "prof": "박해선",
+      "dept": "경제통상학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "1",
+      "credit": 3,
+      "time": "월1500-1630(인문사회관 205), 목1630-1800(인문사회관 205)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 30,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "출석체크이후 30분내 이석 금지",
+      "desc": "경제학의 기본이론과 현실속에서 작동하는 경제학적 원리를 습득하도록 강의와 토론 및 질의 응답을 통해 학습한다.",
+      "honeyScore": 87,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "토론 위주",
+        "시험 없음",
+        "출석 없음"
+      ],
+      "cons": [],
+      "oneLine": "토론 중심으로 시험과 과제가 없는 경제학 기본 이론 수업"
+    },
+    {
       "sbjtId": "7657",
       "haksuId": "BRIO12396",
       "bunban": "01",
@@ -55873,6 +55671,94 @@
       ],
       "cons": [],
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7131",
+      "haksuId": "BRIS59741",
+      "bunban": "01",
+      "name": "국제통상법규",
+      "prof": "이기웅",
+      "dept": "경제통상학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "화0900-1030(인문사회관 205), 목0900-1030(인문사회관 205)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 30,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업집중, 수업중 교수님과 소통하기\n결석이 1/3 이상인 경우 학점 F(기말고사, 과제 모두 0점 처리)\n결석은 공결증(학생자치기구 발행 제외)을 제출하는 경우만 출석으로 인정합니다.",
+      "desc": "무역관련 국내 기본 3법  가운데 외국환거래법과 대외무역법을 학습한다. 관련 법령의 조문을 중심으로 학습하며  판례 및 사례를 연구한다.",
+      "honeyScore": 87,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
+    },
+    {
+      "sbjtId": "7108",
+      "haksuId": "BRIR57563",
+      "bunban": "01",
+      "name": "기업가정신과창업",
+      "prof": "남영호",
+      "dept": "경영학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "화1330-1630(KU-Station 103)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 30,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "도전과 혁신을 기본으로 하는 기업가정신이 절대적으로 필요함",
+      "desc": "창업의 기본개요를 익히되, 실제 창업을 전제로 한 기업가정신, 아이디어, 경영자원, 산업분석과 더불어 사업계획서, 신생벤처팀 및 재무, 자금조달, 지식재산 등을  배운다.",
+      "honeyScore": 87,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 부담없이 편한 창업 관련 강의"
     },
     {
       "sbjtId": "H033",
@@ -56097,6 +55983,50 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
+      "sbjtId": "A069",
+      "haksuId": "BZZA62440",
+      "bunban": "69",
+      "name": "성신의대학생활지도",
+      "prof": "이기웅",
+      "dept": "경제통상학과",
+      "kind": "소양",
+      "category": "교양",
+      "grade": "1",
+      "credit": 1,
+      "time": "수1200-1400(교수연구동 412)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 50,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "상담시간 준수\n집단 면담 2회\n개인 면담 2회\n필수 과제부여 3회",
+      "desc": "대학 새내기의 대학생활을 도와주기 위해 상담 지도",
+      "honeyScore": 87,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "쉬움",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
+      ],
+      "cons": [],
+      "oneLine": "상담과 과제 중심으로 편한 1학점 수업"
+    },
+    {
       "sbjtId": "7922",
       "haksuId": "BVHJ66369",
       "bunban": "01",
@@ -56174,92 +56104,6 @@
       "hasPresentation": false,
       "examBurden": "없음",
       "taskBurden": "보통",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7053",
-      "haksuId": "BVHG15993",
-      "bunban": "01",
-      "name": "아동간호학1",
-      "prof": "지은선",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "화1600-1800(생명과학관 504)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 5,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 5
-      },
-      "examTotal": 0,
-      "rules": "학생의 사정으로 지각이나 결석을 할 경우 학과 사무실(043-840-3958)로 미리 연락해야합니다.\n본 강의는 학과의 교과목학습성과체계에 따라 운영하며 관련자료는 별도배부합니다.\n본 강의는 임상실습일정 때문에 집중강의로 운영합니다\n수업에 관한 질문은 이메일(esji@kku.ac.kr)로 연락하세요.",
-      "desc": "이 교과목은 학생이 아동간호의 개념에 근거하여 신생아에서부터 청소년까지의 아동의 성장발달 특성과 이론을 이해하고, 아동의 성장발달단계별 건강유지, 증진을 위하여 아동과 그 가족에게 간호과정을 적용하는 것을 목적으로 한다",
-      "honeyScore": 87,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "7054",
-      "haksuId": "BVHG15993",
-      "bunban": "02",
-      "name": "아동간호학1",
-      "prof": "지은선",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "3",
-      "credit": 2,
-      "time": "수1100-1300(생명과학관 504)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 5,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 5
-      },
-      "examTotal": 0,
-      "rules": "학생의 사정으로 지각이나 결석을 할 경우 학과 사무실(043-840-3958)로 미리 연락해야합니다.\n본 강의는 학과의 교과목학습성과체계에 따라 운영하며 관련자료는 별도배부합니다.\n본 강의는 임상실습일정 때문에 집중강의로 운영합니다\n수업에 관한 질문은 이메일(esji@kku.ac.kr)로 연락하세요.",
-      "desc": "이 교과목은 학생이 아동간호의 개념에 근거하여 신생아에서부터 청소년까지의 아동의 성장발달 특성과 이론을 이해하고, 아동의 성장발달단계별 건강유지, 증진을 위하여 아동과 그 가족에게 간호과정을 적용하는 것을 목적으로 한다",
-      "honeyScore": 87,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
       "difficulty": "쉬움",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
@@ -56858,6 +56702,50 @@
       "oneLine": "시험 20%(중간 0·기말 20)이며 발표 요소가 있는 과목입니다."
     },
     {
+      "sbjtId": "A109",
+      "haksuId": "BZZA62440",
+      "bunban": "109",
+      "name": "성신의대학생활지도",
+      "prof": "노은영",
+      "dept": "간호학과",
+      "kind": "소양",
+      "category": "교양",
+      "grade": "1",
+      "credit": 1,
+      "time": "수1800-2000(생명과학관 116)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 25,
+        "etc": null,
+        "examFinal": 25,
+        "examMid": null,
+        "prac": 25,
+        "task": null
+      },
+      "examTotal": 25,
+      "rules": "",
+      "desc": "본 교과는 대학 신입생의 학교 적응을 돕고 진로 설계에 직접적은 도움을 주고자 개설된 과목이다. 지도교수는 이 교과를 통해 학생과 신뢰받는 유대관계 속에서 학생의 학업에 대한 상담이나 진로에 대한 조언을 제공하고, 학내의 다양한 비교과 프로그램을 연계시켜 학생들에게 실질적인 도움을 준다. 또, 본 교과를 수강하는 다른 친구들과의 소그룹 활동을 통해, 지도교수는 물론, 동료 학생들과 친밀한 관계를 형성하게 된다. 이러한 활동을 통해 학생은 대학이라는 변화된 환경에 잘 정착하며 관계 설정과 진로 설계를 잘 수행할 수 있다.",
+      "honeyScore": 87,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "쉬움",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 10,
+      "pros": [
+        "팀플 없음",
+        "발표 2회",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "진로 설계와 소그룹 활동 중심으로 편한 수업"
+    },
+    {
       "sbjtId": "7361",
       "haksuId": "BKSA58114",
       "bunban": "01",
@@ -56990,6 +56878,53 @@
       ],
       "cons": [],
       "oneLine": "시험 10%(중간 0·기말 10)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+    },
+    {
+      "sbjtId": "7110",
+      "haksuId": "BRIR65365",
+      "bunban": "01",
+      "name": "AI팩토리운영전략",
+      "prof": "이양희",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "수1030-1200(인문사회관 206), 금1030-1200(인문사회관 208)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 40,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 30,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "- 수업 중 팀활동 및 발표 토론에 적극적 참여\n- 지각, 조퇴, 결석시 출석점수 반영\n- 조퇴시 담당교수에게 사전양해 바라며, 무단 조퇴시 결석으로 처리\n- 현장학습 실시 내용 수업 중 별도 안내예정\n- 토론 발제자 및 수업 반장에게 가산점 부여\n-수업참여도 신설 (아래의 사유시 감점 처리)\n 1)수업 중 자주 화장실에 다니는 경우 등 / 온라인 수업 시 -화상카메라, 마이크 등 상태 불량한 경우 \n 2)수업 분위기 저해 및 수업 중 딴짓하거나 팀활동에 참여하지 않아 수업 방해하는 경우 \n 3)수업 중 핸드폰을 지속적으로 사용하는 학생 \n 4) 수업 중 졸거나 엎드려 자는 학생, 수업에 소극적 참여 및 수강태도가 불량한 경우 \n 5)수업에 자료 및 교재없이 참여하고(노트북, 필기구 및 수업관련 자료 미지참) 및 현장실습 활동시 지시사항이나  실습활동에 참여하지 않은 경우 등",
+      "desc": "- 인공지능 및 빅데이터, 협동 로봇, AR, VR 등 스마트 팩토리 분야에 접목된 기술을 이해하고, 스마트공장의 발전과정 및 기업도입에 대한 지식을 습득하 \n   는 과정이다.\n- 중소벤처기업진흥공단 충청연수원의 스마트공장 배움터를 활용한 집중 현장실습 교육을 포함하고 있다. \n  (충청연수원에서 실습, 참관 등 2박 3일 수업 진행)\n\n * 수업진행 : **수업은 수요일(10:30~12:00) 대면 수업 진행  * 금요일 수업은 6월 23일~25일까지 충청연수원 현장실습 집중교육으로 진행함 \n  (대면 수업 진행 날짜 및 집중이수 기간 꼭 확인 바랍니다. / 수업운영 방식 질문 있을시 담당교수께 꼭 문자로 질의해 주기 바랍니다.)\n \n- 오리엔테이션 진행시 자세히 설명 -꼭 OT에 참석하시기 바랍니다. \n- 자료조사, 발표, 토론, 보고서 작성이 기본적으로 수반되는 PASS/NONPASS 과목이다.",
+      "honeyScore": 82,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "출석 위주",
+        "팀플 없음",
+        "발표 2회"
+      ],
+      "cons": [
+        "토론 필수",
+        "현장실습 2박3일"
+      ],
+      "oneLine": "현장실습이 있지만 발표와 토론 중심으로 수업이 진행됨"
     },
     {
       "sbjtId": "7946",
@@ -57384,19 +57319,20 @@
       "hasTeamProject": false,
       "hasPresentation": true,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "발표 중심",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [
-        "발표 포함",
-        "참여/토론 비중(40%)"
+        "토론 필수",
+        "과제 주기적"
       ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+      "oneLine": "발표와 토론 중심으로 진행되며, 팀플이 없는 과목"
     },
     {
       "sbjtId": "N002",
@@ -57430,19 +57366,16 @@
       "hasTeamProject": false,
       "hasPresentation": true,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "토론 위주",
+        "발표 2회"
       ],
-      "cons": [
-        "발표 포함",
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+      "cons": [],
+      "oneLine": "토론과 발표 중심으로 학습이 편한 과목"
     },
     {
       "sbjtId": "N005",
@@ -57886,19 +57819,17 @@
       "hasTeamProject": false,
       "hasPresentation": true,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "발표 중심",
+        "팀플 없음",
+        "시험 없음"
       ],
-      "cons": [
-        "발표 포함",
-        "참여/토론 비중(40%)"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+      "cons": [],
+      "oneLine": "홍보 전략 기획과 발표로 구성된 편한 과목"
     },
     {
       "sbjtId": "N061",
@@ -58310,17 +58241,17 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
-      "sbjtId": "7086",
-      "haksuId": "BRIR13231",
+      "sbjtId": "7148",
+      "haksuId": "BRIU54329",
       "bunban": "01",
-      "name": "경영정보시스템",
-      "prof": "김용영",
-      "dept": "경영학과",
-      "kind": "전필",
+      "name": "경찰학연구방법론",
+      "prof": "이웅혁",
+      "dept": "경찰학과",
+      "kind": "전선",
       "category": "전공",
-      "grade": "2",
+      "grade": "3",
       "credit": 3,
-      "time": "월0900-1030(인문사회관 113-1), 수0900-1030(인문사회관 113-1)",
+      "time": "수0900-1030(인문사회관 302), 목0900-1030(인문사회관 302)",
       "mode": "",
       "method": "",
       "evalType": "",
@@ -58330,74 +58261,28 @@
         "etc": null,
         "examFinal": 0,
         "examMid": 0,
-        "prac": 0,
+        "prac": 10,
         "task": 0
       },
       "examTotal": 0,
-      "rules": "본 강의는 기본 강의, 팀별 발표, 그리고 수강생 간의 토론으로 진행된다. 4주차부터 13주차까지 매주 수강생은 학습 내용 중 자신이 선택한 키워드를 적용한 사례를 생활 속에서 찾아 한쪽 보고서(OPR: One-Page Report)를 작성하여 제출한다(단, 발표 팀원은 제외). 또한 팀별로 수업에서 배운 경영정보시스템 개념을 적용한 사례를 발굴·정리하여 발표하며, 학기말에는 팀원들이 작성한 OPR과 팀별 발표 내용을 엮어 기말보고서로 제출한다. 기본적으로 강의자료는 MS-PowerPoint를 활용하며, 개인 및 팀별 과제는 교수가 제시하는 정해진 양식(한글, MS-Word 등)에 맞춰 제출하도록 한다.",
-      "desc": "본 교과목은 경영학 각론의 이해와 컴퓨터의 이해가 선행되어야 하는 과목으로 기업을 중심으로 한 조직 내에서 정보통신기술(ICT)을 활용한 효율적인 데이터 수집 및 분석, 정보 활용, 지식 공유 등의 제반 경영정보의 관리를 위한 개념과 이론을 다룬다.",
+      "rules": "적극적 토론에 참여하고, 상대방의 의견을 존중하는 태도를 견지한다.",
+      "desc": "경찰학 관련 연구는 어떻게 이루어 지고, 어떠한 과학적 방법을 활용하는가를 학습한다. 실제 연구논문에 사용된 방법을 구체적으로 이해한 후, 소규모 파일롯 스터디를 실제로 실행해 보는 경험을 한다. 선행연구의 검토, 이론 및 가설의 관계,가설 검정의 원리, 사회과학적 실험 설계의 원리를 살펴본다. 이같은 계량 분석이외에도, 질적 연구는 어떻게 수행하는가를 학습한다. 학기 초반에 연구질문(research question)을 팀별로 형성한 후, 강의 진행과정의 방법론을 점차적으로 적용하며, 팀의 연구질문에 대한 최종적 답을 사회과학적으로 학기말에 제시한다.",
       "honeyScore": 81,
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
       "hasPresentation": true,
       "examBurden": "없음",
       "taskBurden": "없음",
-      "difficulty": "쉬움",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "발표 2회",
+        "팀플 없음",
+        "시험 없음"
       ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7087",
-      "haksuId": "BRIR13231",
-      "bunban": "02",
-      "name": "경영정보시스템",
-      "prof": "김용영",
-      "dept": "경영학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "금0900-1200(실시간온라인)",
-      "mode": "live",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "본 강의는 기본 강의, 팀별 발표, 그리고 수강생 간의 토론으로 진행된다. 4주차부터 13주차까지 매주 수강생은 학습 내용 중 자신이 선택한 키워드를 적용한 사례를 생활 속에서 찾아 한쪽 보고서(OPR: One-Page Report)를 작성하여 제출한다(단, 발표 팀원은 제외). 또한 팀별로 수업에서 배운 경영정보시스템 개념을 적용한 사례를 발굴·정리하여 발표하며, 학기말에는 팀원들이 작성한 OPR과 팀별 발표 내용을 엮어 기말보고서로 제출한다. 기본적으로 강의자료는 MS-PowerPoint를 활용하며, 개인 및 팀별 과제는 교수가 제시하는 정해진 양식(한글, MS-Word 등)에 맞춰 제출하도록 한다.",
-      "desc": "본 교과목은 경영학 각론의 이해와 컴퓨터의 이해가 선행되어야 하는 과목으로 기업을 중심으로 한 조직 내에서 정보통신기술(ICT)을 활용한 효율적인 데이터 수집 및 분석, 정보 활용, 지식 공유 등의 제반 경영정보의 관리를 위한 개념과 이론을 다룬다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+      "cons": [],
+      "oneLine": "발표 중심으로 팀플 없고 시험도 없는 과목"
     },
     {
       "sbjtId": "7170",
@@ -58672,6 +58557,90 @@
         "참여/토론 비중(40%)"
       ],
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+    },
+    {
+      "sbjtId": "7070",
+      "haksuId": "BVHG56742",
+      "bunban": "01",
+      "name": "근거기반간호",
+      "prof": "노은영",
+      "dept": "간호학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "목1100-1300(생명과학관 101)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 30,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 10,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "불필요한 스마트폰 사용 자제, 출석 후 자리비움 금지\n수업시간에 핸드폰은 무음으로 한다.\n질병, 생리, 예비군 등으로 인한 공결 처리 시 수업시작 전, 담당교수에게 미리 연락하고 필요 서류 제출해야 인정한다.",
+      "desc": "본 교과목은 근거기반간호의 개념, 원리 및 절차를 중심으로 임상 간호 문제 해결에 필요한 이론적 지식을 학습하는 교과목이다. 임상 질문 설정과 연구 근거 탐색·비판적 검토 과정을 통해 간호학 및 관련 학문 분야의 지식을 통합적으로 이해한다.",
+      "honeyScore": 81,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "토론 위주"
+      ],
+      "cons": [],
+      "oneLine": "토론 중심으로 학습하며 과제 부담이 적다."
+    },
+    {
+      "sbjtId": "7071",
+      "haksuId": "BVHG56742",
+      "bunban": "02",
+      "name": "근거기반간호",
+      "prof": "노은영",
+      "dept": "간호학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "목1400-1600(생명과학관 101)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 30,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 10,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "불필요한 스마트폰 사용 자제, 출석 후 자리비움 금지\n수업시간에 핸드폰은 무음으로 한다.\n질병, 생리, 예비군 등으로 인한 공결 처리 시 수업시작 전, 담당교수에게 미리 연락하고 필요 서류 제출해야 인정한다.",
+      "desc": "본 교과목은 근거기반간호의 개념, 원리 및 절차를 중심으로 임상 간호 문제 해결에 필요한 이론적 지식을 학습하는 교과목이다. 임상 질문 설정과 연구 근거 탐색·비판적 검토 과정을 통해 간호학 및 관련 학문 분야의 지식을 통합적으로 이해한다.",
+      "honeyScore": 81,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "토론 위주"
+      ],
+      "cons": [],
+      "oneLine": "토론 중심으로 학습하며 과제 부담이 적다."
     },
     {
       "sbjtId": "7422",
@@ -59765,98 +59734,6 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
-      "sbjtId": "7072",
-      "haksuId": "BVHG59596",
-      "bunban": "01",
-      "name": "비판적사고와간호과정",
-      "prof": "신현선",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "2",
-      "credit": 2,
-      "time": "월1600-1800(생명과학관 504)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 50,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "·수업 중 핸드폰 사용 및 숙면을 취하는 경우 감점\n·잡담, 팀 발표시 경청하지 않을 경우 감점\n· 진단서 및 의사소견서 요함(단순 진료확인서는 허용하지 않음, 생리공결 1회이상 사용시 진단서 제출 필요함)\n·  수업 시작 후 10분까지는 지각으로 처리하지 않음(1시간이상 지각시 결석으로 처리함)",
-      "desc": "비판적 사고를 적용한 간호과정의 기초적이고 전반적인 내용을 학습하고자 한다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함",
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7073",
-      "haksuId": "BVHG59596",
-      "bunban": "02",
-      "name": "비판적사고와간호과정",
-      "prof": "허경숙",
-      "dept": "간호학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "2",
-      "credit": 2,
-      "time": "월1000-1200(생명과학관 504)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 50,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "·수업 중 핸드폰 사용 및 숙면을 취하는 경우 감점\n·잡담, 팀 발표시 경청하지 않을 경우 감점\n· 진단서 및 의사소견서 요함(단순 진료확인서는 허용하지 않음, 생리공결 1회이상 사용시 진단서 제출 필요함)\n·  수업 시작 후 10분까지는 지각으로 처리하지 않음(1시간이상 지각시 결석으로 처리함)",
-      "desc": "비판적 사고를 적용한 간호과정의 기초적이고 전반적인 내용을 학습하고자 한다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함",
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
       "sbjtId": "7227",
       "haksuId": "BKSA39798",
       "bunban": "05",
@@ -60175,51 +60052,6 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
-      "sbjtId": "7088",
-      "haksuId": "BRIR13276",
-      "bunban": "01",
-      "name": "서비스운영관리",
-      "prof": "김수영",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "4",
-      "credit": 3,
-      "time": "월1330-1500(인문사회관 305), 화1330-1500(인문사회관 305)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "- 지각, 조퇴, 결석시 출석점수 반영\n- 공결증명 서류 제출시 출석으로 인정\n- 조퇴시 담당교수에게 사전양해 바라며, 무단 조퇴시 결석으로 처리\n- 현장학습 실시할 경우 수업중 별도 안내예정\n- 강의과제는 희망자에 한해 발표하며, 발표자에게는 가산점 차등부여\n- 반장은 선출을 통해 선발하며, 반장에게 가산점 부여",
-      "desc": "본 과목은 서비스 분야의 혁신과 성장이 필수적으로 요구되고 경쟁력을 향상시키는 방안을 찾아 실행을 할 수 있게 목적을 두고 있다. \n이를 위해  서비스운영관리의 운영 시스템 관점에서 서비스와 관련한 이슈를 다루고 있다. 서비스를 운영시스템 관점에서 기술한다는 것은 어떤 전략적 목표를 달성하기 위해 환경을 고려하면서 변환과정을 거쳐 투입물을 산출물로 만드는 반복 과정을 핵심 체계로 한다는 것을 의미한다. 이러한 체계에서 기초하여 서비스 경제와 특성에 대한 이해, 서비스 전략 수립, 서비스 산출물, 서비스 투입물, 서비스 프로세스 디자인 등을 포함하고 있다.\n앞으로 예상되는 신기술 트렌드를 통해 학생들의 미래대비역량을 향상할 수 있는 기회를 가져보고자 한다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
       "sbjtId": "7178",
       "haksuId": "BKSA01709",
       "bunban": "01",
@@ -60264,6 +60096,50 @@
         "참여/토론 비중(40%)"
       ],
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+    },
+    {
+      "sbjtId": "A058",
+      "haksuId": "BZZA62440",
+      "bunban": "58",
+      "name": "성신의대학생활지도",
+      "prof": "김해룡",
+      "dept": "경영학과",
+      "kind": "소양",
+      "category": "교양",
+      "grade": "1",
+      "credit": 1,
+      "time": "수1500-1700(교수연구동 401)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 60,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": 40,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "",
+      "desc": "본 교과는 대학 신입생의 학교 적응을 돕고 진로 설계에 직접적은 도움을 주고자 개설된 과목이다. 지도교수는 이 교과를 통해 학생과 신뢰받는 유대관계 속에서 학생의 학업에 대한 상담이나 진로에 대한 조언을 제공하고, 학내의 다양한 비교과 프로그램을 연계시켜 학생들에게 실질적인 도움을 준다. 또, 본 교과를 수강하는 다른 친구들과의 소그룹 활동을 통해, 지도교수는 물론, 동료 학생들과 친밀한 관계를 형성하게 된다. 이러한 활동을 통해 학생은 대학이라는 변화된 환경에 잘 정착하며 관계 설정과 진로 설계를 잘 수행할 수 있다.",
+      "honeyScore": 81,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 2회",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "진로 설계와 소그룹 활동 중심으로 편한 수업"
     },
     {
       "sbjtId": "7387",
@@ -60445,51 +60321,6 @@
       "cons": [
         "발표 포함",
         "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7104",
-      "haksuId": "BRIR56002",
-      "bunban": "01",
-      "name": "스마트비즈니스",
-      "prof": "김용영",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "월1030-1200(인문사회관 113-1), 화0900-1030(인문사회관 113-1)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "본 강의는 기본 강의, 팀별 발표, 그리고 수강생 간의 토론으로 진행된다. 4주차부터 13주차까지 매주 수강생은 학습 내용 중 자신이 선택한 키워드를 적용한 사례를 생활 속에서 찾아 한쪽 보고서(OPR: One-Page Report)를 작성하여 제출한다(단, 발표 팀원은 제외). 또한 팀별로 수업에서 배운 스마트 비즈니스 개념을 적용한 사례를 발굴·정리하여 발표하며, 학기말에는 팀원들이 작성한 OPR과 팀별 발표 내용을 엮어 기말보고서로 제출한다. 기본적으로 강의자료는 MS-PowerPoint를 활용하며, 개인 및 팀별 과제는 교수가 제시하는 정해진 양식(한글, MS-Word 등)에 맞춰 제출하도록 한다.",
-      "desc": "본 강좌는 최신 정보통신기술(ICT)의 개념과 이를 기업에서 수용하여 비즈니스 프로세스를 개선하고, 기업성과를 증진하는 스마트 비즈니스의 내용을 살펴본다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
       ],
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
@@ -61540,6 +61371,94 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
+      "sbjtId": "7084",
+      "haksuId": "BRIR11876",
+      "bunban": "01",
+      "name": "운영전략",
+      "prof": "오광기",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "4",
+      "credit": 3,
+      "time": "화1030-1330(인문사회관 306)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 5,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업 중 스마트폰 사용금지 및 좌석 이탈 자제\n적극적인 수업 참여",
+      "desc": "제품/서비스 개발 및 생산을 위한 운영전략을 이해하기 위하여 전사적 품질경영(TQM)과 6시그마를 중심으로 기업의 품질운영전략을 다룬다. \n주요 강의내용은 품질 및 품질경영의 개념, 품질경영시스템, 품질경영 도구 및 방법론, 6시그마 등이다.",
+      "honeyScore": 81,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 2회",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 발표 중심으로 편한 과목"
+    },
+    {
+      "sbjtId": "7085",
+      "haksuId": "BRIR11876",
+      "bunban": "02",
+      "name": "운영전략",
+      "prof": "오광기",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "4",
+      "credit": 3,
+      "time": "화1330-1630(인문사회관 113-2)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 5,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업 중 스마트폰 사용금지 및 좌석 이탈 자제\n적극적인 수업 참여",
+      "desc": "제품/서비스 개발 및 생산을 위한 운영전략을 이해하기 위하여 전사적 품질경영(TQM)과 6시그마를 중심으로 기업의 품질운영전략을 다룬다. \n주요 강의내용은 품질 및 품질경영의 개념, 품질경영시스템, 품질경영 도구 및 방법론, 6시그마 등이다.",
+      "honeyScore": 81,
+      "honeyTier": "S급 꿀과목",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 2회",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 발표 중심으로 편한 과목"
+    },
+    {
       "sbjtId": "7849",
       "haksuId": "BWCC59667",
       "bunban": "01",
@@ -61662,96 +61581,6 @@
       "hasPresentation": true,
       "examBurden": "없음",
       "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7089",
-      "haksuId": "BRIR13286",
-      "bunban": "01",
-      "name": "인적자원관리",
-      "prof": "최병우",
-      "dept": "경영학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "월1330-1500(인문사회관 306), 화1330-1500(인문사회관 306)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업에 적극적 참여 요망\n중간고사/기말고사 모두 open book.",
-      "desc": "인적자원관리에 대한 이론 및 실천적 방법에 대해서 연구한다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7090",
-      "haksuId": "BRIR13286",
-      "bunban": "02",
-      "name": "인적자원관리",
-      "prof": "최병우",
-      "dept": "경영학과",
-      "kind": "전필",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "금1330-1630(실시간온라인)",
-      "mode": "live",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 0,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업에 적극적 참여 요망\n중간고사/기말고사 모두 open book.",
-      "desc": "인적자원관리에 대한 이론 및 실천적 방법에 대해서 연구한다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
       "difficulty": "쉬움",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
@@ -62078,98 +61907,6 @@
       ],
       "cons": [
         "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7082",
-      "haksuId": "BRIR11778",
-      "bunban": "01",
-      "name": "전략경영론",
-      "prof": "김지수",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "4",
-      "credit": 3,
-      "time": "월0900-1200(인문사회관 113-2)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 35,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": 30,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "출석은 기본으로 하며, 강의에 참여하면서 매 주 진행하는 발표 참여 및 질의응답에 대한 개별 평가를 통해 개인의 성적을 평가\n평가의 핵심은 개인 참여도, 과제의 수준, 출석의 중요로 순서를 둠",
-      "desc": "전략경영론을 통해서 급변하는 환경 속에서 기업을 효과적으로 운영하고 성공적으로 경영하기 위한 전략적 접근법과 지식들을 배움으로써 글로벌 기준의 경영을 목표로 하는 국가 간 경제, 문화, 법률 등의 경영학적 측면의 차이를 이해하고 글로벌 시장에서 경쟁우위를 확보하기 위한 기업의 전략적 의사결정에 대하여 학습합니다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함",
-        "참여/토론 비중(35%)"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7083",
-      "haksuId": "BRIR11778",
-      "bunban": "02",
-      "name": "전략경영론",
-      "prof": "김지수",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "4",
-      "credit": 3,
-      "time": "월1200-1500(인문사회관 113-2)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 35,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": 30,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "출석은 기본으로 하며, 강의에 참여하면서 매 주 진행하는 발표 참여 및 질의응답에 대한 개별 평가를 통해 개인의 성적을 평가\n평가의 핵심은 개인 참여도, 과제의 수준, 출석의 중요로 순서를 둠",
-      "desc": "전략경영론을 통해서 급변하는 환경 속에서 기업을 효과적으로 운영하고 성공적으로 경영하기 위한 전략적 접근법과 지식들을 배움으로써 글로벌 기준의 경영을 목표로 하는 국가 간 경제, 문화, 법률 등의 경영학적 측면의 차이를 이해하고 글로벌 시장에서 경쟁우위를 확보하기 위한 기업의 전략적 의사결정에 대하여 학습합니다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함",
-        "참여/토론 비중(35%)"
       ],
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
@@ -62879,96 +62616,6 @@
       "examTotal": 0,
       "rules": "1,학칙에 의거 수업의 1/3을 결석할시 과제평가를 받을 수 없음. F학점 처리됨.\r\n2,수업 시 제출되는 아이디어나 과제물이 모방작이거나 남의 작품을 도용한 작품일 경우 F처리됨. 또한 성적평가 후에도 모방작으로 인정되는 경우 학점을 취소함.    \r\n3,정당한 개인사정으로 수업에 결석하는 경우, 이를 증명할 수 있는 공결증을 제출하기 바람.(학칙에 인정하는 경우만 해당)\n1,과제제출은 담당교수가 지정하는 해당주차에 반드시 제출하기 바람.\n- 정당한 사유가 없이 제출기일을 못 지킬시 성적평가에 반영함.\n2,수업과제물을 담당교수와의 체계화된 제작과정에서 나오는 결과물이기 때문에 담당교수와의 체계적인 제작 프로세스 없이 제출되는 과제물은 학점평가에서 불이익을 받을 수 있음.\n3.코로나19 사회적 거리두기 방침에 따라 원격수업과 대면수업이 조정될 수 있음.",
       "desc": "본 강의는 실내디자인의 개념과 요소를 학습하는 기초과정으로서 창의적인 실내디자이너로의 능력을 기초를 다지는 수업이다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7106",
-      "haksuId": "BRIR56640",
-      "bunban": "01",
-      "name": "중소기업창업론",
-      "prof": "송덕근",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "화1030-1330(인문사회관 113-2)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 20,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업에 대한 열정, 열의 중요함\n이론강의 후 토론 및 토의와 개인별 발표수업이 진행됨.",
-      "desc": "중소기업에 대한 이해와 더불어 4차산업혁명 시대의 창업에 대해 이해한다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
-      "sbjtId": "7107",
-      "haksuId": "BRIR56640",
-      "bunban": "02",
-      "name": "중소기업창업론",
-      "prof": "송덕근",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "목1030-1330(인문사회관 306)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 10,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 20,
-        "task": 0
-      },
-      "examTotal": 0,
-      "rules": "수업에 대한 열정, 열의 중요함\n이론강의 후 토론 및 토의와 개인별 발표수업이 진행됨.",
-      "desc": "중소기업에 대한 이해와 더불어 4차산업혁명 시대의 창업에 대해 이해한다.",
       "honeyScore": 81,
       "honeyTier": "S급 꿀과목",
       "hasTeamProject": false,
@@ -63852,51 +63499,6 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
-      "sbjtId": "7120",
-      "haksuId": "BRIS13376",
-      "bunban": "01",
-      "name": "해외시장조사론",
-      "prof": "임성수",
-      "dept": "경제통상학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "금1200-1500(실시간온라인)",
-      "mode": "live",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 25,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": 50,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "모든 강의자료 열람은 tls.kku.ac.kr",
-      "desc": "본 교과에서는 해외시장(수출입 시장)을 어떻게 공략하고 개척하는가에 대한 이론적 방법론과 이를 통해 실제 해외사업계획서를 작성해서 발표하는 방식으로 강의가 이루어진다. 국제무역과 국제경제 분야에 흥미가 있거나 특히, 글로벌기업의 해외사업부분 입사 및 해외 취.창업을 준비하는 학생들에게 실무적인 경험을 제공하기 위한 과정이라 할 수 있다.",
-      "honeyScore": 81,
-      "honeyTier": "S급 꿀과목",
-      "hasTeamProject": false,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
-    },
-    {
       "sbjtId": "7809",
       "haksuId": "BVHE62534",
       "bunban": "01",
@@ -64020,18 +63622,16 @@
       "hasTeamProject": false,
       "hasPresentation": true,
       "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "발표 2회",
+        "토론 위주"
       ],
-      "cons": [
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+      "cons": [],
+      "oneLine": "발표와 토론 중심으로 진행되는 중급 회계 이론 수업"
     },
     {
       "sbjtId": "8021",
@@ -64258,51 +63858,6 @@
       "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
     },
     {
-      "sbjtId": "7145",
-      "haksuId": "BRIU48486",
-      "bunban": "01",
-      "name": "범죄수사론",
-      "prof": "최대현",
-      "dept": "경찰학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "월1600-1800(인문사회관 305), 화1630-1730",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 50,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": null,
-        "task": 50
-      },
-      "examTotal": 0,
-      "rules": "",
-      "desc": "- 수사절차를 중심으로 형사법적 쟁점들을 체계적으로 학습함\n- 이론 수업은 온라인으로 진행\n- 사례 중심 토론식 수업은 오프라인으로 진행",
-      "honeyScore": 79,
-      "honeyTier": "A급 추천",
-      "hasTeamProject": false,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "높음",
-      "difficulty": "쉬움",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
-      ],
-      "cons": [
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
       "sbjtId": "7066",
       "haksuId": "BVHG52730",
       "bunban": "01",
@@ -64334,16 +63889,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "높음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "과제 중심으로 수업이 진행되며, 시험과 발표가 없는 편한 과목"
     },
     {
       "sbjtId": "7067",
@@ -64377,16 +63933,17 @@
       "hasTeamProject": false,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "높음",
-      "difficulty": "쉬움",
+      "taskBurden": "없음",
+      "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "출석 위주"
       ],
       "cons": [],
-      "oneLine": "시험 부담이 없고 팀플·발표 부담이 적어 무난한 과목입니다."
+      "oneLine": "과제 중심으로 수업이 진행되며, 시험과 발표가 없는 편한 과목"
     },
     {
       "sbjtId": "H044",
@@ -64656,6 +64213,52 @@
       "oneLine": "시험 30%(중간 0·기말 30)이며 발표 요소가 있는 과목입니다."
     },
     {
+      "sbjtId": "N045",
+      "haksuId": "BRIS67606",
+      "bunban": "01",
+      "name": "Nano-LAB심화1(경제통상)",
+      "prof": "오가영",
+      "dept": "경제통상학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 1,
+      "time": "수1030-1430(인문사회관 401)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 50,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": null,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "개인적 휴대폰 사용 금지\n개인적 휴대폰 사용 금지",
+      "desc": "본 강의는 현재 국제 사회의 가장 거대한 담론인 '미·중 패권 경쟁'을 역사적, 경제적, 지정학적 관점에서 입체적으로 조망합니다. 단순한 무역 갈등을 넘어  '경제 안보'와 '공급망 재편'의 흐름을 분석합니다.\n과거 패권 교체기의 역사적 사례를 통해 현재를 진단하고, 급변하는 통상 환경 속에서 한국 경제와 기업이 나아가야 할 방향을 모색하며 주제별로 조별 프로젝트가 수업시간 중에 진행되며 토의가 이루어집니다. \n\n강의는 13-16주에 운영됩니다.",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "토론 위주",
+        "팀플 없음",
+        "발표 2회"
+      ],
+      "cons": [
+        "발표 2회"
+      ],
+      "oneLine": "토론과 발표 중심으로 팀플이 없는 과목"
+    },
+    {
       "sbjtId": "7840",
       "haksuId": "BWCC08894",
       "bunban": "01",
@@ -64744,6 +64347,364 @@
         "발표 포함"
       ],
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
+    },
+    {
+      "sbjtId": "7109",
+      "haksuId": "BRIR62530",
+      "bunban": "01",
+      "name": "서비스마케팅전략",
+      "prof": "김해룡",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "4",
+      "credit": 3,
+      "time": "화1500-1630(인문사회관 306), 수1030-1200(인문사회관 306)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 25,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 20,
+        "task": 5
+      },
+      "examTotal": 0,
+      "rules": "1. 수업 시작 후 이동하지 않기(습관적으로 지각하지 않기)\n2. 휴대폰 사용과 관련된 수업예절 지키기(무음, 진동, 수업 중 사용하지 않기)\n3. 노트북(패드제품 등)은 수업목적으로만 사용하기(SNS 연결 등 하지 않기)\n1. 수업 전 배포되는 강의 자료 사전에 준비 2. 수업 적극적인 참여와 토의\n3. 팀 과제 적극적으로 참여 4, 사전 학습 영상 시청(교재 QR)",
+      "desc": "1. 서비스 산업 특성을 이해하고 그에 따른 마케팅 전략을 이해함\n2. 기술 발전으로 인한 서비스 혁신과 변화 사례들을 집중적으로 배우고 고객 경험 중요성을 강조\n3. 각 장마다 관련 주제를 담은 동영상을 제공(교재 QR)하고 학생들의 관심과 사전 학습 기회를 제공",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 2회",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "팀플과 시험 없이 발표 중심으로 편하게 진행되는 과목"
+    },
+    {
+      "sbjtId": "7050",
+      "haksuId": "BVHG15990",
+      "bunban": "01",
+      "name": "성인간호학실습2",
+      "prof": "최진이",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "월0900-1300(생명과학관 부속동 403), 금1600-1800(생명과학관 부속동 403)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 80,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "용모, 복장을 단정하게 한다\n예의를 지키고 매사에 적극적인 태도로 임한다\n환자와 관련된 정보를 공공장소에서 화제로 삼지 않고, 절대 함부로 누출하지 않는다\n지각, 조퇴, 결석을 하지 않으며, 부득이한 경우 병동 수간호사와 지도교수에게 사전에 연락한다. 단, 지각, 조퇴, 결석을 한 경우 상황에 따른 보충실습을 한다(결석 시 진단서 제출 필수)\n\n본 수업은 조영미, 권정화와 팀티칭으로 진행됨",
+      "desc": "간호대상자인 성인을 올바르게 이해하고 호흡기계, 위장관계, 심혈관계, 내분비계, 신장계, 면역계, 비뇨기계 문제를 가진 대상자, 및 암 환자를 간호하는데 필요한 지식, 태도, 기술을 습득하여 체계적인 간호과정을 통해 전인간호를 할 수 있는 능력을 기른다.\nPO2. 대상자와 신뢰관계를 형성하여 간호상황에 적합한 간호를 수행한다(L2, 높음).\nPO5. 안전과 질향상의 원리를 적용하여 간호를 수행한다(L2, 높음).",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "실습/발표 위주",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [
+        "발표 2회"
+      ],
+      "oneLine": "실습과 발표 중심으로 진행되며 발표가 2회 있어 부담이 있다."
+    },
+    {
+      "sbjtId": "7051",
+      "haksuId": "BVHG15990",
+      "bunban": "02",
+      "name": "성인간호학실습2",
+      "prof": "최진이",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "화1800-2300(생명과학관 부속동 403), 목1300-1400(생명과학관 부속동 403)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 80,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "용모, 복장을 단정하게 한다\n예의를 지키고 매사에 적극적인 태도로 임한다\n환자와 관련된 정보를 공공장소에서 화제로 삼지 않고, 절대 함부로 누출하지 않는다\n지각, 조퇴, 결석을 하지 않으며, 부득이한 경우 병동 수간호사와 지도교수에게 사전에 연락한다. 단, 지각, 조퇴, 결석을 한 경우 상황에 따른 보충실습을 한다(결석 시 진단서 제출 필수)\n\n본 수업은 조영미, 권정화와 팀티칭으로 진행됨",
+      "desc": "간호대상자인 성인을 올바르게 이해하고 호흡기계, 위장관계, 심혈관계, 내분비계, 신장계, 면역계, 비뇨기계 문제를 가진 대상자, 및 암 환자를 간호하는데 필요한 지식, 태도, 기술을 습득하여 체계적인 간호과정을 통해 전인간호를 할 수 있는 능력을 기른다.\nPO2. 대상자와 신뢰관계를 형성하여 간호상황에 적합한 간호를 수행한다(L2, 높음).\nPO5. 안전과 질향상의 원리를 적용하여 간호를 수행한다(L2, 높음).",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "실습/발표 위주",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [
+        "발표 2회"
+      ],
+      "oneLine": "실습과 발표 중심으로 진행되며 발표가 2회 있어 부담이 있다."
+    },
+    {
+      "sbjtId": "7052",
+      "haksuId": "BVHG15990",
+      "bunban": "03",
+      "name": "성인간호학실습2",
+      "prof": "조영미",
+      "dept": "간호학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "3",
+      "credit": 2,
+      "time": "월0900-1300(생명과학관 부속동 406), 금1600-1800(생명과학관 부속동 406)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 80,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "용모, 복장을 단정하게 한다\n예의를 지키고 매사에 적극적인 태도로 임한다\n환자와 관련된 정보를 공공장소에서 화제로 삼지 않고, 절대 함부로 누출하지 않는다\n지각, 조퇴, 결석을 하지 않으며, 부득이한 경우 병동 수간호사와 지도교수에게 사전에 연락한다. 단, 지각, 조퇴, 결석을 한 경우 상황에 따른 보충실습을 한다(결석 시 진단서 제출 필수)\n\n본 수업은 최진이교수님, 권정화와 팀티칭으로 진행됨",
+      "desc": "간호대상자인 성인을 올바르게 이해하고 호흡기계, 위장관계, 심혈관계, 내분비계, 신장계, 면역계, 비뇨기계 문제를 가진 대상자, 및 암 환자를 간호하는데 필요한 지식, 태도, 기술을 습득하여 체계적인 간호과정을 통해 전인간호를 할 수 있는 능력을 기른다.\nPO2. 대상자와 신뢰관계를 형성하여 간호상황에 적합한 간호를 수행한다(L2, 높음).\nPO5. 안전과 질향상의 원리를 적용하여 간호를 수행한다(L2, 높음).",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "실습/발표 위주",
+        "팀플 없음",
+        "출석 위주"
+      ],
+      "cons": [
+        "발표 2회"
+      ],
+      "oneLine": "실습과 발표 중심으로 진행되며 발표가 2회 있어 부담이 있다."
+    },
+    {
+      "sbjtId": "7082",
+      "haksuId": "BRIR11778",
+      "bunban": "01",
+      "name": "전략경영론",
+      "prof": "김지수",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "4",
+      "credit": 3,
+      "time": "월0900-1200(인문사회관 113-2)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 35,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": 30,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "출석은 기본으로 하며, 강의에 참여하면서 매 주 진행하는 발표 참여 및 질의응답에 대한 개별 평가를 통해 개인의 성적을 평가\n평가의 핵심은 개인 참여도, 과제의 수준, 출석의 중요로 순서를 둠",
+      "desc": "전략경영론을 통해서 급변하는 환경 속에서 기업을 효과적으로 운영하고 성공적으로 경영하기 위한 전략적 접근법과 지식들을 배움으로써 글로벌 기준의 경영을 목표로 하는 국가 간 경제, 문화, 법률 등의 경영학적 측면의 차이를 이해하고 글로벌 시장에서 경쟁우위를 확보하기 위한 기업의 전략적 의사결정에 대하여 학습합니다.",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "팀플 없음",
+        "발표 중심",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "참여도와 발표에 중점을 두는 편한 과목"
+    },
+    {
+      "sbjtId": "7083",
+      "haksuId": "BRIR11778",
+      "bunban": "02",
+      "name": "전략경영론",
+      "prof": "김지수",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "4",
+      "credit": 3,
+      "time": "월1200-1500(인문사회관 113-2)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 35,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": 30,
+        "task": null
+      },
+      "examTotal": 0,
+      "rules": "출석은 기본으로 하며, 강의에 참여하면서 매 주 진행하는 발표 참여 및 질의응답에 대한 개별 평가를 통해 개인의 성적을 평가\n평가의 핵심은 개인 참여도, 과제의 수준, 출석의 중요로 순서를 둠",
+      "desc": "전략경영론을 통해서 급변하는 환경 속에서 기업을 효과적으로 운영하고 성공적으로 경영하기 위한 전략적 접근법과 지식들을 배움으로써 글로벌 기준의 경영을 목표로 하는 국가 간 경제, 문화, 법률 등의 경영학적 측면의 차이를 이해하고 글로벌 시장에서 경쟁우위를 확보하기 위한 기업의 전략적 의사결정에 대하여 학습합니다.",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "팀플 없음",
+        "발표 중심",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "참여도와 발표에 중점을 두는 편한 과목"
+    },
+    {
+      "sbjtId": "7106",
+      "haksuId": "BRIR56640",
+      "bunban": "01",
+      "name": "중소기업창업론",
+      "prof": "송덕근",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "화1030-1330(인문사회관 113-2)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 20,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업에 대한 열정, 열의 중요함\n이론강의 후 토론 및 토의와 개인별 발표수업이 진행됨.",
+      "desc": "중소기업에 대한 이해와 더불어 4차산업혁명 시대의 창업에 대해 이해한다.",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "발표 2회",
+        "팀플 없음",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "발표 중심으로 편한 과목"
+    },
+    {
+      "sbjtId": "7107",
+      "haksuId": "BRIR56640",
+      "bunban": "02",
+      "name": "중소기업창업론",
+      "prof": "송덕근",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "목1030-1330(인문사회관 306)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 20,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "수업에 대한 열정, 열의 중요함\n이론강의 후 토론 및 토의와 개인별 발표수업이 진행됨.",
+      "desc": "중소기업에 대한 이해와 더불어 4차산업혁명 시대의 창업에 대해 이해한다.",
+      "honeyScore": 76,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "발표 2회",
+        "팀플 없음",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "발표 중심으로 편한 과목"
     },
     {
       "sbjtId": "H106",
@@ -64873,51 +64834,6 @@
       ],
       "cons": [],
       "oneLine": "시험 60%(중간 0·기말 60)이며 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "N003",
-      "haksuId": "BRIU67551",
-      "bunban": "03",
-      "name": "Nano-LAB기초1(경찰)",
-      "prof": "최병호",
-      "dept": "경찰학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "2",
-      "credit": 1,
-      "time": "수1600-1800(모시래학사(여동)-본관 115)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": null,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": 80,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "1. 팀구성 : 성별 및 기초체력을 고려한 3인 1조(총 5팀), 1주차 기초체력검사 후 팀 확정\n2. 수업구성 : 9~16주차 기간 동안 매주 실전 체력평가(4분 30초 이내 통과 여부 측정) 실시 / 1~8주는 조별 자체적인 체력훈련 및 전략수립\n3. PASS 기준 : 팀원 3명 모두가 4분 30초 이내 통과 시 조기 PASS, 단, 프로젝트 실패 시에도 성실성, 단합력, 개선도 등을 종합 반영해 평가 가능(PASS자도 마찬가지)\n4. 안전수칙 : 모든 체력 활동은 안전을 최우선으로 하며, 장비 사용 시 지도교수의 지침 준수\n5. 무단불참 : 2회 이상 무단 불참 시 F처리 가능 (팀 구성 활동 방해 및 평가 불가 사유)",
-      "desc": "이 교과목은 경찰공무원 진출을 희망하는 학생들이 필수적으로 준비해야 하는 경찰 순환식 체력검정을 실질 적으로 대비하는 전공 도제형 수업이다. \n학생들은 3~4인 1조로 팀을 이루어 한 학기 동안 체육관 내 실습장비를 활용한 순환식 체력단련 및 측정을 수행한다.\n* 기존에 순환식 체력단력 및 측정과 관련한  Nano-LAB기초2(경찰) 수업을 수강한 사람은 중복 수강 불가",
-      "honeyScore": 75,
-      "honeyTier": "A급 추천",
-      "hasTeamProject": true,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": true,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음",
-        "절대평가/PF 가능성"
-      ],
-      "cons": [
-        "팀플/조별활동 있음"
-      ],
-      "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
     },
     {
       "sbjtId": "7444",
@@ -65130,18 +65046,18 @@
       "honeyTier": "A급 추천",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "낮음",
+      "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 40%(중간 40·기말 0)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "평가가 토론 위주로 쉬운 과목"
     },
     {
       "sbjtId": "H004",
@@ -66430,6 +66346,49 @@
       "oneLine": "시험 부담이 없고 발표 요소가 있는 과목입니다."
     },
     {
+      "sbjtId": "7145",
+      "haksuId": "BRIU48486",
+      "bunban": "01",
+      "name": "범죄수사론",
+      "prof": "최대현",
+      "dept": "경찰학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "월1600-1800(인문사회관 305), 화1630-1730",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": null,
+        "discuss": 50,
+        "etc": null,
+        "examFinal": null,
+        "examMid": null,
+        "prac": null,
+        "task": 50
+      },
+      "examTotal": 0,
+      "rules": "",
+      "desc": "- 수사절차를 중심으로 형사법적 쟁점들을 체계적으로 학습함\n- 이론 수업은 온라인으로 진행\n- 사례 중심 토론식 수업은 오프라인으로 진행",
+      "honeyScore": 68,
+      "honeyTier": "A급 추천",
+      "hasTeamProject": false,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "토론 위주",
+        "과제 중심"
+      ],
+      "cons": [],
+      "oneLine": "토론과 과제 중심으로 학습이 편한 수업"
+    },
+    {
       "sbjtId": "7494",
       "haksuId": "BKSA63538",
       "bunban": "01",
@@ -66473,51 +66432,6 @@
         "시험 비중 높음(100%)"
       ],
       "oneLine": "시험 100%(중간 100·기말 0)이며 팀플·발표 부담이 적어 무난한 과목입니다."
-    },
-    {
-      "sbjtId": "N045",
-      "haksuId": "BRIS67606",
-      "bunban": "01",
-      "name": "Nano-LAB심화1(경제통상)",
-      "prof": "오가영",
-      "dept": "경제통상학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 1,
-      "time": "수1030-1430(인문사회관 401)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 50,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": null,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "개인적 휴대폰 사용 금지\n개인적 휴대폰 사용 금지",
-      "desc": "본 강의는 현재 국제 사회의 가장 거대한 담론인 '미·중 패권 경쟁'을 역사적, 경제적, 지정학적 관점에서 입체적으로 조망합니다. 단순한 무역 갈등을 넘어  '경제 안보'와 '공급망 재편'의 흐름을 분석합니다.\n과거 패권 교체기의 역사적 사례를 통해 현재를 진단하고, 급변하는 통상 환경 속에서 한국 경제와 기업이 나아가야 할 방향을 모색하며 주제별로 조별 프로젝트가 수업시간 중에 진행되며 토의가 이루어집니다. \n\n강의는 13-16주에 운영됩니다.",
-      "honeyScore": 65,
-      "honeyTier": "A급 추천",
-      "hasTeamProject": true,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음"
-      ],
-      "cons": [
-        "팀플/조별활동 있음",
-        "참여/토론 비중(50%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
     },
     {
       "sbjtId": "N064",
@@ -67125,18 +67039,17 @@
       "hasTeamProject": true,
       "hasPresentation": false,
       "examBurden": "없음",
-      "taskBurden": "낮음",
+      "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간·기말 시험 없음"
+        "팀플 필수",
+        "발표 없음",
+        "기말 50%"
       ],
-      "cons": [
-        "팀플/조별활동 있음",
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
+      "cons": [],
+      "oneLine": "팀플 중심으로 진행되며 발표는 없고 기말이 절반"
     },
     {
       "sbjtId": "7989",
@@ -67394,20 +67307,18 @@
       "honeyTier": "B급 무난",
       "hasTeamProject": false,
       "hasPresentation": false,
-      "examBurden": "높음",
+      "examBurden": "없음",
       "taskBurden": "없음",
       "difficulty": "보통",
       "isAbsoluteOrPF": false,
       "aiAdj": 0,
       "pros": [
-        "중간고사 없음",
-        "팀플 없음"
+        "시험 없음",
+        "팀플 없음",
+        "발표 없음"
       ],
-      "cons": [
-        "시험 비중 높음(70%)",
-        "참여/토론 비중(30%)"
-      ],
-      "oneLine": "시험 70%(중간 0·기말 70)이며 팀플·발표 부담이 적어 무난한 과목입니다."
+      "cons": [],
+      "oneLine": "시험과 팀플, 발표가 없는 쉬운 과목"
     },
     {
       "sbjtId": "7703",
@@ -67913,6 +67824,53 @@
       "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
     },
     {
+      "sbjtId": "7153",
+      "haksuId": "BRIU62567",
+      "bunban": "01",
+      "name": "범죄예방종합설계",
+      "prof": "강소영",
+      "dept": "경찰학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "3",
+      "credit": 3,
+      "time": "수1030-1200(인문사회관 207), 목1500-1630(인문사회관 207)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 35,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 35,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "현직 경찰관은 추가 수강신청이 가능함",
+      "desc": "범죄통계를 이용한 범죄유형별 HOT-Spot 분석, 112신고 유형별 범죄취약요소 분석, 경미범죄 유형 및 범죄자 특성분석을 통해, 주요범죄, 생활범죄, 경미범죄별 프로파일링을 통한 범죄예방전략을 모색한다.\r\n이를 통해 지역사회의 치안문제를 발굴하고, 지역사회에 적합한 범죄예방을 위한 구체적 대안을 도출한다. 이론적으로는 범죄학 및 경찰학 이론을 바탕으로 개발 가능한 모델을 구상하여, 실제 형사사법기관 등에서 활용할 수 있는 정책 및 시제품 등을 개발한다. 최종적으로 제안서 작성, 이론적 탐구, 정책개발 및 시제품 개발, 시연회 등에 대한 전과정에 팀원 모두가 참여하여 성과를 도출한다.",
+      "honeyScore": 60,
+      "honeyTier": "B급 무난",
+      "hasTeamProject": true,
+      "hasPresentation": false,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": -5,
+      "pros": [
+        "팀플 필수",
+        "발표 없음",
+        "제안서 작성"
+      ],
+      "cons": [
+        "토론 35%",
+        "실습/발표 35%"
+      ],
+      "oneLine": "팀프로젝트 중심으로 범죄예방 전략을 개발하는 과목"
+    },
+    {
       "sbjtId": "7637",
       "haksuId": "BRIX61727",
       "bunban": "01",
@@ -67939,50 +67897,6 @@
       "examTotal": 0,
       "rules": "예비교사들은 자신이 선택한 교과목 시간에 지켜야 할 기본 행동과 수업 태도 및 수업 관련 지침들을  책임 있게 실천한다.\n-수업과 시험 관련 공지사항들을 잘 숙지한다.\n-개별과제 및 조별과제 제출 시간을 엄수하며  의논 사항은 언제든지 자유롭게  의사소통할 수 있도록 한다.\n-수업 결석 시 사전에 의논하고  학교 방침대로  필요한  확인서를 제출하지 않을 경우 결석으로 처리한다.",
       "desc": "생활지도와 상담의 이론에 관한  학교 상담 방법과 기술 , 인간을 이해하는  접근 방법, 정서 행동 문제의 유형과 특징, 위기상담, 진로지도  등을 소개하고  살펴본다.",
-      "honeyScore": 60,
-      "honeyTier": "B급 무난",
-      "hasTeamProject": true,
-      "hasPresentation": false,
-      "examBurden": "없음",
-      "taskBurden": "낮음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음"
-      ],
-      "cons": [
-        "팀플/조별활동 있음"
-      ],
-      "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
-    },
-    {
-      "sbjtId": "7109",
-      "haksuId": "BRIR62530",
-      "bunban": "01",
-      "name": "서비스마케팅전략",
-      "prof": "김해룡",
-      "dept": "경영학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "4",
-      "credit": 3,
-      "time": "화1500-1630(인문사회관 306), 수1030-1200(인문사회관 306)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": 0,
-        "discuss": 25,
-        "etc": null,
-        "examFinal": 0,
-        "examMid": 0,
-        "prac": 20,
-        "task": 5
-      },
-      "examTotal": 0,
-      "rules": "1. 수업 시작 후 이동하지 않기(습관적으로 지각하지 않기)\n2. 휴대폰 사용과 관련된 수업예절 지키기(무음, 진동, 수업 중 사용하지 않기)\n3. 노트북(패드제품 등)은 수업목적으로만 사용하기(SNS 연결 등 하지 않기)\n1. 수업 전 배포되는 강의 자료 사전에 준비 2. 수업 적극적인 참여와 토의\n3. 팀 과제 적극적으로 참여 4, 사전 학습 영상 시청(교재 QR)",
-      "desc": "1. 서비스 산업 특성을 이해하고 그에 따른 마케팅 전략을 이해함\n2. 기술 발전으로 인한 서비스 혁신과 변화 사례들을 집중적으로 배우고 고객 경험 중요성을 강조\n3. 각 장마다 관련 주제를 담은 동영상을 제공(교재 QR)하고 학생들의 관심과 사전 학습 기회를 제공",
       "honeyScore": 60,
       "honeyTier": "B급 무난",
       "hasTeamProject": true,
@@ -68264,6 +68178,94 @@
         "발표 포함"
       ],
       "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
+    },
+    {
+      "sbjtId": "7086",
+      "haksuId": "BRIR13231",
+      "bunban": "01",
+      "name": "경영정보시스템",
+      "prof": "김용영",
+      "dept": "경영학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "월0900-1030(인문사회관 113-1), 수0900-1030(인문사회관 113-1)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "본 강의는 기본 강의, 팀별 발표, 그리고 수강생 간의 토론으로 진행된다. 4주차부터 13주차까지 매주 수강생은 학습 내용 중 자신이 선택한 키워드를 적용한 사례를 생활 속에서 찾아 한쪽 보고서(OPR: One-Page Report)를 작성하여 제출한다(단, 발표 팀원은 제외). 또한 팀별로 수업에서 배운 경영정보시스템 개념을 적용한 사례를 발굴·정리하여 발표하며, 학기말에는 팀원들이 작성한 OPR과 팀별 발표 내용을 엮어 기말보고서로 제출한다. 기본적으로 강의자료는 MS-PowerPoint를 활용하며, 개인 및 팀별 과제는 교수가 제시하는 정해진 양식(한글, MS-Word 등)에 맞춰 제출하도록 한다.",
+      "desc": "본 교과목은 경영학 각론의 이해와 컴퓨터의 이해가 선행되어야 하는 과목으로 기업을 중심으로 한 조직 내에서 정보통신기술(ICT)을 활용한 효율적인 데이터 수집 및 분석, 정보 활용, 지식 공유 등의 제반 경영정보의 관리를 위한 개념과 이론을 다룬다.",
+      "honeyScore": 54,
+      "honeyTier": "B급 무난",
+      "hasTeamProject": true,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 없음",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
+    },
+    {
+      "sbjtId": "7087",
+      "haksuId": "BRIR13231",
+      "bunban": "02",
+      "name": "경영정보시스템",
+      "prof": "김용영",
+      "dept": "경영학과",
+      "kind": "전필",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "금0900-1200(실시간온라인)",
+      "mode": "live",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 20,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "본 강의는 기본 강의, 팀별 발표, 그리고 수강생 간의 토론으로 진행된다. 4주차부터 13주차까지 매주 수강생은 학습 내용 중 자신이 선택한 키워드를 적용한 사례를 생활 속에서 찾아 한쪽 보고서(OPR: One-Page Report)를 작성하여 제출한다(단, 발표 팀원은 제외). 또한 팀별로 수업에서 배운 경영정보시스템 개념을 적용한 사례를 발굴·정리하여 발표하며, 학기말에는 팀원들이 작성한 OPR과 팀별 발표 내용을 엮어 기말보고서로 제출한다. 기본적으로 강의자료는 MS-PowerPoint를 활용하며, 개인 및 팀별 과제는 교수가 제시하는 정해진 양식(한글, MS-Word 등)에 맞춰 제출하도록 한다.",
+      "desc": "본 교과목은 경영학 각론의 이해와 컴퓨터의 이해가 선행되어야 하는 과목으로 기업을 중심으로 한 조직 내에서 정보통신기술(ICT)을 활용한 효율적인 데이터 수집 및 분석, 정보 활용, 지식 공유 등의 제반 경영정보의 관리를 위한 개념과 이론을 다룬다.",
+      "honeyScore": 54,
+      "honeyTier": "B급 무난",
+      "hasTeamProject": true,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 없음",
+        "시험 없음"
+      ],
+      "cons": [],
+      "oneLine": "평가가 없고 팀플도 발표도 없는 쉬운 과목"
     },
     {
       "sbjtId": "7165",
@@ -69481,6 +69483,53 @@
       "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
     },
     {
+      "sbjtId": "7104",
+      "haksuId": "BRIR56002",
+      "bunban": "01",
+      "name": "스마트비즈니스",
+      "prof": "김용영",
+      "dept": "경영학과",
+      "kind": "전선",
+      "category": "전공",
+      "grade": "2",
+      "credit": 3,
+      "time": "월1030-1200(인문사회관 113-1), 화0900-1030(인문사회관 113-1)",
+      "mode": "",
+      "method": "",
+      "evalType": "",
+      "rates": {
+        "attend": 0,
+        "discuss": 10,
+        "etc": null,
+        "examFinal": 0,
+        "examMid": 0,
+        "prac": 0,
+        "task": 0
+      },
+      "examTotal": 0,
+      "rules": "본 강의는 기본 강의, 팀별 발표, 그리고 수강생 간의 토론으로 진행된다. 4주차부터 13주차까지 매주 수강생은 학습 내용 중 자신이 선택한 키워드를 적용한 사례를 생활 속에서 찾아 한쪽 보고서(OPR: One-Page Report)를 작성하여 제출한다(단, 발표 팀원은 제외). 또한 팀별로 수업에서 배운 스마트 비즈니스 개념을 적용한 사례를 발굴·정리하여 발표하며, 학기말에는 팀원들이 작성한 OPR과 팀별 발표 내용을 엮어 기말보고서로 제출한다. 기본적으로 강의자료는 MS-PowerPoint를 활용하며, 개인 및 팀별 과제는 교수가 제시하는 정해진 양식(한글, MS-Word 등)에 맞춰 제출하도록 한다.",
+      "desc": "본 강좌는 최신 정보통신기술(ICT)의 개념과 이를 기업에서 수용하여 비즈니스 프로세스를 개선하고, 기업성과를 증진하는 스마트 비즈니스의 내용을 살펴본다.",
+      "honeyScore": 54,
+      "honeyTier": "B급 무난",
+      "hasTeamProject": true,
+      "hasPresentation": true,
+      "examBurden": "없음",
+      "taskBurden": "없음",
+      "difficulty": "보통",
+      "isAbsoluteOrPF": false,
+      "aiAdj": 0,
+      "pros": [
+        "팀플 없음",
+        "발표 없음",
+        "토론 위주"
+      ],
+      "cons": [
+        "기말 10%",
+        "OPR 제출"
+      ],
+      "oneLine": "토론과 OPR 중심으로 팀플과 발표가 없는 비교적 부담 없는 강의"
+    },
+    {
       "sbjtId": "7512",
       "haksuId": "BKSA64609",
       "bunban": "01",
@@ -69957,96 +70006,6 @@
       "examTotal": 0,
       "rules": "조별 활동을 진행하므로 적극적인 수업 참여가 매우 중요하다. 또한 질문, 대답, 발표 등 적극적인 참여 역시 평가(수업참여도)에 반영되고 가산점을 부여한다. 이와 반대로 강의에 지장을 주는 행위(잡담, 소란, 반복된 외출 등)와 지나치게 나쁜 수업 태도(무단 퇴실, 엎드려 자기, 학습에 관련없이 핸드폰 하기 등)는 감점할 수 있다.\n결석, 지각, 조퇴 시 반드시 사전에 보고하고 추후 사유서(공식 문서)를 제출해야 한다.\r\n*수업 내용, 진도와 과제는 학생들의 요구와 이해도에 따라 다소 변경될 수 있다.",
       "desc": "외국인 유학생을 대상으로 한국 문화를 강의하며, 한국 생활에 잘 적응할 수 있도록 지도한다.",
-      "honeyScore": 54,
-      "honeyTier": "B급 무난",
-      "hasTeamProject": true,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음"
-      ],
-      "cons": [
-        "팀플/조별활동 있음",
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
-    },
-    {
-      "sbjtId": "7157",
-      "haksuId": "BRIU65455",
-      "bunban": "01",
-      "name": "헌법1",
-      "prof": "엄주희",
-      "dept": "경찰학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "2",
-      "credit": 3,
-      "time": "화0900-1030(인문사회관 305), 수0900-1030(인문사회관 305)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": null,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "상호 존중 및 열정\n수강인원에 따라서 조별 토의와 발표를 병행한다. \n헌법 사례를 가지고 토의와 발표를 진행함으로써 헌법 응용 능력과 상호 소통 능력을 높인다.",
-      "desc": "1. 헌법은 사회적 공동체의 최종적 의사결정이자 국민의 삶 및 국가 운영의 출발점임\n2. 헌법을 통해 규율되는 기본원리 및 기본권 이론 및 사례를 살펴봄으로써 헌법의 기본적인 체계와  내용을 습득함\n3. 경찰 국가시험 기출문제 풀이와 헌법 판례 학습을 통하여 헌법 응용 능력과 실전 능력을 배양함.",
-      "honeyScore": 54,
-      "honeyTier": "B급 무난",
-      "hasTeamProject": true,
-      "hasPresentation": true,
-      "examBurden": "없음",
-      "taskBurden": "없음",
-      "difficulty": "보통",
-      "isAbsoluteOrPF": false,
-      "aiAdj": 0,
-      "pros": [
-        "중간·기말 시험 없음"
-      ],
-      "cons": [
-        "팀플/조별활동 있음",
-        "발표 포함"
-      ],
-      "oneLine": "시험 부담이 없고 팀플이 포함되어 주의가 필요합니다."
-    },
-    {
-      "sbjtId": "7158",
-      "haksuId": "BRIU65456",
-      "bunban": "01",
-      "name": "헌법2",
-      "prof": "엄주희",
-      "dept": "경찰학과",
-      "kind": "전선",
-      "category": "전공",
-      "grade": "3",
-      "credit": 3,
-      "time": "화1200-1330(인문사회관 305), 수1200-1330(인문사회관 305)",
-      "mode": "",
-      "method": "",
-      "evalType": "",
-      "rates": {
-        "attend": null,
-        "discuss": 20,
-        "etc": null,
-        "examFinal": null,
-        "examMid": null,
-        "prac": null,
-        "task": null
-      },
-      "examTotal": 0,
-      "rules": "- 수업 시간에 휴대폰을 보며 수업과 무관한 행동을 하지 않는다.\n\n수강인원에 따라 학습 몰입도와 응용력, 소통 능력을 키우기 위하여 조별 토의와 발표/ 개인 발표 를 병행할 수 있다.",
-      "desc": "1. 헌법의 통치구조와 기본권을 심화시켜 헌법학에 대한 이해를 넓힌다.\n2. 경찰 국가시험 기출문제 풀이와 헌법 판례 학습을 통하여 헌법 응용 능력과 실전 능력을 배양한다.",
       "honeyScore": 54,
       "honeyTier": "B급 무난",
       "hasTeamProject": true,
