@@ -516,7 +516,7 @@ def generate_html_report(result: dict, out_path: Path) -> None:
       <h1>🍯 공지 줍줍 · 로컬 AI 꿀과목 분석 리포트</h1>
       <div class="sub" id="metaLine"></div>
     </div>
-    <a class="navbtn" href="./" id="homeLink">← 공지 줍줍 홈</a>
+    <a class="navbtn" href="index.html" id="homeLink">← 공지 줍줍 홈</a>
   </div>
   <div class="banner" id="aiBanner"></div>
   <div class="cats" id="catTabs"></div>
@@ -836,6 +836,27 @@ def write_honey_outputs(payload: dict, out_json: Path, out_js: Path, out_html: P
         shutil.copy2(out_html, site_dir / out_html.name)
 
 
+def load_cached_ai(s: dict, model: str) -> dict | None:
+    if not SYL_CACHE_DIR.is_dir():
+        return None
+    prompt = build_prompt(s)
+    key_hash = hashlib.sha256(f"{model}|{prompt}".encode('utf-8')).hexdigest()[:16]
+    exact = SYL_CACHE_DIR / f"{s.get('sbjtId', 'x')}_{key_hash}.json"
+    if exact.is_file():
+        try:
+            return json.loads(exact.read_text(encoding='utf-8'))
+        except Exception:
+            pass
+    sbjt = str(s.get('sbjtId') or '').strip()
+    if sbjt:
+        for p in SYL_CACHE_DIR.glob(f"{sbjt}_*.json"):
+            try:
+                return json.loads(p.read_text(encoding='utf-8'))
+            except Exception:
+                continue
+    return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='KIS 강의계획서 로컬 AI 꿀과목 분석기')
     ap.add_argument('--input', '-i', default='', help='강의계획서 JSON 경로 (미지정 시 Downloads/collected 자동 탐색)')
@@ -843,6 +864,7 @@ def main(argv=None) -> int:
     ap.add_argument('--dept', default='컴퓨터', help='전공 필터 키워드 (기본: 컴퓨터)')
     ap.add_argument('--model', default=os.environ.get('GONGJI_MODEL', 'qwen3:8b'), help='Ollama 모델명')
     ap.add_argument('--no-ai', action='store_true', help='Ollama 없이 규칙/평가비율 기반만으로 분석')
+    ap.add_argument('--cached-only', action='store_true', help='저장된 AI 캐시 + 규칙만으로 즉시 리포트 생성')
     ap.add_argument('--no-cache', action='store_true', help='캐시 무시하고 다시 AI 호출')
     args = ap.parse_args(argv)
 
@@ -862,7 +884,7 @@ def main(argv=None) -> int:
     targets = [s for s in enriched if is_target_course(s, args.scope, args.dept)]
 
     ai = None
-    if not args.no_ai:
+    if not args.no_ai and not args.cached_only:
         cand = gp.Ollama(args.model, think=False, timeout=180)
         if cand.alive() and cand.has_model():
             ai = cand
@@ -878,16 +900,22 @@ def main(argv=None) -> int:
     out_js = ROOT / 'data' / 'honey_courses.js'
     out_html = ROOT / 'honey_courses_report.html'
 
-    print(f'=== 강의계획서 분석 시작: {in_path.name} ({len(targets)}/{len(enriched)}과목 · 모델={ai.model if ai else "규칙"}) ===', flush=True)
-    # 1차 즉시 정량/규칙 결과 출력 → 사용자가 AI 진행 중에도 바로 /honey에서 과별·교양 필터로 확인 가능
-    results = [build_course_row(s, heuristic_analyze(s)) for s in targets]
+    print(f'=== 강의계획서 분석 시작: {in_path.name} ({len(targets)}/{len(enriched)}과목 · 모델={ai.model if ai else ("캐시+" + args.model if args.cached_only else "규칙")}) ===', flush=True)
+    # 1차 즉시 정량/규칙(+기존 AI 캐시) 결과 출력 → 사용자가 AI 진행 중에도 바로 /honey에서 확인 가능
+    cached_hits = 0
+    results = []
+    for s in targets:
+        cached = None if (args.no_ai or args.no_cache) else load_cached_ai(s, ai.model if ai else args.model)
+        if cached:
+            cached_hits += 1
+        results.append(build_course_row(s, cached or heuristic_analyze(s)))
     def save_snapshot(analyzing: bool, ai_done: int) -> None:
         ordered = sorted(results, key=lambda x: (-x['honeyScore'], x['examTotal'], x['name']))
         payload = {
             'schema': 1,
             'generatedAt': datetime.now().isoformat(timespec='seconds'),
             'sourceFile': in_path.name,
-            'model': ai.model if ai else 'rules-only',
+            'model': ai.model if ai else (f'{args.model}(부분캐시 {cached_hits})' if args.cached_only and cached_hits else 'rules-only'),
             'scope': args.scope,
             'analyzing': analyzing,
             'aiDone': ai_done,
@@ -896,7 +924,7 @@ def main(argv=None) -> int:
         }
         write_honey_outputs(payload, out_json, out_js, out_html)
 
-    save_snapshot(analyzing=bool(ai and targets), ai_done=0)
+    save_snapshot(analyzing=bool(ai and targets), ai_done=cached_hits)
 
     ai_calls = 0
     if ai:
