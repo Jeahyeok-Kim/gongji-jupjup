@@ -133,15 +133,61 @@
     }
     const detailReviews = [...document.querySelectorAll('.articles .article .text, .articles .article p, [class*="review"] p, [class*="article"] p')]
       .filter((p) => !isBoilerplate(p))
-      .map((p) => p.textContent.replace(/\s+/g, ' ').trim())
-      .filter((t) => t.length >= 6 && t.length <= 350 && t !== headName && t !== headProf && !INVALID_REVIEW_RE.test(t))
-      .slice(0, 8);
-    if ((headName && !INVALID_ET_NAMES.has(headName)) && (headProf || headRate != null || detailReviews.length || Object.keys(details).length)) {
+      .map((p) => {
+        const txt = p.textContent.replace(/\s+/g, ' ').trim();
+        if (txt.length < 6 || txt.length > 450 || txt === headName || txt === headProf || INVALID_REVIEW_RE.test(txt) || /티켓\s*\d+장|이 정보를 열람하기/.test(txt)) return '';
+        const wrap = p.closest('.article, [class*="review"], [class*="article"]');
+        const sem = String(wrap?.querySelector('.semester, [class*="semester"]')?.textContent || '').replace(/\s+/g, ' ').trim();
+        const rEl = wrap?.querySelector('.star .on, [class*="star"]');
+        const styleW = String(rEl?.getAttribute('style') || '').match(/width:\s*(\d+)%/);
+        const rNum = styleW ? Math.round(Number(styleW[1]) / 20 * 10) / 10 : parseStar(wrap?.querySelector('.rating, .rate'));
+        const metaParts = [];
+        if (sem && sem.length <= 20) metaParts.push(sem);
+        if (rNum != null && rNum > 0) metaParts.push(`⭐${rNum}`);
+        return (metaParts.length && !txt.startsWith('[')) ? `[${metaParts.join(' · ')}] ${txt}` : txt;
+      })
+      .filter(Boolean)
+      .slice(0, 120);
+
+    // 시험정보 무료 메타(건수·중간/기말·학기·추천수)만 읽기 전용 추출 (열람 버튼 클릭/블러 우회 절대 없음)
+    const extractExamMetaFromDom = () => {
+      let total = 0, mid = 0, finalCnt = 0, maxLikes = 0, latestTerm = '';
+      const tabText = [...document.querySelectorAll('a, button, [role="tab"], h2, h3, .tab, [class*="tab"]')]
+        .filter((el) => !isBoilerplate(el))
+        .map((el) => String(el.textContent || '').replace(/\s+/g, ' ').trim())
+        .find((t) => /시험\s*정보\s*\(?\s*\d+\s*\)?/.test(t));
+      const tabMatch = tabText?.match(/시험\s*정보\s*\(?\s*(\d+)\s*\)?/);
+      if (tabMatch) total = Number(tabMatch[1]) || 0;
+
+      const rootTxt = String(document.querySelector('main, .pane, .section, #container, body')?.innerText || '');
+      const cardMatches = [...rootTxt.matchAll(/(?:^|\n)\s*(중간고사|기말고사|수시평가|계절학기)\s*(?:\n+|\s+)(\d{2}년\s*[12여름겨울]+학기)?\s*수강자([^\n]*)/g)];
+      for (const m of cardMatches) {
+        if (/중간/.test(m[1])) mid += 1;
+        else if (/기말/.test(m[1])) finalCnt += 1;
+        if (m[2] && m[2].trim() > latestTerm) latestTerm = m[2].trim();
+        const tailNums = String(m[3] || '').match(/\d+/g);
+        if (tailNums) {
+          const lk = Number(tailNums[0]);
+          if (Number.isFinite(lk) && lk < 1000 && lk > maxLikes) maxLikes = lk;
+        }
+      }
+      const onExamTab = /tab=exam/i.test(location.search) ||
+        [...document.querySelectorAll('[aria-selected="true"], .active, [class*="active"]')].some((el) => /시험\s*정보/.test(el.textContent || ''));
+      const emptyExam = onExamTab && /아직\s*등록된\s*시험정보가\s*없습니다|등록된\s*시험정보가\s*없/i.test(rootTxt);
+      const tot = Math.max(total, mid + finalCnt, cardMatches.length);
+      if (tot > 0 || emptyExam) {
+        return { total: tot, mid, final: finalCnt, latestTerm, maxLikes, checked: true };
+      }
+      return null;
+    };
+    const examMeta = extractExamMetaFromDom();
+
+    if ((headName && !INVALID_ET_NAMES.has(headName)) && (headProf || headRate != null || detailReviews.length || Object.keys(details).length || examMeta)) {
       const k = `${headName}|${headProf}`;
       seen.add(k);
-      out.push({ id: viewId, name: headName, prof: headProf, rating: headRate, details, reviews: [...new Set(detailReviews)], source: 'everytime_dom_detail' });
-    } else if (viewId && (detailReviews.length || Object.keys(details).length)) {
-      out.push({ id: viewId, name: '', prof: headProf, rating: headRate, details, reviews: [...new Set(detailReviews)], source: 'everytime_dom_detail' });
+      out.push({ id: viewId, name: headName, prof: headProf, rating: headRate, details, examMeta, reviews: [...new Set(detailReviews)], source: 'everytime_dom_detail' });
+    } else if (viewId && (detailReviews.length || Object.keys(details).length || examMeta)) {
+      out.push({ id: viewId, name: '', prof: headProf, rating: headRate, details, examMeta, reviews: [...new Set(detailReviews)], source: 'everytime_dom_detail' });
     }
 
     // 2) 강의평가 목록 / 검색 결과 카드
@@ -221,21 +267,32 @@
       if (!name || INVALID_ET_NAMES.has(name)) continue;
 
       const mergedAll = [...new Set([...(it.reviews || []), ...(prev.reviews || [])])].filter((t) => t && !INVALID_REVIEW_RE.test(t));
-      const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜/;
+      const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜|⭐[12](?:\.\d+)?\b|⭐3\.[0-3]\b/;
       const crit = mergedAll.filter((t) => critRe.test(t));
       const rest = mergedAll.filter((t) => !critRe.test(t));
-      const mergedReviews = [...crit.slice(0, 4), ...rest.slice(0, 6)];
+      const mergedReviews = [...crit.slice(0, 45), ...rest.slice(0, 55)];
       for (const t of mergedAll) {
-        if (mergedReviews.length >= 10) break;
+        if (mergedReviews.length >= 100) break;
         if (!mergedReviews.includes(t)) mergedReviews.push(t);
       }
       const nextRate = (it.rating != null && it.rating > 0) ? it.rating : ((prev.rating != null && prev.rating > 0) ? prev.rating : null);
+      const prevEx = prev.examMeta || {};
+      const nextExRaw = it.examMeta || {};
+      const exTotal = Math.max(Number(prevEx.total || 0), Number(nextExRaw.total || 0), Number(prevEx.mid || 0) + Number(prevEx.final || 0), Number(nextExRaw.mid || 0) + Number(nextExRaw.final || 0));
+      const exMid = Math.max(Number(prevEx.mid || 0), Number(nextExRaw.mid || 0));
+      const exFin = Math.max(Number(prevEx.final || 0), Number(nextExRaw.final || 0));
+      const exLikes = Math.max(Number(prevEx.maxLikes || 0), Number(nextExRaw.maxLikes || 0));
+      const exTerm = [String(prevEx.latestTerm || ''), String(nextExRaw.latestTerm || '')].sort().reverse()[0] || '';
+      const exChecked = Boolean(prevEx.checked || nextExRaw.checked || exTotal > 0);
+      const mergedExamMeta = exChecked ? { total: exTotal, mid: exMid, final: exFin, latestTerm: exTerm, maxLikes: exLikes, checked: true } : null;
       saveObj[k] = {
         id: id || prev.id || '',
         name,
         prof,
         rating: nextRate,
         details: { ...(prev.details || {}), ...(it.details || {}) },
+        ...(mergedExamMeta ? { examMeta: mergedExamMeta } : {}),
+        ...(it.fullRevChecked || prev.fullRevChecked ? { fullRevChecked: true } : {}),
         reviews: mergedReviews,
         source: it.source || prev.source || 'everytime',
         collectedAt: Date.now()
@@ -313,11 +370,13 @@
     let panel = null;
     let statusEl = null;
     let startBtn = null;
+    let examBtn = null;
     let stopBtn = null;
     let scopeSel = null;
     let busyBatch = false;
     let apiModeFailed = false;
-    const etTpl = { hasSearch: false, hasDetail: false };
+    let apiExamFailed = false;
+    const etTpl = { hasSearch: false, hasDetail: false, hasArticle: false, hasExam: false };
     const pendingApiReqs = new Map();
     let apiSeq = 0;
 
@@ -347,14 +406,18 @@
       const revEntries = Object.entries(all).filter(([k, v]) => k.startsWith('rev:') && v?.name && !INVALID_ET_NAMES.has(String(v.name).trim()));
       const cnt = revEntries.length;
       const detailCnt = revEntries.filter(([, v]) => (v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0).length;
+      const examCnt = revEntries.filter(([, v]) => Number(v.examMeta?.total || 0) > 0).length;
       const crawl = all.etCrawl;
       if (crawl?.active && !isAddCampus) {
-        statusEl.textContent = `🔍 에타 탐색 (${crawl.idx}/${crawl.queue.length}) · 평점 ${cnt} / 상세평가 ${detailCnt}`;
+        const tag = crawl.mode === 'exam' ? '📝 시험메타' : '🔍 에타 탐색';
+        statusEl.textContent = `${tag} (${crawl.idx}/${crawl.queue.length}) · 평점 ${cnt} · 시험메타 ${examCnt}`;
         if (startBtn) startBtn.hidden = true;
+        if (examBtn) examBtn.hidden = true;
         if (stopBtn) stopBtn.hidden = false;
       } else {
-        statusEl.textContent = cnt ? `⭐ 에타 평점 ${cnt}과목 · 상세평가 ${detailCnt}과목` : '⭐ 강의평 자동 감지 대기';
+        statusEl.textContent = cnt ? `⭐ 평점 ${cnt} · 상세 ${detailCnt} · 시험메타 ${examCnt}` : '⭐ 강의평 자동 감지 대기';
         if (startBtn) startBtn.hidden = false;
+        if (examBtn) examBtn.hidden = false;
         if (stopBtn) stopBtn.hidden = true;
       }
     };
@@ -416,7 +479,7 @@
         seenId.add(m[1]);
         links.push(`https://everytime.kr/lecture/view/${m[1]}`);
       });
-      return links.slice(0, 6);
+      return links.slice(0, 24);
     }
 
     async function markKwSearched(kw) {
@@ -429,17 +492,38 @@
       }
     }
 
+    function clickExamTabIfPresent() {
+      const candidates = [...document.querySelectorAll('a, button, [role="tab"], .tab, [class*="tab"]')];
+      const tabEl = candidates.find((el) => {
+        if (el.closest('#gongji-rev-panel, #gongji-tt-btn, nav, aside, header')) return false;
+        const txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+        return /^시험\s*정보(?:\s*\(?\d+\)?)?$/.test(txt);
+      });
+      if (tabEl) {
+        tabEl.click();
+        return true;
+      }
+      return false;
+    }
+
     async function stepBatch() {
       if (busyBatch || isAddCampus) return;
       busyBatch = true;
       try {
-        // 직전 페이지가 /lecture/view/:id 상세 페이지였다면 먼저 DOM 리뷰를 저장
+        // 직전 페이지가 /lecture/view/:id 상세 페이지였다면 먼저 DOM 리뷰(+exam 모드면 시험정보 탭 메타) 저장
         if (/\/lecture\/view\/\d+/.test(location.pathname)) {
-          await sleep(600);
+          await sleep(700);
           await scanDomNow(true);
+          const curCrawl = (await chrome.storage.local.get('etCrawl')).etCrawl;
+          if (curCrawl?.active && (curCrawl.mode === 'exam' || /tab=exam/i.test(location.search))) {
+            if (clickExamTabIfPresent()) {
+              await sleep(950);
+              await scanDomNow(true);
+            }
+          }
         } else if (/\/lecture\/search/.test(location.pathname)) {
           const cur = (await chrome.storage.local.get('etCrawl')).etCrawl;
-          if (cur?.active && cur.needsSearchScan) {
+          if (cur?.active && cur.mode !== 'exam' && cur.needsSearchScan) {
             await sleep(700);
             await scanDomNow(true);
             const kwPrev = cur.queue?.[Math.max(0, (cur.idx || 1) - 1)] || '';
@@ -464,6 +548,44 @@
             await refreshPanel();
             break;
           }
+
+          // 무료 시험정보 메타 보강 모드 (이미 수집된 강의 ID 대상 · 티켓 차감/열람 클릭 절대 없음)
+          if (etCrawl.mode === 'exam') {
+            const target = etCrawl.queue[etCrawl.idx];
+            const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1 };
+            await chrome.storage.local.set({ etCrawl: nextCrawl });
+            await refreshPanel();
+            if (etTpl.hasExam && !apiExamFailed) {
+              const eRes = await callHookApi('etApiExam', target);
+              if (eRes?.blocked) {
+                await chrome.storage.local.set({ etCrawl: { ...nextCrawl, active: false } });
+                if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${eRes.status || 429}) 감지로 일시중지했습니다.`;
+                chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true }).catch(() => {});
+                await refreshPanel();
+                return;
+              }
+              if (eRes?.ok) {
+                if (!target.fullRevChecked && ((target.revCount || 0) < 15) && etTpl.hasDetail) {
+                  await sleep(120);
+                  await callHookApi('etApiDetail', target);
+                  const kTarget = `rev:${target.name}|${target.prof}`;
+                  const gotMap = await chrome.storage.local.get(kTarget);
+                  if (gotMap[kTarget]) {
+                    await chrome.storage.local.set({ [kTarget]: { ...gotMap[kTarget], fullRevChecked: true } });
+                  }
+                }
+                if (nextCrawl.idx % 30 === 0) {
+                  chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: 30, immediate: false }).catch(() => {});
+                }
+                await sleep(180);
+                continue;
+              }
+              apiExamFailed = true;
+            }
+            location.href = `https://everytime.kr/lecture/view/${target.id}?tab=exam`;
+            return;
+          }
+
           if (viewQueue.length > 0) {
             const viewUrl = viewQueue.shift();
             await chrome.storage.local.set({ etCrawl: { ...etCrawl, viewQueue } });
@@ -488,7 +610,7 @@
           await markKwSearched(kw);
           await refreshPanel();
 
-          // Fast API path (사용자 로그인 세션에서 가로챈 읽기 전용 검색·상세 템플릿 활용)
+          // Fast API path (사용자 로그인 세션에서 가로챈 읽기 전용 검색·상세·시험 템플릿 활용)
           if (etTpl.hasSearch && !apiModeFailed) {
             const sRes = await callHookApi('etApiSearch', { keyword: kw });
             if (sRes?.blocked) {
@@ -502,13 +624,13 @@
               const allNow = await chrome.storage.local.get(null);
               const doneIds = new Set(
                 Object.entries(allNow)
-                  .filter(([k, v]) => k.startsWith('rev:') && v?.id && ((v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0))
+                  .filter(([k, v]) => k.startsWith('rev:') && v?.id && v.fullRevChecked && (v.examMeta?.checked || !etTpl.hasExam))
                   .map(([, v]) => String(v.id))
               );
-              const detailTargets = (sRes.items || []).filter((it) => it.id && !doneIds.has(String(it.id))).slice(0, 6);
+              const detailTargets = (sRes.items || []).filter((it) => it.id && !doneIds.has(String(it.id)));
               if (etTpl.hasDetail) {
                 for (const dt of detailTargets) {
-                  await sleep(250);
+                  await sleep(200);
                   const dRes = await callHookApi('etApiDetail', { id: dt.id, name: dt.name, prof: dt.prof });
                   if (dRes?.blocked) {
                     await chrome.storage.local.set({ etCrawl: { ...nextCrawl, active: false, needsSearchScan: false } });
@@ -516,6 +638,10 @@
                     chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true }).catch(() => {});
                     await refreshPanel();
                     return;
+                  }
+                  if (etTpl.hasExam && !apiExamFailed) {
+                    await sleep(140);
+                    await callHookApi('etApiExam', { id: dt.id, name: dt.name, prof: dt.prof });
                   }
                 }
               } else if (detailTargets.length > 0) {
@@ -532,7 +658,7 @@
               if (nextCrawl.idx % 15 === 0) {
                 chrome.runtime.sendMessage({ type: 'everytimeReviewSync', count: 15, immediate: false }).catch(() => {});
               }
-              await sleep(260);
+              await sleep(220);
               continue;
             } else {
               apiModeFailed = true;
@@ -559,6 +685,21 @@
       if (ev.data.type === 'tplStatus') {
         if (ev.data.hasSearch) etTpl.hasSearch = true;
         if (ev.data.hasDetail) etTpl.hasDetail = true;
+        if (ev.data.hasArticle) etTpl.hasArticle = true;
+        if (ev.data.hasExam) {
+          etTpl.hasExam = true;
+          apiExamFailed = false;
+        }
+        if (ev.data.templates) {
+          const { 'et:tplCache': prevTpl = {} } = await chrome.storage.local.get('et:tplCache');
+          const mergedTpl = {
+            search: ev.data.templates.search || prevTpl.search || null,
+            detail: ev.data.templates.detail || prevTpl.detail || null,
+            article: ev.data.templates.article || prevTpl.article || null,
+            exam: ev.data.templates.exam || prevTpl.exam || null
+          };
+          await chrome.storage.local.set({ 'et:tplCache': mergedTpl });
+        }
         return;
       }
       if (ev.data.type === 'etApiResult') {
@@ -631,6 +772,36 @@
         });
         row.append(startBtn);
 
+        examBtn = document.createElement('button');
+        examBtn.type = 'button';
+        examBtn.textContent = '📝 시험·후기 전수 보강';
+        examBtn.title = '이미 모아둔 강의 ID를 순회하며 시험정보 메타와 페이지네이션된 전체 후기를 보강합니다 (티켓 소모 없음)';
+        examBtn.style.cssText = 'background:#4f46e5;color:#eef2ff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;';
+        examBtn.addEventListener('click', async () => {
+          examBtn.textContent = '대상 확인 중…';
+          const all = await chrome.storage.local.get(null);
+          const targets = [];
+          const seenId = new Set();
+          for (const [k, v] of Object.entries(all)) {
+            if (!k.startsWith('rev:') || !v?.id || INVALID_ET_NAMES.has(String(v?.name || '').trim())) continue;
+            const id = String(v.id);
+            const revLen = Array.isArray(v.reviews) ? v.reviews.length : 0;
+            const needsMoreRev = !v.fullRevChecked && revLen < 15 && etTpl.hasArticle;
+            if (seenId.has(id) || (v.examMeta?.checked && !needsMoreRev)) continue;
+            seenId.add(id);
+            targets.push({ id, name: v.name || '', prof: v.prof || '', revCount: revLen, fullRevChecked: Boolean(v.fullRevChecked) });
+          }
+          examBtn.textContent = '📝 시험·후기 전수 보강';
+          if (!targets.length) {
+            statusEl.textContent = '✓ 저장된 모든 강의의 시험정보 메타·전체 후기 확인 완료!';
+            return;
+          }
+          apiExamFailed = false;
+          await chrome.storage.local.set({ etCrawl: { active: true, mode: 'exam', queue: targets, idx: 0, viewQueue: [], needsSearchScan: false } });
+          stepBatch();
+        });
+        row.append(examBtn);
+
         stopBtn = document.createElement('button');
         stopBtn.type = 'button';
         stopBtn.hidden = true;
@@ -657,7 +828,14 @@
       });
       if (document.body) obs.observe(document.body, { childList: true, subtree: true });
 
-      const { etCrawl } = await chrome.storage.local.get('etCrawl');
+      const { 'et:tplCache': tplCache, etCrawl } = await chrome.storage.local.get(['et:tplCache', 'etCrawl']);
+      if (tplCache) {
+        if (tplCache.search) etTpl.hasSearch = true;
+        if (tplCache.detail) etTpl.hasDetail = true;
+        if (tplCache.article) etTpl.hasArticle = true;
+        if (tplCache.exam) etTpl.hasExam = true;
+        window.postMessage({ source: 'kku-et-cmd', type: 'etSetTemplates', templates: tplCache }, location.origin);
+      }
       if (etCrawl?.active) setTimeout(stepBatch, 1400);
     };
 

@@ -184,8 +184,9 @@ globalThis.kkuSyllabiPayload = async () => {
 };
 globalThis.kkuReviewsPayload = async () => {
   const all = await chrome.storage.local.get(null);
+  const badRe = /^(?:내\s*강의|강의평가?|최근\s*강의평|인기\s*강의|강의\s*검색|에브리타임|교재(?:\s*정보)?|시험(?:\s*정보)?|책|과목명|개요|별점)$/;
   const reviews = Object.entries(all)
-    .filter(([k]) => k.startsWith('rev:') && all[k]?.name)
+    .filter(([k]) => k.startsWith('rev:') && all[k]?.name && !badRe.test(String(all[k].name).trim()))
     .map(([, v]) => v);
   if (reviews.length === 0) return null;
   reviews.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || String(a.name || '').localeCompare(String(b.name || ''), 'ko'));

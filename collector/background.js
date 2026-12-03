@@ -505,7 +505,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         for (const [k, v] of Object.entries(all)) {
           if (k.startsWith('lec:') && Array.isArray(v?.rows)) rows.push(...v.rows);
           else if (k.startsWith('syl:') && k !== 'syl:status' && v?.name && !v?.unavailable) {
-            rows.push({ n: v.name, d: v.dept || '', k: v.kind || '' });
+            rows.push({ n: v.name, p: v.prof || '', d: v.dept || '', k: v.kind || '' });
           }
         }
         if (rows.length < 50) {
@@ -515,11 +515,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             if (Array.isArray(fb?.rows)) rows.push(...fb.rows);
           } catch {}
         }
-        const haveNames = new Set(
-          Object.entries(all)
-            .filter(([k, v]) => k.startsWith('rev:') && v?.name && (v.reviews?.length > 0 || Object.keys(v.details || {}).length > 0))
-            .map(([, v]) => String(v.name || '').replace(/\s+/g, '').trim())
-        );
+        const haveNp = new Set();
+        const haveNames = new Set();
+        for (const [k, v] of Object.entries(all)) {
+          if (!k.startsWith('rev:') || !v?.name) continue;
+          const hasRich = (v.reviews?.length > 0 || Object.keys(v.details || {}).length > 0);
+          if (!hasRich) continue;
+          const nn = String(v.name || '').replace(/\s+/g, '').trim();
+          const np = String(v.prof || '').replace(/\s+/g, '').trim();
+          haveNames.add(nn);
+          haveNp.add(`${nn}|${np}`);
+        }
         const searched = new Set(msg.resetSearched ? [] : (all.etSearched || []));
         const scope = msg.scope || 'all';
         const mineSet = new Set();
@@ -527,10 +533,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const totalAll = new Set();
         for (const r of rows) {
           const n = String(r.n || '').trim();
+          const p = String(r.p || '').replace(/\s+/g, '').trim();
           const norm = n.replace(/\s+/g, '');
           if (!n) continue;
           totalAll.add(norm);
-          if (haveNames.has(norm) || searched.has(norm)) continue;
+          const covered = p ? haveNp.has(`${norm}|${p}`) : haveNames.has(norm);
+          if (covered || searched.has(norm)) continue;
           const isLibOrCs = /컴퓨터/.test(r.d || '') || /^(기초|심화|소양|교양|교필|교선)/.test(r.k || '') || /교양/.test(r.d || '');
           if (isLibOrCs) mineSet.add(n);
           else if (scope === 'all') otherSet.add(n);

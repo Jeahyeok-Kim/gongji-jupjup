@@ -6,7 +6,7 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-03 12:53",
+  "generatedAt": "2026-12-03 18:42",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
@@ -15,12 +15,12 @@
    "since": "2026-06-03"
   },
   "stats": {
-   "collected": 1311,
-   "processed": 869,
-   "fromCache": 869,
+   "collected": 1314,
+   "processed": 871,
+   "fromCache": 871,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1335,
+   "droppedValues": 1337,
    "summaryRetried": 15,
    "summaryDraft": 19,
    "summaryComposed": 34,
@@ -113,6 +113,44 @@
   }
  ],
  "notices": [
+  {
+   "id": "2-18-120260",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120260&pageNo=1",
+   "date": "2026-12-03",
+   "hits": 83,
+   "bodyStatus": "poster",
+   "title": "[대학교육혁신원] 2026학년 2학기 학습역량강화 공모전(2) 나의 대학생활 공유 공모전 수상자 안내",
+   "titleTr": {
+    "en": "[University Education Innovation Office] 2026 Academic Year Second Semester Learning Competency Enhancement Contest (2) My University Life Sharing Contest Winners Announcement",
+    "zh": "[大学教育创新院] 2026学年第二学期学习能力强化竞赛(2) 我的大学生活分享竞赛获奖者通知",
+    "ja": "[大学教育革新院] 2026年度第2学期学習能力強化コンテスト（2）私の大学生活共有コンテスト受賞者案内"
+   },
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    }
+   ],
+   "summary": {
+    "ko": "나의 대학생활 공유 공모전 수상자 발표예요.",
+    "en": "Winners of the 'My University Life Sharing Contest' are announced.",
+    "zh": "我的大学生活分享竞赛获奖者公布。",
+    "ja": "私の大学生活共有コンテストの受賞者が発表されました。"
+   },
+   "terms": [
+    "공모전"
+   ],
+   "regulation": null
+  },
   {
    "id": "2-19-120046",
    "boardName": "취업/창업",
@@ -267,6 +305,40 @@
      "checked": "2026-12-02"
     }
    }
+  },
+  {
+   "id": "2-24-119528",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119528&pageNo=1",
+   "date": "2026-12-03",
+   "hits": 28,
+   "bodyStatus": "text",
+   "title": "[조형예술학과] 전문가 초청특강",
+   "titleTr": {
+    "en": "[Department of Formative Arts] Special Lecture",
+    "zh": "[造型艺术系] 特别讲座",
+    "ja": "[フォームアート学科] 特別講義"
+   },
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "전문가 초청특강 참여자를 모집해요.",
+    "en": "We are recruiting participants for the special lecture with invited experts.",
+    "zh": "我们正在招募参加特别讲座的参与者。",
+    "ja": "専門家を招いた特別講義の参加者を募集しています。"
+   },
+   "terms": [
+    "특강",
+    "건국대"
+   ],
+   "regulation": null
   },
   {
    "id": "2-24-119527",

@@ -277,14 +277,17 @@ async function renderLectures() {
     await chrome.storage.local.remove(badKeys);
     for (const bk of badKeys) delete all[bk];
   }
-  const terms = Object.entries(all).filter(([k]) => k.startsWith('lec:') && /^\d{4}$/.test(String(all[k]?.year || ''))).map(([, v]) => v);
+  const terms = Object.entries(all)
+    .filter(([k]) => k.startsWith('lec:') && /^\d{4}$/.test(String(all[k]?.year || '')))
+    .map(([, v]) => v)
+    .sort((a, b) => String(b.year).localeCompare(String(a.year)) || String(b.term).localeCompare(String(a.term)));
   const lines = [];
 
   if (terms.length) {
     terms.forEach((t) => {
       const profCount = (t.rows || []).filter((r) => r.p).length;
-      const profText = profCount ? ` (담당 교수 ${profCount}명 매칭)` : '';
-      lines.push(`📚 KIS ${t.year}년 ${t.term === 'B01011' ? '1학기' : t.term === 'B01012' ? '2학기' : t.term} · ${t.rows.length}개 과목${profText}`);
+      const profText = profCount ? ` (교수 ${profCount}명)` : '';
+      lines.push(`📚 KIS ${t.year}년 ${t.term === 'B01011' ? '1학기' : t.term === 'B01012' ? '2학기' : t.term} · ${t.rows.length}과목${profText}`);
     });
   }
 
@@ -320,7 +323,10 @@ async function renderLectures() {
   const revItems = Object.entries(all).filter(([k]) => k.startsWith('rev:') && all[k]?.name && !/^(내\s*강의|강의평가)$/.test(String(all[k].name).trim()));
 
   const prefTerm = String($('sylTerm')?.value || 'ALL:ALL');
-  const isAllMode = prefTerm.startsWith('ALL:');
+  const [prefY, prefT] = prefTerm.split(':');
+  const isAllMode = prefY === 'ALL';
+  const expectedYears = prefT === '2022' ? ['2026', '2025', '2024', '2023', '2022']
+    : (prefT === '2023' ? ['2026', '2025', '2024', '2023'] : ['2026', '2025', '2024']);
   const matchedTerm = (!isAllMode && prefTerm) ? terms.find((t) => `${t.year}:${t.term}` === prefTerm) : null;
   const scopeTerms = matchedTerm ? [matchedTerm] : terms;
   const uniqueIds = new Set();
@@ -361,18 +367,29 @@ async function renderLectures() {
     const shownCount = matchedTerm ? termSylItems.length : sylItems.length;
     const shownUnavail = matchedTerm ? termUnavail.length : unavailUniqCount(sylItems, sylUnavail);
     if (shownCount) {
-      const doneAll = (totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && (isAllMode ? sylSt.year === 'ALL' : `${sylSt.year}:${sylSt.term}` === prefTerm));
+      const hasAllExpectedYears = !isAllMode || expectedYears.every((y) => sylItems.some(([, v]) => String(v.year) === y));
+      const doneAll = hasAllExpectedYears && ((totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && (isAllMode ? sylSt.year === 'ALL' : `${sylSt.year}:${sylSt.term}` === prefTerm)));
       parts.push(
         doneAll
           ? `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}건 (수집 완료${shownUnavail ? ` · KIS 미제공 ${shownUnavail}건 제외` : ''})`
           : `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}건${shownUnavail ? ` (미제공 ${shownUnavail}건)` : ''}`
       );
+      if (isAllMode) {
+        const byYr = new Map();
+        for (const [, v] of sylItems) {
+          const y = String(v.year || '');
+          if (y) byYr.set(y, (byYr.get(y) || 0) + 1);
+        }
+        const yrText = expectedYears.map((y) => `${y.slice(-2)}년 ${(byYr.get(y) || 0).toLocaleString('ko-KR')}건`).join(' · ');
+        parts.push(`🗓 연도별 보유: ${yrText}`);
+      }
     } else {
       parts.push('아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 학기 과목을 자동으로 받습니다)');
     }
     if (revItems.length) {
       const revDetailCnt = revItems.filter(([, v]) => (v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0).length;
-      parts.push(`⭐ 수집된 에타·강의평: 평점 ${revItems.length.toLocaleString('ko-KR')}건 · 상세평가 ${revDetailCnt.toLocaleString('ko-KR')}건`);
+      const revExamCnt = revItems.filter(([, v]) => Number(v.examMeta?.total || 0) > 0).length;
+      parts.push(`⭐ 수집된 에타·강의평: 평점 ${revItems.length.toLocaleString('ko-KR')}건 · 상세평가 ${revDetailCnt.toLocaleString('ko-KR')}건${revExamCnt ? ` · 시험메타 ${revExamCnt.toLocaleString('ko-KR')}건` : ''}`);
     }
     $('sylSummary').textContent = parts.join('\n');
   }
@@ -533,7 +550,9 @@ async function init() {
     const [year, term] = String($('sylTerm')?.value || 'ALL:ALL').split(':');
     const scope = String($('sylScope')?.value || 'all');
     const scopeLabel = scope === 'mine' ? ' (교양+컴공)' : '';
-    const termLabel = year === 'ALL' ? (term === '2023' ? '2023~2026 전체 학기' : '2024~2026 전체 학기') : `${year}년 ${term === 'B01011' ? '1학기' : '2학기'}`;
+    const termLabel = year === 'ALL'
+      ? (term === '2022' ? '2022~2026 전체 학기' : (term === '2023' ? '2023~2026 전체 학기' : '2024~2026 전체 학기'))
+      : `${year}년 ${term === 'B01011' ? '1학기' : '2학기'}`;
     $('sylStatus').textContent = await sendToKisTab(
       { type: 'kisFetchAllSyllabi', force, year, term, scope },
       `${termLabel}${scopeLabel} 강의계획서 일괄 수집을 시작합니다…`,

@@ -11,6 +11,8 @@
 
   let etSearchTpl = null;
   let etDetailTpl = null;
+  let etArticleTpl = null;
+  let etExamTpl = null;
 
   function postReviews(items) {
     if (!Array.isArray(items) || items.length === 0) return;
@@ -22,7 +24,15 @@
       source: 'kku-everytime',
       type: 'tplStatus',
       hasSearch: Boolean(etSearchTpl),
-      hasDetail: Boolean(etDetailTpl)
+      hasDetail: Boolean(etDetailTpl),
+      hasArticle: Boolean(etArticleTpl),
+      hasExam: Boolean(etExamTpl),
+      templates: {
+        search: etSearchTpl,
+        detail: etDetailTpl,
+        article: etArticleTpl,
+        exam: etExamTpl
+      }
     }, location.origin);
   }
 
@@ -53,8 +63,15 @@
       if (/(?:^|[?&])keyword=/.test(low) || /"keyword"\s*:/.test(bodyStr)) {
         etSearchTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
         postTplStatus();
-      } else if (/(?:^|[?&])(?:id|lecture_?id|subject_?id)=\d+/i.test(low) || /"(?:id|lecture_?id|lectureId|subject_?id)"\s*:\s*\d+/i.test(bodyStr) || /\/lecture\/\d+/i.test(u.pathname)) {
-        if (/article|review|info|lecture|eval|subject/i.test(u.pathname)) {
+      } else if (/(?:^|[?&])(?:id|lecture_?id|lectureId|subject_?id|subjectId)=\d+/i.test(low) || /"(?:id|lecture_?id|lectureId|subject_?id|subjectId)"\s*:\s*["']?\d+/i.test(bodyStr) || /\/lecture\/\d+/i.test(u.pathname)) {
+        if (/exam/i.test(u.pathname + ' ' + u.search + ' ' + bodyStr)) {
+          etExamTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
+          postTplStatus();
+        } else if (/article|review/i.test(u.pathname + ' ' + u.search)) {
+          etArticleTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
+          if (!etDetailTpl) etDetailTpl = etArticleTpl;
+          postTplStatus();
+        } else if (/info|lecture|eval|subject|view/i.test(u.pathname)) {
           etDetailTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
           postTplStatus();
         }
@@ -67,12 +84,12 @@
     return Number.isFinite(n) && n > 0 && n <= 5 ? Math.round(n * 100) / 100 : null;
   }
 
-  function pickBalancedReviews(list, cap = 10) {
-    const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜/;
+  function pickBalancedReviews(list, cap = 120) {
+    const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜|⭐[12](?:\.\d+)?\b|⭐3\.[0-3]\b/;
     const unique = [...new Set(list)];
     const crit = unique.filter((t) => critRe.test(t));
     const rest = unique.filter((t) => !critRe.test(t));
-    const picked = [...crit.slice(0, 4), ...rest.slice(0, 6)];
+    const picked = [...crit.slice(0, 50), ...rest.slice(0, 70)];
     for (const t of unique) {
       if (picked.length >= cap) break;
       if (!picked.includes(t)) picked.push(t);
@@ -80,11 +97,46 @@
     return picked.slice(0, cap);
   }
 
-  function extractFromJson(parsed) {
+  function mergeExamMeta(a, b) {
+    const x = a || {};
+    const y = b || {};
+    const total = Math.max(Number(x.total || 0), Number(y.total || 0));
+    const mid = Math.max(Number(x.mid || 0), Number(y.mid || 0));
+    const fin = Math.max(Number(x.final || 0), Number(y.final || 0));
+    const maxLikes = Math.max(Number(x.maxLikes || 0), Number(y.maxLikes || 0));
+    const latestTerm = [String(x.latestTerm || ''), String(y.latestTerm || '')].sort().reverse()[0] || '';
+    const tot = Math.max(total, mid + fin);
+    const checked = Boolean(x.checked || y.checked || tot > 0);
+    return checked ? { total: tot, mid, final: fin, latestTerm, maxLikes, checked: true } : null;
+  }
+
+  function extractExamMetaFromArray(arr, forceExamCtx = false) {
+    if (!Array.isArray(arr) || !arr.length) return forceExamCtx ? { total: 0, mid: 0, final: 0, latestTerm: '', maxLikes: 0, checked: true } : null;
+    let total = 0, mid = 0, fin = 0, maxLikes = 0, latestTerm = '';
+    for (const item of arr) {
+      if (!item || typeof item !== 'object') continue;
+      const typeStr = String(item.exam || item.examType || item.type || item.title || item.kind || '').trim();
+      const termStr = String(item.semester || item.term || item.year_semester || '').trim();
+      const hasExamSignal = /중간|기말|수시|계절/.test(typeStr) || item.is_exam != null || item.exam_id != null;
+      if (!forceExamCtx && !hasExamSignal && !(item.posvote != null && termStr)) continue;
+      total += 1;
+      if (/중간/.test(typeStr)) mid += 1;
+      else if (/기말/.test(typeStr)) fin += 1;
+      const lk = Number(item.posvote ?? item.likes ?? item.like ?? item.up ?? 0);
+      if (Number.isFinite(lk) && lk > maxLikes) maxLikes = lk;
+      if (termStr && termStr > latestTerm) latestTerm = termStr;
+    }
+    if (total > 0 || forceExamCtx) return { total, mid, final: fin, latestTerm, maxLikes, checked: true };
+    return null;
+  }
+
+  function extractFromJson(parsed, reqUrl = '') {
+    const isExamEndpoint = /exam/i.test(reqUrl);
     const out = [];
     const seen = new Set();
     const rootArticles = [];
     const rootDetails = {};
+    let rootExamMeta = null;
     const detailKeyMap = {
       homework: '과제', assignment: '과제',
       team: '조모임', teamplay: '조모임', group: '조모임',
@@ -96,9 +148,19 @@
     const collectArticles = (arr) => {
       if (!Array.isArray(arr)) return [];
       const texts = arr
-        .map((a) => String(a?.text || a?.comment || a?.content || a?.review || a?.body || '').replace(/\s+/g, ' ').trim())
-        .filter((t) => t.length >= 4 && !/아직 등록된 강의평이 없습니다|등록된 강의평이 없/.test(t));
-      return pickBalancedReviews(texts, 10);
+        .map((a) => {
+          const bodyTxt = String(a?.text || a?.comment || a?.content || a?.review || a?.body || '').replace(/\s+/g, ' ').trim();
+          if (bodyTxt.length < 4 || /아직 등록된 강의평이 없습니다|등록된 강의평이 없|티켓\s*\d+장|이 정보를 열람하기/.test(bodyTxt)) return '';
+          if (bodyTxt.startsWith('[')) return bodyTxt;
+          const rVal = normalizeNum(a?.rate ?? a?.rating ?? a?.star);
+          const sem = String(a?.semester || a?.term || a?.year_semester || '').trim();
+          const metaParts = [];
+          if (sem) metaParts.push(sem);
+          if (rVal != null) metaParts.push(`⭐${rVal}`);
+          return metaParts.length ? `[${metaParts.join(' · ')}] ${bodyTxt}` : bodyTxt;
+        })
+        .filter(Boolean);
+      return pickBalancedReviews(texts, 120);
     };
 
     const pickDetails = (node, target) => {
@@ -112,7 +174,16 @@
       if (arr) {
         for (const item of arr) {
           const lb = String(item?.label || item?.title || item?.name || item?.key || '').trim();
-          const val = String(item?.value || item?.text || item?.labelValue || item?.most || '').trim();
+          let val = String(item?.value || item?.text || item?.labelValue || item?.most || '').trim();
+          const subArr = Array.isArray(item?.values) ? item.values : (Array.isArray(item?.items) ? item.items : (Array.isArray(item?.options) ? item.options : null));
+          if (!val && subArr && subArr.length) {
+            const top = [...subArr].sort((a, b) => Number(b?.count ?? b?.ratio ?? b?.percent ?? 0) - Number(a?.count ?? a?.ratio ?? a?.percent ?? 0))[0];
+            if (top) {
+              const tName = String(top.label || top.name || top.text || top.value || '').trim();
+              const pct = top.percent ?? top.ratio;
+              val = tName + (pct != null && Number(pct) > 0 ? ` (${Math.round(Number(pct))}%)` : '');
+            }
+          }
           if (lb && val) target[lb] = val;
         }
       }
@@ -121,20 +192,29 @@
       }
     };
 
+    const badWalkNames = /^(?:교재(?:\s*정보)?|내\s*강의|강의평가?|최근\s*강의평|인기\s*강의|시험(?:\s*정보)?|책)$/;
     const walk = (node) => {
       if (!node || typeof node !== 'object') return;
       if (Array.isArray(node)) {
         for (const el of node) walk(el);
         return;
       }
+      if (node.isbn || node.publisher || node.author) return;
       pickDetails(node, rootDetails);
+      const rawExams = node.exams || node.exam_list || node.examList || node.examInfos || node.exam_infos || (isExamEndpoint ? (node.articles || node.list || node.items || node.result) : null);
+      const nodeExamCount = Number(node.examCount ?? node.exam_count ?? node.examInfoCount ?? 0);
+      let nodeExamMeta = Array.isArray(rawExams) ? extractExamMetaFromArray(rawExams, isExamEndpoint) : null;
+      if (!nodeExamMeta && Number.isFinite(nodeExamCount) && nodeExamCount > 0) {
+        nodeExamMeta = { total: nodeExamCount, mid: 0, final: 0, latestTerm: '', maxLikes: 0, checked: true };
+      }
+      if (nodeExamMeta) rootExamMeta = mergeExamMeta(rootExamMeta, nodeExamMeta);
       const name = String(node.name || node.subject_name || node.lecture_name || node.subjectName || '').trim();
       const prof = String(node.professor || node.professor_name || node.prof || node.professorName || '').trim();
       const rate = normalizeNum(node.rate ?? node.rating ?? node.avg_rate ?? node.score ?? node.star);
-      const articles = collectArticles(node.articles || node.reviews || node.comments || node.evaluations);
+      const articles = isExamEndpoint ? [] : collectArticles(node.articles || node.reviews || node.comments || node.evaluations);
       if (articles.length) rootArticles.push(...articles);
 
-      if (name && (prof || rate != null || articles.length > 0)) {
+      if (name && !badWalkNames.test(name) && (prof || rate != null || articles.length > 0)) {
         const key = `${name}|${prof}`;
         if (!seen.has(key)) {
           seen.add(key);
@@ -146,6 +226,7 @@
             prof,
             rating: rate,
             details,
+            examMeta: nodeExamMeta,
             reviews: articles,
             source: 'everytime_api'
           });
@@ -157,36 +238,56 @@
     };
 
     walk(parsed);
-    const dedupRoot = [...new Set(rootArticles)].slice(0, 8);
+    const dedupRoot = pickBalancedReviews(rootArticles, 120);
     if (out.length === 1) {
-      if (out[0].reviews.length === 0 && dedupRoot.length > 0) out[0].reviews = dedupRoot;
+      if (out[0].reviews.length < dedupRoot.length) out[0].reviews = pickBalancedReviews([...out[0].reviews, ...dedupRoot], 120);
       if (Object.keys(out[0].details).length === 0 && Object.keys(rootDetails).length > 0) out[0].details = rootDetails;
-    } else if (out.length === 0 && (dedupRoot.length > 0 || Object.keys(rootDetails).length > 0)) {
-      const m = location.pathname.match(/\/lecture\/view\/(\d+)/);
-      if (m) {
+      if (rootExamMeta) out[0].examMeta = mergeExamMeta(out[0].examMeta, rootExamMeta);
+    } else if (out.length === 0 && (dedupRoot.length > 0 || Object.keys(rootDetails).length > 0 || rootExamMeta || isExamEndpoint)) {
+      const m = location.pathname.match(/\/lecture\/view\/(\d+)/) || reqUrl.match(/(?:lecture_?id|subject_?id|id)=(\d+)/);
+      const vid = m ? m[1] : '';
+      if (vid || isExamEndpoint) {
         out.push({
-          id: m[1],
+          id: vid,
           name: '',
           prof: '',
           rating: null,
           details: rootDetails,
+          examMeta: rootExamMeta || (isExamEndpoint ? { total: 0, mid: 0, final: 0, latestTerm: '', maxLikes: 0, checked: true } : null),
           reviews: dedupRoot,
-          source: 'everytime_api_detail'
+          source: isExamEndpoint ? 'everytime_api_exam' : 'everytime_api_detail'
         });
       }
     }
     return out;
   }
 
-  function extractFromXml(text) {
+  function extractFromXml(text, reqUrl = '') {
     const out = [];
+    const isExamEndpoint = /exam/i.test(reqUrl);
     try {
       const doc = new DOMParser().parseFromString(text, 'text/xml');
       const nodes = doc.querySelectorAll('subject, lecture');
-      const rootReviews = [...doc.querySelectorAll('article, review')]
+      const rootReviews = isExamEndpoint ? [] : [...doc.querySelectorAll('article, review')]
         .map((a) => String(a.getAttribute('text') || a.getAttribute('comment') || a.textContent || '').replace(/\s+/g, ' ').trim())
         .filter((t) => t.length >= 4)
         .slice(0, 8);
+      const parseXmlExamMeta = (scopeEl) => {
+        const exEls = [...scopeEl.querySelectorAll('exam, examInfo' + (isExamEndpoint ? ', article, item' : ''))];
+        if (!exEls.length) return isExamEndpoint ? { total: 0, mid: 0, final: 0, latestTerm: '', maxLikes: 0, checked: true } : null;
+        let mid = 0, fin = 0, maxLikes = 0, latestTerm = '';
+        exEls.forEach((ex) => {
+          const tp = String(ex.getAttribute('type') || ex.getAttribute('title') || ex.textContent || '');
+          const tm = String(ex.getAttribute('semester') || ex.getAttribute('term') || '').trim();
+          const lk = Number(ex.getAttribute('posvote') || ex.getAttribute('like') || 0);
+          if (/중간/.test(tp)) mid += 1;
+          else if (/기말/.test(tp)) fin += 1;
+          if (Number.isFinite(lk) && lk > maxLikes) maxLikes = lk;
+          if (tm && tm > latestTerm) latestTerm = tm;
+        });
+        return { total: exEls.length, mid, final: fin, latestTerm, maxLikes, checked: true };
+      };
+      const rootExamMeta = parseXmlExamMeta(doc);
       const rootDetails = {};
       doc.querySelectorAll('assessment, detail, item').forEach((d) => {
         const k = String(d.getAttribute('title') || d.getAttribute('name') || d.getAttribute('type') || '').trim();
@@ -213,14 +314,15 @@
           prof,
           rating: rate,
           details: Object.keys(details).length ? details : (nodes.length === 1 ? rootDetails : {}),
+          examMeta: parseXmlExamMeta(el) || (nodes.length === 1 ? rootExamMeta : null),
           reviews: localReviews.length ? localReviews : (nodes.length === 1 ? rootReviews : []),
           source: 'everytime_xml'
         });
       });
-      if (out.length === 0 && (rootReviews.length > 0 || Object.keys(rootDetails).length > 0)) {
+      if (out.length === 0 && (rootReviews.length > 0 || Object.keys(rootDetails).length > 0 || rootExamMeta)) {
         const m = location.pathname.match(/\/lecture\/view\/(\d+)/);
         if (m) {
-          out.push({ id: m[1], name: '', prof: '', rating: null, details: rootDetails, reviews: rootReviews, source: 'everytime_xml_detail' });
+          out.push({ id: m[1], name: '', prof: '', rating: null, details: rootDetails, examMeta: rootExamMeta, reviews: rootReviews, source: 'everytime_xml_detail' });
         }
       }
     } catch {}
@@ -232,16 +334,19 @@
     const trimmed = String(text).trim();
     if (!trimmed) return [];
     let items = [];
+    let validParsed = false;
     if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
       try {
-        items = extractFromJson(JSON.parse(trimmed));
+        items = extractFromJson(JSON.parse(trimmed), url);
+        validParsed = true;
       } catch {}
     } else if (trimmed.startsWith('<')) {
-      items = extractFromXml(trimmed);
+      items = extractFromXml(trimmed, url);
+      validParsed = trimmed.includes('<response') || trimmed.includes('<subject') || trimmed.includes('<lecture');
     }
-    if (items.length > 0) {
-      postReviews(items);
-      if (meta) recordTemplate(url, meta.method, meta.headers, meta.bodyStr);
+    if (items.length > 0) postReviews(items);
+    if (meta && (items.length > 0 || validParsed)) {
+      recordTemplate(url, meta.method, meta.headers, meta.bodyStr);
     }
     return items;
   }
@@ -270,11 +375,9 @@
         const meta = this.__kkuInternal ? null : { method, headers, bodyStr };
         if (!this.responseType || this.responseType === 'text') inspectBody(u, this.responseText, meta);
         else if (this.responseType === 'json' && this.response) {
-          const items = extractFromJson(this.response);
-          if (items.length > 0) {
-            postReviews(items);
-            if (meta) recordTemplate(u, method, headers, bodyStr);
-          }
+          const items = extractFromJson(this.response, u);
+          if (items.length > 0) postReviews(items);
+          if (meta) recordTemplate(u, method, headers, bodyStr);
         }
       } catch {}
     });
@@ -359,8 +462,8 @@
       }
       let items = [];
       const t = text.trim();
-      if (t.startsWith('{') || t.startsWith('[')) items = extractFromJson(JSON.parse(t));
-      else if (t.startsWith('<')) items = extractFromXml(t);
+      if (t.startsWith('{') || t.startsWith('[')) items = extractFromJson(JSON.parse(t), patched.url);
+      else if (t.startsWith('<')) items = extractFromXml(t, patched.url);
       if (fallbackMeta) {
         items = items.map((it) => ({
           ...it,
@@ -379,13 +482,43 @@
   window.addEventListener('message', async (ev) => {
     if (ev.source !== window || ev.data?.source !== 'kku-et-cmd') return;
     const { type, reqId } = ev.data;
+    if (type === 'etSetTemplates') {
+      const t = ev.data.templates || {};
+      if (t.search && !etSearchTpl) etSearchTpl = t.search;
+      if (t.detail && !etDetailTpl) etDetailTpl = t.detail;
+      if (t.article && !etArticleTpl) etArticleTpl = t.article;
+      if (t.exam && !etExamTpl) etExamTpl = t.exam;
+      postTplStatus();
+      return;
+    }
     if (type === 'etApiSearch') {
       const patched = etSearchTpl ? patchReqParams(etSearchTpl, /^keyword$/i, String(ev.data.keyword || '')) : null;
       const res = await replayTemplate(etSearchTpl, patched);
       window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res }, location.origin);
     } else if (type === 'etApiDetail') {
-      const patched = etDetailTpl ? patchReqParams(etDetailTpl, /^(?:id|lecture_?id|lectureId|subject_?id)$/i, String(ev.data.id || ''), /\/lecture\/\d+/i) : null;
-      const res = await replayTemplate(etDetailTpl, patched, { id: ev.data.id, name: ev.data.name, prof: ev.data.prof });
+      const idVal = String(ev.data.id || '');
+      const meta = { id: idVal, name: ev.data.name, prof: ev.data.prof };
+      const patched = etDetailTpl ? patchReqParams(etDetailTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i) : null;
+      const res = await replayTemplate(etDetailTpl, patched, meta);
+      if (!res?.blocked && etArticleTpl && etArticleTpl !== etDetailTpl) {
+        const aPatched = patchReqParams(etArticleTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i);
+        if (aPatched) {
+          const bump = patchReqParams({ url: aPatched.url, body: aPatched.body }, /^(?:limit|num|size)$/i, '50');
+          const baseTpl = bump || aPatched;
+          for (let off = 0; off <= 100; off += 20) {
+            const paged = patchReqParams({ url: baseTpl.url, body: baseTpl.body }, /^(?:offset|start)$/i, String(off)) || (off === 0 ? baseTpl : null);
+            if (!paged) break;
+            const aRes = await replayTemplate(etArticleTpl, paged, meta);
+            const gotN = aRes?.items?.[0]?.reviews?.length || 0;
+            if (aRes?.blocked || gotN < 20) break;
+            await new Promise((r) => setTimeout(r, 90));
+          }
+        }
+      }
+      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res }, location.origin);
+    } else if (type === 'etApiExam') {
+      const patched = etExamTpl ? patchReqParams(etExamTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, String(ev.data.id || ''), /\/lecture\/\d+/i) : null;
+      const res = await replayTemplate(etExamTpl, patched, { id: ev.data.id, name: ev.data.name, prof: ev.data.prof });
       window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res }, location.origin);
     }
   });

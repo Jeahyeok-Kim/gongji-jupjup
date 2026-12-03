@@ -85,12 +85,18 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('groupSame', txt)
             self.assertIn('excludeSports', txt)
             self.assertIn('isSportsCourse', txt)
+            self.assertIn('excludeMed', txt)
+            self.assertIn('isMedCourse', txt)
             self.assertIn('applyFreshBtn', txt)
             self.assertIn('kpiDeck', txt)
             self.assertIn('detailModal', txt)
             self.assertIn('compareModal', txt)
             self.assertIn('themeBtn', txt)
             self.assertIn('classifyReviewAngle', txt)
+            self.assertIn('getExamMeta', txt)
+            self.assertIn('examinfo', txt)
+            self.assertIn('termSelect', txt)
+            self.assertIn('buildOfferingIndex', txt)
             self.assertNotIn('location.reload()', txt)
 
     def test_build_course_row_merges_everytime_reviews(self):
@@ -150,6 +156,9 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertTrue(any('시수 김' in c for c in row_lab['cons']))
         self.assertTrue(any('실습' in c for c in row_lab['cons']))
         self.assertTrue(any('소감문' in c for c in row_lab['cons']))
+        self.assertIn('exam', row_lab['angles5'])
+        self.assertLess(row_lab['angles5']['work'], 65)
+        self.assertIn('4h', row_lab['fitAvoid'])
 
         # 부정문('안빡쎄고', '발표 없음')은 오탐 감점하지 않고, 실제 자력 현장실습 조건은 단점으로 노출
         neg_rev = {('테스트교양', '강교수'): {'rating': 5.0, 'reviews': ['제일 안빡쎄고 발표 없어요'], 'details': {}}}
@@ -157,11 +166,36 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertNotIn('에타 과제·부담 후기', row_neg['cons'])
         self.assertFalse(row_neg['hasPresentation'])
 
-        intern_rev = {('테스트교양', '강교수'): {'rating': 5.0, 'reviews': ['인턴 자기가 직접 구해서 하는거고 PPT 발표해야 합니다'], 'details': {}}}
+        intern_rev = {('테스트교양', '강교수'): {'id': '98765', 'rating': 5.0, 'reviews': ['인턴 자기가 직접 구해서 하는거고 PPT 발표해야 합니다'], 'details': {}, 'examMeta': {'total': 3, 'mid': 1, 'final': 2, 'latestTerm': '25년 2학기', 'maxLikes': 5}}}
         row_int = ans.build_course_row(easy_syl, eh, intern_rev, {})
         self.assertLessEqual(row_int['honeyScore'], 96)
         self.assertTrue(any('자력' in c for c in row_int['cons']))
+        self.assertIn('계획서 시험0%·실제 시험정보 존재', row_int['cons'])
+        self.assertTrue(any(e['tag'] == '계획서 불일치' for e in row_int['sectionEvidence']))
         self.assertTrue(row_int['hasPresentation'])
+        self.assertEqual(row_int['etId'], '98765')
+        self.assertEqual(row_int['examMeta']['total'], 3)
+        self.assertEqual(row_int['examMeta']['final'], 2)
+
+        # 주차별 계획·교재·선수학습 요약 검증
+        wk_syl = {
+            **easy_syl,
+            'book': '알기쉬운 AI 입문',
+            'pre': '파이썬 기초 권장',
+            'weeks': [
+                {'week': 1, 'theme': 'OT', 'content': '소개'},
+                {'week': 2, 'theme': '실습1', 'content': '코딩 연습', 'method': '실습'},
+                {'week': 3, 'theme': '퀴즈', 'content': '쪽지시험 및 발표'},
+                {'week': 4, 'theme': '퀴즈2', 'content': '소시험 2차'},
+            ],
+        }
+        row_wk = ans.build_course_row(wk_syl, eh, {}, {})
+        self.assertEqual(row_wk['weekStats']['total'], 4)
+        self.assertEqual(row_wk['weekStats']['quiz'], 2)
+        self.assertTrue(any('퀴즈 2회' in c for c in row_wk['cons']))
+        self.assertTrue(any(e['tag'] == '주차 퀴즈' for e in row_wk['sectionEvidence']))
+        self.assertEqual(row_wk['book'], '알기쉬운 AI 입문')
+        self.assertEqual(row_wk['pre'], '파이썬 기초 권장')
 
     def test_build_prompt_and_cache_include_everytime_reviews(self):
         syl = {'sbjtId': 'C002', 'name': '알고리즘', 'prof': '이몽룡', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}

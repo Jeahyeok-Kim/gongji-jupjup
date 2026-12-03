@@ -154,12 +154,13 @@
     if (window !== window.top) return;
     const { year, term } = currentTerm();
     const key = `lec:${year}:${term}`;
-    const cur = (await chrome.storage.local.get(key))[key];
+    const stored = await chrome.storage.local.get([key, 'kis:catalogTemplate']);
+    const cur = stored[key];
     if (!force && cur && Date.now() - cur.collectedAt < AUTO_MS) return;
     await setStatus({ state: 'running', message: `${year}년 강의 목록을 받는 중` });
     clearTimeout(waiting);
     waiting = setTimeout(() => setStatus({ state: 'error', message: '응답이 없습니다. 로그인되어 있는지 확인하세요.' }), 30000);
-    window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term }, location.origin);
+    window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term, catalogTemplate: stored['kis:catalogTemplate'] || null }, location.origin);
   }
 
   let bulkQueueState = null;
@@ -171,6 +172,10 @@
     const msg = ev.data;
     if (msg.type === 'lecturesEmpty') {
       emptyTermSignal = `${msg.year}:${msg.term}`;
+      return;
+    }
+    if (msg.type === 'catalogTemplate') {
+      await chrome.storage.local.set({ 'kis:catalogTemplate': msg.template });
       return;
     }
     if (msg.type === 'sylTemplate') {
@@ -213,15 +218,24 @@
     }
 
     if (msg.type === 'syllabusProgress') {
+      const qActive = Boolean(bulkQueueState?.active);
+      const tName = msg.term === 'B01011' ? '1학기' : '2학기';
+      const curName = qActive
+        ? `[${bulkQueueState.idx}/${bulkQueueState.terms.length}학기 · ${msg.year} ${tName}] ${msg.currentName || ''}`
+        : (msg.currentName || '');
       await setSylStatus({
         state: 'running',
-        year: msg.year,
-        term: msg.term,
-        done: msg.done,
-        total: msg.total,
-        okCount: msg.okCount,
-        failCount: msg.failCount,
-        currentName: msg.currentName || ''
+        year: qActive ? 'ALL' : msg.year,
+        term: qActive ? 'ALL' : msg.term,
+        activeYear: msg.year,
+        activeTerm: msg.term,
+        done: qActive ? (bulkQueueState.totalDone + (msg.done || 0)) : msg.done,
+        total: qActive ? Math.max(bulkQueueState.grandTotal || 0, bulkQueueState.totalDone + (msg.total || 0)) : msg.total,
+        termDone: msg.done,
+        termTotal: msg.total,
+        okCount: qActive ? (bulkQueueState.totalOk + (msg.okCount || 0)) : msg.okCount,
+        failCount: qActive ? (bulkQueueState.totalUnavail + (msg.failCount || 0)) : msg.failCount,
+        currentName: curName
       });
       return;
     }
@@ -233,12 +247,15 @@
         bulkQueueState.totalUnavail += (msg.failCount || 0);
         bulkQueueState.totalErr += errCount;
         bulkQueueState.totalDone += (msg.done || 0);
+        if ((msg.okCount || 0) > 0) bulkQueueState.okTerms.push(`${msg.year.slice(-2)}-${msg.term === 'B01011' ? '1' : '2'}(${msg.okCount})`);
         if (!msg.stopped && bulkQueueState.idx < bulkQueueState.terms.length) {
           const tName = msg.term === 'B01011' ? '1학기' : '2학기';
           await setSylStatus({
-            state: 'running', year: 'ALL', term: 'ALL', done: 0, total: 0,
+            state: 'running', year: 'ALL', term: 'ALL',
+            done: bulkQueueState.totalDone,
+            total: Math.max(bulkQueueState.grandTotal || 0, bulkQueueState.totalDone),
             okCount: bulkQueueState.totalOk, failCount: bulkQueueState.totalUnavail,
-            currentName: `${msg.year} ${tName} 완료 (누적 ${bulkQueueState.totalOk}건) → 다음 학기 조회 중…`
+            currentName: `${msg.year} ${tName} 완료 (누적 ${bulkQueueState.totalOk}건) → 다음 학기 준비 중…`
           });
           setTimeout(() => runNextTermInQueue(), 200);
           return;
@@ -247,19 +264,22 @@
         const qOk = bulkQueueState.totalOk;
         const qUnavail = bulkQueueState.totalUnavail;
         const qErr = bulkQueueState.totalErr;
+        const emptyInfo = bulkQueueState.emptyTerms?.length ? ` · 미조회 학기: ${bulkQueueState.emptyTerms.join(', ')}` : '';
         bulkQueueState.active = false;
         await setSylStatus({
           state: msg.stopped ? 'stopped' : 'ok',
           year: 'ALL',
           term: 'ALL',
           done: qDone,
-          total: qDone,
+          total: Math.max(qDone, bulkQueueState.grandTotal || qDone),
           okCount: qOk,
           failCount: qUnavail,
           errCount: qErr,
           message: msg.stopped
             ? `전체 학기 수집 일시중지 (누적 ${qOk}건 저장됨)`
-            : `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건${qErr ? ` · 일시오류 ${qErr}건` : ''})`
+            : qOk > 0
+              ? `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건${qErr ? ` · 일시오류 ${qErr}건` : ''}${emptyInfo})`
+              : `선택한 학기 처리 완료${emptyInfo ? ` (${emptyInfo.slice(3)} — KIS [종합강의시간표조회]에서 해당 학기 [조회]를 한 번 누르면 수집됩니다)` : ' (이미 모두 보유 중)'}`
         });
         return;
       }
@@ -317,6 +337,31 @@
     return false;
   }
 
+  async function ensureTermCatalog(year, term, stored, catTpl, quiet = false) {
+    const lecKey = `lec:${year}:${term}`;
+    let rows = stored[lecKey]?.rows || [];
+    const withIdCount = rows.filter((r) => r.id).length;
+    if (rows.length >= 50 && withIdCount >= 20) return rows;
+    emptyTermSignal = '';
+    if (!quiet) {
+      await setSylStatus({
+        state: 'running', year, term, done: 0, total: 0, okCount: 0, failCount: 0,
+        currentName: `${year}년 ${term === 'B01011' ? '1학기' : '2학기'} 개설 과목 목록 조회 중…`
+      });
+    }
+    window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term, catalogOnly: true, catalogTemplate: catTpl || null }, location.origin);
+    for (let i = 0; i < 24; i++) {
+      await new Promise((r) => setTimeout(r, 450));
+      if (emptyTermSignal === `${year}:${term}`) break;
+      const cur = await chrome.storage.local.get(lecKey);
+      const curRows = cur[lecKey]?.rows || [];
+      if (curRows.length >= 20 && curRows.some((r) => r.id)) {
+        return curRows;
+      }
+    }
+    return [];
+  }
+
   async function runNextTermInQueue() {
     if (!bulkQueueState?.active) return;
     while (bulkQueueState.active && bulkQueueState.idx < bulkQueueState.terms.length) {
@@ -328,18 +373,19 @@
       const qOk = bulkQueueState.totalOk;
       const qUnavail = bulkQueueState.totalUnavail;
       const qDone = bulkQueueState.totalDone;
+      const emptyInfo = bulkQueueState.emptyTerms?.length ? ` · 미조회 학기: ${bulkQueueState.emptyTerms.join(', ')}` : '';
       bulkQueueState.active = false;
       await setSylStatus({
         state: 'ok',
         year: 'ALL',
         term: 'ALL',
         done: qDone,
-        total: qDone,
+        total: Math.max(qDone, bulkQueueState.grandTotal || qDone),
         okCount: qOk,
         failCount: qUnavail,
         message: qOk > 0
-          ? `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건)`
-          : '선택한 모든 학기의 강의계획서를 이미 모두 보유 중입니다!'
+          ? `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건${emptyInfo})`
+          : `선택한 학기 확인 완료${emptyInfo ? ` (${emptyInfo.slice(3)} — KIS [종합강의시간표조회]에서 해당 학기 [조회]를 한 번 누르면 수집됩니다)` : ' (선택한 모든 학기의 강의계획서를 이미 보유 중입니다)'}`
       });
     }
   }
@@ -347,17 +393,42 @@
   async function startBulkSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all') {
     if (window !== window.top) return;
     if (String(targetYear) === 'ALL') {
-      const years = String(targetTerm) === '2023' ? ['2026', '2025', '2024', '2023'] : ['2026', '2025', '2024'];
+      const years = String(targetTerm) === '2022'
+        ? ['2026', '2025', '2024', '2023', '2022']
+        : (String(targetTerm) === '2023' ? ['2026', '2025', '2024', '2023'] : ['2026', '2025', '2024']);
       const terms = [];
       for (const y of years) {
         terms.push([y, 'B01012'], [y, 'B01011']);
       }
-      bulkQueueState = { active: true, force, scope, terms, idx: 0, totalOk: 0, totalUnavail: 0, totalErr: 0, totalDone: 0 };
+      const stored = await chrome.storage.local.get(null);
+      const catTpl = stored['kis:catalogTemplate'] || null;
+      let grandTotal = 0;
+      const emptyTerms = [];
+      for (let ti = 0; ti < terms.length; ti++) {
+        const [y, t] = terms[ti];
+        const tLabel = `${y.slice(-2)}-${t === 'B01011' ? '1' : '2'}`;
+        await setSylStatus({
+          state: 'running', year: 'ALL', term: 'ALL', done: 0, total: 0, okCount: 0, failCount: 0,
+          currentName: `전체 학기 과목 목록 사전 확인 중 (${ti + 1}/${terms.length}: ${y}년 ${t === 'B01011' ? '1학기' : '2학기'})…`
+        });
+        const rows = await ensureTermCatalog(y, t, stored, catTpl, true);
+        const seen = new Set();
+        for (const r of rows) {
+          if (!matchesScope(r, scope)) continue;
+          const sid = String(r.id || '').trim();
+          if (!sid || seen.has(sid)) continue;
+          seen.add(sid);
+          const sylKey = `syl:${y}:${t}:${sid}`;
+          if (force || !stored[sylKey]?.collectedAt) grandTotal += 1;
+        }
+        if (seen.size === 0) emptyTerms.push(tLabel);
+      }
+      bulkQueueState = { active: true, force, scope, terms, idx: 0, grandTotal, okTerms: [], emptyTerms, totalOk: 0, totalUnavail: 0, totalErr: 0, totalDone: 0 };
       await runNextTermInQueue();
       return;
     }
     bulkQueueState = null;
-    await runSingleTermSyllabi(force, targetYear, targetTerm, scope, true);
+    await runSingleTermSyllabi(force, targetYear, targetTerm, scope, !targetYear);
   }
 
   async function runSingleTermSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all', allowCrossTermFallback = true) {
@@ -365,31 +436,9 @@
     const def = currentTerm();
     const year = String(targetYear || def.year);
     const term = String(targetTerm || def.term);
-    const lecKey = `lec:${year}:${term}`;
     let stored = await chrome.storage.local.get(null);
-    let rows = stored[lecKey]?.rows || [];
-    let withIdCount = rows.filter((r) => r.id).length;
-
-    // 1) 선택 학기에 과목 목록이 없거나 개인시간표(소수)만 있거나 sbjtId가 없으면 -> 전체 개설과목 API를 먼저 자동 조회
-    if (rows.length < 50 || withIdCount < 20) {
-      emptyTermSignal = '';
-      await setSylStatus({
-        state: 'running', year, term, done: 0, total: 0, okCount: 0, failCount: 0,
-        currentName: `${year}년 ${term === 'B01011' ? '1학기' : '2학기'} 개설 과목 조회 중…`
-      });
-      window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term, catalogOnly: true }, location.origin);
-      for (let i = 0; i < 30; i++) {
-        await new Promise((r) => setTimeout(r, 500));
-        if (emptyTermSignal === `${year}:${term}`) break;
-        const cur = await chrome.storage.local.get(lecKey);
-        const curRows = cur[lecKey]?.rows || [];
-        if (curRows.length >= 20 && curRows.some((r) => r.id)) {
-          rows = curRows;
-          break;
-        }
-      }
-      stored = await chrome.storage.local.get(null);
-    }
+    let rows = await ensureTermCatalog(year, term, stored, stored['kis:catalogTemplate'] || null, !allowCrossTermFallback);
+    stored = await chrome.storage.local.get(null);
 
     // 2) 단일 학기 모드에서 id 있는 목록이 없다면 다른 학기 / 내장 카탈로그 폴백
     let activeYear = year;
@@ -433,7 +482,14 @@
     }
 
     if (seen.size === 0) {
-      if (!allowCrossTermFallback) return false;
+      if (!allowCrossTermFallback) {
+        const tLabel = `${activeYear}년 ${activeTerm === 'B01011' ? '1학기' : '2학기'}`;
+        await setSylStatus({
+          state: 'error',
+          message: `${tLabel} 개설 과목(과목번호)을 찾지 못했습니다. KIS [종합강의시간표조회]에서 해당 학기 [조회]를 한 번 누른 뒤 다시 시도해 주세요.`
+        });
+        return false;
+      }
       await setSylStatus({
         state: 'error',
         message: '과목번호(sbjtId)가 포함된 전체 강의 목록을 찾지 못했습니다. KIS [종합강의시간표조회] 또는 [강의계획서조회]에서 [조회] 버튼을 한 번 누른 뒤 다시 시도해 주세요.'
