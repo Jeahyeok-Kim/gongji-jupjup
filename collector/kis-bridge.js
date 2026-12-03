@@ -282,6 +282,7 @@
     }
 
     if (msg.type !== 'lectures' || !Array.isArray(msg.rows)) return;
+    if (!/^\d{4}$/.test(String(msg.year || ''))) return;
     clearTimeout(waiting);
     const key = `lec:${msg.year}:${msg.term}`;
     const cleanedRows = msg.rows.map(slim).filter((r) => r.n);
@@ -506,7 +507,10 @@
 
   chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
     if (msg?.type === 'kisFetch') { requestFetch(true); sendResponse({ ok: true }); }
-    else if (msg?.type === 'kisFetchAllSyllabi') { startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all'); sendResponse({ ok: true }); }
+    else if (msg?.type === 'kisFetchAllSyllabi') {
+      startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all');
+      sendResponse({ ok: true, supportsAllTerms: true });
+    }
     else if (msg?.type === 'kisStopSyllabi') {
       if (bulkQueueState) bulkQueueState.active = false;
       if (window === window.top) {

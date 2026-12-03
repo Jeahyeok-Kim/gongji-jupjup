@@ -511,8 +511,9 @@
 
     // 2. 화면에서 가로챈 템플릿 또는 종합강의시간표조회(CourTotalTimetableInq) 엔드포인트 직접 호출
     const endpoints = [];
-    if (!catalogOnly && template && !/Sugang|TimeTable|CourAply(?!InqPop)/i.test(template.url)) {
-      endpoints.push({ url: template.url, body: template.body, headers: template.headers });
+    if (template && !/Sugang|TimeTable|CourAply(?!InqPop)/i.test(template.url)) {
+      const patBody = buildSylBody(year, term, '', null, template);
+      endpoints.push({ url: template.url, body: catalogOnly ? patBody : template.body, headers: template.headers });
     }
     endpoints.push({
       url: '/CourTotalTimetableInq/find.do',

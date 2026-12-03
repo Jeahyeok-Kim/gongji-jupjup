@@ -6,7 +6,7 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-03 09:16",
+  "generatedAt": "2026-12-03 12:28",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
@@ -15,12 +15,12 @@
    "since": "2026-06-03"
   },
   "stats": {
-   "collected": 1305,
-   "processed": 865,
-   "fromCache": 865,
+   "collected": 1311,
+   "processed": 869,
+   "fromCache": 869,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1334,
+   "droppedValues": 1335,
    "summaryRetried": 15,
    "summaryDraft": 19,
    "summaryComposed": 34,
@@ -113,6 +113,209 @@
   }
  ],
  "notices": [
+  {
+   "id": "2-19-120046",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120046&pageNo=1",
+   "date": "2026-12-03",
+   "hits": 5,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 12월 1주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {
+    "en": "[Job Opening] 2026. December 1st Week Public Institution and SMEs Recruitment Information",
+    "zh": "[招聘信息] 2026年12月第一周 公共机构及中小企业的招聘信息",
+    "ja": "[採用情報] 2026年12月第1週 公共機関および中小企業の採用情報"
+   },
+   "category": "career",
+   "deadline": "2026-12-10T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "공공기관 및 중소기업 채용 지원 대상자",
+    "en": "Applicants for public institution and SMEs recruitment support",
+    "zh": "公共机构及中小企业招聘支持对象",
+    "ja": "公共機関および中小企業の採用支援対象者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "26. 12. 10. |",
+    "eligibility": "2026년 12월 1주차 공공기관 및 중소기업 채용이 아래와 같이 진행되고 있습니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공공기관 및 중소기업 채용정보를 안내해요. 대상자는 12월 10일까지 지원하면 관련 기관에서 채용을 진행합니다.",
+    "en": "We provide recruitment information for public institutions and small-to-medium enterprises. Applicants who apply by December 10th will be considered for recruitment by the relevant agencies.",
+    "zh": "我们提供公共机构和中小企业招聘信息。申请者在12月10日前提交申请，相关机构将进行招聘。",
+    "ja": "公共機関および中小企業の採用情報をご案内いたします。12月10日までに応募すれば、関係機関で採用を実施します。"
+   },
+   "terms": [
+    "창업",
+    "건국대",
+    "마감"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-19-120045",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120045&pageNo=1",
+   "date": "2026-12-03",
+   "hits": 3,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 12월 1주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {
+    "en": "[Job Information] 2026. December First Week Employment-Related External Activity Information Notice",
+    "zh": "[招聘信息] 2026年12月第一周就业相关校外活动信息通知",
+    "ja": "[採用情報] 2026年12月第1週の就職関連外部活動情報のお知らせ"
+   },
+   "category": "career",
+   "deadline": "2026-12-10T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "건국대학교 글로컬캠퍼스 재학생",
+    "en": "Students currently enrolled at Gwangju Global Campus, Konkuk University",
+    "zh": "韩国明知大学全球校区在读学生",
+    "ja": "韓国明知大学グローバルキャンパス在籍の学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "26. 12. 10. |",
+    "eligibility": "건국대학교 글로컬캠퍼스"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업 관련 대외활동 참여 기회를 안내해요. 건국대학교 글로컬캠퍼스 재학생이 12월 10일까지 신청하면 활동에 참여할 수 있어요.",
+    "en": "We are informing you about opportunities to participate in employment-related external activities. Students from Gwangju Global Campus of Konkuk University who apply by December 10th can participate in the activity.",
+    "zh": "我们向您介绍参与就业相关校外活动的机会。韩国明知大学全球校区在学生于12月10日前申请即可参加该活动。",
+    "ja": "就職に関連する外部活動への参加機会をご紹介します。韓国明知大学グローバルキャンパス在籍の学生が12月10日までに申請すれば、活動に参加できます。"
+   },
+   "terms": [
+    "대외활동",
+    "건국대"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-1-119936",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119936&pageNo=1",
+   "date": "2026-12-03",
+   "hits": 11,
+   "bodyStatus": "text",
+   "title": "[교외] 2027년 청년역량개발지원사업 일본 어학연수 학비지원 장학생 선발 안내(~2/26)",
+   "titleTr": {
+    "en": "[Off-campus] Scholarship for Japanese Language Study Abroad Program in 2027 (Application Deadline: February 26)",
+    "zh": "[校外] 2027年青年能力开发支援事业日本语留学费用支援奖学金选拔通知(~2/26)",
+    "ja": "[オフキャンパス] 2027年青年能力開発支援事業日本語留学費用支援奨学金選考案内(~2/26)"
+   },
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "대학 재학생, 휴학생, 졸업예정자 및 졸업생 (전공 무관)",
+    "en": "University enrolled students, those on leave of absence, graduates-to-be, and alumni (major is irrelevant)",
+    "zh": "大学在读生、休学生、毕业预计生及毕业生（专业无关）",
+    "ja": "大学在籍生、休学者、卒業予定者及び卒業生（専攻は問いません）"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "가. 대상 : 대학 재학생 휴학생 졸업예정자 및 졸업생 (전공 무관)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "일본어학연수 학비지원 장학생을 선발하는 공지예요. 대학 재학생, 휴학생, 졸업예정자 및 졸업생이 2월 26일까지 신청하면 지원금을 받을 수 있어요.",
+    "en": "This notice is about selecting scholarship recipients for the Japanese language study abroad program. University enrolled students, those on leave of absence, graduates-to-be, and alumni who apply by February 26 can receive support.",
+    "zh": "本公告是关于选拔日本语留学费用支援奖学金获得者。大学在读生、休学生、毕业预计生及毕业生可在2月26日前申请，可获得支援金。",
+    "ja": "日本語留学費用支援奨学金の受給者を募集するお知らせです。大学在籍生、休学者、卒業予定者及び卒業生が2月26日までに申請すれば支援金を受けられます。"
+   },
+   "terms": [
+    "장학",
+    "선발",
+    "어학연수",
+    "휴학",
+    "장학금",
+    "재학생",
+    "휴학생",
+    "서류전형",
+    "접수",
+    "비자"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "2-24-119527",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119527&pageNo=1",
+   "date": "2026-12-03",
+   "hits": 3,
+   "bodyStatus": "text",
+   "title": "[미디어콘텐츠학과]  '영상편집' 시사회",
+   "titleTr": {
+    "en": "[Department of Media Contents] 'Video Editing' Screening",
+    "zh": "[媒体内容学系] '视频编辑' 看片会",
+    "ja": "[メディアコンテンツ学科]『ビデオ編集』の上映会"
+   },
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "미디어콘텐츠학과 학생",
+    "en": "Media Contents Department students",
+    "zh": "媒体内容学系学生",
+    "ja": "メディアコンテンツ学科の学生"
+   },
+   "events": [
+    {
+     "date": "2026-12-10",
+     "start": "09:00",
+     "end": "18:00"
+    }
+   ],
+   "hours": 9.0,
+   "evidence": {
+    "events": "○ 일시: 2026년 12월 10일 (목) 09:00 - 18:00",
+    "eligibility": "미디어콘텐츠학과 2학년 <영상편집> 교과목의 영상 시사회입니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "영상편집 시사회에 참여할 수 있는 공지예요. 미디어콘텐츠학과 학생이 12월 10일까지 관람할 수 있어요.",
+    "en": "You can participate in the video editing screening. Media Contents Department students can watch until December 10th.",
+    "zh": "可以参加视频编辑看片会。媒体内容学系学生可在12月10日前观看。",
+    "ja": "ビデオ編集の上映会に参加できます。メディアコンテンツ学科の学生は12月10日まで観賞可能です。"
+   },
+   "terms": [
+    "건국대",
+    "졸업논문"
+   ],
+   "regulation": null
+  },
   {
    "id": "2-27-121005",
    "boardName": "외부행사/공모전",

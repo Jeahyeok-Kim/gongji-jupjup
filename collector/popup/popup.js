@@ -272,7 +272,12 @@ async function onStop() {
 // ---------- 강의 시간표 ----------
 async function renderLectures() {
   const all = await chrome.storage.local.get(null);
-  const terms = Object.entries(all).filter(([k]) => k.startsWith('lec:')).map(([, v]) => v);
+  const badKeys = Object.keys(all).filter((k) => /^lec:(?:ALL|undefined|null)(?::|$)/i.test(k) || /^syl:(?:ALL|undefined|null)(?::|$)/i.test(k));
+  if (badKeys.length) {
+    await chrome.storage.local.remove(badKeys);
+    for (const bk of badKeys) delete all[bk];
+  }
+  const terms = Object.entries(all).filter(([k]) => k.startsWith('lec:') && /^\d{4}$/.test(String(all[k]?.year || ''))).map(([, v]) => v);
   const lines = [];
 
   if (terms.length) {
@@ -505,7 +510,10 @@ async function init() {
       : (await chrome.tabs.query({ url: '*://kis.kku.ac.kr/*' }))[0];
     if (!targetTab?.id) return missingText;
     try {
-      await chrome.tabs.sendMessage(targetTab.id, payload);
+      const res = await chrome.tabs.sendMessage(targetTab.id, payload);
+      if (payload?.year === 'ALL' && !res?.supportsAllTerms) {
+        return '⚠ KIS 탭에 구버전 스크립트가 남아 있습니다. chrome://extensions 새로고침(🔄) 후 KIS 탭을 F5 새로고침하고 다시 눌러 주세요!';
+      }
       return waitText;
     } catch {
       return 'KIS 탭을 새로고침(F5)한 뒤 다시 눌러 주세요.';
