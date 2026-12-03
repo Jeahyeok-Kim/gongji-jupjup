@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -123,6 +124,7 @@ def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[di
     files.sort(key=lambda p: p.stat().st_mtime)
     bad_names = {'내강의', '강의평가', '강의평', '최근강의평', '인기강의', '강의검색', '에브리타임', '교재', '교재정보', '시험', '시험정보', '책', '과목명', '개요', '별점'}
     bad_rev_re = re.compile(r'아직 등록된 강의평이 없습니다|등록된 강의평이 없|첫 번째 강의평|작성된 강의평이 없')
+    crit_hint_re = re.compile(r'최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|과제|팀플|조별|발표|퀴즈|지각|지루|별로|후회|힘들|소감문|보고서|호불호')
     for p in files:
         try:
             obj = json.loads(p.read_text(encoding='utf-8'))
@@ -134,7 +136,7 @@ def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[di
                     continue
                 nn = _norm_course_name(it.get('name', ''))
                 np = re.sub(r'\s+', '', str(it.get('prof') or '')).strip()
-                if not nn or nn in bad_names:
+                if not nn or nn in bad_names or nn.startswith('교재'):
                     continue
                 cur = by_np.get((nn, np), {'name': it.get('name', ''), 'prof': it.get('prof', ''), 'rating': None, 'reviews': [], 'details': {}})
                 rat = it.get('rating')
@@ -147,7 +149,10 @@ def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[di
                     if rt and rt not in seen_r and not bad_rev_re.search(rt):
                         seen_r.add(rt)
                         cur['reviews'].append(rt)
-                cur['reviews'] = cur['reviews'][:10]
+                if len(cur['reviews']) > 12:
+                    crits = [r for r in cur['reviews'] if crit_hint_re.search(r)]
+                    others = [r for r in cur['reviews'] if not crit_hint_re.search(r)]
+                    cur['reviews'] = (crits[:5] + others[:7])[:12]
                 by_np[(nn, np)] = cur
         except Exception:
             continue
@@ -308,6 +313,16 @@ def enrich_syllabus(raw: dict, by_hb: dict, by_h: dict) -> dict:
     return s
 
 
+def parse_weekly_hours(time_str: str) -> float:
+    """'화0900-1300(인문사회관)' 같은 시간표 문자열에서 주당 수업 시간(시간 단위)을 계산"""
+    total = 0.0
+    for sh, sm, eh, em in re.findall(r'(\d{2}):?(\d{2})\s*[-~]\s*(\d{2}):?(\d{2})', str(time_str or '')):
+        mins = (int(eh) * 60 + int(em)) - (int(sh) * 60 + int(sm))
+        if 15 <= mins <= 480:
+            total += mins / 60.0
+    return round(total, 1)
+
+
 def rate_summary(s: dict) -> dict:
     """평가비율 합계 및 시험비중 명시 여부 계산"""
     rates = s.get('rates') or {}
@@ -397,8 +412,14 @@ def heuristic_analyze(s: dict) -> dict:
 
     if exam_sum >= 70:
         cons.append(f'시험 비중 높음({exam_sum}%)')
+    if prac >= 60:
+        cons.append(f'실습/참여 비중 높음({prac}%)')
     if disc >= 30:
         cons.append(f'참여/토론 비중({disc}%)')
+    wk_hrs = parse_weekly_hours(s.get('time', ''))
+    cred = float(s.get('credit') or 0)
+    if cred > 0 and wk_hrs >= max(3.5, cred * 2.0):
+        cons.append(f'학점 대비 시수 김({wk_hrs:g}시간/{int(cred) if cred.is_integer() else cred}학점)')
 
     summary_parts = []
     if not has_explicit_exam:
@@ -549,10 +570,20 @@ def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
         score -= 9
     elif task >= 25:
         score -= 5
-    if prac >= 45 and not (has_explicit_exam and exam_sum == 0):
-        score -= 5
+    if prac >= 60:
+        score -= 6
+    elif prac >= 45 and not (has_explicit_exam and exam_sum == 0):
+        score -= 4
     if disc >= 30:
         score -= 3
+    if prac + disc >= 65:
+        score -= 3
+
+    # 학점 대비 주당 시수 부담 (예: 1학점에 4시간 수업)
+    wk_hrs = parse_weekly_hours(s.get('time', ''))
+    cred = float(s.get('credit') or 0)
+    if cred > 0 and wk_hrs >= max(3.5, cred * 2.0):
+        score -= 5
 
     # 팀플·발표 패널티/보너스
     if a.get('hasTeamProject'):
@@ -598,83 +629,544 @@ def generate_html_report(result: dict, out_path: Path) -> None:
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>공지 줍줍 · 로컬 AI 꿀전공·꿀교양 분석 리포트</title>
 <style>
-  :root {{ --bg:#0d1310; --card:#141e19; --line:#25382e; --accent:#34d399; --blue:#60a5fa; --amber:#fbbf24; --text:#ecf5f0; --muted:#9bb5a6; --danger:#f87171; }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; font-family:"Noto Sans KR",system-ui,sans-serif; background:var(--bg); color:var(--text); }}
-  .wrap {{ max-width:1240px; margin:0 auto; padding:26px 20px 64px; }}
-  .topbar {{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px; }}
-  h1 {{ margin:0 0 6px; font-size:26px; color:var(--accent); }}
-  .sub {{ color:var(--muted); font-size:13.5px; }}
-  .navbtn {{ text-decoration:none; padding:8px 14px; border-radius:9px; border:1px solid var(--line); color:var(--text); background:var(--card); font-size:13px; font-weight:600; }}
-  .navbtn:hover {{ border-color:var(--accent); color:var(--accent); }}
-  .banner {{ background:rgba(52,211,153,.1); border:1px solid rgba(52,211,153,.35); border-radius:11px; padding:10px 14px; font-size:13px; color:#a7f3d0; margin-bottom:16px; display:none; }}
-  .cats {{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }}
-  .cat {{ background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:11px; padding:9px 16px; font-size:14px; font-weight:700; cursor:pointer; }}
-  .cat.on {{ background:var(--accent); color:#06281a; border-color:var(--accent); }}
-  .toolbar {{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:var(--card); padding:14px; border-radius:14px; border:1px solid var(--line); }}
-  input[type=search], select {{ background:#0b100d; color:var(--text); border:1px solid var(--line); border-radius:9px; padding:9px 12px; font-size:13.5px; }}
-  input[type=search] {{ flex:1; min-width:220px; }}
-  select {{ max-width:260px; }}
+  :root {{
+    --bg:#05080f;
+    --bg-elev:#0d131f;
+    --glass:linear-gradient(155deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.025) 45%, rgba(12,18,30,0.72) 100%);
+    --glass-hover:linear-gradient(155deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.045) 48%, rgba(16,24,38,0.82) 100%);
+    --glass-bar:linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03) 55%, rgba(14,20,32,0.68));
+    --panel:rgba(8, 12, 20, 0.62);
+    --input-bg:rgba(9, 13, 21, 0.85);
+    --line:rgba(255, 255, 255, 0.1);
+    --line-strong:rgba(255, 255, 255, 0.2);
+    --rim:inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    --shadow:0 16px 40px rgba(0, 0, 0, 0.42);
+    --accent:#10b981;
+    --accent-txt:#6ee7b7;
+    --accent-soft:rgba(16, 185, 129, 0.16);
+    --blue:#3b82f6;
+    --sky:#38bdf8;
+    --amber:#f59e0b;
+    --danger:#ef4444;
+    --danger-txt:#fecaca;
+    --text:#f5f7fa;
+    --text-sub:#d5dde8;
+    --muted:#8b96a8;
+    --radius-card:24px;
+    --radius-ctrl:14px;
+    --ease:cubic-bezier(0.22, 1, 0.36, 1);
+  }}
+  body.light {{
+    --bg:#eef3f9;
+    --bg-elev:#ffffff;
+    --glass:linear-gradient(155deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.62) 55%, rgba(241,246,252,0.78) 100%);
+    --glass-hover:linear-gradient(155deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.78) 100%);
+    --glass-bar:linear-gradient(145deg, rgba(255,255,255,0.88), rgba(245,248,253,0.75));
+    --panel:rgba(241, 245, 251, 0.82);
+    --input-bg:rgba(255, 255, 255, 0.92);
+    --line:rgba(15, 23, 42, 0.09);
+    --line-strong:rgba(15, 23, 42, 0.18);
+    --rim:inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.7);
+    --shadow:0 14px 36px rgba(15, 23, 42, 0.09);
+    --accent:#059669;
+    --accent-txt:#047857;
+    --accent-soft:rgba(5, 150, 105, 0.12);
+    --danger:#dc2626;
+    --danger-txt:#b91c1c;
+    --text:#0f172a;
+    --text-sub:#334155;
+    --muted:#64748b;
+  }}
+  * {{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }}
+  html {{ scroll-behavior:smooth; }}
+  body {{
+    margin:0; min-height:100vh;
+    font-family:-apple-system, BlinkMacSystemFont, "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    background:var(--bg); color:var(--text);
+    -webkit-font-smoothing:antialiased; font-feature-settings:"tnum" 1;
+    line-height:1.5; position:relative; overflow-x:hidden; transition:background .28s var(--ease), color .28s var(--ease);
+  }}
+  body::before {{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(circle 720px at 12% 6%, rgba(16, 185, 129, 0.18), transparent 60%),
+      radial-gradient(circle 660px at 88% 10%, rgba(56, 189, 248, 0.17), transparent 58%),
+      radial-gradient(circle 800px at 52% 92%, rgba(99, 102, 241, 0.13), transparent 64%);
+  }}
+  body.light::before {{
+    background:
+      radial-gradient(circle 760px at 12% 8%, rgba(16, 185, 129, 0.14), transparent 62%),
+      radial-gradient(circle 680px at 86% 12%, rgba(56, 189, 248, 0.16), transparent 60%),
+      radial-gradient(circle 780px at 50% 90%, rgba(139, 92, 246, 0.10), transparent 65%);
+  }}
+  body.modal-open {{ overflow:hidden; }}
+  .wrap {{ max-width:1320px; margin:0 auto; padding:18px 24px 96px; }}
+
+  /* Apple Liquid Glass Sticky Topbar */
+  .topbar {{
+    position:sticky; top:12px; z-index:40;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    padding:14px 20px; margin-bottom:16px;
+    background:var(--glass-bar);
+    backdrop-filter:saturate(200%) blur(26px); -webkit-backdrop-filter:saturate(200%) blur(26px);
+    border:1px solid var(--line-strong); border-radius:22px;
+    box-shadow:var(--shadow), var(--rim);
+  }}
+  h1 {{ margin:0 0 2px; font-size:20px; font-weight:800; letter-spacing:-0.025em; }}
+  h1 span {{
+    background:linear-gradient(120deg, #ffffff 0%, #d1fae5 55%, #6ee7b7 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }}
+  body.light h1 span {{
+    background:linear-gradient(120deg, #064e3b 0%, #059669 55%, #0284c7 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }}
+  .sub {{ color:var(--muted); font-size:12.5px; letter-spacing:-0.01em; }}
+  .top-actions {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
+  .navbtn, .icon-pill {{
+    text-decoration:none; padding:8px 14px; border-radius:999px;
+    border:1px solid var(--line-strong); color:var(--text);
+    background:rgba(255, 255, 255, 0.08); font-size:12.5px; font-weight:700;
+    cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+    transition:all .2s var(--ease); white-space:nowrap; box-shadow:var(--rim);
+  }}
+  body.light .navbtn, body.light .icon-pill {{ background:rgba(255,255,255,0.92); color:#0f172a; }}
+  .navbtn:hover, .icon-pill:hover {{ transform:translateY(-1px); border-color:var(--accent); }}
+
+  /* KPI Overview Deck */
+  .kpi-deck {{
+    display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:10px; margin-bottom:16px;
+  }}
+  .kpi {{
+    text-align:left; font-family:inherit; cursor:pointer;
+    background:var(--glass); backdrop-filter:saturate(180%) blur(18px); -webkit-backdrop-filter:saturate(180%) blur(18px);
+    border:1px solid var(--line); border-radius:18px; padding:12px 14px;
+    color:var(--text); box-shadow:var(--rim); transition:all .2s var(--ease);
+  }}
+  .kpi:hover {{ transform:translateY(-2px); border-color:var(--line-strong); }}
+  .kpi.on {{ border-color:var(--accent); box-shadow:0 0 0 2px rgba(16,185,129,0.22), var(--rim); }}
+  .kpi.warn.on {{ border-color:var(--danger); box-shadow:0 0 0 2px rgba(239,68,68,0.22), var(--rim); }}
+  .kpi-lbl {{ font-size:11.5px; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:5px; }}
+  .kpi-val {{ font-size:21px; font-weight:800; letter-spacing:-0.03em; margin-top:3px; font-variant-numeric:tabular-nums; }}
+  .kpi.warn .kpi-val {{ color:var(--danger-txt); }}
+  .kpi.good .kpi-val {{ color:var(--accent-txt); }}
+
+  .banner {{
+    background:linear-gradient(90deg, rgba(16,185,129,.14), rgba(59,130,246,.09));
+    border:1px solid rgba(16,185,129,.32); border-radius:16px;
+    padding:11px 16px; font-size:13px; color:var(--accent-txt);
+    margin-bottom:14px; display:none; backdrop-filter:blur(14px);
+  }}
+
+  /* Segmented Tabs */
+  .cats {{
+    display:inline-flex; flex-wrap:wrap; gap:4px; padding:4px; margin-bottom:12px;
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+  }}
+  .cat {{
+    background:transparent; color:var(--muted); border:0; border-radius:12px;
+    padding:8px 15px; font-size:13px; font-weight:700; cursor:pointer;
+    transition:all .2s var(--ease); letter-spacing:-0.01em; font-family:inherit;
+  }}
+  .cat:hover {{ color:var(--text); }}
+  .cat.on {{
+    background:linear-gradient(135deg, #10b981, #059669); color:#ffffff;
+    box-shadow:0 4px 14px rgba(16, 185, 129, 0.32);
+  }}
+
+  /* Control Deck */
+  .toolbar {{
+    display:grid; grid-template-columns:minmax(230px, 1.9fr) repeat(4, minmax(125px, 1fr));
+    gap:10px; align-items:center; margin-bottom:12px;
+    background:var(--glass); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+    padding:13px; border-radius:20px; border:1px solid var(--line);
+    box-shadow:var(--shadow), var(--rim);
+  }}
+  .search-wrap {{ position:relative; display:flex; align-items:center; }}
+  .search-ico {{ position:absolute; left:13px; font-size:14px; opacity:.65; pointer-events:none; }}
+  .search-kbd {{
+    position:absolute; right:10px; font-size:11px; font-weight:700; color:var(--muted);
+    background:rgba(148,163,184,0.14); border:1px solid var(--line); border-radius:6px;
+    padding:1px 6px; pointer-events:none;
+  }}
+  .search-clear {{
+    position:absolute; right:10px; display:none; border:0; background:rgba(148,163,184,0.22);
+    color:var(--text); width:22px; height:22px; border-radius:999px; cursor:pointer;
+    font-size:12px; align-items:center; justify-content:center;
+  }}
+  .search-wrap.has-val .search-kbd {{ display:none; }}
+  .search-wrap.has-val .search-clear {{ display:inline-flex; }}
+  input[type=search], select {{
+    width:100%; min-height:42px;
+    background:var(--input-bg); color:var(--text);
+    border:1px solid var(--line); border-radius:var(--radius-ctrl);
+    padding:9px 13px; font-size:13.5px; font-family:inherit;
+    outline:none; transition:border-color .2s var(--ease), box-shadow .2s var(--ease);
+  }}
+  input[type=search] {{ padding-left:36px; padding-right:38px; }}
+  input[type=search]:focus, select:focus {{
+    border-color:var(--accent); box-shadow:0 0 0 3px rgba(16, 185, 129, 0.16);
+  }}
+  input[type=search]::placeholder {{ color:var(--muted); }}
+
+  /* Filter Chips */
   .chips {{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }}
-  .chip {{ background:#16231c; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer; }}
-  .chip.on {{ background:var(--accent); color:#06281a; border-color:var(--accent); }}
-  .dept-chips {{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; align-items:center; }}
-  .dept-chips .lbl {{ font-size:12px; color:var(--muted); margin-right:4px; }}
-  .dchip {{ background:#101914; color:#cbd5e1; border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:12px; cursor:pointer; }}
-  .dchip.on {{ background:rgba(96,165,250,.18); border-color:var(--blue); color:#93c5fd; font-weight:700; }}
-  .summary-bar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; font-size:13px; color:var(--muted); }}
-  .grp-opt {{ display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text); cursor:pointer; user-select:none; }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:14px; }}
-  .card {{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:9px; }}
-  .head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }}
-  .title {{ font-size:16.5px; font-weight:700; line-height:1.35; }}
-  .sec-pill {{ display:inline-block; font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:999px; background:rgba(148,163,184,.16); color:#cbd5e1; margin-left:4px; vertical-align:middle; }}
-  .meta {{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }}
-  .cattag {{ display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px; margin-right:5px; }}
-  .cattag.lib {{ background:rgba(96,165,250,.16); color:#93c5fd; }}
-  .cattag.maj {{ background:rgba(52,211,153,.16); color:#6ee7b7; }}
-  .cattag.etc {{ background:rgba(251,191,36,.16); color:#fcd34d; }}
-  .cattag.pnp {{ background:rgba(192,132,252,.18); color:#d8b4fe; border:1px solid rgba(192,132,252,.35); }}
-  .cattag.abcd {{ background:rgba(45,212,191,.14); color:#5eead4; border:1px solid rgba(45,212,191,.28); }}
-  .score-box {{ text-align:right; flex:none; }}
-  .score {{ font-size:22px; font-weight:800; color:var(--accent); }}
-  .tier {{ font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(52,211,153,.15); color:var(--accent); display:inline-block; }}
-  .tier.B {{ background:rgba(148,163,184,.15); color:#cbd5e1; }}
-  .tier.C {{ background:rgba(248,113,113,.15); color:var(--danger); }}
+  .chip {{
+    background:var(--panel); color:var(--text-sub);
+    border:1px solid var(--line); border-radius:999px;
+    padding:7px 13px; font-size:12.5px; font-weight:600; cursor:pointer;
+    transition:all .18s var(--ease); white-space:nowrap; font-family:inherit;
+  }}
+  .chip:hover {{ border-color:var(--line-strong); transform:translateY(-1px); }}
+  .chip.on {{
+    background:var(--accent-soft); color:var(--accent-txt);
+    border-color:rgba(16, 185, 129, 0.55); box-shadow:0 0 0 1px rgba(16, 185, 129, 0.22);
+  }}
+  .chip.warn-chip.on {{
+    background:rgba(239, 68, 68, 0.16); color:var(--danger-txt);
+    border-color:rgba(248, 113, 113, 0.55); box-shadow:0 0 0 1px rgba(239, 68, 68, 0.2);
+  }}
+  .dept-chips {{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; align-items:center; }}
+  .dept-chips .lbl {{ font-size:12px; color:var(--muted); margin-right:4px; font-weight:700; white-space:nowrap; }}
+  .dchip {{
+    background:var(--panel); color:var(--text-sub);
+    border:1px solid var(--line); border-radius:10px;
+    padding:5px 10px; font-size:12px; cursor:pointer; white-space:nowrap; font-family:inherit;
+    transition:all .18s var(--ease);
+  }}
+  .dchip:hover {{ border-color:var(--line-strong); }}
+  .dchip.on {{ background:rgba(59,130,246,.2); border-color:var(--blue); color:#60a5fa; font-weight:700; }}
+  body.light .dchip.on {{ color:#1d4ed8; }}
+
+  .summary-bar {{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    margin-bottom:16px; padding:4px 4px; font-size:13px; color:var(--muted);
+  }}
+  #shownCount {{ font-weight:700; color:var(--text-sub); font-variant-numeric:tabular-nums; }}
+  .grp-opt {{
+    display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--text-sub); font-weight:600;
+    cursor:pointer; user-select:none; padding:5px 10px; border-radius:10px;
+    background:var(--panel); border:1px solid var(--line); transition:all .18s var(--ease);
+  }}
+  .grp-opt:hover {{ border-color:var(--line-strong); }}
+  .grp-opt input {{ accent-color:var(--accent); width:15px; height:15px; cursor:pointer; }}
+
+  /* Grid & Apple Liquid Glass + Samsung One UI Cards */
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill, minmax(375px, 1fr)); gap:18px; }}
+  .card {{
+    position:relative;
+    background:var(--glass);
+    backdrop-filter:saturate(185%) blur(22px); -webkit-backdrop-filter:saturate(185%) blur(22px);
+    border:1px solid var(--line-strong); border-radius:var(--radius-card);
+    padding:20px; display:flex; flex-direction:column; gap:11px;
+    box-shadow:var(--shadow), var(--rim);
+    transition:transform .24s var(--ease), border-color .24s var(--ease), background .24s var(--ease), box-shadow .24s var(--ease);
+  }}
+  .card:hover {{
+    transform:translateY(-3px); background:var(--glass-hover);
+    border-color:rgba(16, 185, 129, 0.38);
+  }}
+  .card.has-cons {{ border-top-color:rgba(248, 113, 113, 0.35); }}
+  .head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }}
+  .title {{
+    font-size:17px; font-weight:800; line-height:1.35; letter-spacing:-0.02em; color:var(--text);
+    cursor:pointer; transition:color .15s var(--ease);
+  }}
+  .title:hover {{ color:var(--accent-txt); }}
+  .sec-pill {{
+    display:inline-block; font-size:11px; font-weight:700; padding:2px 8px;
+    border-radius:999px; background:rgba(148,163,184,0.16); color:var(--text-sub);
+    margin-left:5px; vertical-align:middle;
+  }}
+  .meta {{ font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.55; }}
+  .cattag {{
+    display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+    padding:2px 8px; border-radius:7px; margin:0 5px 3px 0; letter-spacing:-0.01em;
+  }}
+  .cattag.lib {{ background:rgba(56,189,248,.16); color:#7dd3fc; }}
+  .cattag.maj {{ background:rgba(16,185,129,.16); color:#6ee7b7; }}
+  .cattag.etc {{ background:rgba(245,158,11,.16); color:#fcd34d; }}
+  .cattag.pnp {{ background:rgba(168,85,247,.18); color:#d8b4fe; border:1px solid rgba(168,85,247,.32); }}
+  .cattag.abcd {{ background:rgba(45,212,191,.13); color:#5eead4; border:1px solid rgba(45,212,191,.26); }}
+  .cattag.et {{ background:rgba(245,158,11,.16); color:#fde68a; border:1px solid rgba(245,158,11,.35); }}
+  .cattag.warn-pill {{ background:rgba(239,68,68,.18); color:#fecaca; border:1px solid rgba(248,113,113,.38); }}
+  body.light .cattag.lib {{ color:#0369a1; }}
+  body.light .cattag.maj {{ color:#047857; }}
+  body.light .cattag.etc {{ color:#b45309; }}
+  body.light .cattag.pnp {{ color:#7e22ce; }}
+  body.light .cattag.abcd {{ color:#0f766e; }}
+  body.light .cattag.et {{ color:#b45309; background:rgba(245,158,11,0.14); }}
+  body.light .cattag.warn-pill {{ color:#b91c1c; }}
+
+  /* Liquid Glass Score Capsule */
+  .score-box {{
+    text-align:center; flex:none; min-width:78px; padding:9px 11px; border-radius:18px;
+    background:linear-gradient(155deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+    border:1px solid var(--line-strong); box-shadow:var(--rim), 0 6px 16px rgba(0,0,0,0.2);
+  }}
+  .score-box.S {{ border-color:rgba(16,185,129,0.46); background:linear-gradient(155deg, rgba(16,185,129,0.22), rgba(16,185,129,0.05)); }}
+  .score-box.A {{ border-color:rgba(59,130,246,0.46); background:linear-gradient(155deg, rgba(59,130,246,0.22), rgba(59,130,246,0.05)); }}
+  .score-box.C {{ border-color:rgba(239,68,68,0.48); background:linear-gradient(155deg, rgba(239,68,68,0.22), rgba(239,68,68,0.05)); }}
+  .score {{ font-size:25px; font-weight:800; line-height:1.05; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; color:#34d399; }}
+  body.light .score {{ color:#059669; }}
+  .score.A {{ color:#60a5fa; }}
+  body.light .score.A {{ color:#2563eb; }}
+  .score.B {{ color:var(--text-sub); }}
+  .score.C {{ color:#f87171; }}
+  body.light .score.C {{ color:#dc2626; }}
+  .tier {{
+    display:inline-block; margin-top:4px; font-size:10.5px; font-weight:700;
+    padding:2px 8px; border-radius:999px; background:rgba(16,185,129,.22); color:#a7f3d0; white-space:nowrap;
+  }}
+  body.light .tier {{ color:#065f46; }}
+  .tier.A {{ background:rgba(59,130,246,.2); color:#bfdbfe; }}
+  body.light .tier.A {{ color:#1e40af; }}
+  .tier.B {{ background:rgba(148,163,184,.2); color:var(--text-sub); }}
+  .tier.C {{ background:rgba(239,68,68,.22); color:#fecaca; }}
+  body.light .tier.C {{ color:#991b1b; }}
+
+  /* Prominent Caution & Drawback Callout */
+  .con-box {{
+    font-size:12px; color:var(--danger-txt);
+    background:linear-gradient(145deg, rgba(239,68,68,0.19), rgba(245,158,11,0.08));
+    border:1px solid rgba(248,113,113,0.48); border-left:4px solid var(--danger);
+    border-radius:14px; padding:10px 12px; line-height:1.52;
+    box-shadow:var(--rim);
+  }}
+  .con-box strong {{ font-weight:800; display:inline-block; margin-right:4px; }}
+  .con-tags {{ display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }}
+  .ctag {{
+    font-size:11px; font-weight:700; padding:2px 8px; border-radius:7px;
+    background:rgba(239,68,68,0.16); border:1px solid rgba(248,113,113,0.34); color:var(--danger-txt);
+  }}
+
+  /* Hyundai Cluster Ratio Cockpit */
+  .rates-wrap {{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; gap:7px;
+  }}
+  .rate-bar {{
+    height:6px; width:100%; border-radius:999px; overflow:hidden;
+    background:rgba(148,163,184,0.14); display:flex; gap:1px;
+  }}
+  .rb-exam {{ background:#fb7185; }}
+  .rb-task {{ background:#fbbf24; }}
+  .rb-att {{ background:#34d399; }}
+  .rb-etc {{ background:#60a5fa; }}
+  .rates {{ display:flex; flex-wrap:wrap; gap:5px 12px; font-size:12px; color:var(--text-sub); font-variant-numeric:tabular-nums; }}
+
   .badges {{ display:flex; flex-wrap:wrap; gap:6px; }}
-  .b {{ font-size:11.5px; padding:3px 8px; border-radius:6px; background:#0f1713; border:1px solid var(--line); }}
-  .b.ok {{ border-color:rgba(52,211,153,.4); color:#6ee7b7; }}
-  .b.no {{ border-color:rgba(248,113,113,.45); color:#fca5a5; }}
-  .rates {{ display:flex; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted); background:#0f1612; padding:8px 10px; border-radius:8px; }}
-  .oneline {{ font-size:13.5px; line-height:1.5; color:#d1fae5; margin:0; }}
+  .b {{ font-size:11.5px; font-weight:600; padding:4px 9px; border-radius:9px; background:var(--panel); border:1px solid var(--line); color:var(--text-sub); }}
+  .b.ok {{ border-color:rgba(16,185,129,.35); background:rgba(16,185,129,.11); color:var(--accent-txt); }}
+  .b.no {{ border-color:rgba(248,113,113,.45); background:rgba(239,68,68,.14); color:var(--danger-txt); }}
+
+  .oneline {{ font-size:13px; line-height:1.55; color:var(--text-sub); margin:0; font-weight:500; }}
+
+  /* Multi-Perspective Everytime Panel */
+  .et-box {{
+    font-size:12.2px; color:var(--text-sub);
+    background:var(--panel); border:1px solid var(--line-strong);
+    border-radius:16px; padding:11px 12px; line-height:1.52;
+    display:flex; flex-direction:column; gap:7px;
+  }}
+  .et-head {{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;
+    font-size:11.5px; font-weight:700; color:#fde68a;
+  }}
+  body.light .et-head {{ color:#b45309; }}
+  .et-split-pill {{
+    font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px;
+    background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.35); color:#fcd34d;
+  }}
+  body.light .et-split-pill {{ color:#b45309; }}
+  .et-angle {{
+    border-radius:10px; padding:7px 9px; font-size:12px; line-height:1.5;
+  }}
+  .et-angle b {{ display:inline-block; margin-right:4px; font-size:11px; letter-spacing:-0.01em; }}
+  .et-warn-row {{
+    color:var(--danger-txt); background:rgba(239,68,68,0.14);
+    border:1px solid rgba(248,113,113,0.34);
+  }}
+  .et-tip-row {{
+    color:#fde68a; background:rgba(245,158,11,0.11);
+    border:1px solid rgba(245,158,11,0.28);
+  }}
+  body.light .et-tip-row {{ color:#92400e; }}
+  .et-pos-row {{
+    color:var(--accent-txt); background:rgba(16,185,129,0.10);
+    border:1px solid rgba(16,185,129,0.26);
+  }}
+  .et-prof-gap {{
+    font-size:11.5px; color:var(--text-sub); display:flex; align-items:center; justify-content:space-between;
+    gap:8px; padding:5px 8px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--line);
+  }}
+
+  /* Card Actions Footer */
+  .card-foot {{
+    display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    margin-top:auto; padding-top:9px; border-top:1px solid var(--line);
+  }}
+  .foot-left {{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }}
+  .act-btn, .et-btn {{
+    font-family:inherit; text-decoration:none; font-size:11.5px; font-weight:700; color:var(--text-sub);
+    background:rgba(148,163,184,0.10); border:1px solid var(--line);
+    border-radius:999px; padding:5px 11px; white-space:nowrap; cursor:pointer;
+    transition:all .18s var(--ease); display:inline-flex; align-items:center; gap:4px;
+  }}
+  .act-btn:hover, .et-btn:hover {{ color:var(--text); border-color:var(--line-strong); transform:translateY(-1px); }}
+  .act-btn.saved-on {{ background:rgba(244,63,94,0.18); border-color:rgba(244,63,94,0.5); color:#fda4af; }}
+  body.light .act-btn.saved-on {{ color:#be123c; }}
+  .act-btn.cmp-on {{ background:rgba(59,130,246,0.2); border-color:var(--blue); color:#93c5fd; }}
+  body.light .act-btn.cmp-on {{ color:#1d4ed8; }}
+  .act-btn.detail-btn {{ background:var(--accent-soft); border-color:rgba(16,185,129,0.34); color:var(--accent-txt); }}
+
+  /* Load More + Floating Compare Dock + Top Button */
+  .load-more-wrap {{ display:flex; justify-content:center; margin-top:24px; }}
+  .load-more-btn {{
+    padding:12px 28px; border-radius:999px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;
+    color:var(--text); background:var(--glass); border:1px solid var(--line-strong);
+    backdrop-filter:blur(18px); box-shadow:var(--shadow), var(--rim); transition:all .2s var(--ease);
+  }}
+  .load-more-btn:hover {{ transform:translateY(-2px); border-color:var(--accent); }}
+
+  .compare-dock {{
+    position:fixed; left:50%; bottom:18px; transform:translateX(-50%) translateY(120%);
+    z-index:55; width:min(94vw, 760px);
+    background:var(--glass-bar); backdrop-filter:saturate(200%) blur(28px); -webkit-backdrop-filter:saturate(200%) blur(28px);
+    border:1px solid var(--line-strong); border-radius:20px; padding:11px 16px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5), var(--rim);
+    display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    transition:transform .28s var(--ease);
+  }}
+  .compare-dock.show {{ transform:translateX(-50%) translateY(0); }}
+  .cmp-pills {{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }}
+  .cmp-chip {{
+    font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px;
+    background:var(--accent-soft); border:1px solid rgba(16,185,129,0.4); color:var(--accent-txt);
+    display:inline-flex; align-items:center; gap:6px;
+  }}
+  .cmp-chip button {{ border:0; background:none; color:inherit; cursor:pointer; font-weight:800; padding:0; font-size:13px; }}
+  .cmp-go {{
+    border:0; border-radius:999px; padding:9px 18px; font-size:13px; font-weight:800; cursor:pointer;
+    background:linear-gradient(135deg, #10b981, #059669); color:#ffffff; font-family:inherit;
+    box-shadow:0 6px 18px rgba(16,185,129,0.38);
+  }}
+  .top-btn {{
+    position:fixed; right:20px; bottom:24px; z-index:45;
+    width:44px; height:44px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--glass-bar); color:var(--text); backdrop-filter:blur(18px);
+    box-shadow:var(--shadow), var(--rim); cursor:pointer; font-size:18px; font-weight:800;
+    display:none; align-items:center; justify-content:center;
+  }}
+  .top-btn.show {{ display:flex; }}
+
+  /* Liquid Glass Modal (Detail + Compare) */
+  .modal-back {{
+    position:fixed; inset:0; z-index:80; background:rgba(3, 6, 12, 0.7);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    display:none; align-items:center; justify-content:center; padding:18px;
+  }}
+  .modal-back.open {{ display:flex; }}
+  .modal-box {{
+    width:min(96vw, 880px); max-height:88vh; overflow-y:auto;
+    background:var(--bg-elev);
+    background-image:var(--glass);
+    border:1px solid var(--line-strong); border-radius:26px; padding:24px;
+    box-shadow:0 28px 80px rgba(0,0,0,0.6), var(--rim);
+    display:flex; flex-direction:column; gap:16px;
+  }}
+  .modal-head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:1px solid var(--line); padding-bottom:14px; }}
+  .modal-close {{
+    flex:none; width:36px; height:36px; border-radius:999px; border:1px solid var(--line-strong);
+    background:var(--panel); color:var(--text); cursor:pointer; font-size:17px; font-weight:700;
+  }}
+  .modal-sec {{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }}
+  .modal-sec h3 {{ margin:0 0 10px; font-size:14px; font-weight:800; color:var(--text); display:flex; align-items:center; gap:6px; }}
+  .angle-grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; }}
+  .angle-col {{ border-radius:14px; padding:11px 12px; display:flex; flex-direction:column; gap:7px; }}
+  .angle-col.warn {{ background:rgba(239,68,68,0.11); border:1px solid rgba(248,113,113,0.34); }}
+  .angle-col.tip {{ background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.30); }}
+  .angle-col.pos {{ background:rgba(16,185,129,0.10); border:1px solid rgba(16,185,129,0.28); }}
+  .angle-quote {{ font-size:12.2px; line-height:1.5; padding-bottom:6px; border-bottom:1px dashed var(--line); }}
+  .angle-quote:last-child {{ border-bottom:0; padding-bottom:0; }}
+  .cmp-grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; }}
+  .cmp-card {{ background:var(--panel); border:1px solid var(--line-strong); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:9px; }}
+  .cmp-row {{ font-size:12.2px; display:flex; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px dashed var(--line); }}
+
   details {{ font-size:12.5px; color:var(--muted); }}
-  summary {{ cursor:pointer; color:var(--accent); font-weight:600; }}
-  .sec-list {{ list-style:none; margin:8px 0 0; padding:8px 10px; background:#0b100d; border-radius:8px; border:1px solid var(--line); max-height:220px; overflow:auto; }}
-  .sec-list li {{ padding:4px 0; border-bottom:1px dashed rgba(37,56,46,.6); display:flex; justify-content:space-between; gap:8px; font-size:12px; }}
+  summary {{ cursor:pointer; color:var(--accent-txt); font-weight:700; list-style:none; }}
+  summary::-webkit-details-marker {{ display:none; }}
+  summary::before {{ content:'▸ '; font-size:11px; opacity:.8; }}
+  details[open] summary::before {{ content:'▾ '; }}
+  .sec-list {{
+    list-style:none; margin:8px 0 0; padding:8px 10px;
+    background:var(--panel); border-radius:12px; border:1px solid var(--line);
+    max-height:240px; overflow:auto;
+  }}
+  .sec-list li {{ padding:6px 2px; border-bottom:1px dashed var(--line); display:flex; justify-content:space-between; gap:10px; font-size:12px; color:var(--text-sub); }}
   .sec-list li:last-child {{ border-bottom:0; }}
-  .cattag.et {{ background:rgba(245,158,11,.18); color:#fde68a; border:1px solid rgba(245,158,11,.35); }}
-  .et-box {{ font-size:12px; color:#fde68a; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.25); border-radius:8px; padding:7px 10px; line-height:1.45; }}
-  .card-foot {{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:auto; padding-top:4px; }}
-  .et-btn {{ text-decoration:none; font-size:11.5px; font-weight:600; color:#9bb5a6; border:1px solid var(--line); border-radius:7px; padding:3px 9px; }}
-  .et-btn:hover {{ color:var(--accent); border-color:var(--accent); }}
+
+  /* Tablet */
+  @media (max-width: 1080px) {{
+    .kpi-deck {{ grid-template-columns:repeat(3, minmax(0, 1fr)); }}
+    .toolbar {{ grid-template-columns:1fr 1fr; }}
+    .toolbar .search-wrap {{ grid-column:1 / -1; }}
+    .grid {{ grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; }}
+  }}
+
+  /* Mobile (Samsung One UI / iOS Ergonomic Layout) */
+  @media (max-width: 640px) {{
+    .wrap {{ padding:12px 14px 86px; }}
+    .topbar {{ position:static; padding:14px 15px; border-radius:18px; margin-bottom:12px; }}
+    h1 {{ font-size:17px; }}
+    .kpi-deck {{ display:flex; overflow-x:auto; flex-wrap:nowrap; gap:8px; padding-bottom:4px; scrollbar-width:none; }}
+    .kpi-deck::-webkit-scrollbar {{ display:none; }}
+    .kpi {{ flex:0 0 132px; padding:10px 12px; border-radius:15px; }}
+    .kpi-val {{ font-size:18px; }}
+    .cats {{ display:flex; width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }}
+    .cats::-webkit-scrollbar {{ display:none; }}
+    .cat {{ flex:none; padding:8px 14px; font-size:13px; }}
+    .toolbar {{ grid-template-columns:1fr 1fr; gap:8px; padding:11px; border-radius:18px; }}
+    input[type=search] {{ font-size:16px; min-height:44px; }}
+    select {{ min-height:42px; font-size:13px; }}
+    .chips, .dept-chips {{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }}
+    .chips::-webkit-scrollbar, .dept-chips::-webkit-scrollbar {{ display:none; }}
+    .grid {{ grid-template-columns:1fr; gap:12px; }}
+    .card {{ padding:16px; border-radius:20px; }}
+    .title {{ font-size:16px; }}
+    .score-box {{ min-width:68px; padding:7px 8px; border-radius:14px; }}
+    .score {{ font-size:21px; }}
+    .modal-box {{ padding:16px; border-radius:20px; }}
+    .compare-dock {{ bottom:10px; padding:10px 12px; }}
+    .top-btn {{ right:14px; bottom:74px; width:40px; height:40px; }}
+  }}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <div>
-      <h1>🍯 공지 줍줍 · 로컬 AI 꿀과목 분석 리포트</h1>
+      <h1>🍯 <span>공지 줍줍 · 로컬 AI 꿀과목 분석 리포트</span></h1>
       <div class="sub" id="metaLine"></div>
     </div>
-    <a class="navbtn" href="index.html" id="homeLink">← 공지 줍줍 홈</a>
+    <div class="top-actions">
+      <button type="button" class="icon-pill" id="themeBtn" title="라이트/다크 글래스 전환">☀️ 라이트</button>
+      <a class="navbtn" href="index.html" id="homeLink">← 공지 줍줍 홈</a>
+    </div>
   </div>
   <div class="banner" id="aiBanner"></div>
+  <div class="kpi-deck" id="kpiDeck"></div>
   <div class="cats" id="catTabs"></div>
   <div class="toolbar">
-    <input type="search" id="q" placeholder="과목명 · 교수명 · 학과 · 키워드 검색…">
+    <div class="search-wrap" id="searchWrap">
+      <span class="search-ico">🔍</span>
+      <input type="search" id="q" placeholder="과목명 · 교수명 · 학과 · 단점 · 에타 후기 검색…">
+      <span class="search-kbd">/</span>
+      <button type="button" class="search-clear" id="qClear" aria-label="검색어 지우기">✕</button>
+    </div>
     <select id="deptSelect"><option value="all">전체 학과/학부</option></select>
     <select id="kindSelect"><option value="all">이수구분 전체</option></select>
     <select id="gradeSelect">
@@ -685,6 +1177,7 @@ def generate_html_report(result: dict, out_path: Path) -> None:
     <select id="sort">
       <option value="score">꿀지수 높은 순</option>
       <option value="et">⭐ 에타 평점·후기 순</option>
+      <option value="lowcons">🛡 단점 적은·높은 점수 순</option>
       <option value="exam">시험 비중 낮은 순</option>
       <option value="name">과목명 순</option>
     </select>
@@ -693,14 +1186,34 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   <div class="dept-chips" id="deptChips"></div>
   <div class="summary-bar">
     <span id="shownCount"></span>
-    <span style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;">
-      <label class="grp-opt"><input type="checkbox" id="excludeSports"> 운동·구기 과목 제외</label>
-      <label class="grp-opt"><input type="checkbox" id="groupSame" checked> 같은 과목(분반) 묶어서 보기</label>
-      <span id="resetBtn" style="cursor:pointer;color:var(--accent);display:none" onclick="resetFilters()">필터 초기화 ↺</span>
+    <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <label class="grp-opt"><input type="checkbox" id="excludeSports"> 운동·구기 제외</label>
+      <label class="grp-opt"><input type="checkbox" id="groupSame" checked> 같은 과목(분반) 묶기</label>
+      <span id="resetBtn" style="cursor:pointer;color:var(--accent-txt);font-weight:700;display:none" onclick="resetFilters()">필터 초기화 ↺</span>
     </span>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+    <button class="load-more-btn" id="loadMoreBtn" type="button"></button>
+  </div>
 </div>
+
+<div class="compare-dock" id="compareDock">
+  <div class="cmp-pills" id="cmpPills"></div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button type="button" class="act-btn" id="cmpClearBtn">비우기</button>
+    <button type="button" class="cmp-go" id="cmpGoBtn">⚖️ 나란히 비교하기</button>
+  </div>
+</div>
+<button type="button" class="top-btn" id="topBtn" title="맨 위로">↑</button>
+
+<div class="modal-back" id="detailModal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="detailBody"></div>
+</div>
+<div class="modal-back" id="compareModal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="compareBody"></div>
+</div>
+
 <script>
 const DATA = {payload_json};
 let cat = 'all';
@@ -709,30 +1222,105 @@ let kindVal = 'all';
 let gradeVal = 'all';
 let cond = 'all';
 
+const LS_SAVED = 'kku_honey_saved_v1';
+const LS_CMP = 'kku_honey_cmp_v1';
+const LS_THEME = 'kku_honey_theme_v1';
+let savedSet = new Set(JSON.parse(localStorage.getItem(LS_SAVED) || '[]'));
+let compareIds = JSON.parse(localStorage.getItem(LS_CMP) || '[]');
+
+if (localStorage.getItem(LS_THEME) === 'light') {{
+  document.body.classList.add('light');
+}}
+const syncThemeBtn = () => {{
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('themeBtn').textContent = isLight ? '🌙 다크' : '☀️ 라이트';
+}};
+syncThemeBtn();
+document.getElementById('themeBtn').addEventListener('click', () => {{
+  document.body.classList.toggle('light');
+  localStorage.setItem(LS_THEME, document.body.classList.contains('light') ? 'light' : 'dark');
+  syncThemeBtn();
+}});
+
 const CONDS = [
   ['all', '전체 조건'],
   ['top', 'S·A급 꿀과목'],
+  ['nocons', '🛡 단점·주의 없음'],
+  ['hascons', '⚠ 단점·주의 모아보기', 'warn-chip'],
   ['noexam', '시험 없음(0%)'],
   ['noteam', '팀플 없음'],
   ['nopres', '발표 없음'],
   ['elearn', '이러닝/비대면'],
-  ['rated', '⭐ 에타 연동'],
-  ['reviews', '💬 수강평(후기) 있음']
+  ['rated', '⭐ 에타 평점'],
+  ['reviews', '💬 다각도 후기'],
+  ['saved', '♥ 찜한 과목']
 ];
 
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const courseKey = (c) => `${{String(c.name || '').replace(/\\s+/g,'')}}|${{c.credit || 0}}`;
 const courseCat = (c) => c.category || (/기초|심화|소양|교양|교필|교선|창의|융합/.test((c.kind||'') + (c.dept||'')) ? '교양' : (/전필|전선|전기|전공|전탐/.test(c.kind||'') ? '전공' : '기타'));
 const courseGrade = (c) => c.gradeScale || 'ABCD';
 const isSportsCourse = (c) => {{
   const n = String(c.name || '');
   if (!n || /바이오헬스|머신러닝|딥러닝|대학생활지도/.test(n)) return false;
-  return /(?:구기스포츠|라켓스포츠|레저스포츠|수상스키|스키|스노우|스케이트|빙상|농구|배구|축구|야구|풋살|테니스|스쿼시|배드민턴|탁구|볼링|수영|요가|필라테스|클라이밍|헬스앤휘트니스|휘트니스|웨이트|조깅|트레이닝|골프(?!산업론|심리학|학개론|규칙|이벤트|분석장비|스윙분석)|운동과다이어트|등산및캠핑|호신술|무도\d*|태권도|유도|검도|체력육성|실전골프|숏게임)/.test(n);
+  return /(?:구기스포츠|라켓스포츠|레저스포츠|수상스키|스키|스노우|스케이트|빙상|농구|배구|축구|야구|풋살|테니스|스쿼시|배드민턴|탁구|볼링|수영|요가|필라테스|클라이밍|헬스앤휘트니스|휘트니스|웨이트|조깅|트레이닝|골프(?!산업론|심리학|학개론|규칙|이벤트|분석장비|스윙분석)|운동과다이어트|등산및캠핑|호신술|무도\\d*|태권도|유도|검도|체력육성|실전골프|숏게임)/.test(n);
 }};
 const fmtRate = (v, explicit) => (v !== null && v !== undefined) ? `${{v}}%` : (explicit ? '0%' : '-');
 
+const negStripRe = /(?:안\\s*빡\\S*|빡세지\\s*않\\S*|안\\s*어렵\\S*|어렵지\\s*않\\S*|힘들지\\s*않\\S*|과제.{0,3}없\\S*|팀플.{0,3}없\\S*|조모임.{0,3}없\\S*|발표.{0,3}없\\S*|시험.{0,3}없\\S*|퀴즈.{0,3}없\\S*|부담.{0,3}(?:없|적)\\S*)/g;
+const critRe = /최악|아깝|말릴|도망|거르|거름|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡세|빡셈|깐깐|어렵|어려웠|과제.{0,6}많|매주\\s*과제|밤샘|밤을.{0,4}샜|팀플.{0,6}많|발표.{0,6}많|매일\\s*발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜게|성적.{0,5}짜|학점.{0,5}짜/;
+const tipRe = /소감문|감상문|보고서|레포트|현장\\s*(?:답사|실습)|체험|외부\\s*특강|직접\\s*(?:구해|호명)|출결|전자출결|교재|원서|노트북|준비물|재료비|영어|암기|호불호|절대평가|일찍\\s*끝|예습|면담|상담|인턴|발표|ppt|피피티/i;
+
+function classifyReviewAngle(text) {{
+  const cleaned = String(text || '').replace(negStripRe, ' ');
+  if (critRe.test(cleaned)) return 'crit';
+  if (tipRe.test(cleaned)) return 'tip';
+  return 'pos';
+}}
+
+function gatherCourseCons(item) {{
+  const c = item.rep || item;
+  const best = item.bestRated;
+  const low = item.lowestRated;
+  const extraCons = (c.cons || []).filter(x => !/^(?:팀플\\/조별활동\\s*있음|발표\\s*포함)$/.test(String(x).trim()));
+  const out = [...extraCons];
+  if (low && best && best.etRating >= 3.8 && low.etRating <= 2.9) {{
+    out.unshift(`교수 편차 큼 (최고 ${{best.prof||'미상'}} ⭐${{best.etRating}} ↔ ${{low.prof||'미상'}} ⭐${{low.etRating}})`);
+  }}
+  if (Array.isArray(item.secs) && item.secs.some(s => (s.etReviews || []).some(r => classifyReviewAngle(r) === 'crit')) && !out.some(x => /에타|부담|비추/.test(x))) {{
+    out.push('일부 분반 에타 주의 후기');
+  }}
+  if (c.hasTeamProject && !out.some(x => /팀플|조모임/.test(x))) out.push('팀플 있음');
+  if (c.hasPresentation && !out.some(x => /발표|PPT/i.test(x))) out.push('발표 포함');
+  return [...new Set(out)];
+}}
+
+function collectMultiAngleReviews(item) {{
+  const secs = item.secs || [item.rep || item];
+  const seen = new Set();
+  const pos = [], crit = [], tip = [];
+  const sortedSecs = [...secs].sort((a, b) => ((a.etRating ?? 99) - (b.etRating ?? 99)));
+  for (const s of sortedSecs) {{
+    for (const raw of (s.etReviews || [])) {{
+      const t = String(raw || '').trim();
+      if (!t || seen.has(t)) continue;
+      seen.add(t);
+      const entry = {{ text: t, prof: s.prof || '', rating: s.etRating }};
+      const angle = classifyReviewAngle(t);
+      if (angle === 'crit') crit.push(entry);
+      else if (angle === 'tip') tip.push(entry);
+      else pos.push(entry);
+    }}
+  }}
+  return {{ pos, crit, tip, total: seen.size }};
+}}
+
 if (location.protocol === 'file:') document.getElementById('homeLink').style.display = 'none';
-document.getElementById('metaLine').textContent =
-  `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반${{DATA.etCount ? ` · 에타 평점 ${{DATA.etCount}}건 반영` : ''}} · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+const updateMetaLine = () => {{
+  document.getElementById('metaLine').textContent =
+    `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반${{DATA.etCount ? ` · 에타 평점 ${{DATA.etCount}}건 반영` : ''}} · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+}};
+updateMetaLine();
 
 function applyFreshData(fresh) {{
   if (!fresh || !Array.isArray(fresh.courses)) return;
@@ -743,8 +1331,7 @@ function applyFreshData(fresh) {{
   DATA.generatedAt = fresh.generatedAt;
   DATA.analyzing = fresh.analyzing;
   DATA.aiDone = fresh.aiDone;
-  document.getElementById('metaLine').textContent =
-    `분석 모델: ${{DATA.model || '규칙 기반'}} · 총 ${{DATA.count}}분반${{DATA.etCount ? ` · 에타 ${{DATA.etCount}}건 반영` : ''}} · 생성: ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
+  updateMetaLine();
   renderCatTabs();
   rebuildSelects();
   render();
@@ -765,7 +1352,7 @@ if (DATA.analyzing && location.protocol.startsWith('http')) {{
       ? `🤖 로컬 AI가 강의계획서+에타 수강평을 정밀 분석 중입니다 (${{done || 0}}/${{total}} 완료 · 검색/필터는 방해 없이 그대로 이용하세요)`
       : `✅ 최신 AI·에타 강의평 분석이 완료되었습니다 (${{total}}건)`;
     b.innerHTML = `<span>${{msg}}</span>` + (readyToApply
-      ? `<button type="button" id="applyFreshBtn" style="background:var(--accent);color:#06281a;border:0;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;font-size:12.5px">🔄 최신 결과 적용</button>`
+      ? `<button type="button" id="applyFreshBtn" style="background:var(--accent);color:#06281a;border:0;border-radius:8px;padding:6px 13px;font-weight:800;cursor:pointer;font-size:12.5px">🔄 최신 결과 적용</button>`
       : '');
     const btn = document.getElementById('applyFreshBtn');
     if (btn && latestFresh) btn.onclick = () => applyFreshData(latestFresh);
@@ -788,6 +1375,26 @@ if (DATA.analyzing && location.protocol.startsWith('http')) {{
   setTimeout(poll, 15000);
 }}
 
+function renderKpiDeck() {{
+  const base = DATA.courses.filter(c => cat === 'all' || courseCat(c) === cat);
+  const topN = base.filter(c => c.honeyScore >= 65).length;
+  const noConsN = base.filter(c => gatherCourseCons({{rep:c}}).length === 0).length;
+  const hasConsN = base.filter(c => gatherCourseCons({{rep:c}}).length > 0).length;
+  const revN = base.filter(c => (c.etReviews || []).length > 0).length;
+  const savedN = DATA.courses.filter(c => savedSet.has(courseKey(c))).length;
+  const pills = [
+    ['all', '📚 현재 범위', `${{base.length.toLocaleString('ko-KR')}}분반`, ''],
+    ['top', '🍯 S·A급 추천', `${{topN.toLocaleString('ko-KR')}}건`, 'good'],
+    ['nocons', '🛡 단점 없음', `${{noConsN.toLocaleString('ko-KR')}}건`, 'good'],
+    ['hascons', '⚠ 단점·주의 있음', `${{hasConsN.toLocaleString('ko-KR')}}건`, 'warn'],
+    ['reviews', '💬 에타 후기 연동', `${{revN.toLocaleString('ko-KR')}}건`, ''],
+    ['saved', '♥ 내 찜 목록', `${{savedN.toLocaleString('ko-KR')}}개`, '']
+  ];
+  document.getElementById('kpiDeck').innerHTML = pills.map(([k, lbl, val, cls]) =>
+    `<button type="button" class="kpi ${{cls}} ${{cond===k?'on':''}}" onclick="cond='${{k}}';renderChips();render();"><div class="kpi-lbl">${{lbl}}</div><div class="kpi-val">${{val}}</div></button>`
+  ).join('');
+}}
+
 function renderCatTabs() {{
   const counts = {{ all: DATA.courses.length, '교양': 0, '전공': 0, '기타': 0 }};
   for (const c of DATA.courses) counts[courseCat(c)] = (counts[courseCat(c)] || 0) + 1;
@@ -798,12 +1405,8 @@ function renderCatTabs() {{
 }}
 
 function setCat(next) {{
-  cat = next;
-  deptVal = 'all';
-  kindVal = 'all';
-  renderCatTabs();
-  rebuildSelects();
-  render();
+  cat = next; deptVal = 'all'; kindVal = 'all';
+  renderCatTabs(); rebuildSelects(); render();
 }}
 
 function rebuildSelects() {{
@@ -848,14 +1451,15 @@ function pickDept(d) {{
 }}
 
 function renderChips() {{
-  document.getElementById('chips').innerHTML = CONDS.map(([k, l]) =>
-    `<button class="chip ${{cond===k?'on':''}}" onclick="cond='${{k}}';renderChips();render();">${{l}}</button>`
+  document.getElementById('chips').innerHTML = CONDS.map(([k, l, extraCls]) =>
+    `<button class="chip ${{extraCls||''}} ${{cond===k?'on':''}}" onclick="cond='${{k}}';renderChips();render();">${{l}}</button>`
   ).join('');
 }}
 
 function resetFilters() {{
   cat = 'all'; deptVal = 'all'; kindVal = 'all'; gradeVal = 'all'; cond = 'all';
   document.getElementById('q').value = '';
+  document.getElementById('searchWrap').classList.remove('has-val');
   document.getElementById('gradeSelect').value = 'all';
   document.getElementById('excludeSports').checked = false;
   renderCatTabs(); rebuildSelects(); renderChips(); render();
@@ -870,22 +1474,24 @@ function matches(c) {{
   if (kindVal !== 'all' && k !== kindVal) return false;
   if (gradeVal !== 'all' && courseGrade(c) !== gradeVal) return false;
   const q = document.getElementById('q').value.trim().toLowerCase();
-  if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}} ${{(c.etReviews || []).join(' ')}}`.toLowerCase().includes(q)) return false;
+  if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}} ${{(c.cons||[]).join(' ')}} ${{(c.etReviews || []).join(' ')}}`.toLowerCase().includes(q)) return false;
   if (cond === 'top') return c.honeyScore >= 65;
+  if (cond === 'nocons') return gatherCourseCons({{rep:c}}).length === 0;
+  if (cond === 'hascons') return gatherCourseCons({{rep:c}}).length > 0;
   if (cond === 'noexam') return (c.hasExplicitExam !== false) && (c.examTotal || 0) === 0;
   if (cond === 'noteam') return !c.hasTeamProject;
   if (cond === 'nopres') return !c.hasPresentation;
   if (cond === 'elearn') return c.mode === 'elearn' || /이러닝/.test(c.method || '');
   if (cond === 'rated') return (c.etRating != null) || ((c.etReviews || []).length > 0) || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
   if (cond === 'reviews') return (c.etReviews || []).length > 0;
+  if (cond === 'saved') return savedSet.has(courseKey(c));
   return true;
 }}
 
 function groupRows(list) {{
   const map = new Map();
   for (const c of list) {{
-    const normName = String(c.name || '').replace(/\s+/g, '').trim();
-    const key = `${{normName}}|${{c.credit || 0}}`;
+    const key = courseKey(c);
     if (!map.has(key)) map.set(key, []);
     map.get(key).push(c);
   }}
@@ -907,7 +1513,7 @@ function groupRows(list) {{
     );
     const ratedWithNum = ratedSecs.filter(x => x.etRating != null && x.etRating > 0);
     const lowestRated = ratedWithNum.length > 1 ? ratedWithNum[ratedWithNum.length - 1] : null;
-    return {{ rep, secs: sorted, withRules, profs, depts, kinds, bestRated: ratedSecs[0] || null, lowestRated }};
+    return {{ key: courseKey(rep), rep, secs: sorted, withRules, profs, depts, kinds, bestRated: ratedSecs[0] || null, lowestRated }};
   }});
 }}
 
@@ -917,9 +1523,12 @@ function sortGroups(groups, mode) {{
     if (mode === 'et') {{
       const ar = A.bestRated?.etRating ?? a.etRating ?? -1;
       const br = B.bestRated?.etRating ?? b.etRating ?? -1;
-      const ac = (A.bestRated?.etReviews || a.etReviews || []).length;
-      const bc = (B.bestRated?.etReviews || b.etReviews || []).length;
+      const ac = collectMultiAngleReviews(A).total;
+      const bc = collectMultiAngleReviews(B).total;
       return (br - ar) || (bc - ac) || (b.honeyScore - a.honeyScore);
+    }}
+    if (mode === 'lowcons') {{
+      return (gatherCourseCons(A).length - gatherCourseCons(B).length) || (b.honeyScore - a.honeyScore);
     }}
     if (mode === 'exam') return (a.examTotal - b.examTotal) || (b.honeyScore - a.honeyScore);
     if (mode === 'name') return a.name.localeCompare(b.name, 'ko');
@@ -927,116 +1536,347 @@ function sortGroups(groups, mode) {{
   }});
 }}
 
-function render() {{
-  const mode = document.getElementById('sort').value;
-  const grouped = document.getElementById('groupSame').checked;
-  const filtered = DATA.courses.filter(matches);
-  const hasEval = c => c.etRating != null || (c.etReviews || []).length > 0 || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
-  const items = grouped
-    ? sortGroups(groupRows(filtered), mode)
-    : sortGroups(filtered.map(c => ({{ rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: hasEval(c) ? c : null, lowestRated: null }})), mode);
+let currentItems = [];
+let itemByKey = new Map();
+let renderedCount = 0;
+const BATCH_SIZE = 90;
 
-  document.getElementById('shownCount').textContent = grouped
-    ? `표시 중: ${{items.length.toLocaleString('ko-KR')}}개 과목 (총 ${{filtered.length.toLocaleString('ko-KR')}}분반)`
-    : `표시 중: ${{filtered.length.toLocaleString('ko-KR')}}개 분반`;
-  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || gradeVal !== 'all' || cond !== 'all' || document.getElementById('excludeSports').checked || document.getElementById('q').value.trim() !== '';
-  document.getElementById('resetBtn').style.display = hasFilter ? 'inline' : 'none';
+function renderCardHtml(item) {{
+  const {{ key, rep: c, secs, withRules, profs, depts, kinds, bestRated, lowestRated }} = item;
+  const tierCls = c.honeyTier.startsWith('A') ? 'A' : (c.honeyTier.startsWith('B') ? 'B' : (c.honeyTier.startsWith('C') ? 'C' : ''));
+  const r = c.rates || {{}};
+  const rExam = (Number(r.examMid)||0) + (Number(r.examFinal)||0);
+  const rTask = Number(r.task)||0;
+  const rAtt = Number(r.attend)||0;
+  const rEtc = (Number(r.prac)||0) + (Number(r.discuss)||0) + (Number(r.etc)||0);
+  const rTot = Math.max(100, rExam + rTask + rAtt + rEtc);
+  const barHtml = (rExam + rTask + rAtt + rEtc) > 0 ? `<div class="rate-bar" title="시험·과제·출석·기타 비율">${{rExam ? `<i class="rb-exam" style="width:${{(rExam*100/rTot).toFixed(1)}}%"></i>` : ''}}${{rTask ? `<i class="rb-task" style="width:${{(rTask*100/rTot).toFixed(1)}}%"></i>` : ''}}${{rAtt ? `<i class="rb-att" style="width:${{(rAtt*100/rTot).toFixed(1)}}%"></i>` : ''}}${{rEtc ? `<i class="rb-etc" style="width:${{(rEtc*100/rTot).toFixed(1)}}%"></i>` : ''}}</div>` : '';
+  const explicit = c.hasExplicitExam !== false;
+  const cc = courseCat(c);
+  const ccCls = cc === '교양' ? 'lib' : (cc === '전공' ? 'maj' : 'etc');
+  const gs = courseGrade(c);
+  const gsCls = gs === 'P/NP' ? 'pnp' : 'abcd';
+  const gsLabel = gs === 'P/NP' ? 'P/NP' : 'ABCD 학점';
+  const multi = secs.length > 1;
+  const profText = profs.length > 2 ? `${{profs.slice(0,2).join(', ')}} 외 ${{profs.length - 2}}명` : (profs.join(', ') || '교수미상');
+  const deptText = depts.length > 2 ? `${{depts[0]}} 외 ${{depts.length - 1}}개 학과` : (depts.join(', ') || '미분류');
+  const kindText = kinds.join('/') || c.kind || '기타';
+  const titleSub = multi
+    ? `<span class="sec-pill">${{secs.length}}분반${{profs.length > 1 ? ' · 교수 ' + profs.length + '명' : ''}}</span>`
+    : (c.bunban ? `<small style="color:var(--muted);font-weight:500">(${{esc(c.bunban)}})</small>` : '');
 
-  const g = document.getElementById('grid');
-  if (!items.length) {{ g.innerHTML = '<p style="color:var(--muted)">조건에 맞는 과목이 없습니다.</p>'; return; }}
-  const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제.{0,6}많|매주\s*과제|팀플.{0,6}많|발표.{0,6}많|매일\s*발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜게/;
-  g.innerHTML = items.map(({{ rep: c, secs, withRules, profs, depts, kinds, bestRated, lowestRated }}) => {{
-    const tierCls = c.honeyTier.startsWith('B') ? 'B' : c.honeyTier.startsWith('C') ? 'C' : '';
-    const r = c.rates || {{}};
-    const explicit = c.hasExplicitExam !== false;
-    const cc = courseCat(c);
-    const ccCls = cc === '교양' ? 'lib' : (cc === '전공' ? 'maj' : 'etc');
-    const gs = courseGrade(c);
-    const gsCls = gs === 'P/NP' ? 'pnp' : 'abcd';
-    const gsLabel = gs === 'P/NP' ? 'P/NP' : 'ABCD 학점';
-    const multi = secs.length > 1;
-    const profText = profs.length > 2 ? `${{profs.slice(0,2).join(', ')}} 외 ${{profs.length - 2}}명` : (profs.join(', ') || '교수미상');
-    const deptText = depts.length > 2 ? `${{depts[0]}} 외 ${{depts.length - 1}}개 학과` : (depts.join(', ') || '미분류');
-    const kindText = kinds.join('/') || c.kind || '기타';
-    const titleSub = multi
-      ? `<span class="sec-pill">총 ${{secs.length}}개 분반${{profs.length > 1 ? ' · 교수 ' + profs.length + '명' : ''}}</span>`
-      : (c.bunban ? `<small style="color:var(--muted);font-weight:500">(${{esc(c.bunban)}})</small>` : '');
-    const extraPros = (c.pros || []).filter(p => !/^(?:팀플|발표)\s*없음$/.test(String(p).trim()));
-    const extraCons = (c.cons || []).filter(p => !/^(?:팀플\/조별활동\s*있음|발표\s*포함)$/.test(String(p).trim()));
-    const allCardReviews = [...new Set([...(bestRated?.etReviews || c.etReviews || []), ...(lowestRated?.etReviews || [])])];
-    const critReviews = allCardReviews.filter(t => critRe.test(t)).slice(0, 2);
-    const posReviews = allCardReviews.filter(t => !critRe.test(t)).slice(0, critReviews.length ? 2 : 3);
-    const etMetaObj = (bestRated?.etMeta && Object.keys(bestRated.etMeta).length ? bestRated.etMeta : c.etMeta) || {{}};
-    const etMetaText = Object.entries(etMetaObj).filter(([k, v]) => k !== 'origin' && v).map(([k, v]) => `${{k}}:${{v}}`).join(' · ');
-    const etTag = bestRated
-      ? `<span class="cattag et">${{bestRated.etRating != null ? '⭐ 에타 ' + bestRated.etRating : '💬 에타 평가 ' + Math.max(allCardReviews.length, 1) + '건'}}${{multi && bestRated.prof ? ' · ' + esc(bestRated.prof) + ' 추천' : ''}}</span>`
+  const conItems = gatherCourseCons(item);
+  const angles = collectMultiAngleReviews(item);
+  const etMetaObj = (bestRated?.etMeta && Object.keys(bestRated.etMeta).length ? bestRated.etMeta : c.etMeta) || {{}};
+  const etMetaText = Object.entries(etMetaObj).filter(([k, v]) => k !== 'origin' && v).map(([k, v]) => `${{k}}:${{v}}`).join(' · ');
+  const etTag = bestRated
+    ? `<span class="cattag et">${{bestRated.etRating != null ? '⭐ 에타 ' + bestRated.etRating : '💬 후기 ' + angles.total + '건'}}${{multi && bestRated.prof ? ' · ' + esc(bestRated.prof) : ''}}</span>`
+    : '';
+  const warnBadge = conItems.length ? `<span class="cattag warn-pill">⚠ 주의 ${{conItems.length}}</span>` : '';
+
+  const conBox = conItems.length
+    ? `<div class="con-box"><strong>⚠ 단점 · 수강 전 주의</strong><div class="con-tags">${{conItems.map(x => `<span class="ctag">${{esc(x)}}</span>`).join('')}}</div></div>`
+    : '';
+
+  const extraPros = (c.pros || []).filter(p => !/^(?:팀플|발표)\\s*없음$/.test(String(p).trim()));
+
+  const etParts = [];
+  if (bestRated || angles.total > 0 || etMetaText) {{
+    const splitDiff = (lowestRated && bestRated && bestRated.etRating - lowestRated.etRating >= 0.7)
+      ? `<span class="et-split-pill">교수격차 ⭐${{bestRated.etRating}} ↔ ⭐${{lowestRated.etRating}}</span>`
       : '';
-    const hasProfSplit = Boolean(lowestRated && bestRated && bestRated.etRating >= 3.8 && lowestRated.etRating <= 2.9);
-    const splitBadge = hasProfSplit ? `<span class="b no">⚠ 교수 편차 큼 (최저 ${{esc(lowestRated.prof || '미상')}} ⭐${{lowestRated.etRating}})</span>` : '';
-    const etParts = [];
-    if (etMetaText) etParts.push(`<div style="color:#fde68a;margin-bottom:4px">📊 ${{esc(etMetaText)}}</div>`);
-    if (posReviews.length) etParts.push(`<div>💬 ${{posReviews.map(t => `"${{esc(t.slice(0,115))}}"`).join(' / ')}}</div>`);
-    if (critReviews.length) etParts.push(`<div style="color:#fca5a5;margin-top:4px">⚠ 주의/비판 후기: ${{critReviews.map(t => `"${{esc(t.slice(0,115))}}"`).join(' / ')}}</div>`);
-    const etBox = etParts.length ? `<div class="et-box">${{etParts.join('')}}</div>` : '';
-    const secHtml = multi ? `<details><summary>👨‍🏫 전체 ${{secs.length}}개 분반 · 교수별 비교 (${{profs.length}}명)</summary><ul class="sec-list">${{
-      [...secs].sort((x, y) => ((y.etRating ?? -1) - (x.etRating ?? -1)) || (y.honeyScore - x.honeyScore) || String(x.term||'').localeCompare(String(y.term||'')) || String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
-        `<li><span>${{s.term ? '<small style="color:var(--muted)">[' + (s.year ? String(s.year).slice(-2) + '-' : '') + (s.term==='B01011'?'1학기':'2학기') + ']</small> ' : ''}}<b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' <span style="color:#fde68a">⭐' + s.etRating + '</span>' : ''}}${{(s.etReviews||[]).length ? ' <span style="color:#93c5fd">💬' + s.etReviews.length + '</span>' : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
-      ).join('')
-    }}</ul></details>` : '';
-    const etSearchUrl = `https://everytime.kr/lecture/search?keyword=${{encodeURIComponent(c.name || '')}}`;
+    etParts.push(`<div class="et-head"><span>📊 에브리타임 다각도 평가 (후기 ${{angles.total}}건${{etMetaText ? ' · ' + esc(etMetaText) : ''}})</span>${{splitDiff}}</div>`);
+  }}
+  if (angles.crit.length) {{
+    etParts.push(`<div class="et-angle et-warn-row"><b>👎 단점 · 경고</b> "${{esc(angles.crit[0].text.slice(0, 125))}}"${{angles.crit[0].prof ? ` <small style="opacity:.8">(${{esc(angles.crit[0].prof)}})</small>` : ''}}</div>`);
+  }}
+  if (angles.tip.length) {{
+    etParts.push(`<div class="et-angle et-tip-row"><b>📌 조건 · 현실 팁</b> "${{esc(angles.tip[0].text.slice(0, 120))}}"</div>`);
+  }}
+  if (angles.pos.length) {{
+    etParts.push(`<div class="et-angle et-pos-row"><b>👍 호평</b> "${{esc(angles.pos[0].text.slice(0, 120))}}"</div>`);
+  }}
+  if (lowestRated && bestRated && lowestRated.prof !== bestRated.prof && (bestRated.etRating - lowestRated.etRating) >= 0.4) {{
+    etParts.push(`<div class="et-prof-gap"><span>추천: <b>${{esc(bestRated.prof||'미상')}}</b> ⭐${{bestRated.etRating}}</span><span>주의: <b>${{esc(lowestRated.prof||'미상')}}</b> ⭐${{lowestRated.etRating}}</span></div>`);
+  }}
+  const etBox = etParts.length ? `<div class="et-box">${{etParts.join('')}}</div>` : '';
+  const etSearchUrl = `https://everytime.kr/lecture/search?keyword=${{encodeURIComponent(c.name || '')}}`;
+  const isSaved = savedSet.has(key);
+  const isCmp = compareIds.includes(key);
 
-    return `<div class="card">
-      <div class="head">
-        <div>
-          <div class="title">${{esc(c.name)}} ${{titleSub}}</div>
-          <div class="meta">
-            <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{etTag}}${{esc(deptText)}} · ${{esc(kindText)}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
-            ${{!multi && c.time ? `<br>🕒 ${{esc(c.time)}}` : ''}}
-          </div>
-        </div>
-        <div class="score-box">
-          <div class="score">${{c.honeyScore}}</div>
-          <span class="tier ${{tierCls}}">${{esc(c.honeyTier)}}</span>
+  return `<div class="card ${{conItems.length ? 'has-cons' : ''}}">
+    <div class="head">
+      <div>
+        <div class="title" onclick="openDetail('${{esc(key)}}')">${{esc(c.name)}} ${{titleSub}}</div>
+        <div class="meta">
+          <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{etTag}}${{warnBadge}}${{esc(deptText)}} · ${{esc(kindText)}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
+          ${{!multi && c.time ? `<br>🕒 ${{esc(c.time)}}` : ''}}
         </div>
       </div>
+      <div class="score-box ${{tierCls || 'S'}}">
+        <div class="score ${{tierCls}}">${{c.honeyScore}}</div>
+        <span class="tier ${{tierCls}}">${{esc(c.honeyTier)}}</span>
+      </div>
+    </div>
+    ${{conBox}}
+    <div class="rates-wrap">
+      ${{barHtml}}
       <div class="rates">
         <span>중간 ${{fmtRate(r.examMid, explicit)}}</span><span>기말 ${{fmtRate(r.examFinal, explicit)}}</span>
         <span>출석 ${{fmtRate(r.attend, explicit)}}</span><span>과제 ${{fmtRate(r.task, explicit)}}</span>
         ${{(r.prac||0)?`<span>실습 ${{r.prac}}%</span>`:''}}
         ${{(r.discuss||0)?`<span>토론 ${{r.discuss}}%</span>`:''}}
-        ${{!explicit ? `<span style="color:#fcd34d">· 비율 일부 미표기(합계 ${{c.rateSum ?? 0}}%)</span>` : ''}}
+        ${{!explicit ? `<span style="color:#fbbf24">· 비율 일부 미표기(합계 ${{c.rateSum ?? 0}}%)</span>` : ''}}
       </div>
-      <div class="badges">
-        <span class="b ${{c.hasTeamProject?'no':'ok'}}">${{c.hasTeamProject?'⚠ 팀플 있음':'✓ 팀플 없음'}}</span>
-        <span class="b ${{c.hasPresentation?'no':'ok'}}">${{c.hasPresentation?'🎤 발표 있음':'✓ 발표 없음'}}</span>
-        ${{splitBadge}}
-        ${{extraPros.map(p=>`<span class="b ok">${{esc(p)}}</span>`).join('')}}
-        ${{extraCons.map(p=>`<span class="b no">${{esc(p)}}</span>`).join('')}}
+    </div>
+    <div class="badges">
+      <span class="b ${{c.hasTeamProject?'no':'ok'}}">${{c.hasTeamProject?'⚠ 팀플 있음':'✓ 팀플 없음'}}</span>
+      <span class="b ${{c.hasPresentation?'no':'ok'}}">${{c.hasPresentation?'🎤 발표 있음':'✓ 발표 없음'}}</span>
+      ${{extraPros.slice(0, 3).map(p=>`<span class="b ok">${{esc(p)}}</span>`).join('')}}
+    </div>
+    <p class="oneline">${{esc(c.oneLine)}}</p>
+    ${{etBox}}
+    <div class="card-foot">
+      <div class="foot-left">
+        <button type="button" class="act-btn ${{isSaved ? 'saved-on' : ''}}" onclick="toggleSave('${{esc(key)}}')">${{isSaved ? '♥ 찜됨' : '♡ 찜'}}</button>
+        <button type="button" class="act-btn ${{isCmp ? 'cmp-on' : ''}}" onclick="toggleCompare('${{esc(key)}}')">${{isCmp ? '✓ 비교중' : '⚖ 비교'}}</button>
+        <button type="button" class="act-btn detail-btn" onclick="openDetail('${{esc(key)}}')">🔍 상세·다각도 보기${{multi ? ' (' + secs.length + ')' : ''}}</button>
       </div>
-      <p class="oneline">${{esc(c.oneLine)}}</p>
-      ${{etBox}}
-      ${{secHtml}}
-      <div class="card-foot">
-        ${{(withRules.rules || withRules.desc) ? `<details><summary>수업규칙·강의개요 보기</summary><p style="white-space:pre-line">${{esc((withRules.rules || '') + (withRules.desc ? '\\n\\n' + withRules.desc : '')).trim()}}</p></details>` : '<span></span>'}}
-        <a class="et-btn" href="${{etSearchUrl}}" target="_blank" rel="noopener">에타 강의평 ↗</a>
-      </div>
-    </div>`;
-  }}).join('');
+      <a class="et-btn" href="${{etSearchUrl}}" target="_blank" rel="noopener">에타 ↗</a>
+    </div>
+  </div>`;
 }}
-document.getElementById('q').addEventListener('input', render);
+
+function appendMoreCards() {{
+  const g = document.getElementById('grid');
+  const slice = currentItems.slice(renderedCount, renderedCount + BATCH_SIZE);
+  if (slice.length) {{
+    g.insertAdjacentHTML('beforeend', slice.map(renderCardHtml).join(''));
+    renderedCount += slice.length;
+  }}
+  const rem = currentItems.length - renderedCount;
+  const wrap = document.getElementById('loadMoreWrap');
+  const btn = document.getElementById('loadMoreBtn');
+  if (rem > 0) {{
+    wrap.style.display = 'flex';
+    btn.textContent = `더 보기 (남은 ${{rem.toLocaleString('ko-KR')}}개 과목)`;
+  }} else {{
+    wrap.style.display = 'none';
+  }}
+}}
+
+function toggleSave(key) {{
+  if (savedSet.has(key)) savedSet.delete(key);
+  else savedSet.add(key);
+  localStorage.setItem(LS_SAVED, JSON.stringify([...savedSet]));
+  render();
+}}
+
+function toggleCompare(key) {{
+  const idx = compareIds.indexOf(key);
+  if (idx >= 0) compareIds.splice(idx, 1);
+  else {{
+    if (compareIds.length >= 3) compareIds.shift();
+    compareIds.push(key);
+  }}
+  localStorage.setItem(LS_CMP, JSON.stringify(compareIds));
+  renderCompareDock();
+  render();
+}}
+
+function renderCompareDock() {{
+  const dock = document.getElementById('compareDock');
+  const pills = document.getElementById('cmpPills');
+  const active = compareIds.map(k => itemByKey.get(k)).filter(Boolean);
+  if (!active.length) {{
+    dock.classList.remove('show');
+    return;
+  }}
+  dock.classList.add('show');
+  pills.innerHTML = `<span style="font-size:12px;font-weight:700;color:var(--muted)">비교 (${{active.length}}/3):</span>` +
+    active.map(it => `<span class="cmp-chip">${{esc(it.rep.name)}} <button type="button" onclick="toggleCompare('${{esc(it.key)}}')">×</button></span>`).join('');
+  document.getElementById('cmpGoBtn').textContent = active.length >= 2 ? `⚖️ ${{active.length}}과목 나란히 비교` : '1개 더 담아 비교';
+}}
+
+function openDetail(key) {{
+  const item = itemByKey.get(key) || groupRows(DATA.courses.filter(c => courseKey(c) === key))[0];
+  if (!item) return;
+  const {{ rep: c, secs, withRules, profs, depts, kinds }} = item;
+  const conItems = gatherCourseCons(item);
+  const angles = collectMultiAngleReviews(item);
+  const etSearchUrl = `https://everytime.kr/lecture/search?keyword=${{encodeURIComponent(c.name || '')}}`;
+  const renderQuoteList = (arr, emptyMsg) => arr.length
+    ? arr.map(e => `<div class="angle-quote">"${{esc(e.text)}}"${{e.prof || e.rating ? `<div style="margin-top:3px;font-size:11px;color:var(--muted)">— ${{esc(e.prof || '미상')}}${{e.rating != null ? ' · ⭐' + e.rating : ''}}</div>` : ''}}</div>`).join('')
+    : `<div style="font-size:12px;color:var(--muted)">${{emptyMsg}}</div>`;
+
+  const secRows = [...secs].sort((x, y) => ((y.etRating ?? -1) - (x.etRating ?? -1)) || (y.honeyScore - x.honeyScore))
+    .map(s => `<li><span>${{s.term ? '[' + (s.year ? String(s.year).slice(-2) + '-' : '') + (s.term==='B01011'?'1학기':'2학기') + '] ' : ''}}<b>${{esc(s.bunban || '-')}}분반</b> · ${{esc(s.dept||'')}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' · <span style="color:#fbbf24">⭐' + s.etRating + '</span>' : ''}}${{(s.etReviews||[]).length ? ' · 💬' + s.etReviews.length : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><b style="color:var(--accent-txt);flex:none">${{s.honeyScore}}점 (${{esc(s.honeyTier)}})</b></li>`).join('');
+
+  document.getElementById('detailBody').innerHTML = `
+    <div class="modal-head">
+      <div>
+        <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">${{esc(c.name)}} <span class="sec-pill">${{secs.length}}분반</span></div>
+        <div class="meta">${{esc(depts.join(', '))}} · ${{esc(kinds.join('/'))}} · ${{c.credit||0}}학점 · ${{esc(courseGrade(c))}} · 교수: ${{esc(profs.join(', ')||'미상')}}</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="act-btn ${{savedSet.has(key)?'saved-on':''}}" onclick="toggleSave('${{esc(key)}}');openDetail('${{esc(key)}}')">${{savedSet.has(key)?'♥ 찜됨':'♡ 찜하기'}}</button>
+          <button type="button" class="act-btn ${{compareIds.includes(key)?'cmp-on':''}}" onclick="toggleCompare('${{esc(key)}}');openDetail('${{esc(key)}}')">${{compareIds.includes(key)?'✓ 비교 담김':'⚖ 비교 담기'}}</button>
+          <a class="et-btn" href="${{etSearchUrl}}" target="_blank" rel="noopener">에타에서 전체 보기 ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="score-box ${{c.honeyTier.startsWith('A')?'A':(c.honeyTier.startsWith('B')?'B':(c.honeyTier.startsWith('C')?'C':'S'))}}">
+          <div class="score">${{c.honeyScore}}</div>
+          <span class="tier">${{esc(c.honeyTier)}}</span>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModals()">✕</button>
+      </div>
+    </div>
+    ${{conItems.length ? `<div class="con-box"><strong>⚠ 수강 전 반드시 확인할 단점 · 주의사항</strong><div class="con-tags">${{conItems.map(x => `<span class="ctag">${{esc(x)}}</span>`).join('')}}</div></div>` : `<div class="et-angle et-pos-row"><b>🛡 특이 단점 없음</b> 현재 수집된 기준에서 뚜렷한 위험·부담 요소가 적습니다.</div>`}}
+    <div class="modal-sec">
+      <h3>💬 에브리타임 다각도 리뷰 (${{angles.total}}건 교차 분석)</h3>
+      <div class="angle-grid">
+        <div class="angle-col warn"><b style="color:var(--danger-txt);font-size:12.5px">👎 단점 · 경고 (${{angles.crit.length}})</b>${{renderQuoteList(angles.crit, '수집된 비판 후기 없음')}}</div>
+        <div class="angle-col tip"><b style="color:#fbbf24;font-size:12.5px">📌 현실 조건 · 팁 (${{angles.tip.length}})</b>${{renderQuoteList(angles.tip, '추가 조건 팁 없음')}}</div>
+        <div class="angle-col pos"><b style="color:var(--accent-txt);font-size:12.5px">👍 호평 · 추천 (${{angles.pos.length}})</b>${{renderQuoteList(angles.pos, '수집된 호평 후기 없음')}}</div>
+      </div>
+    </div>
+    <div class="modal-sec">
+      <h3>👨‍🏫 전체 분반 · 교수별 비교 (${{secs.length}}건)</h3>
+      <ul class="sec-list" style="max-height:240px">${{secRows}}</ul>
+    </div>
+    <div class="modal-sec">
+      <h3>📄 강의계획서 핵심 요약 · 원문</h3>
+      <p class="oneline" style="margin-bottom:8px">${{esc(c.oneLine)}}</p>
+      <div style="white-space:pre-line;font-size:12.5px;color:var(--muted);line-height:1.6">${{esc(((withRules.rules || '') + (withRules.desc ? '\\n\\n' + withRules.desc : '')).trim() || '상세 강의개요 미제공')}}</div>
+    </div>`;
+  document.getElementById('detailModal').classList.add('open');
+  document.body.classList.add('modal-open');
+}}
+
+function openCompareModal() {{
+  const items = compareIds.map(k => itemByKey.get(k)).filter(Boolean);
+  if (!items.length) return;
+  document.getElementById('compareBody').innerHTML = `
+    <div class="modal-head">
+      <div>
+        <div style="font-size:19px;font-weight:800">⚖️ 선택 과목 나란히 비교 (${{items.length}}과목)</div>
+        <div class="meta">단점·시험 비중·에타 별점과 실제 후기를 한 화면에서 바로 비교하세요.</div>
+      </div>
+      <button type="button" class="modal-close" onclick="closeModals()">✕</button>
+    </div>
+    <div class="cmp-grid">${{items.map(it => {{
+      const c = it.rep;
+      const cons = gatherCourseCons(it);
+      const angles = collectMultiAngleReviews(it);
+      return `<div class="cmp-card">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+          <div><div style="font-weight:800;font-size:15px">${{esc(c.name)}}</div><div class="meta">${{esc(it.profs.join(', ')||'미상')}} · ${{c.credit||0}}학점</div></div>
+          <div class="score-box" style="min-width:60px;padding:5px 7px"><div class="score" style="font-size:20px">${{c.honeyScore}}</div></div>
+        </div>
+        <div class="cmp-row"><span>에타 별점</span><b>${{it.bestRated?.etRating != null ? '⭐ ' + it.bestRated.etRating : '미연동'}}</b></div>
+        <div class="cmp-row"><span>시험 합계</span><b>${{c.hasExplicitExam===false ? '일부 미표기' : (c.examTotal||0) + '%'}}</b></div>
+        <div class="cmp-row"><span>팀플 / 발표</span><b>${{c.hasTeamProject?'있음':'없음'}} / ${{c.hasPresentation?'있음':'없음'}}</b></div>
+        <div class="con-box" style="padding:8px 10px"><strong>⚠ 단점</strong>${{cons.length ? cons.map(esc).join(' · ') : '특이 단점 없음'}}</div>
+        ${{angles.crit.length ? `<div class="et-angle et-warn-row"><b>👎 주의:</b> "${{esc(angles.crit[0].text.slice(0,95))}}"</div>` : ''}}
+        ${{angles.pos.length ? `<div class="et-angle et-pos-row"><b>👍 호평:</b> "${{esc(angles.pos[0].text.slice(0,95))}}"</div>` : ''}}
+      </div>`;
+    }}).join('')}}</div>`;
+  document.getElementById('compareModal').classList.add('open');
+  document.body.classList.add('modal-open');
+}}
+
+function closeModals() {{
+  document.getElementById('detailModal').classList.remove('open');
+  document.getElementById('compareModal').classList.remove('open');
+  document.body.classList.remove('modal-open');
+}}
+
+function render() {{
+  renderKpiDeck();
+  const mode = document.getElementById('sort').value;
+  const grouped = document.getElementById('groupSame').checked;
+  const filtered = DATA.courses.filter(matches);
+  const hasEval = c => c.etRating != null || (c.etReviews || []).length > 0 || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
+  currentItems = grouped
+    ? sortGroups(groupRows(filtered), mode)
+    : sortGroups(filtered.map(c => ({{ key: courseKey(c), rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: hasEval(c) ? c : null, lowestRated: null }})), mode);
+  itemByKey = new Map(currentItems.map(it => [it.key, it]));
+  renderedCount = 0;
+
+  document.getElementById('shownCount').textContent = grouped
+    ? `표시 중: ${{currentItems.length.toLocaleString('ko-KR')}}개 과목 (총 ${{filtered.length.toLocaleString('ko-KR')}}분반)`
+    : `표시 중: ${{filtered.length.toLocaleString('ko-KR')}}개 분반`;
+  const hasFilter = cat !== 'all' || deptVal !== 'all' || kindVal !== 'all' || gradeVal !== 'all' || cond !== 'all' || document.getElementById('excludeSports').checked || document.getElementById('q').value.trim() !== '';
+  document.getElementById('resetBtn').style.display = hasFilter ? 'inline' : 'none';
+
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  if (!currentItems.length) {{
+    g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:42px 20px;color:var(--muted);background:var(--glass);border-radius:22px;border:1px solid var(--line)">조건에 맞는 과목이 없습니다. 상단 필터를 변경해 보세요.</div>';
+    document.getElementById('loadMoreWrap').style.display = 'none';
+    renderCompareDock();
+    return;
+  }}
+  appendMoreCards();
+  renderCompareDock();
+}}
+
+document.getElementById('loadMoreBtn').addEventListener('click', appendMoreCards);
+if ('IntersectionObserver' in window) {{
+  new IntersectionObserver((entries) => {{
+    if (entries[0]?.isIntersecting && renderedCount < currentItems.length) appendMoreCards();
+  }}, {{ rootMargin: '320px' }}).observe(document.getElementById('loadMoreWrap'));
+}}
+const qInput = document.getElementById('q');
+qInput.addEventListener('input', () => {{
+  document.getElementById('searchWrap').classList.toggle('has-val', qInput.value.trim().length > 0);
+  render();
+}});
+document.getElementById('qClear').addEventListener('click', () => {{
+  qInput.value = '';
+  document.getElementById('searchWrap').classList.remove('has-val');
+  qInput.focus();
+  render();
+}});
 document.getElementById('deptSelect').addEventListener('change', (e) => {{ deptVal = e.target.value; rebuildSelects(); render(); }});
 document.getElementById('kindSelect').addEventListener('change', (e) => {{ kindVal = e.target.value; render(); }});
 document.getElementById('gradeSelect').addEventListener('change', (e) => {{ gradeVal = e.target.value; render(); }});
 document.getElementById('excludeSports').addEventListener('change', render);
 document.getElementById('groupSame').addEventListener('change', render);
 document.getElementById('sort').addEventListener('change', render);
+document.getElementById('cmpGoBtn').addEventListener('click', openCompareModal);
+document.getElementById('cmpClearBtn').addEventListener('click', () => {{
+  compareIds = [];
+  localStorage.setItem(LS_CMP, '[]');
+  renderCompareDock();
+  render();
+}});
+document.getElementById('detailModal').addEventListener('click', (e) => {{ if (e.target.id === 'detailModal') closeModals(); }});
+document.getElementById('compareModal').addEventListener('click', (e) => {{ if (e.target.id === 'compareModal') closeModals(); }});
+document.getElementById('topBtn').addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
+window.addEventListener('scroll', () => {{
+  document.getElementById('topBtn').classList.toggle('show', window.scrollY > 420);
+}}, {{ passive: true }});
+window.addEventListener('keydown', (e) => {{
+  if (e.key === 'Escape') closeModals();
+  if (e.key === '/' && document.activeElement !== qInput && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)) {{
+    e.preventDefault();
+    qInput.focus();
+  }}
+}});
+
 renderCatTabs(); rebuildSelects(); renderChips(); render();
 </script>
 </body>
 </html>"""
-    tmp = out_path.with_suffix('.tmp')
-    tmp.write_text(doc, encoding='utf-8')
-    tmp.replace(out_path)
+    _atomic_write(out_path, doc)
+
+
+_PURE_POS_CON_RE = re.compile(r'^(?:학점\s*잘\s*줌|성적\s*잘\s*줌|꿀과목|꿀강|팀플\s*없음|발표\s*없음)$')
+
+
+def _clean_cons(cons: list) -> list[str]:
+    return [str(c).strip() for c in cons if c and not _PURE_POS_CON_RE.match(str(c).strip())]
 
 
 def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> tuple[int, dict]:
@@ -1055,14 +1895,15 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
     joined = ' '.join(reviews)
 
     score_cap = 100
+    rev_count = len(reviews)
     if et_rating is not None:
         r_val = float(et_rating)
         if r_val >= 4.5:
-            adj += 8
+            adj += 6 if rev_count >= 2 else 3
         elif r_val >= 4.2:
-            adj += 5
+            adj += 4 if rev_count >= 2 else 2
         elif r_val >= 3.8:
-            adj += 2
+            adj += 2 if rev_count >= 2 else 1
         elif r_val <= 1.5:
             adj -= 28
             score_cap = min(score_cap, 47)
@@ -1113,16 +1954,24 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
         adj -= 4
         _add_unique(cons, '에타 시험 잦음', 4)
 
+    # 부정문('안 빡세', '과제 없음', '발표 없음' 등) 제거 후 실제 부담/주의 키워드만 집계
+    joined_clean = re.sub(
+        r'(?:안\s*빡\S*|빡세지\s*않\S*|안\s*어렵\S*|어렵지\s*않\S*|힘들지\s*않\S*|'
+        r'과제.{0,3}없\S*|팀플.{0,3}없\S*|조모임.{0,3}없\S*|발표.{0,3}없\S*|시험.{0,3}없\S*|퀴즈.{0,3}없\S*|부담.{0,3}(?:없|적)\S*)',
+        ' ',
+        joined,
+    )
+
     neg_strong_hits = len(re.findall(
         r'최악|다시는\s*듣고\s*싶지|시간이?\s*아깝|등록금.{0,6}아깝|말릴|도망|거르|거름|지뢰|헬강|비추|절대\s*듣지|편파|불친절|성의\s*없|감점|눈치',
-        joined,
+        joined_clean,
     ))
     neg_work_hits = len(re.findall(
         r'매주\s*과제|과제.{0,6}많|밤을.{0,6}샜|밤샘|팀플.{0,6}많|조별\s*과제|발표.{0,6}많|매일\s*발표|발표\s*시킵|퀴즈|쪽지시험|스피드퀴즈|빡세|빡셈|깐깐|학점.{0,6}짜|성적.{0,6}짜|안\s*찝어|시험.{0,6}어렵|난이도.{0,6}장난|늦으시|지각|지루|단조|호불호|힘들었',
-        joined,
+        joined_clean,
     ))
     pos_hits = len(re.findall(
-        r'꿀강|꿀과목|학점\s*잘|성적\s*잘|너그러|시험\s*없|시험\s*쉽|만점|팀플\s*없|조모임\s*없|과제\s*없|강추|추천합니다|손에\s*꼽',
+        r'꿀강|꿀과목|학점\s*잘|성적\s*잘|너그러|시험\s*없|시험\s*쉽|만점|팀플\s*없|조모임\s*없|과제\s*없|강추|추천합니다|손에\s*꼽|안\s*빡',
         joined,
     ))
     teach_hits = len(re.findall(r'친절|열정|설명.{0,8}잘|이해.{0,6}잘|꼼꼼히\s*봐|좋으십니다', joined))
@@ -1130,32 +1979,78 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
     if neg_strong_hits >= 1:
         adj -= min(16, neg_strong_hits * 8)
         score_cap = min(score_cap, 64)
-        _add_unique(cons, '⚠ 에타 비추/주의', 4)
+        _add_unique(cons, '⚠ 에타 비추/주의', 5)
     if neg_work_hits >= 1:
         adj -= min(12, neg_work_hits * 4)
-        _add_unique(cons, '에타 과제·부담 후기', 4)
-    if re.search(r'매일\s*발표|발표\s*많|발표\s*필수|발표\s*시킵', joined):
+        _add_unique(cons, '에타 과제·부담 후기', 5)
+    if re.search(r'매일\s*발표|발표.{0,4}많|발표.{0,4}필수|발표\s*시킵|발표.{0,4}번|(?:ppt|피피티).{0,6}(?:만들|발표)', joined_clean, re.I):
         out['hasPresentation'] = True
+        _add_unique(cons, 'PPT·발표 참여 필요', 5)
+
+    # 고평점 후기 속에 숨은 세부 단점·유의사항도 빠짐없이 추출
+    if re.search(r'직접\s*구해|인턴.{0,6}구해|현장\s*실습', joined_clean):
+        _add_unique(cons, '현장실습·인턴 자력 참여', 5)
+    if re.search(r'소감문|감상문|성찰일지|보고서|레포트|에세이', joined_clean):
+        _add_unique(cons, '소감문·보고서 제출 필요', 5)
+    if re.search(r'체험\s*학습|현장\s*답사|현장답사|견학|봉사|외부\s*특강|외부특강', joined_clean):
+        _add_unique(cons, '현장·외부활동 참여', 5)
+    if re.search(r'직접\s*호명|출결.{0,5}엄격|출석.{0,5}빡|지각.{0,5}감점|결석.{0,5}감점', joined_clean):
+        adj -= 3
+        _add_unique(cons, '출결·지각 엄격', 5)
+    if re.search(r'책.{0,5}사야|교재.{0,5}필수|교재.{0,5}구매|원서|노트북.{0,5}필수|재료비|준비물', joined_clean):
+        adj -= 2
+        _add_unique(cons, '교재·준비물 필요', 5)
+    if re.search(r'영어.{0,4}수업|영어로|원어', joined_clean):
+        adj -= 3
+        _add_unique(cons, '영어 진행 부담', 5)
+    if re.search(r'암기|외울|외워야|범위.{0,5}많', joined_clean):
+        adj -= 3
+        _add_unique(cons, '암기량·시험범위 많음', 5)
+    if re.search(r'호불호|개인차|성격.{0,4}안\s*맞', joined_clean):
+        adj -= 3
+        _add_unique(cons, '수업 스타일 호불호', 5)
 
     if (et_rating is None or float(et_rating) >= 3.4) and neg_strong_hits == 0:
-        if pos_hits >= 1:
+        if pos_hits >= 1 and neg_work_hits == 0:
             adj += min(4, pos_hits * 2)
             _add_unique(pros, '에타 꿀강/호평', 4)
         if teach_hits >= 2:
             adj += 2
             _add_unique(pros, '에타 강의력·친절', 4)
     elif et_rating is not None and float(et_rating) <= 2.5:
-        _add_unique(cons, f'에타 저평점(⭐{et_rating})', 4)
+        _add_unique(cons, f'에타 저평점(⭐{et_rating})', 5)
+
+    cons = _clean_cons(cons)
 
     out['pros'] = pros
     out['cons'] = cons
+    if cons:
+        score_cap = min(score_cap, 96)
     new_score = max(0, min(score_cap, score + adj))
     return new_score, out
 
 
 def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None, reviews_by_n: dict | None = None) -> dict:
-    score, tier = compute_honey_score(s, analysis)
+    # 시수·실습 등 정량적 단점이 AI 캐시에서 빠졌어도 보강
     rs = rate_summary(s)
+    an = dict(analysis)
+    cons_init = _clean_cons(list(an.get('cons') or []))
+    wk_hrs = parse_weekly_hours(s.get('time', ''))
+    cred = float(s.get('credit') or 0)
+    if cred > 0 and wk_hrs >= max(3.5, cred * 2.0):
+        tag_hr = f'학점 대비 시수 김({wk_hrs:g}시간/{int(cred) if cred.is_integer() else cred}학점)'
+        if tag_hr not in cons_init:
+            cons_init.append(tag_hr)
+    if rs['prac'] >= 60:
+        tag_pr = f'실습/참여 비중 높음({rs["prac"]}%)'
+        if tag_pr not in cons_init:
+            cons_init.append(tag_pr)
+    an['cons'] = cons_init[:5]
+
+    score, tier = compute_honey_score(s, an)
+    if an['cons']:
+        score = min(score, 96)
+        tier = 'S급 꿀과목' if score >= 80 else ('A급 추천' if score >= 65 else ('B급 무난' if score >= 48 else 'C급 빡셈'))
     rates = s.get('rates') or {}
     rev = match_review(s, reviews_by_np, reviews_by_n)
     raw_rat = rev.get('rating') if rev else None
@@ -1163,8 +2058,9 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
     bad_rev_re = re.compile(r'아직 등록된 강의평이 없습니다|등록된 강의평이 없|첫 번째 강의평|작성된 강의평이 없')
     et_reviews = [r for r in (rev.get('reviews') or []) if isinstance(r, str) and r.strip() and not bad_rev_re.search(r)] if rev else []
     if rev:
-        score, analysis = apply_everytime_evaluation(score, analysis, {**rev, 'reviews': et_reviews})
+        score, an = apply_everytime_evaluation(score, an, {**rev, 'reviews': et_reviews})
         tier = 'S급 꿀과목' if score >= 80 else ('A급 추천' if score >= 65 else ('B급 무난' if score >= 48 else 'C급 빡셈'))
+    analysis = an
     return {
         'sbjtId': s.get('sbjtId', ''),
         'haksuId': s.get('haksuId', ''),
@@ -1200,9 +2096,24 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
 
 def _atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + '.tmp')
+    tmp = path.parent / f"{path.name}.{os.getpid()}.{time.time_ns()}.tmp"
     tmp.write_text(text, encoding='utf-8')
-    tmp.replace(path)
+    try:
+        for attempt in range(8):
+            try:
+                tmp.replace(path)
+                return
+            except PermissionError:
+                if attempt == 7:
+                    path.write_text(text, encoding='utf-8')
+                    return
+                time.sleep(0.1 * (attempt + 1))
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
 
 
 def write_honey_outputs(payload: dict, out_json: Path, out_js: Path, out_html: Path) -> None:

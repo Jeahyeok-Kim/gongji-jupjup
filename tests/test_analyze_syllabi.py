@@ -86,6 +86,11 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('excludeSports', txt)
             self.assertIn('isSportsCourse', txt)
             self.assertIn('applyFreshBtn', txt)
+            self.assertIn('kpiDeck', txt)
+            self.assertIn('detailModal', txt)
+            self.assertIn('compareModal', txt)
+            self.assertIn('themeBtn', txt)
+            self.assertIn('classifyReviewAngle', txt)
             self.assertNotIn('location.reload()', txt)
 
     def test_build_course_row_merges_everytime_reviews(self):
@@ -130,6 +135,33 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         row_zero = ans.build_course_row(easy_syl, eh, zero_rev, {})
         self.assertIsNone(row_zero['etRating'])
         self.assertGreaterEqual(row_zero['honeyScore'], 80)
+
+        # 1학점 4시간 시수·실습70%·소감문 등은 에타 5점이어도 100점 남발 방지 및 단점 노출
+        self.assertEqual(ans.parse_weekly_hours('화0900-1300(인문사회관 414)'), 4.0)
+        lab_syl = {
+            'sbjtId': 'L001', 'name': 'Nano-LAB기초1', 'prof': '김교수', 'kind': '전선', 'credit': 1,
+            'time': '화0900-1300(인문사회관 414)',
+            'rates': {'examMid': 0, 'examFinal': 0, 'attend': 20, 'task': 0, 'prac': 70, 'discuss': 10},
+        }
+        lh = ans.heuristic_analyze(lab_syl)
+        lab_rev = {('nano-lab기초1', '김교수'): {'rating': 5.0, 'reviews': ['체험학습과 소감문 쓰는게 있어요'], 'details': {}}}
+        row_lab = ans.build_course_row(lab_syl, lh, lab_rev, {})
+        self.assertLessEqual(row_lab['honeyScore'], 96)
+        self.assertTrue(any('시수 김' in c for c in row_lab['cons']))
+        self.assertTrue(any('실습' in c for c in row_lab['cons']))
+        self.assertTrue(any('소감문' in c for c in row_lab['cons']))
+
+        # 부정문('안빡쎄고', '발표 없음')은 오탐 감점하지 않고, 실제 자력 현장실습 조건은 단점으로 노출
+        neg_rev = {('테스트교양', '강교수'): {'rating': 5.0, 'reviews': ['제일 안빡쎄고 발표 없어요'], 'details': {}}}
+        row_neg = ans.build_course_row(easy_syl, eh, neg_rev, {})
+        self.assertNotIn('에타 과제·부담 후기', row_neg['cons'])
+        self.assertFalse(row_neg['hasPresentation'])
+
+        intern_rev = {('테스트교양', '강교수'): {'rating': 5.0, 'reviews': ['인턴 자기가 직접 구해서 하는거고 PPT 발표해야 합니다'], 'details': {}}}
+        row_int = ans.build_course_row(easy_syl, eh, intern_rev, {})
+        self.assertLessEqual(row_int['honeyScore'], 96)
+        self.assertTrue(any('자력' in c for c in row_int['cons']))
+        self.assertTrue(row_int['hasPresentation'])
 
     def test_build_prompt_and_cache_include_everytime_reviews(self):
         syl = {'sbjtId': 'C002', 'name': '알고리즘', 'prof': '이몽룡', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
