@@ -35,7 +35,7 @@ sys.path.insert(0, str(PIPELINE_DIR))
 import gongji_pipeline as gp  # noqa: E402
 
 SYL_CACHE_DIR = PIPELINE_DIR / 'cache' / 'syllabi'
-PROMPT_VER = 'v3_audit'
+PROMPT_VER = 'v4_evalfix'
 
 HONEY_SCHEMA = {
     'type': 'object',
@@ -233,6 +233,8 @@ def load_all_syllabuses(dirs: tuple[Path, ...] | None = None) -> tuple[list[dict
             for it in items:
                 yr = str(it.get('year') or '').strip()
                 tm = str(it.get('term') or '').strip()
+                if yr and not re.fullmatch(r'\d{4}', yr):
+                    continue
                 sid = str(it.get('sbjtId') or '').strip() or f"{it.get('name','')}|{it.get('prof','')}|{it.get('bunban','')}"
                 merged[(yr, tm, sid)] = it
                 if yr:
@@ -341,23 +343,30 @@ def parse_weekly_hours(time_str: str) -> float:
 
 
 def rate_summary(s: dict) -> dict:
-    """평가비율 합계 및 시험비중 명시 여부 계산"""
+    """성적평가방법 합계 및 시험비중 명시 여부 계산"""
     rates = s.get('rates') or {}
+    rate_source = str(rates.get('rateSource') or '').strip()
     mid_raw = rates.get('examMid')
     fin_raw = rates.get('examFinal')
     mid = int(mid_raw or 0)
     fin = int(fin_raw or 0)
     attend = int(rates.get('attend') or 0)
     task = int(rates.get('task') or 0)
+    participate = int(rates.get('participate') or 0)
     prac = int(rates.get('prac') or 0)
     disc = int(rates.get('discuss') or 0)
     etc = int(rates.get('etc') or 0)
-    known_sum = mid + fin + attend + task + prac + disc + etc
-    has_explicit_exam = (mid_raw is not None or fin_raw is not None) or known_sum >= 95
+    known_sum = mid + fin + attend + task + participate + prac + disc + etc
+    if rate_source == 'missing':
+        has_explicit_exam = False
+    else:
+        has_explicit_exam = (mid_raw is not None or fin_raw is not None) or known_sum >= 95
     return {
         'mid': mid, 'fin': fin, 'examSum': mid + fin,
-        'attend': attend, 'task': task, 'prac': prac, 'disc': disc, 'etc': etc,
+        'attend': attend, 'task': task, 'participate': participate,
+        'prac': prac, 'disc': disc, 'etc': etc,
         'knownSum': known_sum, 'hasExplicitExam': has_explicit_exam,
+        'rateSource': rate_source or 'legacy',
     }
 
 
@@ -507,8 +516,8 @@ def build_prompt(s: dict, rev: dict | None = None) -> str:
         f"과목명: {s.get('name', '')} ({s.get('dept', '')} · {s.get('kind', '')} · {cred}학점 · {s.get('year', '')} {s.get('term', '')} {s.get('bunban', '')}분반)",
         f"담당교수: {s.get('prof', '')} | 시간/강의실: {s.get('time', '') or '미표기'} (주당 {wk_hrs:g}h)",
         f"강의방식: {s.get('method', '') or ('이러닝' if s.get('mode') == 'elearn' else '대면')} / 평가방식: {s.get('evalType', '미표기')}",
-        (f"평가비율(%): 중간={rates.get('examMid', 0)}, 기말={rates.get('examFinal', 0)}, "
-         f"출석={rates.get('attend', 0)}, 과제={rates.get('task', 0)}, "
+        (f"성적평가방법(%): 중간={rates.get('examMid', 0)}, 기말={rates.get('examFinal', 0)}, "
+         f"출석={rates.get('attend', 0)}, 과제={rates.get('task', 0)}, 수업참여도={rates.get('participate', 0)}, "
          f"실습/발표={rates.get('prac', 0)}, 토론={rates.get('discuss', 0)}, 기타={rates.get('etc', 0)} "
          f"(표기합계={rs['knownSum']}%, 시험명시={'예' if rs['hasExplicitExam'] else '아니오'})"),
         f"주교재: {(s.get('book') or '미기재')[:180]}",
@@ -1780,7 +1789,7 @@ function renderCardHtml(item) {{
   const rExam = (Number(r.examMid)||0) + (Number(r.examFinal)||0);
   const rTask = Number(r.task)||0;
   const rAtt = Number(r.attend)||0;
-  const rEtc = (Number(r.prac)||0) + (Number(r.discuss)||0) + (Number(r.etc)||0);
+  const rEtc = (Number(r.participate)||0) + (Number(r.prac)||0) + (Number(r.discuss)||0) + (Number(r.etc)||0);
   const rTot = Math.max(100, rExam + rTask + rAtt + rEtc);
   const barHtml = (rExam + rTask + rAtt + rEtc) > 0 ? `<div class="rate-bar" title="시험·과제·출석·기타 비율">${{rExam ? `<i class="rb-exam" style="width:${{(rExam*100/rTot).toFixed(1)}}%"></i>` : ''}}${{rTask ? `<i class="rb-task" style="width:${{(rTask*100/rTot).toFixed(1)}}%"></i>` : ''}}${{rAtt ? `<i class="rb-att" style="width:${{(rAtt*100/rTot).toFixed(1)}}%"></i>` : ''}}${{rEtc ? `<i class="rb-etc" style="width:${{(rEtc*100/rTot).toFixed(1)}}%"></i>` : ''}}</div>` : '';
   const explicit = c.hasExplicitExam !== false;
@@ -1875,9 +1884,11 @@ function renderCardHtml(item) {{
       <div class="rates">
         <span>중간 ${{fmtRate(r.examMid, explicit)}}</span><span>기말 ${{fmtRate(r.examFinal, explicit)}}</span>
         <span>출석 ${{fmtRate(r.attend, explicit)}}</span><span>과제 ${{fmtRate(r.task, explicit)}}</span>
+        ${{(r.participate||0)?`<span>참여도 ${{r.participate}}%</span>`:''}}
         ${{(r.prac||0)?`<span>실습 ${{r.prac}}%</span>`:''}}
         ${{(r.discuss||0)?`<span>토론 ${{r.discuss}}%</span>`:''}}
-        ${{!explicit ? `<span style="color:var(--amber);font-weight:600">· 비율 일부 미표기(합계 ${{c.rateSum ?? 0}}%)</span>` : ''}}
+        ${{(r.etc||0)?`<span>기타 ${{r.etc}}%</span>`:''}}
+        ${{!explicit ? `<span style="color:var(--amber);font-weight:600">· 성적평가 비율 미표기(합계 ${{c.rateSum ?? 0}}%)</span>` : ''}}
       </div>
     </div>
     <div class="badges">
@@ -2433,6 +2444,8 @@ def collect_section_evidence(
         add('danger', '비율 미공개', f"평가비율 {rs['knownSum']}%만 공개(시험 비중 미표기) — 숨겨진 시험·과제 위험")
     else:
         ratio_desc = f"중간 {rs['mid']}% · 기말 {rs['fin']}% · 출석 {rs['attend']}% · 과제 {rs['task']}%"
+        if rs.get('participate'):
+            ratio_desc += f" · 참여도 {rs['participate']}%"
         if rs['prac']:
             ratio_desc += f" · 실습 {rs['prac']}%"
         if rs['disc']:
@@ -2686,6 +2699,7 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
         'method': s.get('method', ''),
         'evalType': s.get('evalType', ''),
         'rates': rates,
+        'methodRates': s.get('methodRates'),
         'rateSum': rs['knownSum'],
         'hasExplicitExam': rs['hasExplicitExam'],
         'examTotal': rs['examSum'],

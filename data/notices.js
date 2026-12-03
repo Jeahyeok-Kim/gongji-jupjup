@@ -6,7 +6,7 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-03 18:49",
+  "generatedAt": "2026-12-03 22:44",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
@@ -118,7 +118,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120260&pageNo=1",
    "date": "2026-12-03",
-   "hits": 83,
+   "hits": 95,
    "bodyStatus": "poster",
    "title": "[대학교육혁신원] 2026학년 2학기 학습역량강화 공모전(2) 나의 대학생활 공유 공모전 수상자 안내",
    "titleTr": {
@@ -156,7 +156,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120046&pageNo=1",
    "date": "2026-12-03",
-   "hits": 5,
+   "hits": 12,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 12월 1주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -199,7 +199,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120045&pageNo=1",
    "date": "2026-12-03",
-   "hits": 3,
+   "hits": 8,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 12월 1주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -241,7 +241,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119936&pageNo=1",
    "date": "2026-12-03",
-   "hits": 11,
+   "hits": 46,
    "bodyStatus": "text",
    "title": "[교외] 2027년 청년역량개발지원사업 일본 어학연수 학비지원 장학생 선발 안내(~2/26)",
    "titleTr": {
@@ -311,7 +311,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119528&pageNo=1",
    "date": "2026-12-03",
-   "hits": 28,
+   "hits": 29,
    "bodyStatus": "text",
    "title": "[조형예술학과] 전문가 초청특강",
    "titleTr": {
@@ -345,7 +345,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119527&pageNo=1",
    "date": "2026-12-03",
-   "hits": 3,
+   "hits": 12,
    "bodyStatus": "text",
    "title": "[미디어콘텐츠학과]  '영상편집' 시사회",
    "titleTr": {
@@ -393,7 +393,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121005&pageNo=1",
    "date": "2026-12-02",
-   "hits": 2,
+   "hits": 4,
    "bodyStatus": "poster",
    "title": "2026 제5회 대국민 K-water AI 경진대회 참가자 모집",
    "titleTr": {
@@ -450,7 +450,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121004&pageNo=1",
    "date": "2026-12-02",
-   "hits": 5,
+   "hits": 7,
    "bodyStatus": "poster",
    "title": "한국도로교통공단 대국민 친환경·탄소중립 아이디어 공모전 안내",
    "titleTr": {
@@ -589,7 +589,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121002&pageNo=1",
    "date": "2026-12-02",
-   "hits": 1,
+   "hits": 2,
    "bodyStatus": "poster",
    "title": "'AI분신(비서) 테크, 더 강한 (프로가) 되는 법'과정 교육생 모집 안내",
    "titleTr": {
@@ -676,7 +676,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120259&pageNo=1",
    "date": "2026-12-02",
-   "hits": 42,
+   "hits": 109,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전 수상자 안내",
    "titleTr": {
@@ -736,7 +736,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120043&pageNo=1",
    "date": "2026-12-02",
-   "hits": 139,
+   "hits": 159,
    "bodyStatus": "text",
    "title": "2026년 모두의 창업 Reboot Camp(재도전 캠프) 참가자 모집",
    "titleTr": {
@@ -790,7 +790,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119935&pageNo=1",
    "date": "2026-12-02",
-   "hits": 124,
+   "hits": 174,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 국가근로장학금 희망근로지 추가신청 안내 (일반교외:건국대 우편취급국)(~12/7)",
    "titleTr": {
@@ -896,7 +896,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120258&pageNo=1",
    "date": "2026-12-01",
-   "hits": 147,
+   "hits": 218,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 개설과목 및 수업료 2차(최종) 납부 안내[12.9.(수) ~ 12.10.(목)]",
    "titleTr": {
@@ -966,7 +966,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
    "date": "2026-12-01",
-   "hits": 36,
+   "hits": 39,
    "bodyStatus": "text",
    "title": "중원도서관 후면도로 통제 안내",
    "titleTr": {
@@ -1050,7 +1050,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121000&pageNo=1",
    "date": "2026-11-30",
-   "hits": 9,
+   "hits": 10,
    "bodyStatus": "poster",
    "title": "[2026 비 마이 에이전트(Be My Agent) 공모전]",
    "titleTr": {
@@ -1109,7 +1109,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120257&pageNo=1",
    "date": "2026-11-30",
-   "hits": 128,
+   "hits": 147,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 E-포트폴리오 공모전_기간연장~12/3(목)",
    "titleTr": {
@@ -1204,7 +1204,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120256&pageNo=1",
    "date": "2026-11-30",
-   "hits": 181,
+   "hits": 193,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 기말 강의평가 실시 안내",
    "titleTr": {
@@ -1244,7 +1244,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119934&pageNo=1",
    "date": "2026-11-30",
-   "hits": 127,
+   "hits": 152,
    "bodyStatus": "text",
    "title": "[교외][등록금+학업장려금] 2027학년도 1학기 한국농어촌희망재단 농림축산식품부 청년창업농장학금 장학생 선발(2026. 12. 1. ~ 2017. 1. 5.)",
    "titleTr": {
@@ -1325,7 +1325,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119933&pageNo=1",
    "date": "2026-11-30",
-   "hits": 213,
+   "hits": 239,
    "bodyStatus": "text",
    "title": "[기간연장][국가근로] 2026학년도 2학기 동계방학 국가근로장학금 희망근로지 추가신청 안내 (교내) (~12/7)",
    "titleTr": {
@@ -1435,7 +1435,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119931&pageNo=1",
    "date": "2026-11-30",
-   "hits": 56,
+   "hits": 65,
    "bodyStatus": "text",
    "title": "2026년 교내 영어특강 겨울학기 모집 안내",
    "titleTr": {
@@ -1495,7 +1495,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119526&pageNo=1",
    "date": "2026-11-30",
-   "hits": 20,
+   "hits": 23,
    "bodyStatus": "text",
    "title": "[미디어콘텐츠학과] 2026학년도 2학기 과제전, 《저마다의 빛으로》",
    "titleTr": {
@@ -1547,7 +1547,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36321&pageNo=1",
    "date": "2026-11-28",
-   "hits": 37,
+   "hits": 43,
    "bodyStatus": "text",
    "title": "2026년 겨울학기 교내 영어특강 모집 안내",
    "titleTr": {
@@ -1687,7 +1687,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
    "date": "2026-11-27",
-   "hits": 121,
+   "hits": 126,
    "bodyStatus": "text",
    "title": "2027학년도 1학기 국가장학금 1차 신청 기간 안내(2026. 11. 24. (화) 09시 ~ 2027.1. 7.(목) 18시)",
    "titleTr": {
@@ -1768,7 +1768,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119931&pageNo=1",
    "date": "2026-11-27",
-   "hits": 84,
+   "hits": 93,
    "bodyStatus": "text",
    "title": "[교외] 2027년 중국정부초청 장학생 어학연수과정 대상자 선발 안내",
    "titleTr": {
@@ -1858,7 +1858,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
    "date": "2026-11-27",
-   "hits": 82,
+   "hits": 86,
    "bodyStatus": "text",
    "title": "[교외] 2027-2028 중국 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -2028,7 +2028,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120254&pageNo=1",
    "date": "2026-11-26",
-   "hits": 786,
+   "hits": 799,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 개설과목 및 수업료 1차 납부 안내[11.30.(월) ~ 12.1.(화)]",
    "titleTr": {
@@ -2098,7 +2098,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120253&pageNo=1",
    "date": "2026-11-26",
-   "hits": 110,
+   "hits": 117,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 폐강 교과목 안내",
    "titleTr": {
@@ -2166,7 +2166,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120252&pageNo=1",
    "date": "2026-11-26",
-   "hits": 110,
+   "hits": 119,
    "bodyStatus": "text",
    "title": "2026. 동계방학 서울 기숙사(쿨하우스) 신청 안내(~12. 3.)",
    "titleTr": {
@@ -2252,7 +2252,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120042&pageNo=1",
    "date": "2026-11-26",
-   "hits": 80,
+   "hits": 81,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 4주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -2288,7 +2288,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120041&pageNo=1",
    "date": "2026-11-26",
-   "hits": 45,
+   "hits": 48,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 4주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -2380,7 +2380,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
    "date": "2026-11-26",
-   "hits": 77,
+   "hits": 87,
    "bodyStatus": "text",
    "title": "[ANCHOR] 평생교육학부 교내 공모전 안내",
    "titleTr": {
@@ -3258,7 +3258,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36320&pageNo=1",
    "date": "2026-11-25",
-   "hits": 64,
+   "hits": 69,
    "bodyStatus": "text",
    "title": "2027-2028 중국 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -3362,7 +3362,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36319&pageNo=1",
    "date": "2026-11-25",
-   "hits": 85,
+   "hits": 89,
    "bodyStatus": "text",
    "title": "2027년 중국정부초청 장학생 어학연수과정 대상자 선발 안내",
    "titleTr": {
@@ -3519,7 +3519,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120251&pageNo=1",
    "date": "2026-11-24",
-   "hits": 306,
+   "hits": 313,
    "bodyStatus": "text",
    "title": "2027학년도 학교현장실습(교육실습) 희망자 사전 접수 안내",
    "titleTr": {
@@ -3574,7 +3574,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119929&pageNo=1",
    "date": "2026-11-24",
-   "hits": 308,
+   "hits": 313,
    "bodyStatus": "text",
    "title": "[국가근로] 2027학년도 1학기 1차 국가근로장학금 학생신청 기간 안내(11/24~1/7)",
    "titleTr": {
@@ -3707,7 +3707,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119524&pageNo=1",
    "date": "2026-11-24",
-   "hits": 80,
+   "hits": 81,
    "bodyStatus": "text",
    "title": "[중원도서관] 2026 산타KU와 함께하는 미리크리스마스",
    "titleTr": {
@@ -4253,7 +4253,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120250&pageNo=1",
    "date": "2026-11-23",
-   "hits": 505,
+   "hits": 507,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 수강정정 안내",
    "titleTr": {
@@ -4334,7 +4334,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36318&pageNo=1",
    "date": "2026-11-23",
-   "hits": 121,
+   "hits": 132,
    "bodyStatus": "file",
    "title": "2027 시드니 글로벌 인재양성 프로그램 참가자 모집",
    "titleTr": {
@@ -4392,7 +4392,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36317&pageNo=1",
    "date": "2026-11-23",
-   "hits": 641,
+   "hits": 654,
    "bodyStatus": "text",
    "title": "2026년 겨울방학 일본 니시큐슈대 단기연수(우리대학 방문) 프로그램 참가자 모집",
    "titleTr": {
@@ -4546,7 +4546,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119928&pageNo=1",
    "date": "2026-11-20",
-   "hits": 650,
+   "hits": 673,
    "bodyStatus": "poster",
    "title": "2026. 2학기 스텝업(STEP-UP)장학금 신청 안내",
    "titleTr": {
@@ -4670,7 +4670,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120248&pageNo=1",
    "date": "2026-11-19",
-   "hits": 271,
+   "hits": 274,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026-2학기 디지털역량강화공모전 수상자 안내",
    "titleTr": {
@@ -4766,7 +4766,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120039&pageNo=1",
    "date": "2026-11-19",
-   "hits": 82,
+   "hits": 84,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 3주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -4823,7 +4823,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120038&pageNo=1",
    "date": "2026-11-19",
-   "hits": 48,
+   "hits": 49,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 3주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -5061,7 +5061,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119929&pageNo=1",
    "date": "2026-11-18",
-   "hits": 122,
+   "hits": 124,
    "bodyStatus": "text",
    "title": "11월 정기토익 대비 무료 특강 참가자 모집",
    "titleTr": {
@@ -5110,7 +5110,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119927&pageNo=1",
    "date": "2026-11-18",
-   "hits": 204,
+   "hits": 208,
    "bodyStatus": "text",
    "title": "[교외] 2026학년도 전기 재단법인 양천장학회 학업지원 특별장학금 장학생 선발 안내",
    "titleTr": {
@@ -5191,7 +5191,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119926&pageNo=1",
    "date": "2026-11-18",
-   "hits": 220,
+   "hits": 223,
    "bodyStatus": "text",
    "title": "[교외] 2027-2028 이스라엘 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -5955,7 +5955,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120037&pageNo=1",
    "date": "2026-11-15",
-   "hits": 257,
+   "hits": 260,
    "bodyStatus": "text",
    "title": "「2026. 학생 창업 실전 도약 프로그램」 참가자 모집 (학생창업유망팀 300 대비)",
    "titleTr": {
@@ -6407,7 +6407,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119928&pageNo=1",
    "date": "2026-11-11",
-   "hits": 90,
+   "hits": 92,
    "bodyStatus": "text",
    "title": "2026년도 지역혁신중신 대학지원체계(RISE) -2026년 2차 푸드테크 기기장비 활용 비교과 운영 공고-",
    "titleTr": {
@@ -6496,7 +6496,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119927&pageNo=1",
    "date": "2026-11-11",
-   "hits": 192,
+   "hits": 194,
    "bodyStatus": "text",
    "title": "2026학년도 재학생 교육서비스 만족도 조사 실시 안내",
    "titleTr": {
@@ -6818,7 +6818,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120246&pageNo=1",
    "date": "2026-11-10",
-   "hits": 351,
+   "hits": 354,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 수기 이벤트 공모전 신청 안내(전 교직원 대상)",
    "titleTr": {
@@ -6891,7 +6891,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120245&pageNo=1",
    "date": "2026-11-10",
-   "hits": 1865,
+   "hits": 1875,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 본수강신청 안내",
    "titleTr": {
@@ -7261,7 +7261,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120243&pageNo=1",
    "date": "2026-11-09",
-   "hits": 233,
+   "hits": 234,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 수업 사례 공모전 수상자 안내",
    "titleTr": {
@@ -7316,7 +7316,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119926&pageNo=1",
    "date": "2026-11-09",
-   "hits": 68,
+   "hits": 69,
    "bodyStatus": "text",
    "title": "충북 PRIDE 공유대학 뷰티케어 현장실무역량 강화프로그램(헤어·네일) 수강생 모집(세명대학교)",
    "titleTr": {
@@ -7416,7 +7416,7 @@
    "boardName": "사회봉사",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119740&pageNo=1",
    "date": "2026-11-09",
-   "hits": 125,
+   "hits": 127,
    "bodyStatus": "poster",
    "title": "굿네이버스 대학생 대외활동 프로그램 해외봉사 해vol래 2기 모집",
    "titleTr": {
@@ -7476,7 +7476,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120242&pageNo=1",
    "date": "2026-11-06",
-   "hits": 187,
+   "hits": 188,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 교직 적성 및 인성 재검사 결과 공지",
    "titleTr": {
@@ -8277,7 +8277,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120240&pageNo=1",
    "date": "2026-11-03",
-   "hits": 169,
+   "hits": 170,
    "bodyStatus": "text",
    "title": "<2026학년도 MD / LC  교육과정 수요 설문조사 실시>",
    "titleTr": {
@@ -8332,7 +8332,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120239&pageNo=1",
    "date": "2026-11-03",
-   "hits": 387,
+   "hits": 401,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 졸업대상자 예비졸업사정 결과 확인 안내",
    "titleTr": {
@@ -8374,7 +8374,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120238&pageNo=1",
    "date": "2026-11-03",
-   "hits": 243,
+   "hits": 244,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 수기 공모전 수상자 안내",
    "titleTr": {
@@ -8553,7 +8553,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119923&pageNo=1",
    "date": "2026-11-03",
-   "hits": 460,
+   "hits": 477,
    "bodyStatus": "text",
    "title": "학사정보시스템 2차 인증 의무화 시행 안내(대상: 교직원)",
    "titleTr": {
@@ -8591,7 +8591,7 @@
    "boardName": "AX융합학부 공지사항",
    "link": "https://ids.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=950&CONTENTS_NO=&SITE_NO=45&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36595&pageNo=1",
    "date": "2026-11-03",
-   "hits": 117,
+   "hits": 118,
    "bodyStatus": "text",
    "title": "[(서울)수강신청 관련] 2027학년도 1학기 학부 수강신청 운영 절차 변경 및 관련 일정 안내",
    "titleTr": {
@@ -9341,7 +9341,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120237&pageNo=1",
    "date": "2026-11-02",
-   "hits": 112,
+   "hits": 113,
    "bodyStatus": "text",
    "title": "[대학교육혁신원] 2026학년 2학기 KU STAR 학습워크숍(3) AI 200% 로드맵: 발표·과제부터 취업까지 신청 안내",
    "titleTr": {
@@ -9504,7 +9504,7 @@
    "boardName": "아르바이트",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119686&pageNo=1",
    "date": "2026-11-01",
-   "hits": 28,
+   "hits": 29,
    "bodyStatus": "text",
    "title": "[구인] 맥도날드 충주교현DT점에서 함께 할 크루를 모집합니다.",
    "titleTr": {
@@ -9544,7 +9544,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120235&pageNo=1",
    "date": "2026-10-30",
-   "hits": 139,
+   "hits": 144,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 성과 공유 워크숍 신청 안내",
    "titleTr": {
@@ -10114,7 +10114,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119920&pageNo=1",
    "date": "2026-10-29",
-   "hits": 1101,
+   "hits": 1118,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 집중근로 희망근로지 신청 안내(10/30~11/12 18:00)",
    "titleTr": {
@@ -10212,7 +10212,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119919&pageNo=1",
    "date": "2026-10-29",
-   "hits": 207,
+   "hits": 210,
    "bodyStatus": "text",
    "title": "2026학년도 MD/ LC 교육과정 수요 설문조사 실시 안내",
    "titleTr": {
@@ -10268,7 +10268,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119919&pageNo=1",
    "date": "2026-10-29",
-   "hits": 643,
+   "hits": 646,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 국가근로장학금 희망근로지 신청 안내(교내)(10/30~11/12)",
    "titleTr": {
@@ -10596,7 +10596,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119520&pageNo=1",
    "date": "2026-10-28",
-   "hits": 101,
+   "hits": 102,
    "bodyStatus": "text",
    "title": "[조형예술학과] 데이비드 호크니 드로우 프로젝트",
    "titleTr": {
@@ -10825,7 +10825,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120230&pageNo=1",
    "date": "2026-10-27",
-   "hits": 215,
+   "hits": 217,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 교직 특강 시행 안내",
    "titleTr": {
@@ -11649,7 +11649,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119915&pageNo=1",
    "date": "2026-10-26",
-   "hits": 81,
+   "hits": 83,
    "bodyStatus": "text",
    "title": "인권작품 공모전 참가 안내",
    "titleTr": {
@@ -11696,7 +11696,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119914&pageNo=1",
    "date": "2026-10-26",
-   "hits": 73,
+   "hits": 74,
    "bodyStatus": "poster",
    "title": "학생상담센터 프로그램 안내",
    "titleTr": {
@@ -11798,7 +11798,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119917&pageNo=1",
    "date": "2026-10-23",
-   "hits": 3109,
+   "hits": 3118,
    "bodyStatus": "poster",
    "title": "2026학년도 제2기 성신의해외봉사(인도네시아) 선발 공고 안내",
    "titleTr": {
@@ -11882,7 +11882,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119913&pageNo=1",
    "date": "2026-10-23",
-   "hits": 401,
+   "hits": 404,
    "bodyStatus": "text",
    "title": "2027학년도 1학기 모시래ㆍ해오름 관생모집",
    "titleTr": {
@@ -12477,7 +12477,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120024&pageNo=1",
    "date": "2026-10-22",
-   "hits": 192,
+   "hits": 193,
    "bodyStatus": "text",
    "title": "[현장실습-동계+2027년 1학기-별도모집]샘표식품 모집 안내",
    "titleTr": {
@@ -12577,7 +12577,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120023&pageNo=1",
    "date": "2026-10-22",
-   "hits": 71,
+   "hits": 72,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 10월 3주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -12885,7 +12885,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120226&pageNo=1",
    "date": "2026-10-21",
-   "hits": 444,
+   "hits": 456,
    "bodyStatus": "text",
    "title": "2027년 2월 교원자격 무시험검정 신청 안내",
    "titleTr": {
@@ -13070,7 +13070,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119517&pageNo=1",
    "date": "2026-10-21",
-   "hits": 134,
+   "hits": 137,
    "bodyStatus": "text",
    "title": "[RISE] 청년이 빛나는 봉방 공모전(사진/영상)",
    "titleTr": {
@@ -13301,7 +13301,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119911&pageNo=1",
    "date": "2026-10-20",
-   "hits": 60,
+   "hits": 61,
    "bodyStatus": "poster",
    "title": "2026학년도 오픈상담실 운영 안내",
    "titleTr": {
@@ -13399,7 +13399,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119910&pageNo=1",
    "date": "2026-10-19",
-   "hits": 78,
+   "hits": 80,
    "bodyStatus": "text",
    "title": "2027년 2월말 퇴직교원 정부포상 추천후보자 공개검증",
    "titleTr": {
@@ -13529,7 +13529,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120223&pageNo=1",
    "date": "2026-10-16",
-   "hits": 312,
+   "hits": 313,
    "bodyStatus": "poster",
    "title": "[대학교육혁신원] 2026학년 2학기 학습역량강화 공모전(1) 비교과 프로그램 후기 공모전 수상자 안내",
    "titleTr": {
@@ -14146,7 +14146,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120021&pageNo=1",
    "date": "2026-10-15",
-   "hits": 438,
+   "hits": 440,
    "bodyStatus": "text",
    "title": "[현장실습지원센터]2026. 동계 현장실습학기제 프로그램 안내",
    "titleTr": {
@@ -14275,7 +14275,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120019&pageNo=1",
    "date": "2026-10-15",
-   "hits": 50,
+   "hits": 51,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 10월 2주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -14318,7 +14318,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119908&pageNo=1",
    "date": "2026-10-15",
-   "hits": 236,
+   "hits": 237,
    "bodyStatus": "poster",
    "title": "충주반값여행",
    "titleTr": {
@@ -14421,7 +14421,7 @@
    "boardName": "아르바이트",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119685&pageNo=1",
    "date": "2026-10-15",
-   "hits": 41,
+   "hits": 42,
    "bodyStatus": "text",
    "title": "초중등 수학사고력 동화수업 강사 모집합니다.",
    "titleTr": {
@@ -14934,7 +14934,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120222&pageNo=1",
    "date": "2026-10-14",
-   "hits": 1452,
+   "hits": 1453,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 예비수강신청 안내",
    "titleTr": {
@@ -15721,7 +15721,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36314&pageNo=1",
    "date": "2026-10-13",
-   "hits": 292,
+   "hits": 294,
    "bodyStatus": "text",
    "title": "11월 단기 교내 영어특강 모집 안내",
    "titleTr": {
@@ -15833,7 +15833,7 @@
    "boardName": "아르바이트",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119682&pageNo=1",
    "date": "2026-10-13",
-   "hits": 32,
+   "hits": 34,
    "bodyStatus": "text",
    "title": "2026년 국립청소년인터넷드림마을 19기 캠프 멘토 모집",
    "titleTr": {
@@ -16001,7 +16001,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120218&pageNo=1",
    "date": "2026-10-12",
-   "hits": 930,
+   "hits": 940,
    "bodyStatus": "poster",
    "title": "2026학년도 동계 계절학기 운영 계획 안내",
    "titleTr": {
@@ -16078,7 +16078,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36312&pageNo=1",
    "date": "2026-10-12",
-   "hits": 389,
+   "hits": 392,
    "bodyStatus": "poster",
    "title": "풀브라이트 미국 유학 장학금 설명회",
    "titleTr": {
@@ -16403,7 +16403,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36311&pageNo=1",
    "date": "2026-10-07",
-   "hits": 463,
+   "hits": 465,
    "bodyStatus": "text",
    "title": "2026. 동계방학 해외단기연수 프로그램 (2차모집) 참가학생 선발 면접 안내",
    "titleTr": {
@@ -16783,7 +16783,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120215&pageNo=1",
    "date": "2026-10-06",
-   "hits": 70,
+   "hits": 73,
    "bodyStatus": "poster",
    "title": "2026학년도 KINO교육과정 우수사례 UCC 공모전 안내",
    "titleTr": {
@@ -17800,7 +17800,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119908&pageNo=1",
    "date": "2026-10-02",
-   "hits": 477,
+   "hits": 479,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 위대한부모장학 신청 안내",
    "titleTr": {
@@ -17881,7 +17881,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119907&pageNo=1",
    "date": "2026-10-02",
-   "hits": 292,
+   "hits": 293,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 가날지기장학금 신청 안내(장애)",
    "titleTr": {
@@ -17962,7 +17962,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119906&pageNo=1",
    "date": "2026-10-02",
-   "hits": 176,
+   "hits": 177,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 다문화장학금 신청 안내",
    "titleTr": {
@@ -18091,7 +18091,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119905&pageNo=1",
    "date": "2026-10-02",
-   "hits": 768,
+   "hits": 774,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 다자녀장학 신청 안내",
    "titleTr": {
@@ -18172,7 +18172,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119904&pageNo=1",
    "date": "2026-10-02",
-   "hits": 482,
+   "hits": 483,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 건국가족장학생 선발 안내",
    "titleTr": {
@@ -18509,7 +18509,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119904&pageNo=1",
    "date": "2026-10-01",
-   "hits": 296,
+   "hits": 297,
    "bodyStatus": "text",
    "title": "일반직원 인사발령(2026.10.1.자 겸무)",
    "titleTr": {
@@ -18841,7 +18841,7 @@
    "boardName": "유학생 공지 (留学生公告栏)",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36217&pageNo=1",
    "date": "2026-09-30",
-   "hits": 726,
+   "hits": 728,
    "bodyStatus": "file",
    "title": "[중요 공지] TOPIK 성적표 제출처 일원화 및 장학금 신청 안내 [重要通知] TOPIK成绩单提交处一元化及奖学金申请说明 [Important Notice] Single Submission Office for TOPIK Score Reports and Scholarship Application Guide",
    "titleTr": {
@@ -19519,7 +19519,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120011&pageNo=1",
    "date": "2026-09-29",
-   "hits": 151,
+   "hits": 152,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 9월 5주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -20287,7 +20287,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119899&pageNo=1",
    "date": "2026-09-28",
-   "hits": 131,
+   "hits": 132,
    "bodyStatus": "poster",
    "title": "학생상담센터 이용 실태조사",
    "titleTr": {
@@ -21140,7 +21140,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119903&pageNo=1",
    "date": "2026-09-22",
-   "hits": 1045,
+   "hits": 1046,
    "bodyStatus": "poster",
    "title": "2026학년도 해외교육문화탐방 선발 공고",
    "titleTr": {
@@ -21368,7 +21368,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36310&pageNo=1",
    "date": "2026-09-22",
-   "hits": 2178,
+   "hits": 2179,
    "bodyStatus": "text",
    "title": "2026학년도 동계방학 해외단기연수 프로그램 참가자 (2차모집) 안내",
    "titleTr": {
@@ -21932,7 +21932,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119902&pageNo=1",
    "date": "2026-09-18",
-   "hits": 780,
+   "hits": 781,
    "bodyStatus": "text",
    "title": "2026학년도 및 2027학년도 상허문화재단 장학생 선발 안내(9/28~10/11)",
    "titleTr": {
@@ -23261,7 +23261,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119899&pageNo=1",
    "date": "2026-09-15",
-   "hits": 505,
+   "hits": 506,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 2학기 학기중 국가근로 추가 선발발표 및 안내사항(교외)",
    "titleTr": {
@@ -25213,7 +25213,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36307&pageNo=1",
    "date": "2026-09-10",
-   "hits": 1235,
+   "hits": 1238,
    "bodyStatus": "text",
    "title": "2027. 1학기 국제화 프로그램 (2차모집) 참가자 선발 안내 (교환/파견학생)_2026.9.10.~9.14.",
    "titleTr": {
@@ -25827,7 +25827,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120184&pageNo=1",
    "date": "2026-09-08",
-   "hits": 390,
+   "hits": 391,
    "bodyStatus": "text",
    "title": "★ 2026학년도 2학기 비교과프로그램 이수처리 및 다드림포인트 부여 안내 ★",
    "titleTr": {
@@ -26402,7 +26402,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36305&pageNo=1",
    "date": "2026-09-07",
-   "hits": 3854,
+   "hits": 3859,
    "bodyStatus": "text",
    "title": "2026학년도 동계방학 해외단기연수 프로그램 참가자 모집 안내_2026.9.9.~9.15.",
    "titleTr": {
@@ -26484,7 +26484,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36304&pageNo=1",
    "date": "2026-09-07",
-   "hits": 461,
+   "hits": 464,
    "bodyStatus": "text",
    "title": "2027. 1학기 국제화(해외파견) 프로그램 면접일정 안내",
    "titleTr": {
@@ -28475,7 +28475,7 @@
    "boardName": "사회봉사",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119730&pageNo=1",
    "date": "2026-09-02",
-   "hits": 58,
+   "hits": 59,
    "bodyStatus": "poster",
    "title": "2026년 제8회 대흥이네 마을축제 자원봉사자 모집",
    "titleTr": {
@@ -29570,7 +29570,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119890&pageNo=1",
    "date": "2026-08-31",
-   "hits": 6369,
+   "hits": 6419,
    "bodyStatus": "text",
    "title": "교내 Multi-LLM 생성형 AI 'KU LLM' 서비스 오픈 안내",
    "titleTr": {
@@ -29890,7 +29890,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120164&pageNo=1",
    "date": "2026-08-28",
-   "hits": 1122,
+   "hits": 1128,
    "bodyStatus": "text",
    "title": "★ 2026학년도 1학기 다드림장학생 지급 대상별 다드림포인트 현황 안내 ★",
    "titleTr": {
@@ -30023,7 +30023,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119887&pageNo=1",
    "date": "2026-08-28",
-   "hits": 1508,
+   "hits": 1513,
    "bodyStatus": "text",
    "title": "일반직원 인사발령(2026.9.1.자 전보)",
    "titleTr": {
@@ -30080,7 +30080,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119886&pageNo=1",
    "date": "2026-08-28",
-   "hits": 832,
+   "hits": 833,
    "bodyStatus": "text",
    "title": "일반직원 인사발령(2026.9.1.자 신규임용)",
    "titleTr": {
@@ -30111,7 +30111,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119885&pageNo=1",
    "date": "2026-08-28",
-   "hits": 797,
+   "hits": 801,
    "bodyStatus": "text",
    "title": "일반직원 인사발령(2026.9.1.자 승진)",
    "titleTr": {
@@ -30144,7 +30144,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119884&pageNo=1",
    "date": "2026-08-28",
-   "hits": 415,
+   "hits": 416,
    "bodyStatus": "text",
    "title": "일반직원 인사발령(2026.8.31.자 면직)",
    "titleTr": {
@@ -30860,7 +30860,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119505&pageNo=1",
    "date": "2026-08-26",
-   "hits": 586,
+   "hits": 588,
    "bodyStatus": "text",
    "title": "[Cogito대학교육혁신원] 2026학년도 2학기 K-MOOC 활성화 이벤트 안내",
    "titleTr": {
@@ -31056,7 +31056,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36301&pageNo=1",
    "date": "2026-08-26",
-   "hits": 3233,
+   "hits": 3236,
    "bodyStatus": "text",
    "title": "2027. 1학기 국제화(해외파견) 프로그램 참가자 선발 안내_2026.8.26.~9.6.",
    "titleTr": {
@@ -31380,7 +31380,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119888&pageNo=1",
    "date": "2026-08-25",
-   "hits": 1391,
+   "hits": 1396,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 2학기 학기중 국가근로 선발발표 및 안내사항(교내·외)",
    "titleTr": {
@@ -32551,7 +32551,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119877&pageNo=1",
    "date": "2026-08-19",
-   "hits": 478,
+   "hits": 479,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 학생증 체크카드 신청 및 발급 안내",
    "titleTr": {
@@ -33516,7 +33516,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119873&pageNo=1",
    "date": "2026-08-14",
-   "hits": 3996,
+   "hits": 3998,
    "bodyStatus": "text",
    "title": "2026년도 2학기 KU피트니스 센터 회원 모집 안내",
    "titleTr": {
@@ -35639,7 +35639,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119868&pageNo=1",
    "date": "2026-08-07",
-   "hits": 199,
+   "hits": 200,
    "bodyStatus": "text",
    "title": "교내 전산서비스 중단 안내",
    "titleTr": {
@@ -35843,7 +35843,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119504&pageNo=1",
    "date": "2026-08-07",
-   "hits": 265,
+   "hits": 267,
    "bodyStatus": "text",
    "title": "[RISE 사업단] ESG 경영지원사 양성 교육생 모집",
    "titleTr": {
@@ -38510,7 +38510,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119865&pageNo=1",
    "date": "2026-07-30",
-   "hits": 483,
+   "hits": 484,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 양현재 실원 모집 공고",
    "titleTr": {
@@ -42727,7 +42727,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119864&pageNo=1",
    "date": "2026-07-21",
-   "hits": 316,
+   "hits": 317,
    "bodyStatus": "text",
    "title": "제17회 건국대학교 글로컬캠퍼스 미술실기대회 수상자 조회",
    "titleTr": {
@@ -45299,7 +45299,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119961&pageNo=1",
    "date": "2026-07-07",
-   "hits": 665,
+   "hits": 667,
    "bodyStatus": "text",
    "title": "2026 충북 정주 및 취업 지원 사업(장학금) 안내",
    "titleTr": {
@@ -51295,7 +51295,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119846&pageNo=1",
    "date": "2026-06-17",
-   "hits": 516,
+   "hits": 517,
    "bodyStatus": "text",
    "title": "제17회 건국대학교 글로컬캠퍼스 미술실기대회 실기고사장 조회 및 유의사항 안내",
    "titleTr": {
@@ -52031,7 +52031,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120110&pageNo=1",
    "date": "2026-06-15",
-   "hits": 5985,
+   "hits": 5999,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 재입학 안내",
    "titleTr": {
@@ -52550,7 +52550,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120105&pageNo=1",
    "date": "2026-06-12",
-   "hits": 787,
+   "hits": 788,
    "bodyStatus": "poster",
    "title": "[대학교육혁신원] 2026학년 1학기 사제이음공동체 우수 팀 선정 안내",
    "titleTr": {
@@ -52807,7 +52807,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120104&pageNo=1",
    "date": "2026-06-11",
-   "hits": 2885,
+   "hits": 2894,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 휴·복학 신청 안내",
    "titleTr": {
@@ -53779,7 +53779,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120608&pageNo=1",
    "date": "2026-06-10",
-   "hits": 37,
+   "hits": 38,
    "bodyStatus": "poster",
    "title": "HL FMA(Future Mobility Award) 2026 자율주행 경진대회 모집 안내",
    "titleTr": {
@@ -54282,7 +54282,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36294&pageNo=1",
    "date": "2026-06-10",
-   "hits": 263,
+   "hits": 264,
    "bodyStatus": "file",
    "title": "2026 멕시코 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -56191,7 +56191,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119501&pageNo=1",
    "date": "2026-06-04",
-   "hits": 609,
+   "hits": 610,
    "bodyStatus": "text",
    "title": "미디어콘텐츠학과 「2026년 1학기 영상연출 시사회」",
    "titleTr": {

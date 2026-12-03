@@ -350,54 +350,62 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 chrome.runtime.onStartup.addListener(async () => { await schedule(); await refreshBadge(); });
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
-  if (alarm.name === 'auto') {
-    const s = await kkuSettings();
-    if (s.auto && (await isDue(null))) await serial(() => startJob('auto'));
-  } else if (alarm.name === 'watchdog') {
-    await serial(watchdog);
-  } else if (alarm.name === 'remind') {
-    await checkReminders();
-  } else if (alarm.name === 'serverWatch') {
-    await checkServerWatch();
-  } else if (alarm.name === 'deliver') {
-    const { job } = await getLocal('job');
-    if (!job) await deliver(false);
+  try {
+    if (alarm.name === 'auto') {
+      const s = await kkuSettings();
+      if (s.auto && (await isDue(null))) await serial(() => startJob('auto'));
+    } else if (alarm.name === 'watchdog') {
+      await serial(watchdog);
+    } else if (alarm.name === 'remind') {
+      await checkReminders();
+    } else if (alarm.name === 'serverWatch') {
+      await checkServerWatch();
+    } else if (alarm.name === 'deliver') {
+      const { job } = await getLocal('job');
+      if (!job) await deliver(false);
+    }
+  } catch (e) {
+    console.warn('공지 줍줍 수집기:', e);
   }
 });
 
 chrome.storage.onChanged.addListener(async (changes, area) => {
-  if (area !== 'local') return;
-  if (changes.settings || changes.autoCollect) await schedule();
-  const cs = changes.crawlState?.newValue;
-  // 수집이 끝난 순간(running 이 true → false)만 처리한다
-  if (cs && !cs.running && changes.crawlState.oldValue?.running && (cs.finished || cs.stopped || cs.error)) await serial(() => siteDone(cs));
-  const keys = Object.keys(changes);
-  if (keys.some((k) => k.startsWith('lec:'))) await markPending('lectures');
-  const sylNew = changes['syl:status']?.newValue;
-  const sylOld = changes['syl:status']?.oldValue;
-  if (sylOld?.state === 'running' && (sylNew?.state === 'ok' || (sylNew?.state === 'stopped' && (sylNew?.okCount || 0) > 0))) {
-    await markPending('syllabi', false);
-    await serial(async () => {
-      const out = await deliver(false, 'syllabi');
-      const hit = out?.items?.find((i) => i.kind === 'syllabi');
-      if (hit?.via === 'server') {
-        await openWebApp('honey');
-        if (chrome.notifications) {
-          try {
-            await chrome.notifications.create('honey', {
-              type: 'basic',
-              iconUrl: 'icons/icon-128.png',
-              title: '🍯 강의계획서 서버 전송 완료',
-              message: `${hit.count}과목을 로컬 AI가 분석 중입니다. 꿀과목 리포트를 열었습니다.`
-            });
-          } catch {}
+  try {
+    if (area !== 'local') return;
+    if (changes.settings || changes.autoCollect) await schedule();
+    const cs = changes.crawlState?.newValue;
+    // 수집이 끝난 순간(running 이 true → false)만 처리한다
+    if (cs && !cs.running && changes.crawlState.oldValue?.running && (cs.finished || cs.stopped || cs.error)) await serial(() => siteDone(cs));
+    const keys = Object.keys(changes);
+    if (keys.some((k) => k.startsWith('lec:'))) await markPending('lectures');
+    const sylNew = changes['syl:status']?.newValue;
+    const sylOld = changes['syl:status']?.oldValue;
+    if (sylOld?.state === 'running' && (sylNew?.state === 'ok' || (sylNew?.state === 'stopped' && (sylNew?.okCount || 0) > 0))) {
+      await markPending('syllabi', false);
+      await serial(async () => {
+        const out = await deliver(false, 'syllabi');
+        const hit = out?.items?.find((i) => i.kind === 'syllabi');
+        if (hit?.via === 'server') {
+          await openWebApp('honey');
+          if (chrome.notifications) {
+            try {
+              await chrome.notifications.create('honey', {
+                type: 'basic',
+                iconUrl: 'icons/icon-128.png',
+                title: '🍯 강의계획서 서버 전송 완료',
+                message: `${hit.count}과목을 로컬 AI가 분석 중입니다. 꿀과목 리포트를 열었습니다.`
+              });
+            } catch {}
+          }
         }
-      }
-    });
-  } else if (sylNew?.state === 'ok') {
-    await markPending('syllabi');
+      });
+    } else if (sylNew?.state === 'ok') {
+      await markPending('syllabi');
+    }
+    if (keys.includes('ref:kku') || keys.includes('ref:rule')) await markPending('reference');
+  } catch (e) {
+    console.warn('공지 줍줍 수집기:', e);
   }
-  if (keys.includes('ref:kku') || keys.includes('ref:rule')) await markPending('reference');
 });
 
 chrome.notifications?.onClicked.addListener(async (id) => {

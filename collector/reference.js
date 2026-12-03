@@ -6,9 +6,17 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let busy = false;
 
+  const isCtxAlive = () => {
+    try { return Boolean(typeof chrome !== 'undefined' && chrome?.runtime?.id && chrome?.storage?.local); }
+    catch { return false; }
+  };
+
   async function setRefState(patch) {
-    const { refState = {} } = await chrome.storage.local.get('refState');
-    await chrome.storage.local.set({ refState: { ...refState, ...patch, updatedAt: Date.now() } });
+    if (!isCtxAlive()) return;
+    try {
+      const { refState = {} } = await chrome.storage.local.get('refState');
+      await chrome.storage.local.set({ refState: { ...refState, ...patch, updatedAt: Date.now() } });
+    } catch {}
   }
 
   // HTML → 줄바꿈이 살아 있는 글자
@@ -137,7 +145,7 @@
       sendResponse({ ok: true, host: location.host, busy });
     } else if (msg?.type === 'refStart') {
       if (busy) sendResponse({ ok: false, error: '이미 받는 중입니다.' });
-      else { run(); sendResponse({ ok: true }); }
+      else { run().catch(() => {}); sendResponse({ ok: true }); }
     }
     return false;
   });

@@ -863,14 +863,19 @@
     const out = [];
     const stats = { taken: 0, grade: 0, time: 0, area: 0 };
     const needFree = (left.free && left.free > 0) || (left.total !== null && left.total > ((left.major || 0) + (left.general || 0)));
+    const extraDepts = Array.isArray(o.extraDepts) ? o.extraDepts : [];
+    const isTeachingDept = /(?:유아교육|교육학|교직과|사범)/.test(String(o.dept || '')) || extraDepts.some((ed) => /(?:유아교육|교육학|교직과|사범)/.test(String(ed || '')));
 
     for (const g of o.groups || []) {
       if (excluded.has(g.key) || g.credit <= 0) continue;
       const nm = normName(g.name);
       if ((g.code && taken.has(g.code)) || taken.has(nm)) { stats.taken += 1; continue; }
       const isLocked = lockedKeys.has(g.key);
+      if (!isLocked && (g.kind === '교직' || /교직과/.test(String(g.dept || ''))) && !o.includeTeaching && !isTeachingDept) {
+        stats.area += 1;
+        continue;
+      }
       const hasDept = Boolean(String(o.dept || '').trim());
-      const extraDepts = Array.isArray(o.extraDepts) ? o.extraDepts : [];
       const isExtraMajor = extraDepts.some((ed) => deptMatch(g.dept, ed));
       const isMyMajor = deptMatch(g.dept, o.dept) || isExtraMajor || deptCourses.has(nm);
       const isReqLeft = (g.kind === '전필' || reqLeftNames.has(nm)) && isMyMajor;
@@ -913,7 +918,7 @@
           else score -= 15; // 이미 채운 세부 영역
         }
       } else {
-        score = needFree ? 50 : 20;
+        score = needFree ? 30 : 20;
       }
 
       if (o.myGrade && g.grade) {

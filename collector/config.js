@@ -65,7 +65,7 @@ globalThis.KKU_REFERENCE = {
 };
 
 // ---- 공통 설정·도우미 (서비스 워커 · 콘텐츠 스크립트 · 팝업이 함께 사용) ----
-globalThis.KKU_VERSION = '1.7.0';
+globalThis.KKU_VERSION = '1.8.1';
 
 // 자동 수집이 백그라운드 탭으로 여는 주소 (login: 로그인해야 보이는 곳이라 기본으로는 꺼 둠)
 globalThis.KKU_SITES = [
@@ -148,9 +148,13 @@ globalThis.kkuNoticesPayload = async () => {
 };
 globalThis.kkuLecturesPayload = async () => {
   const all = await chrome.storage.local.get(null);
-  const terms = Object.entries(all).filter(([k]) => k.startsWith('lec:')).map(([, v]) => v);
+  const terms = Object.entries(all)
+    .filter(([k, v]) => k.startsWith('lec:') && /^\d{4}$/.test(String(v?.year || '')))
+    .map(([, v]) => v);
   if (terms.length === 0) return null;
-  const syllabuses = Object.entries(all).filter(([k]) => k.startsWith('syl:')).map(([, v]) => v);
+  const syllabuses = Object.entries(all)
+    .filter(([k, v]) => k.startsWith('syl:') && k !== 'syl:status' && v?.sbjtId && /^\d{4}$/.test(String(v?.year || '')))
+    .map(([, v]) => v);
   return { schema: 1, kind: 'kku-lectures', generator: kkuGenerator(), generatedAt: new Date().toISOString(), terms, syllabuses };
 };
 globalThis.kkuReferencePayload = async () => {
@@ -165,7 +169,7 @@ globalThis.kkuReferencePayload = async () => {
 globalThis.kkuSyllabiPayload = async () => {
   const all = await chrome.storage.local.get(null);
   const syllabuses = Object.entries(all)
-    .filter(([k]) => k.startsWith('syl:') && k !== 'syl:status' && all[k]?.sbjtId && !all[k]?.unavailable)
+    .filter(([k, v]) => k.startsWith('syl:') && k !== 'syl:status' && v?.sbjtId && !v?.unavailable && /^\d{4}$/.test(String(v?.year || '')))
     .map(([, v]) => v);
   if (syllabuses.length === 0) return null;
   syllabuses.sort((a, b) =>
@@ -174,11 +178,12 @@ globalThis.kkuSyllabiPayload = async () => {
     String(a.bunban || '').localeCompare(String(b.bunban || ''))
   );
   return {
-    schema: 1,
+    schema: 2,
     kind: 'kku-syllabi',
     generator: kkuGenerator(),
     generatedAt: new Date().toISOString(),
     count: syllabuses.length,
+    ...(all['kis:debugSylSchema'] ? { debugSylSchema: all['kis:debugSylSchema'] } : {}),
     syllabuses
   };
 };

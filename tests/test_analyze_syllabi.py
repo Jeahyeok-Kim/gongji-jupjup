@@ -158,6 +158,20 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertTrue(any('소감문' in c for c in row_lab['cons']))
         self.assertIn('exam', row_lab['angles5'])
         self.assertLess(row_lab['angles5']['work'], 65)
+
+        # rateSource='missing' 이면 시험 0으로 잡혀도 명시되지 않은 것으로 처리하고, participate(수업참여도) 합산
+        miss_syl = {'sbjtId': 'M001', 'name': '미표기과목', 'prof': '이교수', 'kind': '전선', 'credit': 3,
+                    'rates': {'examMid': None, 'examFinal': None, 'attend': None, 'task': None, 'rateSource': 'missing'}}
+        rs_miss = ans.rate_summary(miss_syl)
+        self.assertFalse(rs_miss['hasExplicitExam'])
+        self.assertEqual(rs_miss['knownSum'], 0)
+
+        eval_syl = {'sbjtId': 'E001', 'name': '평가명시과목', 'prof': '박교수', 'kind': '전선', 'credit': 3,
+                    'rates': {'examMid': 0, 'examFinal': 60, 'attend': 10, 'task': 20, 'participate': 10, 'rateSource': 'eval'}}
+        rs_eval = ans.rate_summary(eval_syl)
+        self.assertTrue(rs_eval['hasExplicitExam'])
+        self.assertEqual(rs_eval['knownSum'], 100)
+        self.assertEqual(rs_eval['examSum'], 60)
         self.assertIn('4h', row_lab['fitAvoid'])
 
         # 부정문('안빡쎄고', '발표 없음')은 오탐 감점하지 않고, 실제 자력 현장실습 조건은 단점으로 노출

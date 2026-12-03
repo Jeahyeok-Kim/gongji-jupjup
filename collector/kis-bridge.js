@@ -47,23 +47,203 @@
     return item;
   };
 
-  const setStatus = (patch) => chrome.storage.local.set({ 'kis:status': { ...patch, at: Date.now() } });
-  const setSylStatus = (patch) => chrome.storage.local.set({ 'syl:status': { ...patch, at: Date.now() } });
-  if (window === window.top) {
-    chrome.storage.local.get('syl:status').then(({ 'syl:status': st }) => {
+  const isCtxAlive = () => {
+    try { return Boolean(typeof chrome !== 'undefined' && chrome?.runtime?.id && chrome?.storage?.local); }
+    catch { return false; }
+  };
+  const safeGet = async (keys) => {
+    if (!isCtxAlive()) return {};
+    try { return (await chrome.storage.local.get(keys)) || {}; }
+    catch { return {}; }
+  };
+  const safeSet = async (obj) => {
+    if (!isCtxAlive()) return false;
+    try { await chrome.storage.local.set(obj); return true; }
+    catch { return false; }
+  };
+  const safeSend = async (msg) => {
+    if (!isCtxAlive()) return null;
+    try { return await chrome.runtime.sendMessage(msg); }
+    catch { return null; }
+  };
+
+  const setStatus = (patch) => safeSet({ 'kis:status': { ...patch, at: Date.now() } });
+  const setSylStatus = (patch) => safeSet({ 'syl:status': { ...patch, at: Date.now() } });
+  if (window === window.top && isCtxAlive()) {
+    safeGet('syl:status').then(({ 'syl:status': st }) => {
       if (st?.state === 'running' && Date.now() - (st.at || 0) > 45000) {
         setSylStatus({ ...st, state: 'stopped', message: '이전 강의계획서 수집이 중단되었습니다. 다시 누르면 못 받은 과목만 이어서 받습니다.' });
       }
     }).catch(() => {});
   }
 
+  function toNum(v) {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(String(v).replace(/,/g, '').trim());
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function extractMethodRates(main) {
+    const m = {
+      lecture: toNum(main.RATE_LT),
+      discuss: toNum(main.RATE_DISCUSS),
+      prac: toNum(main.RATE_PRAC),
+      field: toNum(main.RATE_JS),
+      elearn: toNum(main.RATE_E),
+      blearn: toNum(main.RATE_B),
+      flipped: toNum(main.RATE_F)
+    };
+    const hasAny = Object.values(m).some((v) => v !== null && v > 0);
+    return hasAny ? m : null;
+  }
+
+  function pickEvalField(row, re) {
+    for (const [k, v] of Object.entries(row || {})) {
+      if (re.test(k) && v !== null && v !== undefined && String(v).trim() !== '') return v;
+    }
+    return null;
+  }
+
+  function extractEvalAndExtras(main, datasets) {
+    const dsObj = datasets && typeof datasets === 'object' ? datasets : {};
+    const evalItems = [];
+    const competencies = [];
+    const majorCaps = [];
+    const extraDatasets = {};
+
+    const rates = {
+      examMid: null,
+      examFinal: null,
+      attend: null,
+      task: null,
+      participate: null,
+      prac: null,
+      discuss: null,
+      etc: null,
+      openFlags: {},
+      evalItems: [],
+      rateSource: 'missing'
+    };
+
+    const evalNameRe = /^(?:출석률?|출결|중간고사|중간시험|중간|기말고사|기말시험|기말|과제물?|리포트|수업참여도?|참여도|발표|토론|실습|실험|퀴즈|수시|기타\d*)$/;
+
+    for (const [dsKey, dsVal] of Object.entries(dsObj)) {
+      if (!Array.isArray(dsVal) || dsVal.length === 0 || !dsVal[0] || typeof dsVal[0] !== 'object') continue;
+      if (/^DS_SPRF_SBJT_LIST$|^DS_WEEKPLAN$|^DS_TIME_COUNT$/i.test(dsKey)) continue;
+
+      const sample = dsVal[0];
+      const keys = Object.keys(sample);
+
+      // 1) 행 기반 ▶ 성적평가방법 데이터셋 감지 (항목명 + 비중 + 만점 + 공개여부)
+      const looksRowEval = dsVal.some((r) =>
+        Object.values(r).some((v) => evalNameRe.test(String(v ?? '').replace(/\s+/g, '')))
+      );
+      if (looksRowEval) {
+        for (const r of dsVal) {
+          let label = '';
+          for (const [k, v] of Object.entries(r)) {
+            const sv = String(v ?? '').replace(/\s+/g, '');
+            if (evalNameRe.test(sv) || (/NM|ITEM|DIV|MTHD|GUBUN/i.test(k) && sv && !/^\d+$/.test(sv))) {
+              label = sv;
+              break;
+            }
+          }
+          if (!label) continue;
+          const pct = toNum(pickEvalField(r, /(?:RATE|PCT|WGHT|RATIO|BIZUNG|PROPR|EVAL_RT|EVL_RT|SCOR_RT|SHARE)/i));
+          const maxScore = toNum(pickEvalField(r, /(?:MAX|FULL|PERF|TOT_SCOR|ALLOT|BASS|MANJM|MARK|PNT|SCORE)/i));
+          const openRaw = pickEvalField(r, /(?:OPEN|PUB|SHOW|DISP|YN|AT)$/i);
+          const isOpen = openRaw == null ? null : /^(?:Y|1|true|T)$/i.test(String(openRaw).trim());
+          evalItems.push({ name: label, rate: pct, maxScore, open: isOpen });
+          if (pct !== null) rates.rateSource = 'eval';
+          if (isOpen !== null) rates.openFlags[label] = isOpen;
+
+          const val = pct ?? 0;
+          if (/출석|출결/.test(label)) rates.attend = (rates.attend ?? 0) + val;
+          else if (/중간/.test(label)) rates.examMid = (rates.examMid ?? 0) + val;
+          else if (/기말/.test(label)) rates.examFinal = (rates.examFinal ?? 0) + val;
+          else if (/과제|리포트/.test(label)) rates.task = (rates.task ?? 0) + val;
+          else if (/참여|토론/.test(label)) rates.participate = (rates.participate ?? 0) + val;
+          else if (/발표|실습|실험|실기/.test(label)) rates.prac = (rates.prac ?? 0) + val;
+          else if (/기타|퀴즈|수시/.test(label)) rates.etc = (rates.etc ?? 0) + val;
+        }
+        continue;
+      }
+
+      // 2) 컬럼 기반 성적평가방법 데이터셋 감지
+      const hasColEval = keys.some((k) => /^(?:MID_?(?:EXAM_?)?RATE|FIN_?(?:EXAM_?)?RATE|ATEND_?RATE|ATND_?RATE|TASK_?RATE|ASGN_?RATE|HW_?RATE|PART_?RATE|EVAL_?RATE)/i.test(k));
+      if (hasColEval) {
+        const r = sample;
+        const mMid = toNum(r.MID_RATE ?? r.MID_EXAM_RATE ?? r.RATE_MID ?? r.EXAM_MID_RATE);
+        const mFin = toNum(r.FIN_RATE ?? r.END_RATE ?? r.FIN_EXAM_RATE ?? r.RATE_FIN ?? r.EXAM_FIN_RATE);
+        const mAtt = toNum(r.ATEND_RATE ?? r.ATND_RATE ?? r.ATTEND_RATE ?? r.RATE_ATND ?? r.RATE_ATTEND);
+        const mTsk = toNum(r.TASK_RATE ?? r.ASGN_RATE ?? r.HW_RATE ?? r.REPORT_RATE ?? r.RATE_TASK ?? r.RATE_ASGN);
+        const mPart = toNum(r.PART_RATE ?? r.PARTICIPATE_RATE ?? r.DISCUSS_EVAL_RATE);
+        const mEtc = toNum(r.ETC_RATE ?? r.RATE_ETC ?? r.ETC1_RATE);
+        if ([mMid, mFin, mAtt, mTsk, mPart, mEtc].some((v) => v !== null)) {
+          rates.examMid = mMid ?? 0;
+          rates.examFinal = mFin ?? 0;
+          rates.attend = mAtt ?? 0;
+          rates.task = mTsk ?? 0;
+          rates.participate = mPart ?? 0;
+          rates.etc = mEtc ?? 0;
+          rates.rateSource = 'eval';
+          continue;
+        }
+      }
+
+      // 3) 인재상 / 핵심역량 데이터셋
+      if (keys.some((k) => /TALENT|CORE|ABLT|CAPA|COMP_?NM|INJAE/i.test(k)) && !keys.some((k) => /POBT|SUBJ/i.test(k))) {
+        for (const r of dsVal.slice(0, 12)) competencies.push(r);
+        continue;
+      }
+
+      // 4) 전공역량 / 교양이수구분 데이터셋
+      if (keys.some((k) => /MAJ|AREA|CAP|COMP|LIB|POBT|DIV/i.test(k))) {
+        for (const r of dsVal.slice(0, 12)) majorCaps.push(r);
+        continue;
+      }
+
+      extraDatasets[dsKey] = dsVal.slice(0, 20);
+    }
+
+    // 5) main 객체 자체에 명시적 성적평가 컬럼(RATE_B/E/F/JS/LT/PRAC/DISCUSS 제외!)이 있는 경우 폴백
+    if (rates.rateSource === 'missing' && main && typeof main === 'object') {
+      const mMid = toNum(main.RATE_MID ?? main.MID_RATE ?? main.MID_EXAM_RATE);
+      const mFin = toNum(main.RATE_FIN ?? main.RATE_END ?? main.FIN_RATE ?? main.FIN_EXAM_RATE);
+      const mAtt = toNum(main.RATE_ATND ?? main.RATE_ATTEND ?? main.RATE_ATD ?? main.ATEND_RATE);
+      const mTsk = toNum(main.RATE_ASGN ?? main.RATE_TASK ?? main.RATE_HW ?? main.RATE_REPORT ?? main.TASK_RATE);
+      const mPart = toNum(main.RATE_PART ?? main.PART_RATE);
+      const mEtc = toNum(main.RATE_ETC ?? main.ETC_RATE);
+      if ([mMid, mFin, mAtt, mTsk, mPart, mEtc].some((v) => v !== null)) {
+        rates.examMid = mMid ?? 0;
+        rates.examFinal = mFin ?? 0;
+        rates.attend = mAtt ?? 0;
+        rates.task = mTsk ?? 0;
+        rates.participate = mPart ?? 0;
+        rates.etc = mEtc ?? 0;
+        rates.rateSource = 'eval';
+      }
+    }
+
+    rates.evalItems = evalItems;
+    return {
+      rates,
+      competencies,
+      majorCaps,
+      extraDatasets: Object.keys(extraDatasets).length ? extraDatasets : undefined,
+      datasetKeys: Object.keys(dsObj)
+    };
+  }
+
   function buildSyllabusRecord(msg, metaFallback) {
     const main = msg.main || {};
     const m = metaFallback || msg.meta || {};
-    const yr = String(msg.year || main.LT_YY || m.year || currentTerm().year);
-    const sm = String(msg.term || main.LT_SHTM || m.term || currentTerm().term);
+    const pickYear = (...vals) => vals.map((v) => String(v || '').trim()).find((v) => /^\d{4}$/.test(v)) || '';
+    const pickTerm = (...vals) => vals.map((v) => String(v || '').trim()).find((v) => /^B0101[1-4]$/.test(v)) || '';
+    const yr = pickYear(msg.year, main.LT_YY, m.year, currentTerm().year);
+    const sm = pickTerm(msg.term, main.LT_SHTM, m.term, currentTerm().term);
     const sbjt = String(msg.sbjtId || main.SBJT_ID || m.id || '').trim();
-    if (!sbjt) return null;
+    if (!sbjt || !yr) return null;
     if (msg.unavailable) {
       return {
         key: `syl:${yr}:${sm}:${sbjt}`,
@@ -87,6 +267,8 @@
       prep: String(w.PREP_GD ?? '').trim()
     })) : [];
 
+    const methodRates = extractMethodRates(main);
+    const extracted = extractEvalAndExtras(main, msg.datasets);
     const hasMain = Boolean(msg.main);
     return {
       key: `syl:${yr}:${sm}:${sbjt}`,
@@ -121,15 +303,12 @@
         pre: String(main.PRE_LT_CTNT || '').trim(),
         book: String(main.MAIN_BOOK || main.TEXTBOOK || main.REF_BOOK || '').trim(),
         rules: [main.RULE_MANNR, main.RULE_ETC].filter(Boolean).join('\n').trim(),
-        rates: {
-          examMid: main.RATE_B ?? main.RATE_MID ?? main.MID_RATE ?? null,
-          examFinal: main.RATE_E ?? main.RATE_FIN ?? main.RATE_END ?? main.FIN_RATE ?? null,
-          attend: main.RATE_JS ?? main.RATE_ATND ?? main.RATE_ATTEND ?? main.RATE_ATD ?? main.ATEND_RATE ?? null,
-          task: main.RATE_F ?? main.RATE_ASGN ?? main.RATE_TASK ?? main.RATE_HW ?? main.RATE_REPORT ?? null,
-          prac: main.RATE_PRAC ?? null,
-          discuss: main.RATE_DISCUSS ?? main.RATE_PART ?? null,
-          etc: main.RATE_ETC ?? null
-        },
+        rates: extracted.rates,
+        methodRates,
+        competencies: extracted.competencies,
+        majorCaps: extracted.majorCaps,
+        datasetKeys: extracted.datasetKeys,
+        ...(extracted.extraDatasets ? { extraDatasets: extracted.extraDatasets } : {}),
         extraMeta: Object.fromEntries(
           Object.entries(main).filter(([k, v]) =>
             v !== null && v !== '' && /^(?:RATE_|.*(?:EVAL|EVL|GRD|GRADE|PASS|PNP|SCOR|MTHD|TYPE))/i.test(k)
@@ -151,10 +330,11 @@
 
   let waiting = null;
   async function requestFetch(force) {
-    if (window !== window.top) return;
+    if (window !== window.top || !isCtxAlive()) return;
     const { year, term } = currentTerm();
     const key = `lec:${year}:${term}`;
-    const stored = await chrome.storage.local.get([key, 'kis:catalogTemplate']);
+    const stored = await safeGet([key, 'kis:catalogTemplate']);
+    if (!isCtxAlive()) return;
     const cur = stored[key];
     if (!force && cur && Date.now() - cur.collectedAt < AUTO_MS) return;
     await setStatus({ state: 'running', message: `${year}년 강의 목록을 받는 중` });
@@ -167,24 +347,31 @@
   let emptyTermSignal = '';
 
   window.addEventListener('message', async (ev) => {
-    if (window !== window.top) return;
-    if (ev.data?.source !== 'kku-collector') return;
+    try {
+      if (window !== window.top || !isCtxAlive()) return;
+      if (ev.data?.source !== 'kku-collector') return;
     const msg = ev.data;
     if (msg.type === 'lecturesEmpty') {
       emptyTermSignal = `${msg.year}:${msg.term}`;
       return;
     }
     if (msg.type === 'catalogTemplate') {
-      await chrome.storage.local.set({ 'kis:catalogTemplate': msg.template });
+      await safeSet({ 'kis:catalogTemplate': msg.template });
       return;
     }
     if (msg.type === 'sylTemplate') {
-      const k = msg.kind === 'sub' ? 'kis:sylSubTemplate' : 'kis:sylMainTemplate';
-      await chrome.storage.local.set({ [k]: msg.template });
+      if (msg.kind === 'extra' && msg.key && msg.template) {
+        const curEx = (await safeGet('kis:sylExtraTemplates'))['kis:sylExtraTemplates'] || {};
+        curEx[msg.key] = msg.template;
+        await safeSet({ 'kis:sylExtraTemplates': curEx });
+      } else {
+        const k = msg.kind === 'sub' ? 'kis:sylSubTemplate' : 'kis:sylMainTemplate';
+        await safeSet({ [k]: msg.template });
+      }
       return;
     }
     if (msg.type === 'debugLogs') {
-      await chrome.storage.local.set({ 'kis:debugLogs': msg.logs });
+      await safeSet({ 'kis:debugLogs': msg.logs });
       return;
     }
     if (msg.type === 'lecturesError') {
@@ -196,11 +383,32 @@
     if (msg.type === 'syllabus') {
       const built = buildSyllabusRecord(msg);
       if (!built) return;
-      const existing = (await chrome.storage.local.get(built.key))[built.key] || {};
+      const existing = (await safeGet(built.key))[built.key] || {};
+      if (!isCtxAlive()) return;
+      const nextRec = built.record;
       const merged = built.hasMain
-        ? { ...built.record, weeks: built.record.weeks.length ? built.record.weeks : (existing.weeks || []) }
-        : { ...existing, ...built.record, weeks: built.record.weeks.length ? built.record.weeks : (existing.weeks || []) };
-      await chrome.storage.local.set({ [built.key]: merged });
+        ? {
+            ...nextRec,
+            rates: nextRec.rates?.rateSource === 'eval' ? nextRec.rates : (existing.rates?.rateSource === 'eval' ? existing.rates : nextRec.rates),
+            methodRates: nextRec.methodRates || existing.methodRates || null,
+            competencies: nextRec.competencies?.length ? nextRec.competencies : (existing.competencies || []),
+            majorCaps: nextRec.majorCaps?.length ? nextRec.majorCaps : (existing.majorCaps || []),
+            datasetKeys: Array.from(new Set([...(existing.datasetKeys || []), ...(nextRec.datasetKeys || [])])),
+            extraDatasets: (existing.extraDatasets || nextRec.extraDatasets) ? { ...(existing.extraDatasets || {}), ...(nextRec.extraDatasets || {}) } : undefined,
+            weeks: nextRec.weeks.length ? nextRec.weeks : (existing.weeks || [])
+          }
+        : {
+            ...existing,
+            ...Object.fromEntries(Object.entries(nextRec).filter(([, v]) => v !== '' && v !== 0 && v !== null && (!Array.isArray(v) || v.length > 0))),
+            rates: nextRec.rates?.rateSource === 'eval' ? nextRec.rates : (existing.rates || nextRec.rates),
+            methodRates: existing.methodRates || nextRec.methodRates || null,
+            competencies: nextRec.competencies?.length ? nextRec.competencies : (existing.competencies || []),
+            majorCaps: nextRec.majorCaps?.length ? nextRec.majorCaps : (existing.majorCaps || []),
+            datasetKeys: Array.from(new Set([...(existing.datasetKeys || []), ...(nextRec.datasetKeys || [])])),
+            extraDatasets: (existing.extraDatasets || nextRec.extraDatasets) ? { ...(existing.extraDatasets || {}), ...(nextRec.extraDatasets || {}) } : undefined,
+            weeks: nextRec.weeks.length ? nextRec.weeks : (existing.weeks || [])
+          };
+      await safeSet({ [built.key]: merged });
       await setStatus({ state: 'ok', message: `강의계획서 상세 저장: ${merged.name || built.sbjtId}${merged.prof ? ' (' + merged.prof + ' 교수)' : ''}` });
       return;
     }
@@ -212,7 +420,7 @@
         if (built) batchObj[built.key] = built.record;
       }
       if (Object.keys(batchObj).length > 0) {
-        await chrome.storage.local.set(batchObj);
+        await safeSet(batchObj);
       }
       return;
     }
@@ -235,6 +443,8 @@
         termTotal: msg.total,
         okCount: qActive ? (bulkQueueState.totalOk + (msg.okCount || 0)) : msg.okCount,
         failCount: qActive ? (bulkQueueState.totalUnavail + (msg.failCount || 0)) : msg.failCount,
+        evalOkCount: qActive ? ((bulkQueueState.totalEvalOk || 0) + (msg.evalOkCount || 0)) : (msg.evalOkCount || 0),
+        weeksOkCount: qActive ? ((bulkQueueState.totalWeeksOk || 0) + (msg.weeksOkCount || 0)) : (msg.weeksOkCount || 0),
         currentName: curName
       });
       return;
@@ -242,11 +452,16 @@
 
     if (msg.type === 'syllabusDone') {
       const errCount = msg.errCount || 0;
+      if (msg.schemaSample) {
+        await safeSet({ 'kis:debugSylSchema': { schemaSample: msg.schemaSample, subDiag: msg.subDiag || '', at: Date.now() } });
+      }
       if (bulkQueueState?.active) {
         bulkQueueState.totalOk += (msg.okCount || 0);
         bulkQueueState.totalUnavail += (msg.failCount || 0);
         bulkQueueState.totalErr += errCount;
         bulkQueueState.totalDone += (msg.done || 0);
+        bulkQueueState.totalEvalOk = (bulkQueueState.totalEvalOk || 0) + (msg.evalOkCount || 0);
+        bulkQueueState.totalWeeksOk = (bulkQueueState.totalWeeksOk || 0) + (msg.weeksOkCount || 0);
         if ((msg.okCount || 0) > 0) bulkQueueState.okTerms.push(`${msg.year.slice(-2)}-${msg.term === 'B01011' ? '1' : '2'}(${msg.okCount})`);
         if (!msg.stopped && bulkQueueState.idx < bulkQueueState.terms.length) {
           const tName = msg.term === 'B01011' ? '1학기' : '2학기';
@@ -255,6 +470,7 @@
             done: bulkQueueState.totalDone,
             total: Math.max(bulkQueueState.grandTotal || 0, bulkQueueState.totalDone),
             okCount: bulkQueueState.totalOk, failCount: bulkQueueState.totalUnavail,
+            evalOkCount: bulkQueueState.totalEvalOk, weeksOkCount: bulkQueueState.totalWeeksOk,
             currentName: `${msg.year} ${tName} 완료 (누적 ${bulkQueueState.totalOk}건) → 다음 학기 준비 중…`
           });
           setTimeout(() => runNextTermInQueue(), 200);
@@ -264,7 +480,13 @@
         const qOk = bulkQueueState.totalOk;
         const qUnavail = bulkQueueState.totalUnavail;
         const qErr = bulkQueueState.totalErr;
+        const qEvalOk = bulkQueueState.totalEvalOk || 0;
+        const qWeeksOk = bulkQueueState.totalWeeksOk || 0;
         const emptyInfo = bulkQueueState.emptyTerms?.length ? ` · 미조회 학기: ${bulkQueueState.emptyTerms.join(', ')}` : '';
+        const detailInfo = qOk > 0 ? ` · 평가비율 ${qEvalOk}건 · 주차계획 ${qWeeksOk}건` : '';
+        const evalWarn = (qOk > 0 && qEvalOk === 0)
+          ? ' ⚠ KIS [강의계획서조회]에서 과목 1개를 열어 성적평가표를 띄운 뒤 다시 눌러 주세요.'
+          : '';
         bulkQueueState.active = false;
         await setSylStatus({
           state: msg.stopped ? 'stopped' : 'ok',
@@ -275,14 +497,22 @@
           okCount: qOk,
           failCount: qUnavail,
           errCount: qErr,
+          evalOkCount: qEvalOk,
+          weeksOkCount: qWeeksOk,
           message: msg.stopped
-            ? `전체 학기 수집 일시중지 (누적 ${qOk}건 저장됨)`
+            ? `전체 학기 수집 일시중지 (누적 ${qOk}건 저장됨${detailInfo})`
             : qOk > 0
-              ? `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건${qErr ? ` · 일시오류 ${qErr}건` : ''}${emptyInfo})`
+              ? `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장${detailInfo} · 미제공 ${qUnavail}건${qErr ? ` · 일시오류 ${qErr}건` : ''}${emptyInfo})${evalWarn}`
               : `선택한 학기 처리 완료${emptyInfo ? ` (${emptyInfo.slice(3)} — KIS [종합강의시간표조회]에서 해당 학기 [조회]를 한 번 누르면 수집됩니다)` : ' (이미 모두 보유 중)'}`
         });
         return;
       }
+      const sEvalOk = msg.evalOkCount || 0;
+      const sWeeksOk = msg.weeksOkCount || 0;
+      const sDetail = msg.okCount > 0 ? ` · 평가비율 ${sEvalOk}건 · 주차계획 ${sWeeksOk}건` : '';
+      const sWarn = (msg.okCount > 0 && sEvalOk === 0)
+        ? ' ⚠ KIS [강의계획서조회]에서 과목 1개를 열어 본 뒤 다시 눌러 주세요.'
+        : '';
       await setSylStatus({
         state: msg.stopped ? 'stopped' : (errCount > 0 && msg.okCount === 0 ? 'error' : 'ok'),
         year: msg.year,
@@ -292,11 +522,13 @@
         okCount: msg.okCount,
         failCount: msg.failCount,
         errCount,
+        evalOkCount: sEvalOk,
+        weeksOkCount: sWeeksOk,
         message: msg.stopped
-          ? `수집 일시중지 (${msg.done}/${msg.total}건 확인 · ${msg.okCount}건 저장됨)`
+          ? `수집 일시중지 (${msg.done}/${msg.total}건 확인 · ${msg.okCount}건 저장됨${sDetail})`
           : errCount > 0
-            ? `일부 누락 있음 (${msg.okCount}건 저장 · 미제공 ${msg.failCount}건 · 일시오류 ${errCount}건 — 다시 누르면 재시도)`
-            : `전체 강의계획서 수집 완료 (${msg.okCount}/${msg.total}건 저장 · 미제공 ${msg.failCount}건)`
+            ? `일부 누락 있음 (${msg.okCount}건 저장${sDetail} · 미제공 ${msg.failCount}건 · 일시오류 ${errCount}건 — 다시 누르면 재시도)${sWarn}`
+            : `전체 강의계획서 수집 완료 (${msg.okCount}/${msg.total}건 저장${sDetail} · 미제공 ${msg.failCount}건)${sWarn}`
       });
       return;
     }
@@ -307,7 +539,8 @@
     const key = `lec:${msg.year}:${msg.term}`;
     const cleanedRows = msg.rows.map(slim).filter((r) => r.n);
     const profCount = cleanedRows.filter((r) => r.p).length;
-    const prev = (await chrome.storage.local.get(key))[key];
+    const prev = (await safeGet(key))[key];
+    if (!isCtxAlive()) return;
     const saveObj = {};
     // 개인 수강시간표(7과목 등)가 이미 받아둔 전체 개설 과목(1,500+과목)을 덮어쓰지 않도록 보호
     if (!msg.isPersonal || !prev?.rows?.length || cleanedRows.length >= prev.rows.length) {
@@ -323,9 +556,10 @@
         collectedAt: Date.now()
       };
     }
-    if (Object.keys(saveObj).length) await chrome.storage.local.set(saveObj);
-    const label = msg.isPersonal ? '내 수강 시간표' : '개설 강의';
-    await setStatus({ state: 'ok', message: `${msg.year}년 ${cleanedRows.length}개 ${label}(담당 교수 ${profCount}명 매칭 완료)을 저장했습니다.` });
+      if (Object.keys(saveObj).length) await safeSet(saveObj);
+      const label = msg.isPersonal ? '내 수강 시간표' : '개설 강의';
+      await setStatus({ state: 'ok', message: `${msg.year}년 ${cleanedRows.length}개 ${label}(담당 교수 ${profCount}명 매칭 완료)을 저장했습니다.` });
+    } catch {}
   });
 
   function matchesScope(r, scope) {
@@ -352,8 +586,9 @@
     window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term, catalogOnly: true, catalogTemplate: catTpl || null }, location.origin);
     for (let i = 0; i < 24; i++) {
       await new Promise((r) => setTimeout(r, 450));
+      if (!isCtxAlive()) return [];
       if (emptyTermSignal === `${year}:${term}`) break;
-      const cur = await chrome.storage.local.get(lecKey);
+      const cur = await safeGet(lecKey);
       const curRows = cur[lecKey]?.rows || [];
       if (curRows.length >= 20 && curRows.some((r) => r.id)) {
         return curRows;
@@ -390,6 +625,12 @@
     }
   }
 
+  function isFreshSylRecord(rec) {
+    if (!rec) return false;
+    if (rec.unavailable) return true;
+    return Boolean(rec.collectedAt && rec.rates && 'rateSource' in rec.rates);
+  }
+
   async function startBulkSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all') {
     if (window !== window.top) return;
     if (String(targetYear) === 'ALL') {
@@ -400,7 +641,8 @@
       for (const y of years) {
         terms.push([y, 'B01012'], [y, 'B01011']);
       }
-      const stored = await chrome.storage.local.get(null);
+      const stored = await safeGet(null);
+      if (!isCtxAlive()) return;
       const catTpl = stored['kis:catalogTemplate'] || null;
       let grandTotal = 0;
       const emptyTerms = [];
@@ -419,11 +661,11 @@
           if (!sid || seen.has(sid)) continue;
           seen.add(sid);
           const sylKey = `syl:${y}:${t}:${sid}`;
-          if (force || !stored[sylKey]?.collectedAt) grandTotal += 1;
+          if (force || !isFreshSylRecord(stored[sylKey])) grandTotal += 1;
         }
         if (seen.size === 0) emptyTerms.push(tLabel);
       }
-      bulkQueueState = { active: true, force, scope, terms, idx: 0, grandTotal, okTerms: [], emptyTerms, totalOk: 0, totalUnavail: 0, totalErr: 0, totalDone: 0 };
+      bulkQueueState = { active: true, force, scope, terms, idx: 0, grandTotal, okTerms: [], emptyTerms, totalOk: 0, totalUnavail: 0, totalErr: 0, totalDone: 0, totalEvalOk: 0, totalWeeksOk: 0 };
       await runNextTermInQueue();
       return;
     }
@@ -436,9 +678,11 @@
     const def = currentTerm();
     const year = String(targetYear || def.year);
     const term = String(targetTerm || def.term);
-    let stored = await chrome.storage.local.get(null);
+    let stored = await safeGet(null);
+    if (!isCtxAlive()) return false;
     let rows = await ensureTermCatalog(year, term, stored, stored['kis:catalogTemplate'] || null, !allowCrossTermFallback);
-    stored = await chrome.storage.local.get(null);
+    stored = await safeGet(null);
+    if (!isCtxAlive()) return false;
 
     // 2) 단일 학기 모드에서 id 있는 목록이 없다면 다른 학기 / 내장 카탈로그 폴백
     let activeYear = year;
@@ -454,12 +698,12 @@
         activeTerm = alt[1].term;
       } else {
         try {
-          const fb = await chrome.runtime.sendMessage({ type: 'getFallbackCatalog' });
+          const fb = await safeSend({ type: 'getFallbackCatalog' });
           if (fb?.ok && Array.isArray(fb.data?.rows) && fb.data.rows.length) {
             rows = fb.data.rows;
             activeYear = year;
             activeTerm = term;
-            await chrome.storage.local.set({
+            await safeSet({
               [`lec:${activeYear}:${activeTerm}`]: {
                 year: activeYear, term: activeTerm, count: rows.length, rows, collectedAt: Date.now()
               }
@@ -477,7 +721,7 @@
       if (!sbjtId || seen.has(sbjtId)) continue;
       seen.add(sbjtId);
       const sylKey = `syl:${activeYear}:${activeTerm}:${sbjtId}`;
-      if (!force && stored[sylKey]?.collectedAt) continue;
+      if (!force && isFreshSylRecord(stored[sylKey])) continue;
       targets.push(r);
     }
 
@@ -506,9 +750,11 @@
       return false;
     }
 
-    const tpls = await chrome.storage.local.get(['kis:sylMainTemplate', 'kis:sylSubTemplate']);
+    const tpls = await safeGet(['kis:sylMainTemplate', 'kis:sylSubTemplate', 'kis:sylExtraTemplates']);
+    if (!isCtxAlive()) return false;
     const mainTpl = tpls['kis:sylMainTemplate'] || null;
     const subTpl = tpls['kis:sylSubTemplate'] || null;
+    const extraTpls = tpls['kis:sylExtraTemplates'] || {};
     const targetWin = findSyllabusTargetWindow(mainTpl?.frameHref || subTpl?.frameHref || '');
     await setSylStatus({
       state: 'running', year: activeYear, term: activeTerm, done: 0, total: targets.length, okCount: 0, failCount: 0,
@@ -521,7 +767,8 @@
       term: activeTerm,
       targets,
       sylMainTemplate: mainTpl,
-      sylSubTemplate: subTpl
+      sylSubTemplate: subTpl,
+      sylExtraTemplates: extraTpls
     }, location.origin);
     return true;
   }
@@ -562,9 +809,9 @@
   }
 
   chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
-    if (msg?.type === 'kisFetch') { requestFetch(true); sendResponse({ ok: true }); }
+    if (msg?.type === 'kisFetch') { requestFetch(true).catch(() => {}); sendResponse({ ok: true }); }
     else if (msg?.type === 'kisFetchAllSyllabi') {
-      startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all');
+      startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all').catch(() => {});
       sendResponse({ ok: true, supportsAllTerms: true });
     }
     else if (msg?.type === 'kisStopSyllabi') {
@@ -582,8 +829,11 @@
   // 로그인된 화면이 준비될 시간을 주고 자동으로 한 번 받는다 (설정이 꺼져 있으면 하지 않음)
   if (window === window.top) {
     setTimeout(async () => {
-      if (!(await globalThis.kkuSettings()).auto) return;
-      requestFetch(false);
+      if (!isCtxAlive()) return;
+      try {
+        if (!(await globalThis.kkuSettings()).auto) return;
+        requestFetch(false);
+      } catch {}
     }, 6000);
   }
 })();

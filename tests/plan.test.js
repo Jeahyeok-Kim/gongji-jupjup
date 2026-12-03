@@ -347,3 +347,14 @@ test('selectTimetable: 다음 학기(1학기/2학기)에 맞는 참고 시간표
   assert.strictEqual(P.selectTimetable(tt, '1').courses[0].n, '알고리즘');
   assert.strictEqual(P.selectTimetable(tt, '2').courses[0].n, '웹프로그래밍');
 });
+
+test('비교직 학과(컴퓨터공학과) 추천에서 교직 과목은 제외한다', () => {
+  const groups = P.groupOffered({ courses: [
+    ...OFFER.courses,
+    { n: '교육사회', h: 'ED1', s: '01', d: '교직과', k: '교직', y: '4', c: 2, t: [[4, '10:00', '12:00', '인문 401']] }
+  ] });
+  const r = P.recommend(baseOpts({ groups, left: { total: 35, major: 10, general: 0, gen: null }, target: 12 }));
+  assert.ok(!r.picks.some((p) => p.group.kind === '교직' || p.group.name === '교육사회'), '컴공 추천에 교직 과목이 섞이지 않아야 함');
+  const rEdu = P.recommend(baseOpts({ groups, dept: '유아교육과', left: { total: 35, major: 0, general: 0, gen: null }, target: 2 }));
+  assert.ok(rEdu.picks.some((p) => p.group.name === '교육사회'), '유아교육과 등 사범/교직 계열에는 포함 가능');
+});

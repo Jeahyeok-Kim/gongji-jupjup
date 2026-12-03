@@ -20,8 +20,8 @@ async function loadStored() {
   let syllabi = 0;
   for (const [key, value] of Object.entries(all)) {
     if (key.startsWith('n:')) notices.push(value);
-    else if (key.startsWith('lec:')) lectures += value?.rows?.length ?? 0;
-    else if (key.startsWith('syl:') && key !== 'syl:status' && value?.sbjtId) syllabi += 1;
+    else if (key.startsWith('lec:') && /^\d{4}$/.test(String(value?.year || ''))) lectures += value?.rows?.length ?? 0;
+    else if (key.startsWith('syl:') && key !== 'syl:status' && value?.sbjtId && /^\d{4}$/.test(String(value?.year || ''))) syllabi += 1;
   }
   return { notices, lectures, syllabi, hasRef: !!(all['ref:kku'] || all['ref:rule']) };
 }
@@ -272,7 +272,11 @@ async function onStop() {
 // ---------- 강의 시간표 ----------
 async function renderLectures() {
   const all = await chrome.storage.local.get(null);
-  const badKeys = Object.keys(all).filter((k) => /^lec:(?:ALL|undefined|null)(?::|$)/i.test(k) || /^syl:(?:ALL|undefined|null)(?::|$)/i.test(k));
+  const badKeys = Object.keys(all).filter((k) =>
+    /^lec:(?:ALL|undefined|null)(?::|$)/i.test(k) ||
+    /^syl:(?:ALL|undefined|null|https?:)(?::|$)/i.test(k) ||
+    (k.startsWith('syl:') && k !== 'syl:status' && all[k]?.year && !/^\d{4}$/.test(String(all[k].year)))
+  );
   if (badKeys.length) {
     await chrome.storage.local.remove(badKeys);
     for (const bk of badKeys) delete all[bk];
@@ -368,12 +372,19 @@ async function renderLectures() {
     const shownUnavail = matchedTerm ? termUnavail.length : unavailUniqCount(sylItems, sylUnavail);
     if (shownCount) {
       const hasAllExpectedYears = !isAllMode || expectedYears.every((y) => sylItems.some(([, v]) => String(v.year) === y));
-      const doneAll = hasAllExpectedYears && ((totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && (isAllMode ? sylSt.year === 'ALL' : `${sylSt.year}:${sylSt.term}` === prefTerm)));
+      const scopeSylItems = matchedTerm ? termSylItems : sylItems;
+      const evalCnt = scopeSylItems.filter(([, v]) => v?.rates?.rateSource === 'eval').length;
+      const weeksCnt = scopeSylItems.filter(([, v]) => Array.isArray(v?.weeks) && v.weeks.length > 0).length;
+      const legacyCnt = scopeSylItems.filter(([, v]) => !(v?.rates && 'rateSource' in v.rates)).length;
+      const doneAll = hasAllExpectedYears && legacyCnt === 0 && ((totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && (isAllMode ? sylSt.year === 'ALL' : `${sylSt.year}:${sylSt.term}` === prefTerm)));
       parts.push(
         doneAll
-          ? `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}건 (수집 완료${shownUnavail ? ` · KIS 미제공 ${shownUnavail}건 제외` : ''})`
-          : `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}건${shownUnavail ? ` (미제공 ${shownUnavail}건)` : ''}`
+          ? `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}건 (수집 완료 · 평가표 ${evalCnt.toLocaleString('ko-KR')}건 · 주차 ${weeksCnt.toLocaleString('ko-KR')}건${shownUnavail ? ` · 미제공 ${shownUnavail}건 제외` : ''})`
+          : `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}건 · 평가표 ${evalCnt.toLocaleString('ko-KR')}건 · 주차 ${weeksCnt.toLocaleString('ko-KR')}건${shownUnavail ? ` (미제공 ${shownUnavail}건)` : ''}`
       );
+      if (legacyCnt > 0) {
+        parts.push(`⚠ 구버전 수집분 ${legacyCnt.toLocaleString('ko-KR')}건 포함 — [전체 강의계획서 일괄 수집]을 눌러 실제 성적평가비율·주차계획으로 갱신하세요`);
+      }
       if (isAllMode) {
         const byYr = new Map();
         for (const [, v] of sylItems) {

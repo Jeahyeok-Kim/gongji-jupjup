@@ -14,10 +14,17 @@
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const isBlocked = (text) => typeof text === 'string' && text.includes('웹방화벽에 의해 차단');
+  const isCtxAlive = () => {
+    try { return Boolean(typeof chrome !== 'undefined' && chrome?.runtime?.id && chrome?.storage?.local); }
+    catch { return false; }
+  };
 
   async function setState(patch) {
-    const { crawlState = {} } = await chrome.storage.local.get('crawlState');
-    await chrome.storage.local.set({ crawlState: { ...crawlState, ...patch, updatedAt: Date.now() } });
+    if (!isCtxAlive()) return;
+    try {
+      const { crawlState = {} } = await chrome.storage.local.get('crawlState');
+      await chrome.storage.local.set({ crawlState: { ...crawlState, ...patch, updatedAt: Date.now() } });
+    } catch {}
   }
 
   async function withRetry(fn, tries = 3) {
@@ -241,7 +248,7 @@
       if (running) {
         sendResponse({ ok: false, error: '이미 수집 중입니다.' });
       } else {
-        run(msg.menus ?? [], { full: !!msg.opts?.full, newsLimit: Number(msg.opts?.newsLimit) || 300, since: String(msg.opts?.since || '') });
+        run(msg.menus ?? [], { full: !!msg.opts?.full, newsLimit: Number(msg.opts?.newsLimit) || 300, since: String(msg.opts?.since || '') }).catch(() => {});
         sendResponse({ ok: true });
       }
     } else if (msg?.type === 'stop') {

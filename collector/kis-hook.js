@@ -5,6 +5,11 @@
   if (window.__kkuKisHook) return;
   window.__kkuKisHook = true;
 
+  const isSyllabusUrl = (url) => {
+    const u = String(url || '');
+    return /CourLecturePlan|CourSyllabus|LecPlan|LecturePlan|Syllabus|CourPlan/i.test(u);
+  };
+
   const isLecUrl = (url) => {
     const u = String(url || '');
     return u.includes('CourTotalTimetableInq/find.do') ||
@@ -15,10 +20,7 @@
            u.includes('CourTimeTableInqPop/find.do') ||
            u.includes('CourTimeTable/find.do') ||
            u.includes('CourAply/find.do') ||
-           u.includes('CourSyllabus') ||
-           u.includes('CourLecturePlanInqNewGlocal/find') ||
-           u.includes('CourLecturePlanInqNewGlocal/findSub') ||
-           u.includes('LecPlan') ||
+           isSyllabusUrl(u) ||
            (u.includes('find.do') && (u.includes('Cour') || u.includes('Lec') || u.includes('TimeTable') || u.includes('Syllabus') || u.includes('Plan') || u.includes('Total')));
   };
 
@@ -26,7 +28,26 @@
   let catalogTemplate = null; // 종합강의시간표조회(/CourTotalTimetableInq) 등 전체 카탈로그 요청 템플릿
   let sylMainTemplate = null; // 강의계획서 기본정보 요청 템플릿
   let sylSubTemplate = null;  // 강의계획서 주차별 계획 요청 템플릿
+  let sylExtraTemplates = {}; // 강의계획서 화면의 추가 .do 템플릿들 (pathname -> { url, headers, body, frameHref })
   const recentDoLogs = [];
+
+  function recordSylTemplate(absUrl, headers, bodyStr, kindHint = '') {
+    if (!absUrl || !bodyStr || /load\.do|init\.do|menu\.do|common/i.test(absUrl)) return;
+    const tpl = { url: absUrl, headers: { ...(headers || {}) }, body: bodyStr, frameHref: location.href };
+    const u = absUrl;
+    if (kindHint === 'sub' || /findSub\.do/i.test(u)) {
+      sylSubTemplate = tpl;
+      post({ type: 'sylTemplate', kind: 'sub', template: tpl });
+    } else if (kindHint === 'main' || (/\/find\.do(?:\?|$)/i.test(u) && isSyllabusUrl(u))) {
+      sylMainTemplate = tpl;
+      post({ type: 'sylTemplate', kind: 'main', template: tpl });
+    } else if (isSyllabusUrl(u) && /\.do(?:\?|$)/i.test(u)) {
+      let pathKey = u;
+      try { pathKey = new URL(u).pathname; } catch {}
+      sylExtraTemplates[pathKey] = tpl;
+      post({ type: 'sylTemplate', kind: 'extra', key: pathKey, template: tpl });
+    }
+  }
 
   function bodyToString(b) {
     if (!b) return '';
@@ -47,14 +68,26 @@
     return String(b);
   }
 
-  function looksLikeSyllabusJson(parsed) {
+  function isEvalLikeRow(r) {
+    if (!r || typeof r !== 'object') return false;
+    const keys = Object.keys(r);
+    if (keys.some((k) => /^(?:EVAL|EVL|GRD_?EV|SCOR_?EV|MID_?RATE|FIN_?RATE|ATND|ATTEND|ASGN|TASK|RATE_MID|RATE_FIN|CAPA|ABLT|ABILITY|TALENT|COMP_?DIV)/i.test(k))) {
+      return true;
+    }
+    const vals = Object.values(r).map((v) => String(v ?? '').trim());
+    return vals.some((v) => /^(?:출석률?|중간고사|기말고사|과제물?|수업참여도?|참여도|기타[1-5]?)$/.test(v));
+  }
+
+  function looksLikeSyllabusJson(parsed, url = '') {
     if (!parsed || typeof parsed !== 'object') return false;
     if (parsed.DS_SPRF_SBJT_LIST || parsed.DS_WEEKPLAN || parsed.DS_TIME_COUNT) return true;
-    for (const v of Object.values(parsed)) {
-      if (Array.isArray(v) && v.length > 0 && v[0] && typeof v[0] === 'object') {
-        const r = v[0];
-        if ('LT_DESC' in r || 'LT_PURP' in r || 'RATE_B' in r || 'RATE_E' in r || 'WEEK_NO' in r || 'RULE_MANNR' in r) return true;
-      }
+    const fromSylEndpoint = isSyllabusUrl(url);
+    for (const [k, v] of Object.entries(parsed)) {
+      if (!Array.isArray(v) || v.length === 0 || !v[0] || typeof v[0] !== 'object') continue;
+      const r = v[0];
+      if ('LT_DESC' in r || 'LT_PURP' in r || 'RATE_B' in r || 'RATE_E' in r || 'RATE_LT' in r || 'WEEK_NO' in r || 'RULE_MANNR' in r) return true;
+      if (isEvalLikeRow(r)) return true;
+      if (fromSylEndpoint && /^DS_/i.test(k) && !('TYPL_KOR_NM' in r && v.length >= 20)) return true;
     }
     return false;
   }
@@ -63,17 +96,24 @@
     let main = parsed.DS_SPRF_SBJT_LIST?.[0] || null;
     let weeks = Array.isArray(parsed.DS_WEEKPLAN) ? parsed.DS_WEEKPLAN : null;
     const timeCount = parsed.DS_TIME_COUNT || null;
+    const datasets = {};
     for (const [k, v] of Object.entries(parsed)) {
-      if (!Array.isArray(v) || v.length === 0 || !v[0] || typeof v[0] !== 'object') continue;
-      const r = v[0];
-      if (!main && ('LT_DESC' in r || 'LT_PURP' in r || 'RATE_B' in r || 'RATE_E' in r || 'RULE_MANNR' in r)) {
-        main = r;
-      }
-      if (!weeks && ('WEEK_NO' in r || 'WEEK' in r || 'LT_CTNT' in r || /WEEK/i.test(k))) {
-        weeks = v;
+      if (Array.isArray(v)) {
+        if (v.length > 0 && v[0] && typeof v[0] === 'object') {
+          datasets[k] = v;
+          const r = v[0];
+          if (!main && ('LT_DESC' in r || 'LT_PURP' in r || 'RATE_B' in r || 'RATE_E' in r || 'RATE_LT' in r || 'RULE_MANNR' in r)) {
+            main = r;
+          }
+          if (!weeks && ('WEEK_NO' in r || 'WEEK' in r || 'LT_CTNT' in r || /WEEK/i.test(k))) {
+            weeks = v;
+          }
+        }
+      } else if (v && typeof v === 'object' && /^dm/i.test(k)) {
+        datasets[k] = v;
       }
     }
-    return { main, weeks, timeCount };
+    return { main, weeks, timeCount, datasets };
   }
 
   function recordDoLog(entry) {
@@ -139,17 +179,14 @@
     }
     const absUrl = (() => { try { return new URL(u, location.href).href; } catch { return u; } })();
     const isCatalogUrl = /CourTotalTimetableInq|CourLectureAplyInqPop|CourLectureAplyInq/i.test(absUrl);
-    const sylHit = parsed && looksLikeSyllabusJson(parsed);
+    const sylHit = parsed && looksLikeSyllabusJson(parsed, absUrl);
     if (sylHit) {
       const ds = findSyllabusDatasets(parsed);
-      if (ds.main && !ds.weeks && !u.includes('findSub')) {
-        sylMainTemplate = { url: absUrl, headers: { ...(headers || {}) }, body: bodyStr, frameHref: location.href };
-        post({ type: 'sylTemplate', kind: 'main', template: sylMainTemplate });
-      } else if (ds.weeks) {
-        sylSubTemplate = { url: absUrl, headers: { ...(headers || {}) }, body: bodyStr, frameHref: location.href };
-        post({ type: 'sylTemplate', kind: 'sub', template: sylSubTemplate });
-      }
-      deliver(text, bodyStr);
+      const kindHint = (ds.weeks && !ds.main) || /findSub\.do/i.test(absUrl)
+        ? 'sub'
+        : (ds.main && !ds.weeks && !/findSub/i.test(absUrl) ? 'main' : '');
+      recordSylTemplate(absUrl, headers, bodyStr, kindHint);
+      deliver(text, bodyStr, '', '', absUrl);
       return;
     }
     if (isLecUrl(u)) {
@@ -160,7 +197,7 @@
       if (bodyStr && !/Sugang|TimeTable|CourAply(?!InqPop)|load\.do/i.test(u)) {
         template = { url: absUrl, headers: { ...(headers || {}) }, body: bodyStr };
       }
-      deliver(text, bodyStr);
+      deliver(text, bodyStr, '', '', absUrl);
     }
   }
 
@@ -184,12 +221,8 @@
     const absU = (() => { try { return new URL(u, location.href).href; } catch { return u; } })();
     const bodyStr = bodyToString(body);
     if (isLecUrl(u) && bodyStr) {
-      if (u.includes('findSub')) {
-        sylSubTemplate = { url: absU, headers: { ...this.__kkuHeaders }, body: bodyStr, frameHref: location.href };
-        post({ type: 'sylTemplate', kind: 'sub', template: sylSubTemplate });
-      } else if ((u.includes('LecturePlan') || u.includes('Syllabus')) && /find\.do/i.test(u)) {
-        sylMainTemplate = { url: absU, headers: { ...this.__kkuHeaders }, body: bodyStr, frameHref: location.href };
-        post({ type: 'sylTemplate', kind: 'main', template: sylMainTemplate });
+      if (isSyllabusUrl(u)) {
+        recordSylTemplate(absU, this.__kkuHeaders, bodyStr);
       } else if (/CourTotalTimetableInq|CourLectureAplyInqPop|CourLectureAplyInq/i.test(u) && !/load\.do/i.test(u)) {
         catalogTemplate = { url: absU, headers: { ...this.__kkuHeaders }, body: bodyStr };
         template = catalogTemplate;
@@ -275,7 +308,7 @@
     return { year, term, sbjtId };
   }
 
-  function deliver(text, body, forcedYear = '', forcedTerm = '') {
+  function deliver(text, body, forcedYear = '', forcedTerm = '', sourceUrl = '') {
     if (!text || typeof text !== 'string') return;
 
     let parsed = null;
@@ -289,18 +322,25 @@
       throw new Error(parsed.ERRMSGINFO.ERRMSG || '학교 시스템 오류');
     }
 
-    // 1) 강의계획서 상세 (기본정보/평가 or 주별 계획)
-    if (looksLikeSyllabusJson(parsed)) {
+    // 1) 강의계획서 상세 (기본정보/평가 · 성적평가방법 · 주별 계획 · 역량)
+    if (looksLikeSyllabusJson(parsed, sourceUrl)) {
       const ds = findSyllabusDatasets(parsed);
       const meta = extractYearTermFromBody(body);
+      const safeYr = /^\d{4}$/.test(String(forcedYear || '')) ? String(forcedYear)
+        : (/^\d{4}$/.test(String(meta.year || '')) ? String(meta.year)
+        : (/^\d{4}$/.test(String(ds.main?.LT_YY || '')) ? String(ds.main.LT_YY) : ''));
+      const safeSm = /^B0101[1-4]$/.test(String(forcedTerm || '')) ? String(forcedTerm)
+        : (/^B0101[1-4]$/.test(String(meta.term || '')) ? String(meta.term)
+        : (/^B0101[1-4]$/.test(String(ds.main?.LT_SHTM || '')) ? String(ds.main.LT_SHTM) : ''));
       post({
         type: 'syllabus',
-        year: forcedYear || meta.year || ds.main?.LT_YY || '',
-        term: forcedTerm || meta.term || ds.main?.LT_SHTM || '',
+        year: safeYr,
+        term: safeSm,
         sbjtId: meta.sbjtId || ds.main?.SBJT_ID || '',
         main: ds.main,
         weeks: ds.weeks,
-        timeCount: ds.timeCount
+        timeCount: ds.timeCount,
+        datasets: ds.datasets
       });
       return;
     }
@@ -538,7 +578,7 @@
     const memY = String(inMem?.[0]?.LT_YY || inMem?.[0]?.OPEN_YY || inMem?.[0]?.YY || '');
     const memT = String(inMem?.[0]?.LT_SHTM || inMem?.[0]?.OPEN_SHTM || inMem?.[0]?.SHTM || '');
     const inMemMatches = inMem && inMem.length >= 100 && inMem.some((r) => r.SBJT_ID) &&
-      memY === year && (!memT || memT === term);
+      memY === year && memT === term;
     if (inMemMatches) {
       post({ type: 'lectures', year, term, rows: inMem, isPersonal: false });
       return;
@@ -591,7 +631,9 @@
           if (arrList.length > 0) {
             const firstRow = arrList[0][0] || {};
             const rY = String(firstRow.LT_YY || firstRow.OPEN_YY || firstRow.SCHL_YY || firstRow.YY || '').trim();
+            const rT = String(firstRow.LT_SHTM || firstRow.OPEN_SHTM || firstRow.SHTM || '').trim();
             if (rY && /^\d{4}$/.test(rY) && rY !== year) continue;
+            if (rT && rT !== term) continue;
             deliver(text, ep.body, year, term);
             success = true;
             break;
@@ -654,11 +696,12 @@
 
   function matchSylFieldRole(key) {
     const bare = String(key || '').includes('#') ? String(key).split('#').pop() : String(key || '');
-    if (/^(?:arg_?|str_?)?(?:lt_?yy|lt_?year|basi_?yy|open_?yy|schl_?yy|yy|year)$/i.test(bare)) return 'year';
-    if (/^(?:arg_?|str_?)?(?:lt_?shtm|open_?shtm|shtm_?cd|shtm_?fg|shtm|term)$/i.test(bare)) return 'term';
-    if (/^(?:arg_?|str_?)?sbjt_?id$/i.test(bare)) return 'sbjtId';
+    if (/^(?:arg_?|str_?)?(?:lt|open|schl|basi|lect|cour)?_?(?:yy|year)$/i.test(bare)) return 'year';
+    if (/^(?:arg_?|str_?)?(?:lt|open|schl|basi|lect|cour)?_?(?:shtm|term)(?:_?(?:cd|fg|div))?$/i.test(bare)) return 'term';
+    if (/^(?:arg_?|str_?)?(?:lt_?)?sbjt_?(?:id|no|cd)$/i.test(bare)) return 'sbjtId';
     if (/^(?:arg_?|str_?)?haksu_?id$/i.test(bare)) return 'haksuId';
-    if (/^(?:arg_?|str_?)?sprf_?no$/i.test(bare)) return 'sprfNo';
+    if (/^(?:arg_?|str_?)?(?:rpst_?)?sprf_?no$/i.test(bare)) return 'sprfNo';
+    if (/^(?:arg_?|str_?)?(?:bunban|clss_?no)$/i.test(bare)) return 'bunban';
     return null;
   }
 
@@ -668,6 +711,7 @@
     if (role === 'sbjtId') return sbjtId;
     if (role === 'haksuId' && tObj.h) return tObj.h;
     if (role === 'sprfNo' && tObj.sprfNo) return String(tObj.sprfNo);
+    if (role === 'bunban' && tObj.s) return String(tObj.s);
     return null;
   }
 
@@ -753,6 +797,65 @@
     return out;
   }
 
+  function hasEvalDataset(datasets) {
+    if (!datasets || typeof datasets !== 'object') return false;
+    for (const rows of Object.values(datasets)) {
+      if (Array.isArray(rows) && rows.some(isEvalLikeRow)) return true;
+    }
+    return false;
+  }
+
+  function buildDmParamSylBody(year, term, sbjtId, target) {
+    const tObj = typeof target === 'object' && target ? target : {};
+    const p = new URLSearchParams();
+    p.set('dmParam', JSON.stringify({
+      ltYy: year,
+      ltShtm: term,
+      sbjtId,
+      haksuId: tObj.h || '',
+      sprfNo: tObj.sprfNo ? String(tObj.sprfNo) : '',
+      bunban: tObj.s ? String(tObj.s) : '',
+      argLtYy: year,
+      argLtShtm: term,
+      argSbjtId: sbjtId
+    }));
+    return p.toString();
+  }
+
+  function deriveSubTemplateFromMain(tpl) {
+    if (!tpl?.url) return null;
+    try {
+      const subUrl = tpl.url.replace(/\/find\.do(?=\?|$)/i, '/findSub.do');
+      if (subUrl === tpl.url) return null;
+      return { ...tpl, url: subUrl };
+    } catch {
+      return null;
+    }
+  }
+
+  function discoverPlanSubmissionsFromMemory() {
+    try {
+      const apps = getAllAppInstances();
+      const found = [];
+      for (const app of apps) {
+        if (!app) continue;
+        const ctrls = typeof app.getAllDataControls === 'function' ? (app.getAllDataControls() || []) : [];
+        for (const ctrl of ctrls) {
+          const act = String(ctrl?.action || ctrl?._action || '');
+          if (act && isSyllabusUrl(act) && /\.do(?:\?|$)/i.test(act) && !/load\.do|init\.do/i.test(act)) {
+            found.push(act);
+          }
+        }
+      }
+      return Array.from(new Set(found));
+    } catch {
+      return [];
+    }
+  }
+
+  let probedExtraEndpoints = false;
+  let resolvedSubBodyMode = ''; // '' | 'ex' | 'dm'
+
   async function postWithCandidates(cachedUrl, candidates, headers, bodyStr) {
     const list = cachedUrl ? [cachedUrl, ...candidates.filter((u) => u !== cachedUrl)] : candidates;
     const diags = [];
@@ -779,7 +882,7 @@
           continue;
         }
         const parsed = parseJsonSafe(text);
-        if (parsed && looksLikeSyllabusJson(parsed)) {
+        if (parsed && looksLikeSyllabusJson(parsed, targetUrl)) {
           return { url: raw, parsed, errMsg: '', isAuthErr: false, diag: '' };
         }
         const errMsg = extractErrMsg(text);
@@ -796,10 +899,13 @@
     return { url: null, parsed: null, errMsg: lastErrMsg, isAuthErr, diag: diags.join(' | ') };
   }
 
-  async function fetchOneSyllabus(year, term, target) {
+  async function fetchOneSyllabus(year, term, target, allowProbeExtra = false) {
     const sbjtId = typeof target === 'string' ? target : String(target?.id || target?.sbjtId || '');
     const mainBodyStr = buildSylBody(year, term, sbjtId, target, sylMainTemplate);
-    const subBodyStr = buildSylBody(year, term, sbjtId, target, sylSubTemplate || sylMainTemplate);
+    const derivedSub = sylSubTemplate || deriveSubTemplateFromMain(sylMainTemplate);
+    const subBodyEx = buildSylBody(year, term, sbjtId, target, derivedSub);
+    const subBodyDm = buildDmParamSylBody(year, term, sbjtId, target);
+    const subBodyStr = resolvedSubBodyMode === 'dm' ? subBodyDm : subBodyEx;
 
     const mainCandidates = [
       ...(sylMainTemplate ? [sylMainTemplate.url] : []),
@@ -808,32 +914,104 @@
       '/kis/CourLecturePlanInqNewGlocal/find.do'
     ];
     const subCandidates = [
-      ...(sylSubTemplate ? [sylSubTemplate.url] : []),
+      ...(derivedSub ? [derivedSub.url] : []),
       'CourLecturePlanInqNewGlocal/findSub.do',
       '/CourLecturePlanInqNewGlocal/findSub.do',
       '/kis/CourLecturePlanInqNewGlocal/findSub.do'
     ];
 
-    const [rMain, rSub] = await Promise.all([
+    const extraTpls = Object.entries(sylExtraTemplates || {});
+    const [rMain, rSub0, ...rExtras] = await Promise.all([
       postWithCandidates(resolvedMainUrl, mainCandidates, sylMainTemplate?.headers, mainBodyStr),
-      postWithCandidates(resolvedSubUrl, subCandidates, sylSubTemplate?.headers, subBodyStr)
+      postWithCandidates(resolvedSubUrl, subCandidates, derivedSub?.headers || sylMainTemplate?.headers, subBodyStr),
+      ...extraTpls.map(([, tpl]) =>
+        postWithCandidates(tpl.url, [tpl.url], tpl.headers || sylMainTemplate?.headers, buildSylBody(year, term, sbjtId, target, tpl))
+      )
     ]);
+    let rSub = rSub0;
 
     if (rMain?.url) resolvedMainUrl = rMain.url;
     else if (rMain?.diag) lastMainDiag = rMain.diag;
-    if (rSub?.url) resolvedSubUrl = rSub.url;
-    else if (rSub?.diag) lastSubDiag = rSub.diag;
 
-    const dsM = rMain?.parsed ? findSyllabusDatasets(rMain.parsed) : {};
-    const dsS = rSub?.parsed ? findSyllabusDatasets(rSub.parsed) : {};
+    let dsM = rMain?.parsed ? findSyllabusDatasets(rMain.parsed) : { datasets: {} };
+    // findSub.do 가 기본 바디로 실패했고 아직 확정 모드가 없으면 dmParam 바디로 1회 추가 시도
+    if (!rSub?.parsed && !resolvedSubBodyMode && !sylSubTemplate) {
+      const targetEnriched = dsM.main
+        ? { ...(typeof target === 'object' ? target : {}), sprfNo: dsM.main.SPRF_NO || dsM.main.RPST_SPRF_NO || target?.sprfNo, h: dsM.main.HAKSU_ID || target?.h }
+        : target;
+      const altBodyDm = buildDmParamSylBody(year, term, sbjtId, targetEnriched);
+      const rSubDm = await postWithCandidates(resolvedSubUrl, subCandidates, derivedSub?.headers || sylMainTemplate?.headers, altBodyDm);
+      if (rSubDm?.parsed) {
+        rSub = rSubDm;
+        resolvedSubBodyMode = 'dm';
+      }
+    }
+    if (rSub?.url) {
+      resolvedSubUrl = rSub.url;
+      if (!resolvedSubBodyMode) resolvedSubBodyMode = 'ex';
+    } else if (rSub?.diag) {
+      lastSubDiag = rSub.diag;
+    }
+
+    const dsS = rSub?.parsed ? findSyllabusDatasets(rSub.parsed) : { datasets: {} };
+    let datasets = { ...(dsM.datasets || {}), ...(dsS.datasets || {}) };
+    for (const rEx of rExtras) {
+      if (rEx?.parsed) {
+        const dsE = findSyllabusDatasets(rEx.parsed);
+        datasets = { ...datasets, ...(dsE.datasets || {}) };
+      }
+    }
+
+    // 첫 과목 조회 시 아직 성적평가/역량 데이터셋이 없으면 메모리 Submission 및 후보 엔드포인트 1회 자동 탐색
+    if (allowProbeExtra && !probedExtraEndpoints && !hasEvalDataset(datasets)) {
+      probedExtraEndpoints = true;
+      const baseDir = (() => {
+        try {
+          const refU = resolvedMainUrl || sylMainTemplate?.url || '/CourLecturePlanInqNewGlocal/find.do';
+          return refU.replace(/\/[^/]+$/, '');
+        } catch { return '/CourLecturePlanInqNewGlocal'; }
+      })();
+      const memUrls = discoverPlanSubmissionsFromMemory();
+      const probeUrls = Array.from(new Set([
+        ...memUrls,
+        `${baseDir}/findEval.do`,
+        `${baseDir}/findGrdEval.do`,
+        `${baseDir}/findScore.do`,
+        `${baseDir}/findRate.do`,
+        `${baseDir}/findSub2.do`,
+        `${baseDir}/findSubList.do`,
+        `${baseDir}/findPlanSub.do`
+      ])).filter((u) => !/\/find(?:Sub)?\.do(?:\?|$)/i.test(u) && !(u in sylExtraTemplates));
+      const enrichedTarget = dsM.main
+        ? { ...(typeof target === 'object' ? target : {}), sprfNo: dsM.main.SPRF_NO || dsM.main.RPST_SPRF_NO || target?.sprfNo, h: dsM.main.HAKSU_ID || target?.h }
+        : target;
+      const probeBodies = [
+        buildSylBody(year, term, sbjtId, enrichedTarget, sylSubTemplate || sylMainTemplate),
+        buildDmParamSylBody(year, term, sbjtId, enrichedTarget)
+      ];
+      for (const pUrl of probeUrls) {
+        for (const pBody of probeBodies) {
+          const rProbe = await postWithCandidates(pUrl, [pUrl], sylMainTemplate?.headers, pBody);
+          if (rProbe?.parsed) {
+            const dsP = findSyllabusDatasets(rProbe.parsed);
+            if (Object.keys(dsP.datasets || {}).length > 0) {
+              datasets = { ...datasets, ...dsP.datasets };
+              recordSylTemplate(new URL(pUrl, location.href).href, sylMainTemplate?.headers, pBody, 'extra');
+              break;
+            }
+          }
+        }
+      }
+    }
+
     const main = dsM.main || dsS.main || null;
     const weeks = dsS.weeks || dsM.weeks || [];
     const timeCount = dsM.timeCount || dsS.timeCount || null;
 
-    if (!main && (!Array.isArray(weeks) || weeks.length === 0)) {
+    if (!main && (!Array.isArray(weeks) || weeks.length === 0) && Object.keys(datasets).length === 0) {
       // 메인 조회가 오류 없이 정상 구조로 응답했는데 비어 있을 때만 'KIS 미제공' 확정
       if (rMain?.parsed && !rMain.errMsg) {
-        return { year, term, sbjtId, unavailable: true, main: null, weeks: [] };
+        return { year, term, sbjtId, unavailable: true, main: null, weeks: [], datasets: {} };
       }
       return {
         year,
@@ -844,11 +1022,11 @@
         errMsg: rMain?.errMsg || rSub?.errMsg || ''
       };
     }
-    return { year, term, sbjtId, main, weeks, timeCount };
+    return { year, term, sbjtId, main, weeks, timeCount, datasets };
   }
 
   async function fetchSyllabus(year, term, sbjtId) {
-    const bundle = await fetchOneSyllabus(year, term, sbjtId);
+    const bundle = await fetchOneSyllabus(year, term, sbjtId, true);
     if (bundle && !bundle.transientError) {
       post({ type: 'syllabus', ...bundle });
     }
@@ -862,12 +1040,14 @@
     sylRunning = true;
     sylAbort = false;
     const total = Array.isArray(targets) ? targets.length : 0;
-    let activeTerm = term;
-    let probedAltTerm = false;
+    const activeTerm = term;
     let done = 0;
     let okCount = 0;
     let failCount = 0;
     let errCount = 0;
+    let evalOkCount = 0;
+    let weeksOkCount = 0;
+    let schemaSample = null;
     let consecutiveErrors = 0;
     const retryQueue = [];
     const CONCURRENCY = 3;
@@ -878,40 +1058,29 @@
       for (let i = 0; i < total; i += CONCURRENCY) {
         if (sylAbort) break;
         const slice = targets.slice(i, i + CONCURRENCY);
-        const batchResults = await Promise.all(slice.map(async (t) => {
+        const batchResults = await Promise.all(slice.map(async (t, idx) => {
           let bundle = null;
+          const isFirstItem = (i === 0 && idx === 0);
           for (let attempt = 0; attempt < 2; attempt++) {
-            bundle = await fetchOneSyllabus(year, activeTerm, t);
+            bundle = await fetchOneSyllabus(year, activeTerm, t, isFirstItem && attempt === 0);
             if (bundle && !bundle.transientError) break;
             await sleep(250 * (attempt + 1));
           }
           return { target: t, bundle };
         }));
 
-        // 첫 배치 전체가 실패하거나 전부 비어 있으면 반대 학기 코드(B01011 <-> B01012)로 한 번 자동 재탐색
-        if (i === 0 && !probedAltTerm && batchResults.every((r) => !r.bundle || r.bundle.unavailable || r.bundle.transientError)) {
-          probedAltTerm = true;
-          const altTerm = activeTerm === 'B01012' ? 'B01011' : 'B01012';
-          const altResults = await Promise.all(slice.map(async (t) => ({
-            target: t,
-            bundle: await fetchOneSyllabus(year, altTerm, t)
-          })));
-          if (altResults.some((r) => r.bundle && !r.bundle.unavailable && !r.bundle.transientError)) {
-            activeTerm = altTerm;
-            batchResults.splice(0, batchResults.length, ...altResults);
-          } else if (batchResults.every((r) => !r.bundle || r.bundle.transientError)) {
-            const authProblem = batchResults.some((r) => r.bundle?.isAuthErr);
-            const tplInfo = sylMainTemplate
-              ? `tpl[${location.pathname}<-${(sylMainTemplate.frameHref || '').replace(location.origin, '')}]`
-              : `no-tpl@${location.pathname}`;
-            post({
-              type: 'lecturesError',
-              message: authProblem
-                ? 'KIS 강의계획서 메뉴 권한/세션 확인이 필요합니다. KIS 화면에서 [강의계획서조회] 메뉴를 한 번 열어 조회한 뒤 다시 눌러 주세요.'
-                : `[hook-v2] 강의계획서 API 응답 없음 (main: ${lastMainDiag || 'none'} || sub: ${lastSubDiag || 'none'}). ${tplInfo}.`
-            });
-            return;
-          }
+        if (i === 0 && batchResults.every((r) => !r.bundle || r.bundle.transientError)) {
+          const authProblem = batchResults.some((r) => r.bundle?.isAuthErr);
+          const tplInfo = sylMainTemplate
+            ? `tpl[${location.pathname}<-${(sylMainTemplate.frameHref || '').replace(location.origin, '')}]`
+            : `no-tpl@${location.pathname}`;
+          post({
+            type: 'lecturesError',
+            message: authProblem
+              ? 'KIS 강의계획서 메뉴 권한/세션 확인이 필요합니다. KIS 화면에서 [강의계획서조회] 메뉴를 한 번 열어 조회한 뒤 다시 눌러 주세요.'
+              : `[hook-v3] 강의계획서 API 응답 없음 (main: ${lastMainDiag || 'none'} || sub: ${lastSubDiag || 'none'}). ${tplInfo}.`
+          });
+          return;
         }
 
         const validItems = [];
@@ -920,6 +1089,16 @@
           if (r.bundle && !r.bundle.unavailable && !r.bundle.transientError) {
             okCount += 1;
             consecutiveErrors = 0;
+            if (hasEvalDataset(r.bundle.datasets)) evalOkCount += 1;
+            if (Array.isArray(r.bundle.weeks) && r.bundle.weeks.length > 0) weeksOkCount += 1;
+            if (!schemaSample && r.bundle.datasets && Object.keys(r.bundle.datasets).length > 0) {
+              schemaSample = Object.fromEntries(
+                Object.entries(r.bundle.datasets).map(([dk, dv]) => [
+                  dk,
+                  Array.isArray(dv) ? { count: dv.length, keys: dv[0] ? Object.keys(dv[0]) : [] } : { keys: Object.keys(dv || {}) }
+                ])
+              );
+            }
             validItems.push({ ...r.bundle, meta: r.target });
           } else if (r.bundle?.unavailable) {
             failCount += 1;
@@ -936,7 +1115,7 @@
         if (validItems.length > 0) {
           post({ type: 'syllabusBatch', year, term: activeTerm, items: validItems });
         }
-        post({ type: 'syllabusProgress', year, term: activeTerm, done, total, okCount, failCount, errCount, currentName });
+        post({ type: 'syllabusProgress', year, term: activeTerm, done, total, okCount, failCount, errCount, evalOkCount, weeksOkCount, currentName });
 
         if (consecutiveErrors >= 10) {
           const authProblem = batchResults.some((r) => r.bundle?.isAuthErr);
@@ -957,11 +1136,15 @@
         for (const t of retryQueue) {
           if (sylAbort) break;
           await sleep(350);
-          const b = await fetchOneSyllabus(year, activeTerm, t);
+          const b = await fetchOneSyllabus(year, activeTerm, t, false);
           if (b && !b.transientError) {
             errCount = Math.max(0, errCount - 1);
             if (b.unavailable) failCount += 1;
-            else okCount += 1;
+            else {
+              okCount += 1;
+              if (hasEvalDataset(b.datasets)) evalOkCount += 1;
+              if (Array.isArray(b.weeks) && b.weeks.length > 0) weeksOkCount += 1;
+            }
             recoverItems.push({ ...b, meta: t });
           }
         }
@@ -973,7 +1156,7 @@
       const wasAborted = sylAbort;
       sylRunning = false;
       sylAbort = false;
-      post({ type: 'syllabusDone', year, term: activeTerm, stopped: wasAborted, done, total, okCount, failCount, errCount });
+      post({ type: 'syllabusDone', year, term: activeTerm, stopped: wasAborted, done, total, okCount, failCount, errCount, evalOkCount, weeksOkCount, schemaSample, subDiag: lastSubDiag });
     } finally {
       sylRunning = false;
       sylAbort = false;
@@ -992,6 +1175,11 @@
         if (ev.data.catalogTemplate && !catalogTemplate) catalogTemplate = ev.data.catalogTemplate;
         if (ev.data.sylMainTemplate && (!sylMainTemplate || !/find\.do/i.test(sylMainTemplate.url || ''))) sylMainTemplate = ev.data.sylMainTemplate;
         if (ev.data.sylSubTemplate && (!sylSubTemplate || !/findSub\.do/i.test(sylSubTemplate.url || ''))) sylSubTemplate = ev.data.sylSubTemplate;
+        if (ev.data.sylExtraTemplates && typeof ev.data.sylExtraTemplates === 'object') {
+          sylExtraTemplates = { ...ev.data.sylExtraTemplates, ...sylExtraTemplates };
+        }
+        probedExtraEndpoints = false;
+        resolvedSubBodyMode = '';
         await fetchAllSyllabi(String(ev.data.year), String(ev.data.term), ev.data.targets || []);
       } else if (ev.data.type === 'stopSyllabi') {
         sylAbort = true;
