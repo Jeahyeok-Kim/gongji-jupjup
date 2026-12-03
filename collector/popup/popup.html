@@ -92,14 +92,22 @@
     <p class="muted">개설된 모든 과목의 평가비율(시험·과제·출석)·강의방식·주차별 계획을 한 번에 모아 JSON으로 저장합니다. 중단 후 다시 누르면 못 받은 과목만 이어서 받습니다.</p>
     <label class="field">수집 대상 학기
       <select id="sylTerm">
-        <option value="2026:B01012">2026년 2학기 (자동 조회·수집)</option>
-        <option value="2026:B01011">2026년 1학기 (자동 조회·수집)</option>
+        <option value="ALL:ALL">★ 지금까지 전체 학기 자동 순회 (2024~2026)</option>
+        <option value="ALL:2023">전체 학기 자동 순회 (2023~2026)</option>
+        <option value="2026:B01012">2026년 2학기</option>
+        <option value="2026:B01011">2026년 1학기</option>
+        <option value="2025:B01012">2025년 2학기</option>
+        <option value="2025:B01011">2025년 1학기</option>
+        <option value="2024:B01012">2024년 2학기</option>
+        <option value="2024:B01011">2024년 1학기</option>
+        <option value="2023:B01012">2023년 2학기</option>
+        <option value="2023:B01011">2023년 1학기</option>
       </select>
     </label>
     <label class="field">수집 범위
       <select id="sylScope">
+        <option value="all">전체 개설 과목 전부 (교양+전공)</option>
         <option value="mine">교양 + 컴퓨터공학과만 빠르게</option>
-        <option value="all">전체 개설 과목 전부</option>
       </select>
     </label>
     <label class="opt"><input type="checkbox" id="sylForce"> 이미 받은 강의계획서도 다시 받기</label>

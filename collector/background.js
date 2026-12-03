@@ -504,6 +504,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         let rows = [];
         for (const [k, v] of Object.entries(all)) {
           if (k.startsWith('lec:') && Array.isArray(v?.rows)) rows.push(...v.rows);
+          else if (k.startsWith('syl:') && k !== 'syl:status' && v?.name && !v?.unavailable) {
+            rows.push({ n: v.name, d: v.dept || '', k: v.kind || '' });
+          }
         }
         if (rows.length < 50) {
           try {

@@ -499,9 +499,12 @@
   }
 
   async function fetchLectures(year, term, catalogOnly = false) {
-    // 1. 이미 화면(종합강의시간표조회) 메모리에 전체(100건 이상) 데이터셋이 로드돼 있으면 즉시 전달
+    // 1. 이미 화면(종합강의시간표조회) 메모리에 요청 학기와 일치하는 전체(100건 이상) 데이터셋이 있으면 즉시 전달
     const inMem = getInMemoryRows();
-    if (inMem && inMem.length >= 100 && inMem.some((r) => r.SBJT_ID)) {
+    const inMemMatches = inMem && inMem.length >= 100 && inMem.some((r) => r.SBJT_ID) &&
+      String(inMem[0].LT_YY || inMem[0].OPEN_YY || year) === year &&
+      String(inMem[0].LT_SHTM || inMem[0].OPEN_SHTM || term) === term;
+    if (inMemMatches) {
       post({ type: 'lectures', year, term, rows: inMem, isPersonal: false });
       return;
     }
@@ -538,11 +541,12 @@
     });
 
     let success = false;
+    let sawValidEmpty = false;
     for (const ep of endpoints) {
       try {
         const targetUrl = new URL(ep.url, location.href).href;
         const doFetch = window.__kkuRawFetch || window.fetch;
-        const res = await doFetch(targetUrl, {
+        const reqOpts = {
           method: 'POST', credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -551,26 +555,43 @@
           },
           body: ep.body,
           __kkuInternal: true
-        });
+        };
+        if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) reqOpts.signal = AbortSignal.timeout(12000);
+        const res = await doFetch(targetUrl, reqOpts);
         const text = await res.text();
         if (text && (text.includes('"DS_') || text.includes('"CORS_KOR_NM"') || text.includes('"TYPL_KOR_NM"') || text.includes('"HAKSU_ID"'))) {
-          deliver(text, ep.body);
-          success = true;
-          break;
+          const parsedCheck = parseJsonSafe(text);
+          const hasAnyRows = parsedCheck && Object.values(parsedCheck).some((v) => Array.isArray(v) && v.length > 0);
+          if (hasAnyRows) {
+            deliver(text, ep.body);
+            success = true;
+            break;
+          }
+          if (parsedCheck) sawValidEmpty = true;
         }
       } catch (err) {
         // try next endpoint
       }
     }
     if (!success) {
-      // 3. API 호출이 모두 실패했을 때만 소규모 메모리 DataSet 또는 화면 DOM 폴백 사용
-      if (inMem && inMem.length) {
-        post({ type: 'lectures', year, term, rows: inMem, isPersonal: false });
+      if (catalogOnly && sawValidEmpty) {
+        post({ type: 'lecturesEmpty', year, term });
         return;
       }
-      const lateDom = getDomRows();
-      if (lateDom && lateDom.length) {
-        post({ type: 'lectures', year, term, rows: lateDom, isPersonal: false });
+      if (!catalogOnly) {
+        // 3. API 호출이 모두 실패했을 때만 소규모 메모리 DataSet 또는 화면 DOM 폴백 사용
+        if (inMem && inMem.length) {
+          post({ type: 'lectures', year, term, rows: inMem, isPersonal: false });
+          return;
+        }
+        const lateDom = getDomRows();
+        if (lateDom && lateDom.length) {
+          post({ type: 'lectures', year, term, rows: lateDom, isPersonal: false });
+          return;
+        }
+      }
+      if (catalogOnly) {
+        post({ type: 'lecturesEmpty', year, term });
         return;
       }
       throw new Error('강의 목록이 비어 있습니다. KIS 종합강의시간표 화면에서 [조회] 버튼을 한 번 눌러주시면 자동으로 감지되어 수집됩니다.');
@@ -920,7 +941,10 @@
         }
       }
 
-      post({ type: 'syllabusDone', year, term: activeTerm, stopped: sylAbort, done, total, okCount, failCount, errCount });
+      const wasAborted = sylAbort;
+      sylRunning = false;
+      sylAbort = false;
+      post({ type: 'syllabusDone', year, term: activeTerm, stopped: wasAborted, done, total, okCount, failCount, errCount });
     } finally {
       sylRunning = false;
       sylAbort = false;

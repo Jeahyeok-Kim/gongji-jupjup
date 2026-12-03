@@ -162,10 +162,17 @@
     window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term }, location.origin);
   }
 
+  let bulkQueueState = null;
+  let emptyTermSignal = '';
+
   window.addEventListener('message', async (ev) => {
     if (window !== window.top) return;
     if (ev.data?.source !== 'kku-collector') return;
     const msg = ev.data;
+    if (msg.type === 'lecturesEmpty') {
+      emptyTermSignal = `${msg.year}:${msg.term}`;
+      return;
+    }
     if (msg.type === 'sylTemplate') {
       const k = msg.kind === 'sub' ? 'kis:sylSubTemplate' : 'kis:sylMainTemplate';
       await chrome.storage.local.set({ [k]: msg.template });
@@ -221,6 +228,41 @@
 
     if (msg.type === 'syllabusDone') {
       const errCount = msg.errCount || 0;
+      if (bulkQueueState?.active) {
+        bulkQueueState.totalOk += (msg.okCount || 0);
+        bulkQueueState.totalUnavail += (msg.failCount || 0);
+        bulkQueueState.totalErr += errCount;
+        bulkQueueState.totalDone += (msg.done || 0);
+        if (!msg.stopped && bulkQueueState.idx < bulkQueueState.terms.length) {
+          const tName = msg.term === 'B01011' ? '1학기' : '2학기';
+          await setSylStatus({
+            state: 'running', year: 'ALL', term: 'ALL', done: 0, total: 0,
+            okCount: bulkQueueState.totalOk, failCount: bulkQueueState.totalUnavail,
+            currentName: `${msg.year} ${tName} 완료 (누적 ${bulkQueueState.totalOk}건) → 다음 학기 조회 중…`
+          });
+          setTimeout(() => runNextTermInQueue(), 200);
+          return;
+        }
+        const qDone = bulkQueueState.totalDone;
+        const qOk = bulkQueueState.totalOk;
+        const qUnavail = bulkQueueState.totalUnavail;
+        const qErr = bulkQueueState.totalErr;
+        bulkQueueState.active = false;
+        await setSylStatus({
+          state: msg.stopped ? 'stopped' : 'ok',
+          year: 'ALL',
+          term: 'ALL',
+          done: qDone,
+          total: qDone,
+          okCount: qOk,
+          failCount: qUnavail,
+          errCount: qErr,
+          message: msg.stopped
+            ? `전체 학기 수집 일시중지 (누적 ${qOk}건 저장됨)`
+            : `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건${qErr ? ` · 일시오류 ${qErr}건` : ''})`
+        });
+        return;
+      }
       await setSylStatus({
         state: msg.stopped ? 'stopped' : (errCount > 0 && msg.okCount === 0 ? 'error' : 'ok'),
         year: msg.year,
@@ -274,8 +316,51 @@
     return false;
   }
 
+  async function runNextTermInQueue() {
+    if (!bulkQueueState?.active) return;
+    while (bulkQueueState.active && bulkQueueState.idx < bulkQueueState.terms.length) {
+      const [y, t] = bulkQueueState.terms[bulkQueueState.idx++];
+      const started = await runSingleTermSyllabi(bulkQueueState.force, y, t, bulkQueueState.scope, false);
+      if (started) return;
+    }
+    if (bulkQueueState?.active) {
+      const qOk = bulkQueueState.totalOk;
+      const qUnavail = bulkQueueState.totalUnavail;
+      const qDone = bulkQueueState.totalDone;
+      bulkQueueState.active = false;
+      await setSylStatus({
+        state: 'ok',
+        year: 'ALL',
+        term: 'ALL',
+        done: qDone,
+        total: qDone,
+        okCount: qOk,
+        failCount: qUnavail,
+        message: qOk > 0
+          ? `전체 학기 강의계획서 수집 완료 (신규 ${qOk}건 저장 · 미제공 ${qUnavail}건)`
+          : '선택한 모든 학기의 강의계획서를 이미 모두 보유 중입니다!'
+      });
+    }
+  }
+
   async function startBulkSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all') {
     if (window !== window.top) return;
+    if (String(targetYear) === 'ALL') {
+      const years = String(targetTerm) === '2023' ? ['2026', '2025', '2024', '2023'] : ['2026', '2025', '2024'];
+      const terms = [];
+      for (const y of years) {
+        terms.push([y, 'B01012'], [y, 'B01011']);
+      }
+      bulkQueueState = { active: true, force, scope, terms, idx: 0, totalOk: 0, totalUnavail: 0, totalErr: 0, totalDone: 0 };
+      await runNextTermInQueue();
+      return;
+    }
+    bulkQueueState = null;
+    await runSingleTermSyllabi(force, targetYear, targetTerm, scope, true);
+  }
+
+  async function runSingleTermSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all', allowCrossTermFallback = true) {
+    if (window !== window.top) return false;
     const def = currentTerm();
     const year = String(targetYear || def.year);
     const term = String(targetTerm || def.term);
@@ -286,13 +371,15 @@
 
     // 1) 선택 학기에 과목 목록이 없거나 개인시간표(소수)만 있거나 sbjtId가 없으면 -> 전체 개설과목 API를 먼저 자동 조회
     if (rows.length < 50 || withIdCount < 20) {
+      emptyTermSignal = '';
       await setSylStatus({
         state: 'running', year, term, done: 0, total: 0, okCount: 0, failCount: 0,
-        currentName: `${year}년 ${term === 'B01011' ? '1학기' : '2학기'} 전체 개설 과목(과목번호) 조회 중…`
+        currentName: `${year}년 ${term === 'B01011' ? '1학기' : '2학기'} 개설 과목 조회 중…`
       });
       window.postMessage({ source: 'kku-collector-cmd', type: 'fetchLectures', year, term, catalogOnly: true }, location.origin);
       for (let i = 0; i < 30; i++) {
         await new Promise((r) => setTimeout(r, 500));
+        if (emptyTermSignal === `${year}:${term}`) break;
         const cur = await chrome.storage.local.get(lecKey);
         const curRows = cur[lecKey]?.rows || [];
         if (curRows.length >= 20 && curRows.some((r) => r.id)) {
@@ -303,10 +390,11 @@
       stored = await chrome.storage.local.get(null);
     }
 
-    // 2) 여전히 해당 학기에 id 있는 목록이 없다면, 저장된 다른 학기 -> 그래도 없으면 내장 카탈로그(1,589과목) 폴백
+    // 2) 단일 학기 모드에서 id 있는 목록이 없다면 다른 학기 / 내장 카탈로그 폴백
     let activeYear = year;
     let activeTerm = term;
     if (!rows.some((r) => r.id)) {
+      if (!allowCrossTermFallback) return false;
       const alt = Object.entries(stored)
         .filter(([k, v]) => k.startsWith('lec:') && Array.isArray(v?.rows) && v.rows.some((r) => r.id))
         .sort((a, b) => b[1].rows.length - a[1].rows.length)[0];
@@ -344,19 +432,21 @@
     }
 
     if (seen.size === 0) {
+      if (!allowCrossTermFallback) return false;
       await setSylStatus({
         state: 'error',
         message: '과목번호(sbjtId)가 포함된 전체 강의 목록을 찾지 못했습니다. KIS [종합강의시간표조회] 또는 [강의계획서조회]에서 [조회] 버튼을 한 번 누른 뒤 다시 시도해 주세요.'
       });
-      return;
+      return false;
     }
 
     if (targets.length === 0) {
+      if (!allowCrossTermFallback) return false;
       await setSylStatus({
         state: 'ok', year: activeYear, term: activeTerm, done: seen.size, total: seen.size, okCount: seen.size, failCount: 0,
         message: `이미 ${activeYear}년 ${activeTerm === 'B01011' ? '1학기' : '2학기'} 전 과목(${seen.size}개) 강의계획서를 모두 보유 중입니다.`
       });
-      return;
+      return false;
     }
 
     const tpls = await chrome.storage.local.get(['kis:sylMainTemplate', 'kis:sylSubTemplate']);
@@ -376,6 +466,7 @@
       sylMainTemplate: mainTpl,
       sylSubTemplate: subTpl
     }, location.origin);
+    return true;
   }
 
   function listSameOriginWindows() {
@@ -417,6 +508,7 @@
     if (msg?.type === 'kisFetch') { requestFetch(true); sendResponse({ ok: true }); }
     else if (msg?.type === 'kisFetchAllSyllabi') { startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all'); sendResponse({ ok: true }); }
     else if (msg?.type === 'kisStopSyllabi') {
+      if (bulkQueueState) bulkQueueState.active = false;
       if (window === window.top) {
         for (const w of listSameOriginWindows()) {
           try { w.postMessage({ source: 'kku-collector-cmd', type: 'stopSyllabi' }, location.origin); } catch {}

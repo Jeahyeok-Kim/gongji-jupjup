@@ -308,13 +308,20 @@ async function renderLectures() {
   const sylUnavail = sylAll.filter(([, v]) => v?.unavailable);
   const sylIds = new Set(sylItems.map(([, v]) => String(v.sbjtId)));
   const unavailIds = new Set(sylUnavail.map(([, v]) => String(v.sbjtId)).filter((id) => !sylIds.has(id)));
+  const unavailUniqCount = (items, unavails) => {
+    const okKeys = new Set(items.map(([k]) => k));
+    return unavails.filter(([k]) => !okKeys.has(k)).length;
+  };
   const revItems = Object.entries(all).filter(([k]) => k.startsWith('rev:') && all[k]?.name && !/^(내\s*강의|강의평가)$/.test(String(all[k].name).trim()));
 
-  const prefTerm = String($('sylTerm')?.value || '');
-  const matchedTerm = prefTerm ? terms.find((t) => `${t.year}:${t.term}` === prefTerm) : null;
+  const prefTerm = String($('sylTerm')?.value || 'ALL:ALL');
+  const isAllMode = prefTerm.startsWith('ALL:');
+  const matchedTerm = (!isAllMode && prefTerm) ? terms.find((t) => `${t.year}:${t.term}` === prefTerm) : null;
   const scopeTerms = matchedTerm ? [matchedTerm] : terms;
   const uniqueIds = new Set();
-  scopeTerms.forEach((t) => (t.rows || []).forEach((r) => { if (r.id) uniqueIds.add(String(r.id)); }));
+  scopeTerms.forEach((t) => (t.rows || []).forEach((r) => {
+    if (r.id) uniqueIds.add(isAllMode ? `${t.year}:${t.term}:${r.id}` : String(r.id));
+  }));
   const totalTargets = uniqueIds.size;
   const sylSt = all['syl:status'];
   const unavailKnown = Math.max(unavailIds.size, sylSt?.state === 'ok' ? (sylSt.failCount || 0) : 0);
@@ -346,17 +353,17 @@ async function renderLectures() {
     const termUnavail = matchedTerm
       ? sylUnavail.filter(([, v]) => `${v.year}:${v.term}` === prefTerm)
       : sylUnavail;
-    const shownCount = termSylItems.length || sylItems.length;
-    const shownUnavail = termSylItems.length ? termUnavail.length : unavailKnown;
+    const shownCount = matchedTerm ? termSylItems.length : sylItems.length;
+    const shownUnavail = matchedTerm ? termUnavail.length : unavailUniqCount(sylItems, sylUnavail);
     if (shownCount) {
-      const doneAll = (totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && `${sylSt.year}:${sylSt.term}` === prefTerm);
+      const doneAll = (totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && (isAllMode ? sylSt.year === 'ALL' : `${sylSt.year}:${sylSt.term}` === prefTerm));
       parts.push(
         doneAll
-          ? `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}과목 (수집 완료${shownUnavail ? ` · KIS 미제공 ${shownUnavail}건 제외` : ''})`
-          : `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}과목${shownUnavail ? ` (미제공 ${shownUnavail}건)` : ''}`
+          ? `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}건 (수집 완료${shownUnavail ? ` · KIS 미제공 ${shownUnavail}건 제외` : ''})`
+          : `📄 저장된 강의계획서: ${shownCount.toLocaleString('ko-KR')}${totalTargets ? ` / ${totalTargets.toLocaleString('ko-KR')}` : ''}건${shownUnavail ? ` (미제공 ${shownUnavail}건)` : ''}`
       );
     } else {
-      parts.push('아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 과목을 자동으로 받습니다)');
+      parts.push('아직 모은 강의계획서가 없습니다.\n(KIS 로그인 후 [전체 강의계획서 일괄 수집]을 누르면 전 학기 과목을 자동으로 받습니다)');
     }
     if (revItems.length) {
       const revDetailCnt = revItems.filter(([, v]) => (v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0).length;
@@ -515,12 +522,13 @@ async function init() {
 
   $('sylFetchAll')?.addEventListener('click', async () => {
     const force = !!$('sylForce')?.checked;
-    const [year, term] = String($('sylTerm')?.value || '2026:B01012').split(':');
+    const [year, term] = String($('sylTerm')?.value || 'ALL:ALL').split(':');
     const scope = String($('sylScope')?.value || 'all');
     const scopeLabel = scope === 'mine' ? ' (교양+컴공)' : '';
+    const termLabel = year === 'ALL' ? (term === '2023' ? '2023~2026 전체 학기' : '2024~2026 전체 학기') : `${year}년 ${term === 'B01011' ? '1학기' : '2학기'}`;
     $('sylStatus').textContent = await sendToKisTab(
       { type: 'kisFetchAllSyllabi', force, year, term, scope },
-      `${year}년 ${term === 'B01011' ? '1학기' : '2학기'}${scopeLabel} 강의계획서 일괄 수집을 시작합니다…`,
+      `${termLabel}${scopeLabel} 강의계획서 일괄 수집을 시작합니다…`,
       'KIS(학사정보시스템) 탭을 열고 로그인한 뒤 눌러 주세요.'
     );
   });

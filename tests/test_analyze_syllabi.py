@@ -167,6 +167,26 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             finally:
                 ans.SYL_CACHE_DIR = orig_cache
 
+    def test_load_all_syllabuses_merges_multiple_semesters(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / 'kku-syllabi-2025.json').write_text(json.dumps({
+                'kind': 'kku-syllabi',
+                'syllabuses': [
+                    {'sbjtId': 'A1', 'year': '2025', 'term': 'B01011', 'name': '과거교양', 'credit': 2},
+                    {'sbjtId': 'UNAV', 'year': '2025', 'term': 'B01011', 'unavailable': True},
+                ]
+            }, ensure_ascii=False), encoding='utf-8')
+            (d / 'kku-syllabi-2026.json').write_text(json.dumps({
+                'kind': 'kku-syllabi',
+                'syllabuses': [
+                    {'sbjtId': 'B1', 'year': '2026', 'term': 'B01012', 'name': '현재교양', 'credit': 2},
+                ]
+            }, ensure_ascii=False), encoding='utf-8')
+            merged, label = ans.load_all_syllabuses((d,))
+            self.assertEqual({x['sbjtId'] for x in merged}, {'A1', 'B1'})
+            self.assertIn('2025·2026', label)
+
 
 if __name__ == '__main__':
     unittest.main()

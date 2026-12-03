@@ -183,6 +183,47 @@ def find_latest_syllabi_json() -> Path | None:
     return valid[0][2]
 
 
+def load_all_syllabuses(dirs: tuple[Path, ...] | None = None) -> tuple[list[dict], str]:
+    """collected/ 및 Downloads 내 모든 강의계획서 JSON 을 (연도, 학기, 과목번호) 기준으로 통합 병합"""
+    candidates: list[tuple[float, Path]] = []
+    for d in (dirs if dirs is not None else (Path.home() / 'Downloads', ROOT / 'collected')):
+        if not d.exists():
+            continue
+        for pat in ('강의계획서*.json', 'kku-syllabi*.json', '다운로드*.json'):
+            for p in d.glob(pat):
+                try:
+                    candidates.append((p.stat().st_mtime, p))
+                except OSError:
+                    continue
+    candidates.sort(key=lambda x: x[0])  # 오래된 파일부터 덮어써 최신 항목 유지
+    merged: dict[tuple[str, str, str], dict] = {}
+    used_files = 0
+    years_seen: set[str] = set()
+    for _, p in candidates:
+        try:
+            obj = json.loads(p.read_text(encoding='utf-8'))
+            if not (isinstance(obj, dict) and obj.get('kind') == 'kku-syllabi' and isinstance(obj.get('syllabuses'), list)):
+                continue
+            items = [x for x in obj['syllabuses'] if isinstance(x, dict) and not x.get('unavailable') and (x.get('sbjtId') or x.get('name'))]
+            if not items:
+                continue
+            used_files += 1
+            for it in items:
+                yr = str(it.get('year') or '').strip()
+                tm = str(it.get('term') or '').strip()
+                sid = str(it.get('sbjtId') or '').strip() or f"{it.get('name','')}|{it.get('prof','')}|{it.get('bunban','')}"
+                merged[(yr, tm, sid)] = it
+                if yr:
+                    years_seen.add(yr)
+        except Exception:
+            continue
+    if not merged:
+        return [], ''
+    yr_label = '·'.join(sorted(years_seen))
+    label = f"전체 통합({yr_label} · {used_files}개 파일)" if yr_label else f"전체 통합({used_files}개 파일)"
+    return list(merged.values()), label
+
+
 def classify_course(s: dict) -> str:
     """강좌를 '교양', '전공', '기타'(일선 등) 대분류로 구분"""
     kind = str(s.get('kind') or '').strip()
@@ -939,7 +980,7 @@ function render() {{
     const etBox = etParts.length ? `<div class="et-box">${{etParts.join('')}}</div>` : '';
     const secHtml = multi ? `<details><summary>👨‍🏫 전체 ${{secs.length}}개 분반 · 교수별 비교 (${{profs.length}}명)</summary><ul class="sec-list">${{
       [...secs].sort((x, y) => ((y.etRating ?? -1) - (x.etRating ?? -1)) || (y.honeyScore - x.honeyScore) || String(x.term||'').localeCompare(String(y.term||'')) || String(x.bunban||'').localeCompare(String(y.bunban||''))).map(s =>
-        `<li><span>${{s.term ? '<small style="color:var(--muted)">[' + (s.term==='B01011'?'1학기':'2학기') + ']</small> ' : ''}}<b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' <span style="color:#fde68a">⭐' + s.etRating + '</span>' : ''}}${{(s.etReviews||[]).length ? ' <span style="color:#93c5fd">💬' + s.etReviews.length + '</span>' : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
+        `<li><span>${{s.term ? '<small style="color:var(--muted)">[' + (s.year ? String(s.year).slice(-2) + '-' : '') + (s.term==='B01011'?'1학기':'2학기') + ']</small> ' : ''}}<b>${{esc(s.bunban || '-')}}분반</b>${{depts.length > 1 && s.dept ? ' [' + esc(s.dept) + ']' : ''}} · <b>${{esc(s.prof || '미상')}}</b>${{s.etRating != null ? ' <span style="color:#fde68a">⭐' + s.etRating + '</span>' : ''}}${{(s.etReviews||[]).length ? ' <span style="color:#93c5fd">💬' + s.etReviews.length + '</span>' : ''}}${{s.time ? ' · ' + esc(s.time) : ''}}</span><span style="color:var(--accent);flex:none">${{s.honeyScore}}점</span></li>`
       ).join('')
     }}</ul></details>` : '';
     const etSearchUrl = `https://everytime.kr/lecture/search?keyword=${{encodeURIComponent(c.name || '')}}`;
@@ -1214,15 +1255,18 @@ def main(argv=None) -> int:
     ap.add_argument('--no-cache', action='store_true', help='캐시 무시하고 다시 AI 호출')
     args = ap.parse_args(argv)
 
-    in_path = Path(args.input) if args.input else find_latest_syllabi_json()
-    if not in_path or not in_path.exists():
-        print('! 강의계획서 JSON 파일을 찾지 못했습니다. --input 경로를 지정하거나 확장에서 먼저 저장하세요.')
-        return 1
-
-    raw_data = json.loads(in_path.read_text(encoding='utf-8'))
-    raw_list = raw_data.get('syllabuses') if isinstance(raw_data, dict) else raw_data
+    if args.input:
+        in_path = Path(args.input)
+        if not in_path.exists():
+            print(f'! 강의계획서 JSON 파일을 찾지 못했습니다: {in_path}')
+            return 1
+        raw_data = json.loads(in_path.read_text(encoding='utf-8'))
+        raw_list = raw_data.get('syllabuses') if isinstance(raw_data, dict) else raw_data
+        source_name = in_path.name
+    else:
+        raw_list, source_name = load_all_syllabuses()
     if not isinstance(raw_list, list) or not raw_list:
-        print(f'! {in_path} 안에 syllabuses 목록이 비어 있습니다.')
+        print('! 강의계획서 JSON 파일을 찾지 못했습니다. 확장에서 먼저 수집/저장하세요.')
         return 1
 
     by_hb, by_h = load_timetable_index()
@@ -1247,7 +1291,7 @@ def main(argv=None) -> int:
     out_js = ROOT / 'data' / 'honey_courses.js'
     out_html = ROOT / 'honey_courses_report.html'
 
-    print(f'=== 강의계획서 분석 시작: {in_path.name} ({len(targets)}/{len(enriched)}과목 · 모델={ai.model if ai else ("캐시+" + args.model if args.cached_only else "규칙")}) ===', flush=True)
+    print(f'=== 강의계획서 분석 시작: {source_name} ({len(targets)}/{len(enriched)}과목 · 모델={ai.model if ai else ("캐시+" + args.model if args.cached_only else "규칙")}) ===', flush=True)
     # 1차 즉시 정량/규칙(+기존 AI 캐시) 결과 출력 → 사용자가 AI 진행 중에도 바로 /honey에서 확인 가능
     cached_hits = 0
     results = []
@@ -1263,7 +1307,7 @@ def main(argv=None) -> int:
         payload = {
             'schema': 1,
             'generatedAt': datetime.now().isoformat(timespec='seconds'),
-            'sourceFile': in_path.name,
+            'sourceFile': source_name,
             'model': ai.model if ai else (f'{args.model}(부분캐시 {cached_hits})' if args.cached_only and cached_hits else 'rules-only'),
             'scope': args.scope,
             'analyzing': analyzing,
