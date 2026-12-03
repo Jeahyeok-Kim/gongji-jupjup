@@ -144,6 +144,98 @@ def build(terms: list[dict], term_code: str | None = None) -> dict:
             'courses': courses}
 
 
+def syllabi_to_terms(dirs: tuple[Path, ...] | None = None) -> list[dict]:
+    """수집된 강의계획서(kku-syllabi*.json)에서 학기별 개설 강좌 목록을 추출해 시간표 후보로 보충"""
+    search_dirs = dirs if dirs is not None else (gp.ROOT / 'collected', Path.home() / 'Downloads')
+    candidates: list[tuple[float, Path]] = []
+    for d in search_dirs:
+        if not d.exists():
+            continue
+        for pat in ('kku-syllabi*.json', '강의계획서*.json'):
+            for p in d.glob(pat):
+                try:
+                    candidates.append((p.stat().st_mtime, p))
+                except OSError:
+                    continue
+    candidates.sort(key=lambda x: x[0])
+    by_yt: dict[tuple[str, str], dict[str, dict]] = {}
+    mtime_by_yt: dict[tuple[str, str], int] = {}
+    for mt, p in candidates:
+        try:
+            obj = json.loads(p.read_text(encoding='utf-8-sig'))
+            items = obj.get('syllabuses') if isinstance(obj, dict) else None
+            if not isinstance(items, list):
+                continue
+            for it in items:
+                if not isinstance(it, dict) or it.get('unavailable') or not it.get('name'):
+                    continue
+                yr = str(it.get('year') or '').strip()
+                tm = str(it.get('term') or '').strip()
+                if not yr or tm not in REGULAR_TERMS:
+                    continue
+                sid = str(it.get('sbjtId') or f"{it.get('haksuId','')}|{it.get('bunban','')}|{it.get('name','')}")
+                bucket = by_yt.setdefault((yr, tm), {})
+                bucket[sid] = {
+                    'n': str(it.get('name') or '').strip(),
+                    't': str(it.get('time') or '').strip(),
+                    'd': str(it.get('dept') or '').strip(),
+                    'k': str(it.get('kind') or '').strip(),
+                    'y': str(it.get('grade') or '').strip(),
+                    'c': it.get('credit') or 0,
+                    'h': str(it.get('haksuId') or '').strip(),
+                    's': str(it.get('bunban') or '').strip(),
+                    'p': str(it.get('prof') or '').strip(),
+                    'm': str(it.get('mode') or '').strip(),
+                }
+                mtime_by_yt[(yr, tm)] = max(mtime_by_yt.get((yr, tm), 0), int(mt * 1000))
+        except Exception:
+            continue
+    return [
+        {'year': yr, 'term': tm, 'collectedAt': mtime_by_yt.get((yr, tm), 0), 'rows': list(rows_map.values()), '_from_syllabi': True}
+        for (yr, tm), rows_map in by_yt.items()
+    ]
+
+
+def collect_lecture_terms(dirs: tuple[Path, ...] | None = None) -> list[dict]:
+    """모든 kku-lectures*.json + kku-syllabi*.json 에서 학기별 최신 강좌 목록을 통합"""
+    by_yt: dict[tuple[str, str], dict] = {}
+    for sterm in syllabi_to_terms(dirs):
+        key = (str(sterm.get('year') or ''), str(sterm.get('term') or ''))
+        if len(sterm.get('rows') or []) >= MIN_REGULAR:
+            by_yt[key] = sterm
+    for p in st.find_exports('lectures'):
+        try:
+            d = json.loads(p.read_text(encoding='utf-8-sig'))
+        except Exception:
+            continue
+        for t in d.get('terms') or []:
+            if not isinstance(t, dict) or not (t.get('rows') or []):
+                continue
+            key = (str(t.get('year') or ''), str(t.get('term') or ''))
+            prev = by_yt.get(key)
+            # kku-lectures 가 충분한 과목 수를 가지면 계획서보다 시간/방식 정보 우선
+            if prev is None or prev.get('_from_syllabi') or len(t['rows']) >= len(prev.get('rows') or []):
+                by_yt[key] = t
+    return list(by_yt.values())
+
+
+def build_by_term(terms: list[dict]) -> dict[str, dict]:
+    """1학기('1', B01011) 및 2학기('2', B01012) 각각의 최신 정규 학기 시간표를 생성"""
+    out: dict[str, dict] = {}
+    for code, short_key in (('B01011', '1'), ('B01012', '2')):
+        cands = [t for t in terms if t.get('term') == code and len(t.get('rows') or []) >= MIN_REGULAR]
+        if not cands:
+            cands = [t for t in terms if t.get('term') == code and (t.get('rows') or [])]
+        if not cands:
+            continue
+        cands.sort(key=lambda t: (str(t.get('year') or ''), len(t.get('rows') or []), t.get('collectedAt') or 0))
+        picked = cands[-1]
+        built = build([picked], code)
+        built['meta']['yearsAvailable'] = sorted({str(t.get('year') or '') for t in cands if t.get('year')})
+        out[short_key] = built
+    return out
+
+
 HEADER = '// 공지 줍줍 강의 시간표 (build_timetable.py 가 만든 파일입니다. 직접 고치지 마세요)\n'
 
 
@@ -155,15 +247,26 @@ def main(argv=None) -> int:
     ap.add_argument('--force', action='store_true', help='과목 수가 훨씬 적은 다른 학기 자료라도 덮어쓰기')
     args = ap.parse_args(argv)
     paths = [Path(args.input)] if args.input else st.find_exports('lectures')[-1:]
-    if not paths:
+    if not paths and args.input:
         print('kku-lectures-날짜.json 파일을 찾지 못했습니다. KIS에서 과목조회를 한 뒤 확장에서 내보내세요.')
         return 1
-    data = json.loads(paths[0].read_text(encoding='utf-8-sig'))
+    if args.input:
+        data = json.loads(paths[0].read_text(encoding='utf-8-sig'))
+        terms = data.get('terms', [])
+        by_term = {}
+    else:
+        terms = collect_lecture_terms()
+        if not terms:
+            print('kku-lectures-날짜.json 파일을 찾지 못했습니다. KIS에서 과목조회를 한 뒤 확장에서 내보내세요.')
+            return 1
+        by_term = build_by_term(terms)
     try:
-        result = build(data.get('terms', []), args.term)
+        result = build(terms, args.term)
     except ValueError as e:
         print(f'  ! {e}')
         return 1
+    if by_term:
+        result['byTerm'] = by_term
     old = None if (args.term or args.force) else keep_existing(Path(args.out), result['meta'])
     if old:
         m = result['meta']
@@ -172,9 +275,11 @@ def main(argv=None) -> int:
         return 0
     Path(args.out).write_text(HEADER + 'window.GONGJI_TIMETABLE = ' + json.dumps(result, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
     m = result['meta']
-    print(f'완료: {args.out} 에 {m["year"]}년 {m["termName"]} 강의 {m["count"]}개 저장 '
+    bt_parts = [f"{k}학기:{v['meta']['year']}({v['meta']['count']})" for k, v in sorted(by_term.items())]
+    bt_info = f" · 학기별({', '.join(bt_parts)})" if bt_parts else ''
+    print(f'완료: {args.out} 에 {m["year"]}년 {m["termName"]} 강의 {m["count"]}개 저장{bt_info} '
           f'(실시간 온라인 {m["live"]}개 · 시간 없는 이러닝 등 {m["elearn"]}개 · 시간을 읽지 못해 건너뜀 {m["skipped"]}개)')
-    if not args.input:
+    if not args.input and paths:
         # 가장 최근 것만 남기고 예전에 받은 강의 시간표 파일은 collected/원본 으로 옮긴다 (확장이 받을 때마다 쌓이지 않게)
         older = [p for p in st.find_exports('lectures') if p.resolve() != paths[0].resolve()]
         if older:

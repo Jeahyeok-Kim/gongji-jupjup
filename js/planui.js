@@ -20,9 +20,22 @@
     const TT = root.GONGJI_TIMETABLE || null;
     const REQ = root.GONGJI_GRADREQ || null;
     const CU = root.GongjiCurriculum || null;
-    const groups = P.groupOffered(TT);
+    const groupsCache = new Map();
+    const activeTermNum = () => {
+      const def = P.nextTerm(deps.now).split('-')[1] || '1';
+      return (st && st.prefs && (st.prefs.planTerm === '1' || st.prefs.planTerm === '2')) ? st.prefs.planTerm : def;
+    };
+    const activeTT = (termNum) => {
+      const tn = termNum || activeTermNum();
+      return (P.selectTimetable ? P.selectTimetable(TT, tn) : TT) || TT;
+    };
+    const activeGroups = (termNum) => {
+      const tn = termNum || activeTermNum();
+      if (!groupsCache.has(tn)) groupsCache.set(tn, P.groupOffered(activeTT(tn)));
+      return groupsCache.get(tn);
+    };
     let catalog = null;
-    const cat = () => (catalog = catalog || P.buildCatalog(TT, root.GONGJI_COURSES));
+    const cat = () => (catalog = catalog || P.buildCatalog(activeTT(), root.GONGJI_COURSES));
 
     const curTermKey = `${P.currentTerm(deps.now).year}-${P.currentTerm(deps.now).term}`;
     const st = {
@@ -30,7 +43,7 @@
       history: P.cleanHistory(store.get('history', [])),
       req: store.get('gradReq', null) || {},
       transferred: (store.get('transferredCourses', []) || []).filter((x) => x && x.name),
-      prefs: Object.assign({ target: null, quotaMajor: null, quotaGeneral: null, grades: [], include: { major: true, general: true, elearn: true, live: true }, avoid: [], takenNow: true, semesters: null, locked: [], excluded: [] },
+      prefs: Object.assign({ planTerm: null, target: null, quotaMajor: null, quotaGeneral: null, grades: [], include: { major: true, general: true, elearn: true, live: true }, avoid: [], takenNow: true, semesters: null, locked: [], excluded: [] },
         store.get('planPrefs', null) || {}),
       lastTerm: store.get('histLastTerm', curTermKey),
       paste: null,
@@ -1791,7 +1804,7 @@
       if (!hasM && !hasG) return { major: tgt, general: tgt, strict: false, freeQuota: true, hasM: false, hasG: false };
       const m = hasM ? Math.max(0, Math.min(24, Number(p.quotaMajor) || 0)) : Math.max(0, tgt - (Number(p.quotaGeneral) || 0));
       const g = hasG ? Math.max(0, Math.min(24, Number(p.quotaGeneral) || 0)) : Math.max(0, tgt - m);
-      return { major: m, general: g, strict: true, freeQuota: false, hasM, hasG };
+      return { major: m, general: g, strict: Boolean(hasM && hasG), freeQuota: false, hasM, hasG };
     }
 
     // 추천: 6가지 세부 안을 함께 계산하고, 고른 안을 보여 준다
@@ -1799,8 +1812,9 @@
       const left = leftNow();
       const tgt = Number(st.prefs.target) || defaultTarget();
       const q = effectiveQuota(left, st.prefs, tgt);
+      const curGroups = activeGroups();
       st.alts = P.alternatives({
-        groups, taken: takenSet(), left, target: tgt, quota: { major: q.major, general: q.general },
+        groups: curGroups, taken: takenSet(), left, target: tgt, quota: { major: q.major, general: q.general },
         strictQuota: q.strict, freeQuota: q.freeQuota,
         grades: st.prefs.grades, dept: dept(), extraDepts: extraDepts(), deptCourses: deptCourses(), myGrade: nextGrade(),
         include: st.prefs.include, avoidDays: st.prefs.avoid, locked: st.prefs.locked, excluded: st.prefs.excluded
@@ -1823,26 +1837,96 @@
       return h('button', { type: 'button', class: 'chip small' + (extra ? ' ' + extra : ''), 'aria-pressed': String(!!on), onclick }, label);
     }
 
+    function planTermMeta() {
+      const nt = P.nextTerm(deps.now);
+      const [ny, nterm] = nt.split('-');
+      const cur = P.currentTerm(deps.now);
+      const wanted = activeTermNum();
+      const targetYear = (wanted === nterm)
+        ? Number(ny)
+        : (wanted === '1' && cur.term === '2' ? cur.year + 1 : cur.year);
+      const ttNow = activeTT(wanted) || {};
+      const m = ttNow.meta || {};
+      const wantedCode = wanted === '1' ? 'B01011' : 'B01012';
+      const isSim = String(m.year || '') !== String(targetYear) || (m.term && m.term !== wantedCode);
+      const has1 = Boolean((TT && TT.byTerm && TT.byTerm['1']) || (TT && TT.meta && TT.meta.term === 'B01011'));
+      const has2 = Boolean((TT && TT.byTerm && TT.byTerm['2']) || (TT && TT.meta && TT.meta.term === 'B01012'));
+      return { nt, ny, nterm, wanted, targetYear, ttNow, m, isSim, has1, has2 };
+    }
+
     function renderPlanForm() {
       const Tx = T();
       const p = st.prefs;
       const left = leftNow();
       const sem = semLeft();
       const pc = P.pace(left.total, sem, 21);
-      const nt = P.nextTerm(deps.now);
-      const [ny, nterm] = nt.split('-');
+      const { nterm, wanted, targetYear, ttNow, m, isSim, has1, has2 } = planTermMeta();
       const setPref = (patch) => { Object.assign(st.prefs, patch); save(); renderPlan(); };
+      const switchPlanTerm = (tn) => {
+        if (wanted === tn) return;
+        st.prefs.planTerm = tn;
+        st.prefs.locked = [];
+        st.prefs.excluded = [];
+        save();
+        if (st.result) runSoon();
+        else renderPlan();
+      };
       const allGrades = !p.grades || !p.grades.length;
+      const lang = currentLang();
+      const termUi = {
+        ko: {
+          row: '추천 학기',
+          custom: (t) => `${t} (직접 선택)`,
+          simTag: (y, tn) => `${y}년 ${tn} 기반 예상`,
+          simDesc: (ty, wt, ry, rtn, cnt) => `${ty}년 ${wt}학기 공식 개설 목록 공개 전이라, 직전 동일 학기인 ${ry}년 ${rtn}(${cnt}강좌) 기준으로 유사 개설을 가정해 추천해요.`,
+          btn: (w, ty, isN) => isN ? `${w}학기 (${ty}-${w} 대비)` : `${w}학기 기준`
+        },
+        en: {
+          row: 'Target semester',
+          custom: (t) => `${t} (Selected)`,
+          simTag: (y, tn) => `Simulated from ${y} ${tn}`,
+          simDesc: (ty, wt, ry, rtn, cnt) => `${ty} Sem ${wt} official catalog is not out yet — simulating from ${ry} ${rtn} (${cnt} sections).`,
+          btn: (w, ty, isN) => isN ? `Sem ${w} (${ty}-${w})` : `Sem ${w}`
+        },
+        zh: {
+          row: '推荐学期',
+          custom: (t) => `${t} (已选择)`,
+          simTag: (y, tn) => `基于 ${y}年${tn} 预测`,
+          simDesc: (ty, wt, ry, rtn, cnt) => `${ty}年第${wt}学期官方课表尚未发布，基于上一学年同期的${ry}年${rtn}(${cnt}门课程)模拟推荐。`,
+          btn: (w, ty, isN) => isN ? `第${w}学期 (${ty}-${w})` : `第${w}学期`
+        },
+        ja: {
+          row: '対象学期',
+          custom: (t) => `${t} (選択中)`,
+          simTag: (y, tn) => `${y}年${tn} ベース予測`,
+          simDesc: (ty, wt, ry, rtn, cnt) => `${ty}年度${wt}学期の公式時間割が未公開のため、前年の${ry}年${rtn}(${cnt}科目)を基に推定して提案します。`,
+          btn: (w, ty, isN) => isN ? `${w}学期 (${ty}-${w})` : `${w}学期`
+        }
+      }[lang] || {
+        row: '추천 학기',
+        custom: (t) => `${t} (직접 선택)`,
+        simTag: (y, tn) => `${y}년 ${tn} 기반 예상`,
+        simDesc: (ty, wt, ry, rtn, cnt) => `${ty}년 ${wt}학기 공식 개설 목록 공개 전이라, 직전 동일 학기인 ${ry}년 ${rtn}(${cnt}강좌) 기준으로 유사 개설을 가정해 추천해요.`,
+        btn: (w, ty, isN) => isN ? `${w}학기 (${ty}-${w} 대비)` : `${w}학기 기준`
+      };
+      const refTermLabel = m.termName || (wanted === '1' ? '1학기' : '2학기');
+      const kickerBase = wanted === nterm
+        ? Tx.planNext(Tx.termName(targetYear, wanted))
+        : termUi.custom(Tx.termName(targetYear, wanted));
+      const simNote = isSim && m.year
+        ? termUi.simDesc(targetYear, wanted, m.year, refTermLabel, ((ttNow.courses || []).length).toLocaleString('ko-KR'))
+        : null;
       return h('div', { class: 'plan-form' },
         h('div', { class: 'plan-hero' },
           h('div', null,
-            h('p', { class: 'plan-kicker' }, Tx.planNext(Tx.termName(ny, nterm))),
+            h('p', { class: 'plan-kicker' }, kickerBase, ' ',
+              (m.year && isSim) ? h('span', { class: 'plan-sim-tag', style: 'margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)' }, termUi.simTag(m.year, refTermLabel)) : null),
             h('p', { class: 'plan-big' }, left.total !== null && sem ? Tx.planPace(left.total, sem, pc.per) : Tx.histLeftUnknown)),
+          simNote ? h('p', { class: 'plan-split', style: 'margin-top:4px' }, simNote) : null,
           pc.over ? h('p', { class: 'plan-side warn-note' }, Tx.planPaceOver) : null,
           (() => {
             const tgt = Number(p.target) || defaultTarget();
             const q = effectiveQuota(left, p, tgt);
-            const lang = currentLang();
             if (q.freeQuota) {
               const freeSplitMsg = lang === 'en' ? `Recommending ${tgt} credits freely without major/gen-ed caps`
                 : lang === 'zh' ? `不限制专业/通识比例，自由推荐 ${tgt} 学分`
@@ -1852,6 +1936,10 @@
             }
             return left.major !== null || left.general !== null ? h('p', { class: 'plan-split' }, Tx.planSplit(tgt, q.major, q.general)) : null;
           })()),
+        (has1 || has2) ? h('div', { class: 'plan-row' }, h('span', { class: 'plan-row-label' }, termUi.row),
+          h('div', { class: 'chips' },
+            has1 ? chipToggle(termUi.btn('1', targetYear, nterm === '1'), wanted === '1', () => switchPlanTerm('1')) : null,
+            has2 ? chipToggle(termUi.btn('2', targetYear, nterm === '2'), wanted === '2', () => switchPlanTerm('2')) : null)) : null,
         (() => {
           const tgt = Number(p.target) || defaultTarget();
           const inc = p.include || {};
@@ -2109,7 +2197,7 @@
           } }, Tx.planToTt),
           root.GongjiTTImage ? h('button', { type: 'button', class: 'btn', onclick: () => {
             const alt = (st.alts || []).find((a) => a.key === st.altKey);
-            const [ny, nt] = P.nextTerm(deps.now).split('-');
+            const { targetYear: ny, wanted: nt } = planTermMeta();
             const el = r.picks.filter((x) => !x.section.t.length).map((x) => x.group.name);
             root.GongjiTTImage.download(P.toClasses(r.picks), {
               kicker: Tx.planTitle, title: Tx.termName(ny, nt), sub: `${r.credits}${Tx.creditUnit}${alt ? ' · ' + Tx['alt_' + alt.key] : ''}`,
@@ -2124,15 +2212,17 @@
     function renderPlan() {
       const Tx = T();
       const box = $('#plan-view');
-      if (!groups.length) {
+      const curGroups = activeGroups();
+      if (!curGroups.length) {
         box.replaceChildren(h('div', { class: 'plan-head' }, h('h2', null, Tx.planTitle)), h('p', { class: 'empty' }, Tx.planNoData));
         return;
       }
-      const m = (TT && TT.meta) || {};
+      const ttNow = activeTT() || {};
+      const m = ttNow.meta || {};
       box.replaceChildren(
         h('div', { class: 'plan-head' }, h('h2', null, Tx.planTitle), h('p', { class: 'help' }, Tx.planHelp)),
         h('div', { class: 'plan-cols' }, renderPlanForm(), renderResult() || h('div', { class: 'plan-result plan-empty' }, h('p', null, Tx.planHint))),
-        h('p', { class: 'fine plan-data' }, Tx.planData(m.year || '', m.termName || '', (TT.courses || []).length, m.live || 0, m.elearn || 0)),
+        h('p', { class: 'fine plan-data' }, Tx.planData(m.year || '', m.termName || '', (ttNow.courses || []).length, m.live || 0, m.elearn || 0)),
         h('p', { class: 'fine' }, Tx.planDataNote));
     }
 
@@ -2172,7 +2262,7 @@
         const DI18n = window.GongjiDeptI18n || root.GongjiDeptI18n;
         const curLang = currentLang();
         const mine = (g) => (P.deptMatch(g.dept, dept()) ? 0 : 1);
-        return groups
+        return activeGroups()
           .map((g) => ({
             g,
             score: CU && CU.matchCourseName ? CU.matchCourseName(q, g.name) : (P.normName(g.name).includes(n) ? 80 : 0)
@@ -2188,7 +2278,7 @@
       },
       // 과목을 추천에 고정하고 추천 화면으로
       pin(key) {
-        const g = groups.find((x) => x.key === key);
+        const g = activeGroups().find((x) => x.key === key);
         if (!g) return;
         st.prefs.locked = st.prefs.locked.filter((x) => x.key !== key).concat({ key, s: g.sections[0].s });
         st.prefs.excluded = st.prefs.excluded.filter((x) => x !== key);

@@ -1246,9 +1246,20 @@
     return routes;
   }
 
+  function selectTimetable(tt, wantedTerm) {
+    if (!tt || typeof tt !== 'object') return null;
+    const t = String(wantedTerm || '').trim();
+    if (t && tt.byTerm && tt.byTerm[t] && Array.isArray(tt.byTerm[t].courses) && tt.byTerm[t].courses.length) {
+      return tt.byTerm[t];
+    }
+    const code = t === '1' ? 'B01011' : (t === '2' ? 'B01012' : '');
+    if (code && tt.meta && tt.meta.term === code) return tt;
+    return tt;
+  }
+
   return {
     normName, cleanKind, area, genArea, cleanHistory, totals, byTerm, termKey, requirement, remaining,
-    currentTerm, semestersLeft, pace, nextTerm, buildCatalog, parsePaste, overlaps, groupOffered, modeOf, split,
+    currentTerm, semestersLeft, pace, nextTerm, selectTimetable, buildCatalog, parsePaste, overlaps, groupOffered, modeOf, split,
     candidates, recommend, toClasses, deptMatch, alternatives, roadmap, daysUsed, earliest, analyzeRoutes,
     GRADES, cleanGrade, gpa, requiredLeft, simGpa,
     findDept, resolveDept, searchDepts, DEPT_MAP

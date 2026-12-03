@@ -334,3 +334,16 @@ test('목표 졸업 평점 역산기: 12학점 4.25에서 35학점 남았을 때
   const resZero = P.simGpa(12, 4.25, 35, 0.50);
   assert.strictEqual(resZero.status, 'achieved');
 });
+
+test('selectTimetable: 다음 학기(1학기/2학기)에 맞는 참고 시간표 버킷을 고른다', () => {
+  const tt = {
+    meta: { year: '2026', term: 'B01012', termName: '2학기', count: 1 },
+    courses: [course('웹프로그래밍', 'W1', '01', '전선', '2', 3, [])],
+    byTerm: {
+      '1': { meta: { year: '2026', term: 'B01011', termName: '1학기', count: 1 }, courses: [course('알고리즘', 'A1', '01', '전필', '3', 3, [])] },
+      '2': { meta: { year: '2026', term: 'B01012', termName: '2학기', count: 1 }, courses: [course('웹프로그래밍', 'W1', '01', '전선', '2', 3, [])] }
+    }
+  };
+  assert.strictEqual(P.selectTimetable(tt, '1').courses[0].n, '알고리즘');
+  assert.strictEqual(P.selectTimetable(tt, '2').courses[0].n, '웹프로그래밍');
+});

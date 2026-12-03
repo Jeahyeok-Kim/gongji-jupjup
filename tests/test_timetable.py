@@ -90,6 +90,15 @@ class BuildTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             bt.build([{'term': 'B01012', 'rows': []}], 'X')
 
+    def test_build_by_term_keeps_first_and_second_semesters(self):
+        t1 = {'year': '2026', 'term': 'B01011', 'collectedAt': 1, 'rows': [{'n': '알고리즘', 't': '월1000-1130', 's': '01', 'h': 'H1'}]}
+        t2 = {'year': '2026', 'term': 'B01012', 'collectedAt': 2, 'rows': [{'n': '웹프로그래밍', 't': '화1000-1130', 's': '01', 'h': 'H2'}]}
+        by_t = bt.build_by_term([t1, t2])
+        self.assertEqual(by_t['1']['meta']['termName'], '1학기')
+        self.assertEqual(by_t['1']['courses'][0]['n'], '알고리즘')
+        self.assertEqual(by_t['2']['meta']['termName'], '2학기')
+        self.assertEqual(by_t['2']['courses'][0]['n'], '웹프로그래밍')
+
 
 if __name__ == '__main__':
     unittest.main()
