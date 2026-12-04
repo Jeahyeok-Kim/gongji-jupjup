@@ -167,11 +167,29 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertEqual(rs_miss['knownSum'], 0)
 
         eval_syl = {'sbjtId': 'E001', 'name': '평가명시과목', 'prof': '박교수', 'kind': '전선', 'credit': 3,
-                    'rates': {'examMid': 0, 'examFinal': 60, 'attend': 10, 'task': 20, 'participate': 10, 'rateSource': 'eval'}}
+                    'rates': {'examMid': 0, 'examFinal': 60, 'attend': 10, 'task': 20, 'participate': 10, 'rateSource': 'eval', 'evalSchemaV': 2}}
         rs_eval = ans.rate_summary(eval_syl)
         self.assertTrue(rs_eval['hasExplicitExam'])
         self.assertEqual(rs_eval['knownSum'], 100)
         self.assertEqual(rs_eval['examSum'], 60)
+
+        # v1.8.2 결함 데이터(중간0/기말0 + 출석15% 등 합계 90 미만, evalSchemaV 없음)는 미표기로 강제
+        buggy_old_syl = {'sbjtId': 'B001', 'name': '지역재생리빙랩', 'prof': '', 'kind': '소양', 'credit': 2,
+                         'rates': {'examMid': 0, 'examFinal': 0, 'attend': 15, 'task': 0, 'evalItems': [], 'rateSource': 'eval'}}
+        rs_bug = ans.rate_summary(buggy_old_syl)
+        self.assertFalse(rs_bug['hasExplicitExam'])
+        row_bug = ans.build_course_row(buggy_old_syl, ans.heuristic_analyze(buggy_old_syl), {}, {})
+        self.assertFalse(row_bug['hasExplicitExam'])
+        self.assertTrue(any('미공개' in c for c in row_bug['cons']))
+
+        # v1.8.3(evalSchemaV=2)에서도 합계 90 미만이거나 시험 공개여부 false면 시험없음 단정 금지
+        partial_v2 = {'sbjtId': 'P002', 'name': '미입력과목', 'prof': '김교수', 'kind': '전선', 'credit': 3,
+                      'rates': {'examMid': 0, 'examFinal': 0, 'attend': 15, 'openFlags': {'중간고사': False}, 'rateSource': 'eval', 'evalSchemaV': 2}}
+        self.assertFalse(ans.rate_summary(partial_v2)['hasExplicitExam'])
+
+        true_noexam_v2 = {'sbjtId': 'N002', 'name': '진짜무시험', 'prof': '최교수', 'kind': '소양', 'credit': 2,
+                          'rates': {'examMid': 0, 'examFinal': 0, 'attend': 20, 'task': 40, 'prac': 40, 'openFlags': {'중간고사': True, '기말고사': True}, 'rateSource': 'eval', 'evalSchemaV': 2}}
+        self.assertTrue(ans.rate_summary(true_noexam_v2)['hasExplicitExam'])
         self.assertIn('4h', row_lab['fitAvoid'])
 
         # 부정문('안빡쎄고', '발표 없음')은 오탐 감점하지 않고, 실제 자력 현장실습 조건은 단점으로 노출
@@ -244,6 +262,13 @@ class AnalyzeSyllabiTest(unittest.TestCase):
                 self.assertIn('시험이 깔끔하고 꿀강입니다', fake.prompts[1])
                 ans.ai_analyze(syl, fake, use_cache=True, rev=rev)
                 self.assertEqual(len(fake.prompts), 2)
+                # 동일 sbjtId라도 다른 과목/학기면 allow_stale=True에서 교차 오염되지 않아야 함
+                other_course = {'sbjtId': 'C002', 'year': '2026', 'term': 'B01012', 'name': '완전다른과목', 'prof': '김교수', 'dept': '경영학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
+                self.assertIsNone(ans.load_cached_ai(other_course, 'qwen3:8b', allow_stale=True))
+                same_course_diff_prompt = {**syl, 'rates': {'examMid': 20, 'examFinal': 40}}
+                hit_same = ans.load_cached_ai({**same_course_diff_prompt, 'year': '', 'term': ''}, 'qwen3:8b', allow_stale=True)
+                self.assertIsNotNone(hit_same)
+                self.assertEqual(hit_same['oneLine'], '에타 평이 좋은 편입니다.')
             finally:
                 ans.SYL_CACHE_DIR = orig_cache
 

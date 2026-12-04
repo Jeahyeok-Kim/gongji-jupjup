@@ -6,21 +6,21 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-03 22:44",
+  "generatedAt": "2026-12-04 13:16",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
    "months": 6,
    "days": null,
-   "since": "2026-06-03"
+   "since": "2026-06-04"
   },
   "stats": {
-   "collected": 1314,
-   "processed": 871,
+   "collected": 1316,
+   "processed": 873,
    "fromCache": 871,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1337,
+   "droppedValues": 1338,
    "summaryRetried": 15,
    "summaryDraft": 19,
    "summaryComposed": 34,
@@ -113,6 +113,150 @@
   }
  ],
  "notices": [
+  {
+   "id": "2-18-120261",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120261&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 50,
+   "bodyStatus": "poster",
+   "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 러닝커뮤니티 수상자 안내",
+   "titleTr": {
+    "en": "[AIX University Education Innovation Institute MOOC Leadership College Unit] 2026 Academic Year Second Semester K-MOOC Running Community Winners Announcement",
+    "zh": "[AIX大学教育创新研究院MOOC领导学院单位] 2026学年第二学期K-MOOC运行社区获奖者通知",
+    "ja": "[AIX大学教育創新研究院MOOCリーダー学院ユニット] 2026学年度第2学期K-MOOCランニングコミュニティ受賞者案内"
+   },
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    }
+   ],
+   "summary": {
+    "ko": "2026학년도 2학기 K-MOOC 러닝커뮤니티 수상자 발표예요.",
+    "en": "The winners of the 2026 Academic Year Second Semester K-MOOC Running Community are announced.",
+    "zh": "2026学年第二学期K-MOOC运行社区的获奖者公布。",
+    "ja": "2026学年度第2学期K-MOOCランニングコミュニティの受賞者が発表されました。"
+   },
+   "terms": [
+    "K-MOOC",
+    "창업"
+   ],
+   "regulation": {
+    "id": "kmooc",
+    "title": {
+     "ko": "K-MOOC 학점 인정",
+     "en": "K-MOOC credit recognition",
+     "zh": "K-MOOC学分认定",
+     "ja": "K-MOOCの単位認定"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 K-MOOC강좌 학점인정 시행내규",
+     "no": "6",
+     "article": "학점인정 범위",
+     "quote": "① 매학기 지정된 교과목 내에서 재학 중 4학점 이내로 인정한다.",
+     "tr": {
+      "en": "① The credit hours recognized per semester are limited to four credits or less within the designated courses.",
+      "zh": "① 每学期在指定课程内最多承认4个学分。",
+      "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "7-1-36322",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36322&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 23,
+   "bodyStatus": "text",
+   "title": "2026.동계 니시큐슈대 Inbound 프로그램 내국인 참가자 모집 면접 안내",
+   "titleTr": {
+    "en": "2026 Winter Nishikyushu University Inbound Program Domestic Participant Recruitment Interview Notice",
+    "zh": "2026冬季尼西九州大学Inbound项目国内参与者招募面试通知",
+    "ja": "2026冬季ニシキュウシューウニバーシティインバウンドプログラム国内参加者募集面接案内"
+   },
+   "category": "event",
+   "deadline": "2026-12-07T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "내국인 참가자",
+    "en": "Domestic participants",
+    "zh": "国内参与者",
+    "ja": "国内参加者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "가. 일자: 2026. 12. 7.(월)\n나. 개인별 시간: \"첨부파일 참조“",
+    "eligibility": "1. 2026.동계 니시큐슈대 Inbound 프로그램 내국인 참가자 모집을 위한 개인별 면접 일정을 아래와 같이 공지합니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026.동계 니시큐슈대 Inbound 프로그램 내국인 참가자 모집 면접일시.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "니시큐슈대 inbound 프로그램 면접 일정을 안내해요. 내국인 참가자가 12월 7일까지 신청하면 공인어학성적 증명서 제출하고, 대기장소는 국제교육관(U5) 201호예요.",
+    "en": "Nishikyushu University inbound program interview schedule is announced. Domestic participants who apply by December 7th will need to submit a certificate of public language proficiency, and the waiting area is Room 201, International Education Building (U5).",
+    "zh": "尼西九州大学inbound项目面试日程已公布。在国内参与者于12月7日前申请后，需提交公开语言成绩证明文件，等候地点为国际教育馆（U5）201室。",
+    "ja": "ニシキュウシューウニバーシティインバウンドプログラムの面接日程を案内します。国内参加者が12月7日までに申請すると、公認語学成績証明書の提出が必要となり、待機場所は国際教育館（U5）201号室です。"
+   },
+   "terms": [
+    "면접",
+    "공결",
+    "수료",
+    "증명서"
+   ],
+   "regulation": {
+    "id": "attendance",
+    "title": {
+     "ko": "출석과 시험 응시 자격",
+     "en": "Attendance and exam eligibility",
+     "zh": "出勤与考试资格",
+     "ja": "出席と試験の受験資格"
+    },
+    "quote": "수강 신청한 전 과목에 대하여 매 시간 출석하여야 하며 정당한 사유 없이 당해 학기 총 수업시간의 1/3 이상을 결석하는 경우 그 교과목 시험에 응시할 자격이 없다.",
+    "tr": {
+     "en": "You must attend every class for all registered courses; if you are absent for one third or more of the semester's total class hours without a valid reason, you are not eligible to take that course's exams.",
+     "zh": "所有已选课程均须每节课出勤;无正当理由缺勤达到本学期总课时三分之一以上者,无资格参加该课程考试。",
+     "ja": "履修登録した全科目に毎時間出席しなければならず、正当な理由なく当該学期の総授業時間の1/3以上欠席した場合、その科目の試験を受ける資格がない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "28",
+     "article": "시험응시자격 등",
+     "quote": "① 학생은 당해 교과목 총수업시간수의 3분의 1 이상 결석하면 그 교과목의 시험에 응할 자격이 없다.",
+     "tr": {
+      "en": "① A student is not eligible to take an exam in a course if they have missed more than one-third of the total class hours for that course.",
+      "zh": "① 学生若在某门课程中缺勤超过该课程总授课时数的三分之一，则不具备参加该课程考试的资格。",
+      "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   }
+  },
   {
    "id": "2-18-120260",
    "boardName": "학사공지",

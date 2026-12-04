@@ -12,9 +12,22 @@ let boards = [];
 let pageReady = false;
 let clearArmed = false;
 
+async function getAllStoredFast() {
+  if (typeof chrome?.storage?.local?.getKeys === 'function') {
+    const keys = await chrome.storage.local.getKeys();
+    const out = {};
+    for (let i = 0; i < keys.length; i += 800) {
+      const part = await chrome.storage.local.get(keys.slice(i, i + 800));
+      Object.assign(out, part);
+    }
+    return out;
+  }
+  return await chrome.storage.local.get(null);
+}
+
 // ---------- 저장된 자료 ----------
 async function loadStored() {
-  const all = await chrome.storage.local.get(null);
+  const all = await getAllStoredFast();
   const notices = [];
   let lectures = 0;
   let syllabi = 0;
@@ -23,13 +36,13 @@ async function loadStored() {
     else if (key.startsWith('lec:') && /^\d{4}$/.test(String(value?.year || ''))) lectures += value?.rows?.length ?? 0;
     else if (key.startsWith('syl:') && key !== 'syl:status' && value?.sbjtId && /^\d{4}$/.test(String(value?.year || ''))) syllabi += 1;
   }
-  return { notices, lectures, syllabi, hasRef: !!(all['ref:kku'] || all['ref:rule']) };
+  return { all, notices, lectures, syllabi, hasRef: !!(all['ref:kku'] || all['ref:rule']) };
 }
 
 const shortDate = (ymd) => { const [, m, d] = String(ymd).split('-').map(Number); return `${m}월 ${d}일`; };
 
-async function renderCounts() {
-  const { notices, lectures, syllabi, hasRef } = await loadStored();
+async function renderCounts(preloaded = null) {
+  const { notices, lectures, syllabi, hasRef } = preloaded || await loadStored();
   const s = await globalThis.kkuSettings();
   const since = globalThis.kkuSince(s.keepMonths);
   const inWindow = notices.filter((n) => !n?.date || String(n.date).slice(0, 10) >= since).length;
@@ -270,8 +283,8 @@ async function onStop() {
 }
 
 // ---------- 강의 시간표 ----------
-async function renderLectures() {
-  const all = await chrome.storage.local.get(null);
+async function renderLectures(cachedAll = null) {
+  const all = cachedAll || await getAllStoredFast();
   const badKeys = Object.keys(all).filter((k) =>
     /^lec:(?:ALL|undefined|null)(?::|$)/i.test(k) ||
     /^syl:(?:ALL|undefined|null|https?:)(?::|$)/i.test(k) ||
@@ -352,6 +365,20 @@ async function renderLectures() {
     $('sylBar').style.width = '5%';
     $('sylProgText').textContent = sylSt?.currentName || '준비 중…';
   }
+  const etCrawl = all.etCrawl;
+  const etRunning = Boolean(etCrawl?.active && Array.isArray(etCrawl.queue) && etCrawl.queue.length > 0);
+  if ($('etFetchAll')) $('etFetchAll').disabled = etRunning;
+  if ($('etExamBoost')) $('etExamBoost').disabled = etRunning;
+  if ($('etStop')) $('etStop').hidden = !etRunning;
+  if ($('etProgress')) $('etProgress').hidden = !etRunning;
+  if (etRunning) {
+    const qTot = etCrawl.queue.length;
+    const qIdx = Math.min(qTot, Number(etCrawl.idx || 0));
+    const epct = Math.min(100, Math.round((qIdx / Math.max(1, qTot)) * 100));
+    $('etBar').style.width = `${epct}%`;
+    const tag = etCrawl.mode === 'exam' ? '📝 시험·후기 보강' : '⭐ 에타 강의평';
+    $('etProgText').textContent = `${tag} ${qIdx.toLocaleString('ko-KR')} / ${qTot.toLocaleString('ko-KR')} (${epct}%)`;
+  }
   const sylBox = $('sylStatus');
   if (sylBox) {
     sylBox.className = 'status' + (sylSt?.state === 'error' ? ' error' : '');
@@ -373,9 +400,9 @@ async function renderLectures() {
     if (shownCount) {
       const hasAllExpectedYears = !isAllMode || expectedYears.every((y) => sylItems.some(([, v]) => String(v.year) === y));
       const scopeSylItems = matchedTerm ? termSylItems : sylItems;
-      const evalCnt = scopeSylItems.filter(([, v]) => v?.rates?.rateSource === 'eval').length;
+      const evalCnt = scopeSylItems.filter(([, v]) => v?.rates?.rateSource === 'eval' && Number(v?.rates?.evalSchemaV || 0) >= 2).length;
       const weeksCnt = scopeSylItems.filter(([, v]) => Array.isArray(v?.weeks) && v.weeks.length > 0).length;
-      const legacyCnt = scopeSylItems.filter(([, v]) => !(v?.rates && 'rateSource' in v.rates)).length;
+      const legacyCnt = scopeSylItems.filter(([, v]) => !(v?.rates && Number(v.rates.evalSchemaV || 0) >= 2)).length;
       const doneAll = hasAllExpectedYears && legacyCnt === 0 && ((totalTargets > 0 && shownCount + shownUnavail >= totalTargets) || (sylSt?.state === 'ok' && (isAllMode ? sylSt.year === 'ALL' : `${sylSt.year}:${sylSt.term}` === prefTerm)));
       parts.push(
         doneAll
@@ -424,7 +451,8 @@ async function onClear() {
 }
 
 async function refreshAll() {
-  await Promise.all([renderHero(), renderCounts(), renderLectures()]);
+  const loaded = await loadStored();
+  await Promise.all([renderHero(), renderCounts(loaded), renderLectures(loaded.all)]);
   if (boards.length) await renderBoards();
 }
 
@@ -531,7 +559,7 @@ async function init() {
 
   await initReference(tab, currentHost);      // 학교 기본 정보 (reference-popup.js)
 
-  if (currentHost === 'kis.kku.ac.kr') $('semBox').open = true;
+  if (currentHost === 'kis.kku.ac.kr' || currentHost === 'everytime.kr') $('semBox').open = true;
   async function sendToKisTab(payload, waitText, missingText) {
     const targetTab = (currentHost === 'kis.kku.ac.kr' && tab?.id)
       ? tab
@@ -545,6 +573,37 @@ async function init() {
       return waitText;
     } catch {
       return 'KIS 탭을 새로고침(F5)한 뒤 다시 눌러 주세요.';
+    }
+  }
+
+  async function sendToEtTab(payload, waitText, openIfMissing = true) {
+    const allEt = await chrome.tabs.query({ url: '*://everytime.kr/*' });
+    let targetTab = allEt.find((t) => /\/lecture/.test(t.url || '')) || allEt[0];
+    if (!targetTab?.id) {
+      if (!openIfMissing) return '열려 있는 에브리타임 탭이 없습니다.';
+      targetTab = await chrome.tabs.create({ url: 'https://everytime.kr/lecture', active: false });
+      for (let i = 0; i < 12; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        try {
+          const ping = await chrome.tabs.sendMessage(targetTab.id, { type: 'etPing' });
+          if (ping?.ok) break;
+        } catch {}
+      }
+    } else if (!/\/lecture/.test(targetTab.url || '') && openIfMissing) {
+      await chrome.tabs.update(targetTab.id, { url: 'https://everytime.kr/lecture' });
+      for (let i = 0; i < 12; i++) {
+        await new Promise((r) => setTimeout(r, 500));
+        try {
+          const ping = await chrome.tabs.sendMessage(targetTab.id, { type: 'etPing' });
+          if (ping?.ok) break;
+        } catch {}
+      }
+    }
+    try {
+      const res = await chrome.tabs.sendMessage(targetTab.id, payload);
+      return res?.message || waitText;
+    } catch {
+      return '에브리타임 탭을 새로고침(F5)하거나 로그인한 뒤 다시 눌러 주세요.';
     }
   }
 
@@ -578,6 +637,33 @@ async function init() {
       '열려 있는 KIS 탭이 없습니다.'
     );
   });
+
+  $('etFetchAll')?.addEventListener('click', async () => {
+    const scope = String($('sylScope')?.value || 'all');
+    $('sylStatus').textContent = '에브리타임 탭 연결 중…';
+    $('sylStatus').textContent = await sendToEtTab(
+      { type: 'etStartCrawl', scope },
+      `에브리타임 강의평(${scope === 'mine' ? '교양+컴공' : '전체과목'}) 동시 수집을 시작합니다…`,
+      true
+    );
+  });
+
+  $('etExamBoost')?.addEventListener('click', async () => {
+    $('sylStatus').textContent = '에브리타임 시험·후기 보강 준비 중…';
+    $('sylStatus').textContent = await sendToEtTab(
+      { type: 'etStartExam' },
+      '에브리타임 시험정보·전체 후기 보강을 시작합니다…',
+      true
+    );
+  });
+
+  $('etStop')?.addEventListener('click', async () => {
+    $('sylStatus').textContent = await sendToEtTab(
+      { type: 'etStopCrawl' },
+      '에브리타임 수집 중지를 요청했습니다…',
+      false
+    );
+  });
   if (currentHost === 'rule.konkuk.ac.kr') $('semBox').open = true;
 
   if (boards.length) {
@@ -589,16 +675,74 @@ async function init() {
     renderTabState(crawlState ?? null);
   }
 
-  chrome.storage.onChanged.addListener(async (changes, area) => {
-    if (area !== 'local') return;
-    if (changes.job || changes.lastRun || changes.delivery || changes.settings || changes.crawlState) await renderHero();
-    if (changes.crawlState && boards.length) {
-      renderTabState(changes.crawlState.newValue ?? null);
-      if (changes.crawlState.newValue && !changes.crawlState.newValue.running) { await renderBoards(); await renderCounts(); }
+  let lecRefreshTimer = null;
+  let lecRefreshBusy = false;
+  const scheduleFullRefresh = (delay = 700) => {
+    clearTimeout(lecRefreshTimer);
+    lecRefreshTimer = setTimeout(async () => {
+      if (lecRefreshBusy) { scheduleFullRefresh(500); return; }
+      lecRefreshBusy = true;
+      try {
+        const loaded = await loadStored();
+        await Promise.all([renderLectures(loaded.all), renderCounts(loaded)]);
+      } catch {} finally {
+        lecRefreshBusy = false;
+      }
+    }, delay);
+  };
+
+  function renderFastProgress(changes) {
+    const sylSt = changes['syl:status']?.newValue;
+    if (sylSt) {
+      const sylRunning = sylSt?.state === 'running' && (Date.now() - (sylSt.at || 0) <= 45000);
+      if ($('sylFetchAll')) $('sylFetchAll').disabled = sylRunning;
+      if ($('sylStop')) $('sylStop').hidden = !sylRunning;
+      if ($('sylProgress')) $('sylProgress').hidden = !sylRunning;
+      if (sylRunning && sylSt?.total && $('sylBar') && $('sylProgText')) {
+        const pct = Math.min(100, Math.round((sylSt.done / Math.max(1, sylSt.total)) * 100));
+        $('sylBar').style.width = `${pct}%`;
+        $('sylProgText').textContent = `${sylSt.done.toLocaleString('ko-KR')} / ${sylSt.total.toLocaleString('ko-KR')} (${pct}%) · ${sylSt.currentName || ''}`;
+      }
+      if (!sylRunning && sylSt?.message && $('sylStatus')) {
+        $('sylStatus').className = 'status' + (sylSt.state === 'error' ? ' error' : '');
+        $('sylStatus').textContent = sylSt.message;
+      }
     }
-    if (changes.lastRun || changes.delivery) await renderCounts();
-    if (Object.keys(changes).some((k) => k.startsWith('lec:') || k.startsWith('syl:') || k.startsWith('rev:') || k === 'kis:status')) { await renderLectures(); await renderCounts(); }
-    if (changes.settings) await renderSites();
+    const etCrawl = changes.etCrawl?.newValue;
+    if (etCrawl) {
+      const etRunning = Boolean(etCrawl?.active && Array.isArray(etCrawl.queue) && etCrawl.queue.length > 0);
+      if ($('etFetchAll')) $('etFetchAll').disabled = etRunning;
+      if ($('etExamBoost')) $('etExamBoost').disabled = etRunning;
+      if ($('etStop')) $('etStop').hidden = !etRunning;
+      if ($('etProgress')) $('etProgress').hidden = !etRunning;
+      if (etRunning && $('etBar') && $('etProgText')) {
+        const qTot = etCrawl.queue.length;
+        const qIdx = Math.min(qTot, Number(etCrawl.idx || 0));
+        const epct = Math.min(100, Math.round((qIdx / Math.max(1, qTot)) * 100));
+        $('etBar').style.width = `${epct}%`;
+        const tag = etCrawl.mode === 'exam' ? '📝 시험·후기 보강' : '⭐ 에타 강의평';
+        $('etProgText').textContent = `${tag} ${qIdx.toLocaleString('ko-KR')} / ${qTot.toLocaleString('ko-KR')} (${epct}%)`;
+      }
+    }
+  }
+
+  chrome.storage.onChanged.addListener(async (changes, area) => {
+    try {
+      if (area !== 'local') return;
+      if (changes.job || changes.lastRun || changes.delivery || changes.settings || changes.crawlState) await renderHero();
+      if (changes.crawlState && boards.length) {
+        renderTabState(changes.crawlState.newValue ?? null);
+        if (changes.crawlState.newValue && !changes.crawlState.newValue.running) { await renderBoards(); scheduleFullRefresh(100); }
+      }
+      if (changes.lastRun || changes.delivery) scheduleFullRefresh(150);
+      if (changes['syl:status'] || changes.etCrawl) renderFastProgress(changes);
+      const keys = Object.keys(changes);
+      if (keys.some((k) => k.startsWith('lec:') || k.startsWith('syl:') || k.startsWith('rev:') || k === 'kis:status' || k === 'etCrawl')) {
+        const finishedNow = changes['syl:status']?.newValue?.state === 'ok' || (changes.etCrawl?.oldValue?.active && !changes.etCrawl?.newValue?.active);
+        scheduleFullRefresh(finishedNow ? 120 : 850);
+      }
+      if (changes.settings) await renderSites();
+    } catch {}
   });
 }
 

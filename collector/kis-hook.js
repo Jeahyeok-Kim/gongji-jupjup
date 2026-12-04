@@ -71,7 +71,7 @@
   function isEvalLikeRow(r) {
     if (!r || typeof r !== 'object') return false;
     const keys = Object.keys(r);
-    if (keys.some((k) => /^(?:EVAL|EVL|GRD_?EV|SCOR_?EV|MID_?RATE|FIN_?RATE|ATND|ATTEND|ASGN|TASK|RATE_MID|RATE_FIN|CAPA|ABLT|ABILITY|TALENT|COMP_?DIV)/i.test(k))) {
+    if (keys.some((k) => /^(?:MEXM_?RATE|FLEXM_?RATE|ATND_?RATE|RPRT_?RATE|PTCP_?RATE|ETC[1-5]_?RATE|EVAL|EVL|GRD_?EV|SCOR_?EV|MID_?RATE|FIN_?RATE|ATND|ATTEND|ASGN|TASK|RATE_MID|RATE_FIN|CAPA|ABLT|ABILITY|TALENT|COMP_?DIV)/i.test(k))) {
       return true;
     }
     const vals = Object.values(r).map((v) => String(v ?? '').trim());
@@ -799,8 +799,12 @@
 
   function hasEvalDataset(datasets) {
     if (!datasets || typeof datasets !== 'object') return false;
-    for (const rows of Object.values(datasets)) {
-      if (Array.isArray(rows) && rows.some(isEvalLikeRow)) return true;
+    const hasColNum = (r) => ['MEXM_RATE', 'FLEXM_RATE', 'ATND_RATE', 'RPRT_RATE', 'PTCP_RATE', 'ETC1_RATE', 'MID_RATE', 'FIN_RATE']
+      .some((k) => r[k] !== null && r[k] !== undefined && String(r[k]).trim() !== '');
+    for (const [k, rows] of Object.entries(datasets)) {
+      if (!Array.isArray(rows) || rows.length === 0) continue;
+      if (/^DS_LECTUREOPEN$/i.test(k) && rows.some((r) => r && typeof r === 'object' && hasColNum(r))) return true;
+      if (!/^DS_COURPLANABLT/i.test(k) && rows.some(isEvalLikeRow)) return true;
     }
     return false;
   }

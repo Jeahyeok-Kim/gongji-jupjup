@@ -285,21 +285,96 @@
     return out;
   }
 
+  // 메모리 리뷰 색인 (매번 chrome.storage.local.get(null) 로 수십 MB 를 읽는 병목·충돌 제거)
+  const revIndex = new Map();   // key -> { id, name, prof, hasDetail, examTotal, examChecked, fullRevChecked, revCount }
+  const idToRevKey = new Map(); // id -> key
+  let revIndexPromise = null;
+
+  function indexRevEntry(k, v) {
+    if (!k || !k.startsWith('rev:') || !v) return;
+    const name = String(v.name || '').trim();
+    if (!name || INVALID_ET_NAMES.has(name)) return;
+    const id = String(v.id || '').trim();
+    const revCount = Array.isArray(v.reviews) ? v.reviews.length : 0;
+    const hasDetail = revCount > 0 || Object.keys(v.details || {}).length > 0;
+    const examTotal = Number(v.examMeta?.total || 0);
+    const examChecked = Boolean(v.examMeta?.checked);
+    revIndex.set(k, {
+      id,
+      name,
+      prof: String(v.prof || '').trim(),
+      hasDetail,
+      examTotal,
+      examChecked,
+      fullRevChecked: Boolean(v.fullRevChecked),
+      revCount
+    });
+    if (id) idToRevKey.set(id, k);
+  }
+
+  async function ensureRevIndex(force = false) {
+    if (!isCtxAlive()) return revIndex;
+    if (revIndexPromise && !force) return revIndexPromise;
+    revIndexPromise = (async () => {
+      try {
+        revIndex.clear();
+        idToRevKey.clear();
+        const badKeys = [];
+        if (typeof chrome?.storage?.local?.getKeys === 'function') {
+          const allKeys = await chrome.storage.local.getKeys();
+          const revKeys = allKeys.filter((k) => k.startsWith('rev:'));
+          for (let i = 0; i < revKeys.length; i += 600) {
+            const chunk = await safeGet(revKeys.slice(i, i + 600));
+            for (const [k, v] of Object.entries(chunk)) {
+              if (INVALID_ET_NAMES.has(String(v?.name || '').trim())) badKeys.push(k);
+              else indexRevEntry(k, v);
+            }
+          }
+        } else {
+          const all = await safeGet(null);
+          for (const [k, v] of Object.entries(all)) {
+            if (!k.startsWith('rev:')) continue;
+            if (INVALID_ET_NAMES.has(String(v?.name || '').trim())) badKeys.push(k);
+            else indexRevEntry(k, v);
+          }
+        }
+        if (badKeys.length) await safeRemove(badKeys);
+      } catch (e) {
+        if (/invalidated|context|undefined/i.test(String(e?.message || e))) markCtxInvalid();
+      }
+      return revIndex;
+    })();
+    return revIndexPromise;
+  }
+
+  function revStats() {
+    let cnt = 0, detailCnt = 0, examCnt = 0;
+    for (const meta of revIndex.values()) {
+      cnt += 1;
+      if (meta.hasDetail) detailCnt += 1;
+      if (meta.examTotal > 0) examCnt += 1;
+    }
+    return { cnt, detailCnt, examCnt };
+  }
+
   async function saveReviewsToStorage(items, syncMode = 'debounce') {
     if (!Array.isArray(items) || items.length === 0 || !isCtxAlive()) return 0;
-    const all = await safeGet(null);
+    await ensureRevIndex();
     if (!isCtxAlive()) return 0;
-    const byIdKey = new Map();
-    const badKeys = [];
-    for (const [k, v] of Object.entries(all)) {
-      if (!k.startsWith('rev:')) continue;
-      if (INVALID_ET_NAMES.has(String(v?.name || '').trim())) {
-        badKeys.push(k);
-        continue;
-      }
-      if (v?.id) byIdKey.set(String(v.id), k);
+
+    const targetKeys = new Set();
+    for (const it of items) {
+      const name = String(it.name || '').trim();
+      const prof = String(it.prof || '').trim();
+      const id = String(it.id || '').trim();
+      if (INVALID_ET_NAMES.has(name)) continue;
+      const k = name ? `rev:${name}|${prof}` : (id ? idToRevKey.get(id) : '');
+      if (k) targetKeys.add(k);
     }
-    if (badKeys.length) await safeRemove(badKeys);
+    if (targetKeys.size === 0) return 0;
+
+    const existingMap = await safeGet([...targetKeys]);
+    if (!isCtxAlive()) return 0;
 
     const saveObj = {};
     let saved = 0;
@@ -309,9 +384,9 @@
       const id = String(it.id || '').trim();
       if (INVALID_ET_NAMES.has(name)) continue;
 
-      let k = name ? `rev:${name}|${prof}` : (id ? byIdKey.get(id) : '');
+      let k = name ? `rev:${name}|${prof}` : (id ? idToRevKey.get(id) : '');
       if (!k) continue;
-      const prev = saveObj[k] || all[k] || {};
+      const prev = saveObj[k] || existingMap[k] || {};
       name = name || prev.name || '';
       prof = prof || prev.prof || '';
       if (!name || INVALID_ET_NAMES.has(name)) continue;
@@ -347,7 +422,7 @@
         source: it.source || prev.source || 'everytime',
         collectedAt: Date.now()
       };
-      if (saveObj[k].id) byIdKey.set(saveObj[k].id, k);
+      indexRevEntry(k, saveObj[k]);
       saved += 1;
     }
     if (saved > 0) {
@@ -454,16 +529,14 @@
 
     const refreshPanel = async () => {
       if (!statusEl || !isCtxAlive()) return;
-      const all = await safeGet(null);
+      await ensureRevIndex();
+      const { etCrawl: crawl } = await safeGet('etCrawl');
       if (!isCtxAlive()) return;
-      const revEntries = Object.entries(all).filter(([k, v]) => k.startsWith('rev:') && v?.name && !INVALID_ET_NAMES.has(String(v.name).trim()));
-      const cnt = revEntries.length;
-      const detailCnt = revEntries.filter(([, v]) => (v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0).length;
-      const examCnt = revEntries.filter(([, v]) => Number(v.examMeta?.total || 0) > 0).length;
-      const crawl = all.etCrawl;
+      const { cnt, detailCnt, examCnt } = revStats();
       if (crawl?.active && !isAddCampus) {
         const tag = crawl.mode === 'exam' ? '📝 시험메타' : '🔍 에타 탐색';
-        statusEl.textContent = `${tag} (${crawl.idx}/${crawl.queue.length}) · 평점 ${cnt} · 시험메타 ${examCnt}`;
+        const qLen = Array.isArray(crawl.queue) ? crawl.queue.length : 0;
+        statusEl.textContent = `${tag} (${crawl.idx || 0}/${qLen}) · 평점 ${cnt} · 시험메타 ${examCnt}`;
         if (startBtn) startBtn.hidden = true;
         if (examBtn) examBtn.hidden = true;
         if (stopBtn) stopBtn.hidden = false;
@@ -514,13 +587,11 @@
     }
 
     async function collectViewLinksFromSearch(kw) {
-      const all = await safeGet(null);
+      await ensureRevIndex();
       if (!isCtxAlive()) return [];
       const doneIds = new Set();
-      for (const [k, v] of Object.entries(all)) {
-        if (k.startsWith('rev:') && v?.id && ((v.reviews?.length || 0) > 0 || Object.keys(v.details || {}).length > 0)) {
-          doneIds.add(String(v.id));
-        }
+      for (const meta of revIndex.values()) {
+        if (meta.id && meta.hasDetail) doneIds.add(meta.id);
       }
       const links = [];
       const seenId = new Set();
@@ -615,6 +686,7 @@
             const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1 };
             await safeSet({ etCrawl: nextCrawl });
             await refreshPanel();
+            if (!target || !target.id) continue;
             if (etTpl.hasExam && !apiExamFailed) {
               const eRes = await callHookApi('etApiExam', target);
               if (eRes?.blocked) {
@@ -631,7 +703,9 @@
                   const kTarget = `rev:${target.name}|${target.prof}`;
                   const gotMap = await safeGet(kTarget);
                   if (gotMap[kTarget]) {
-                    await safeSet({ [kTarget]: { ...gotMap[kTarget], fullRevChecked: true } });
+                    const updatedRec = { ...gotMap[kTarget], fullRevChecked: true };
+                    await safeSet({ [kTarget]: updatedRec });
+                    indexRevEntry(kTarget, updatedRec);
                   }
                 }
                 if (nextCrawl.idx % 30 === 0) {
@@ -667,6 +741,7 @@
           const kw = etCrawl.queue[etCrawl.idx];
           const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1, viewQueue: [], needsSearchScan: true };
           await safeSet({ etCrawl: nextCrawl });
+          if (!kw) continue;
           await markKwSearched(kw);
           await refreshPanel();
 
@@ -681,13 +756,12 @@
               break;
             }
             if (sRes?.ok) {
-              const allNow = await safeGet(null);
+              await ensureRevIndex();
               if (!isCtxAlive()) return;
-              const doneIds = new Set(
-                Object.entries(allNow)
-                  .filter(([k, v]) => k.startsWith('rev:') && v?.id && v.fullRevChecked && (v.examMeta?.checked || !etTpl.hasExam))
-                  .map(([, v]) => String(v.id))
-              );
+              const doneIds = new Set();
+              for (const meta of revIndex.values()) {
+                if (meta.id && meta.fullRevChecked && (meta.examChecked || !etTpl.hasExam)) doneIds.add(meta.id);
+              }
               const detailTargets = (sRes.items || []).filter((it) => it.id && !doneIds.has(String(it.id)));
               if (etTpl.hasDetail) {
                 for (const dt of detailTargets) {
@@ -819,34 +893,90 @@
         scopeSel.innerHTML = '<option value="all">전체과목 (교양+전공)</option><option value="mine">교양+컴공만</option>';
         row.append(scopeSel);
 
+        const startReviewCrawl = async (scopeVal) => {
+          if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
+          if (startBtn) startBtn.textContent = '목록 확인 중…';
+          let res = await safeSend({ type: 'getReviewTargets', scope: scopeVal || 'all' });
+          if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
+          let names = res?.names || [];
+          if (!names.length) {
+            await safeRemove('etSearched');
+            res = await safeSend({ type: 'getReviewTargets', scope: scopeVal || 'all', resetSearched: true });
+            if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
+            names = res?.names || [];
+            if (!names.length) {
+              if (statusEl) statusEl.textContent = '✓ KIS 대상 과목 상세평가까지 이미 모두 수집되었습니다!';
+              if (startBtn) startBtn.textContent = '▶ 에타 전체 강의평 수집';
+              return { ok: true, count: 0, message: '이미 모두 수집되었습니다.' };
+            }
+          }
+          await safeSet({ etCrawl: { active: true, queue: names, idx: 0, viewQueue: [], needsSearchScan: false } });
+          if (startBtn) startBtn.textContent = '▶ 에타 전체 강의평 수집';
+          stepBatch().catch(() => {});
+          return { ok: true, count: names.length };
+        };
+
+        const startExamBoost = async () => {
+          if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
+          if (examBtn) examBtn.textContent = '대상 확인 중…';
+          await ensureRevIndex(true);
+          if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
+          const targets = [];
+          const seenId = new Set();
+          for (const meta of revIndex.values()) {
+            if (!meta.id) continue;
+            const needsMoreRev = !meta.fullRevChecked && meta.revCount < 15 && etTpl.hasArticle;
+            if (seenId.has(meta.id) || (meta.examChecked && !needsMoreRev)) continue;
+            seenId.add(meta.id);
+            targets.push({ id: meta.id, name: meta.name, prof: meta.prof, revCount: meta.revCount, fullRevChecked: meta.fullRevChecked });
+          }
+          if (examBtn) examBtn.textContent = '📝 시험·후기 전수 보강';
+          if (!targets.length) {
+            if (statusEl) statusEl.textContent = '✓ 저장된 모든 강의의 시험정보 메타·전체 후기 확인 완료!';
+            return { ok: true, count: 0, message: '이미 모두 확인 완료되었습니다.' };
+          }
+          apiExamFailed = false;
+          await safeSet({ etCrawl: { active: true, mode: 'exam', queue: targets, idx: 0, viewQueue: [], needsSearchScan: false } });
+          stepBatch().catch(() => {});
+          return { ok: true, count: targets.length };
+        };
+
+        const stopAnyCrawl = async () => {
+          if (!isCtxAlive()) return { ok: false };
+          const { etCrawl } = await safeGet('etCrawl');
+          if (etCrawl) await safeSet({ etCrawl: { ...etCrawl, active: false } });
+          safeSend({ type: 'everytimeReviewSync', count: 1, immediate: true });
+          await refreshPanel();
+          return { ok: true };
+        };
+
+        if (chrome?.runtime?.onMessage) {
+          chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
+            if (msg?.type === 'etPing') {
+              sendResponse({ ok: true, stats: revStats(), hasSearch: etTpl.hasSearch, hasDetail: etTpl.hasDetail });
+              return false;
+            }
+            if (msg?.type === 'etStartCrawl') {
+              startReviewCrawl(msg.scope || scopeSel?.value || 'all').then(sendResponse).catch(() => sendResponse({ ok: false }));
+              return true;
+            }
+            if (msg?.type === 'etStartExam') {
+              startExamBoost().then(sendResponse).catch(() => sendResponse({ ok: false }));
+              return true;
+            }
+            if (msg?.type === 'etStopCrawl') {
+              stopAnyCrawl().then(sendResponse).catch(() => sendResponse({ ok: false }));
+              return true;
+            }
+            return false;
+          });
+        }
+
         startBtn = document.createElement('button');
         startBtn.type = 'button';
         startBtn.textContent = '▶ 에타 전체 강의평 수집';
         startBtn.style.cssText = 'background:#10b981;color:#06281a;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;';
-        startBtn.addEventListener('click', async () => {
-          try {
-            if (!isCtxAlive()) return;
-            startBtn.textContent = '목록 확인 중…';
-            let res = await safeSend({ type: 'getReviewTargets', scope: scopeSel.value });
-            if (!isCtxAlive()) return;
-            let names = res?.names || [];
-            if (!names.length) {
-              // 이미 다 탐색했는데 사용자가 다시 눌렀다면 미수집 평가 보완용 재탐색 여부 확인
-              await safeRemove('etSearched');
-              res = await safeSend({ type: 'getReviewTargets', scope: scopeSel.value, resetSearched: true });
-              if (!isCtxAlive()) return;
-              names = res?.names || [];
-              if (!names.length) {
-                statusEl.textContent = '✓ KIS 대상 과목 상세평가까지 이미 모두 수집되었습니다!';
-                startBtn.textContent = '▶ 에타 전체 강의평 수집';
-                return;
-              }
-            }
-            await safeSet({ etCrawl: { active: true, queue: names, idx: 0, viewQueue: [], needsSearchScan: false } });
-            startBtn.textContent = '▶ 에타 전체 강의평 수집';
-            stepBatch().catch(() => {});
-          } catch {}
-        });
+        startBtn.addEventListener('click', () => { startReviewCrawl(scopeSel.value).catch(() => {}); });
         row.append(startBtn);
 
         examBtn = document.createElement('button');
@@ -854,33 +984,7 @@
         examBtn.textContent = '📝 시험·후기 전수 보강';
         examBtn.title = '이미 모아둔 강의 ID를 순회하며 시험정보 메타와 페이지네이션된 전체 후기를 보강합니다 (티켓 소모 없음)';
         examBtn.style.cssText = 'background:#4f46e5;color:#eef2ff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;';
-        examBtn.addEventListener('click', async () => {
-          try {
-            if (!isCtxAlive()) return;
-            examBtn.textContent = '대상 확인 중…';
-            const all = await safeGet(null);
-            if (!isCtxAlive()) return;
-            const targets = [];
-            const seenId = new Set();
-            for (const [k, v] of Object.entries(all)) {
-              if (!k.startsWith('rev:') || !v?.id || INVALID_ET_NAMES.has(String(v?.name || '').trim())) continue;
-              const id = String(v.id);
-              const revLen = Array.isArray(v.reviews) ? v.reviews.length : 0;
-              const needsMoreRev = !v.fullRevChecked && revLen < 15 && etTpl.hasArticle;
-              if (seenId.has(id) || (v.examMeta?.checked && !needsMoreRev)) continue;
-              seenId.add(id);
-              targets.push({ id, name: v.name || '', prof: v.prof || '', revCount: revLen, fullRevChecked: Boolean(v.fullRevChecked) });
-            }
-            examBtn.textContent = '📝 시험·후기 전수 보강';
-            if (!targets.length) {
-              statusEl.textContent = '✓ 저장된 모든 강의의 시험정보 메타·전체 후기 확인 완료!';
-              return;
-            }
-            apiExamFailed = false;
-            await safeSet({ etCrawl: { active: true, mode: 'exam', queue: targets, idx: 0, viewQueue: [], needsSearchScan: false } });
-            stepBatch().catch(() => {});
-          } catch {}
-        });
+        examBtn.addEventListener('click', () => { startExamBoost().catch(() => {}); });
         row.append(examBtn);
 
         stopBtn = document.createElement('button');
@@ -888,15 +992,7 @@
         stopBtn.hidden = true;
         stopBtn.textContent = '⏸ 중지';
         stopBtn.style.cssText = 'background:#ef4444;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;';
-        stopBtn.addEventListener('click', async () => {
-          try {
-            if (!isCtxAlive()) return;
-            const { etCrawl } = await safeGet('etCrawl');
-            if (etCrawl) await safeSet({ etCrawl: { ...etCrawl, active: false } });
-            safeSend({ type: 'everytimeReviewSync', count: 1, immediate: true });
-            await refreshPanel();
-          } catch {}
-        });
+        stopBtn.addEventListener('click', () => { stopAnyCrawl().catch(() => {}); });
         row.append(stopBtn);
       }
 

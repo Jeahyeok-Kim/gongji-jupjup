@@ -104,12 +104,52 @@
     return null;
   }
 
+  function parseOpenFlag(v) {
+    if (v === null || v === undefined || String(v).trim() === '') return null;
+    const s = String(v).trim();
+    if (/^(?:Y|1|true|T)$/i.test(s)) return true;
+    if (/^(?:N|0|false|F)$/i.test(s)) return false;
+    return null;
+  }
+
+  function pickFirstNum(row, cols) {
+    for (const col of cols) {
+      if (col in (row || {})) {
+        const n = toNum(row[col]);
+        if (n !== null) return n;
+      }
+    }
+    return null;
+  }
+
+  function pickFirstRaw(row, cols) {
+    for (const col of cols) {
+      if (col in (row || {}) && row[col] !== null && row[col] !== undefined && String(row[col]).trim() !== '') {
+        return row[col];
+      }
+    }
+    return null;
+  }
+
+  function addRateBucket(rates, label, val) {
+    if (val === null) return;
+    if (/출석|출결/.test(label)) rates.attend = (rates.attend ?? 0) + val;
+    else if (/중간/.test(label)) rates.examMid = (rates.examMid ?? 0) + val;
+    else if (/기말/.test(label)) rates.examFinal = (rates.examFinal ?? 0) + val;
+    else if (/과제|리포트|보고서|프로젝트/.test(label)) rates.task = (rates.task ?? 0) + val;
+    else if (/참여|토론|태도|질문/.test(label)) rates.participate = (rates.participate ?? 0) + val;
+    else if (/발표|실습|실험|실기|팀/.test(label)) rates.prac = (rates.prac ?? 0) + val;
+    else rates.etc = (rates.etc ?? 0) + val;
+  }
+
   function extractEvalAndExtras(main, datasets) {
     const dsObj = datasets && typeof datasets === 'object' ? datasets : {};
     const evalItems = [];
     const competencies = [];
     const majorCaps = [];
+    const books = [];
     const extraDatasets = {};
+    let lectureRow = null;
 
     const rates = {
       examMid: null,
@@ -122,10 +162,12 @@
       etc: null,
       openFlags: {},
       evalItems: [],
-      rateSource: 'missing'
+      rateSource: 'missing',
+      evalSchemaV: 2
     };
 
     const evalNameRe = /^(?:출석률?|출결|중간고사|중간시험|중간|기말고사|기말시험|기말|과제물?|리포트|수업참여도?|참여도|발표|토론|실습|실험|퀴즈|수시|기타\d*)$/;
+    const colEvalKeyRe = /^(?:MEXM_RATE|FLEXM_RATE|ATND_RATE|RPRT_RATE|PTCP_RATE|MID_?(?:EXAM_?)?RATE|FIN_?(?:EXAM_?)?RATE|ATEND_?RATE|TASK_?RATE|ASGN_?RATE|HW_?RATE|PART_?RATE|EVAL_?RATE)$/i;
 
     for (const [dsKey, dsVal] of Object.entries(dsObj)) {
       if (!Array.isArray(dsVal) || dsVal.length === 0 || !dsVal[0] || typeof dsVal[0] !== 'object') continue;
@@ -134,7 +176,77 @@
       const sample = dsVal[0];
       const keys = Object.keys(sample);
 
-      // 1) 행 기반 ▶ 성적평가방법 데이터셋 감지 (항목명 + 비중 + 만점 + 공개여부)
+      // 0) 교재 데이터셋 (DS_BOOK) 분리 — BOOK_DIV가 majorCaps(/DIV/)에 오탐되는 문제 방지
+      if (/^DS_BOOK$/i.test(dsKey) || keys.includes('BOOK_NM')) {
+        for (const b of dsVal.slice(0, 10)) {
+          const nm = String(b.BOOK_NM || '').trim();
+          if (!nm) continue;
+          const meta = [String(b.AUTH || '').trim(), String(b.PUBL_CO || '').trim(), String(b.PUBL_YY || '').trim()].filter(Boolean).join(', ');
+          books.push(meta ? `${nm} (${meta})` : nm);
+        }
+        continue;
+      }
+
+      // 1) 컬럼 기반 ▶ 성적평가방법 (DS_LECTUREOPEN 등) 우선 파싱
+      const isColEval = /^DS_LECTUREOPEN$/i.test(dsKey) || keys.some((k) => colEvalKeyRe.test(k));
+      if (isColEval) {
+        const r = sample;
+        if (/^DS_LECTUREOPEN$/i.test(dsKey) || !lectureRow) lectureRow = r;
+        const stdSpecs = [
+          ['출석률', ['ATND_RATE', 'ATEND_RATE', 'ATTEND_RATE', 'RATE_ATND', 'RATE_ATTEND'], ['ATND_FMAK'], ['ATND_OPEN_FG'], 'attend'],
+          ['중간고사', ['MEXM_RATE', 'MID_RATE', 'MID_EXAM_RATE', 'RATE_MID', 'EXAM_MID_RATE'], ['MEXM_FMAK'], ['MEXM_OPEN_FG'], 'examMid'],
+          ['기말고사', ['FLEXM_RATE', 'FIN_RATE', 'END_RATE', 'FIN_EXAM_RATE', 'RATE_FIN', 'EXAM_FIN_RATE'], ['FLEXM_FMAK'], ['FLEXM_OPEN_FG'], 'examFinal'],
+          ['과제물', ['RPRT_RATE', 'TASK_RATE', 'ASGN_RATE', 'HW_RATE', 'REPORT_RATE', 'RATE_TASK', 'RATE_ASGN'], ['RPRT_FMAK'], ['RPRT_OPEN_FG'], 'task'],
+          ['수업참여도', ['PTCP_RATE', 'PART_RATE', 'PARTICIPATE_RATE', 'DISCUSS_EVAL_RATE'], ['PTCP_FMAK'], ['PTCP_OPEN_FG'], 'participate']
+        ];
+        let foundAny = false;
+        for (const [label, rateCols, fmakCols, openCols, bucket] of stdSpecs) {
+          const pct = pickFirstNum(r, rateCols);
+          const fmak = pickFirstNum(r, fmakCols);
+          const isOpen = parseOpenFlag(pickFirstRaw(r, openCols));
+          if (pct !== null) {
+            rates[bucket] = pct;
+            foundAny = true;
+          }
+          if (isOpen !== null) rates.openFlags[label] = isOpen;
+          if (pct !== null || fmak !== null || isOpen !== null) {
+            evalItems.push({ name: label, rate: pct, maxScore: fmak, open: isOpen });
+          }
+        }
+        let hasIndexedEtc = false;
+        for (let idx = 1; idx <= 5; idx++) {
+          const rKey = `ETC${idx}_RATE`;
+          const nKey = `ETC${idx}_NM`;
+          const fKey = `ETC${idx}_FMAK`;
+          const oKey = `ETC${idx}_OPEN_FG`;
+          if (!(rKey in r) && !(nKey in r) && !(fKey in r) && !(oKey in r)) continue;
+          hasIndexedEtc = true;
+          const nm = String(r[nKey] ?? '').trim() || `기타${idx}`;
+          const pct = toNum(r[rKey]);
+          const fmak = toNum(r[fKey]);
+          const isOpen = parseOpenFlag(r[oKey]);
+          if (pct !== null) {
+            addRateBucket(rates, nm, pct);
+            foundAny = true;
+          }
+          if (isOpen !== null) rates.openFlags[nm] = isOpen;
+          if (pct !== null || (fmak !== null && fmak > 0) || String(r[nKey] ?? '').trim()) {
+            evalItems.push({ name: nm, rate: pct, maxScore: fmak, open: isOpen });
+          }
+        }
+        if (!hasIndexedEtc) {
+          const fallbackEtc = pickFirstNum(r, ['ETC_RATE', 'RATE_ETC']);
+          if (fallbackEtc !== null) {
+            rates.etc = (rates.etc ?? 0) + fallbackEtc;
+            evalItems.push({ name: '기타', rate: fallbackEtc, maxScore: null, open: null });
+            foundAny = true;
+          }
+        }
+        if (foundAny) rates.rateSource = 'eval';
+        continue;
+      }
+
+      // 2) 행 기반 ▶ 성적평가방법 데이터셋 감지 (항목명 + 비중 + 만점 + 공개여부)
       const looksRowEval = dsVal.some((r) =>
         Object.values(r).some((v) => evalNameRe.test(String(v ?? '').replace(/\s+/g, '')))
       );
@@ -150,45 +262,14 @@
           }
           if (!label) continue;
           const pct = toNum(pickEvalField(r, /(?:RATE|PCT|WGHT|RATIO|BIZUNG|PROPR|EVAL_RT|EVL_RT|SCOR_RT|SHARE)/i));
-          const maxScore = toNum(pickEvalField(r, /(?:MAX|FULL|PERF|TOT_SCOR|ALLOT|BASS|MANJM|MARK|PNT|SCORE)/i));
-          const openRaw = pickEvalField(r, /(?:OPEN|PUB|SHOW|DISP|YN|AT)$/i);
-          const isOpen = openRaw == null ? null : /^(?:Y|1|true|T)$/i.test(String(openRaw).trim());
+          const maxScore = toNum(pickEvalField(r, /(?:MAX|FULL|PERF|TOT_SCOR|ALLOT|BASS|MANJM|MARK|SCOR(?:E)?$)/i));
+          const isOpen = parseOpenFlag(pickEvalField(r, /(?:OPEN|PUB|SHOW|DISP|YN|AT)$/i));
           evalItems.push({ name: label, rate: pct, maxScore, open: isOpen });
           if (pct !== null) rates.rateSource = 'eval';
           if (isOpen !== null) rates.openFlags[label] = isOpen;
-
-          const val = pct ?? 0;
-          if (/출석|출결/.test(label)) rates.attend = (rates.attend ?? 0) + val;
-          else if (/중간/.test(label)) rates.examMid = (rates.examMid ?? 0) + val;
-          else if (/기말/.test(label)) rates.examFinal = (rates.examFinal ?? 0) + val;
-          else if (/과제|리포트/.test(label)) rates.task = (rates.task ?? 0) + val;
-          else if (/참여|토론/.test(label)) rates.participate = (rates.participate ?? 0) + val;
-          else if (/발표|실습|실험|실기/.test(label)) rates.prac = (rates.prac ?? 0) + val;
-          else if (/기타|퀴즈|수시/.test(label)) rates.etc = (rates.etc ?? 0) + val;
+          addRateBucket(rates, label, pct);
         }
         continue;
-      }
-
-      // 2) 컬럼 기반 성적평가방법 데이터셋 감지
-      const hasColEval = keys.some((k) => /^(?:MID_?(?:EXAM_?)?RATE|FIN_?(?:EXAM_?)?RATE|ATEND_?RATE|ATND_?RATE|TASK_?RATE|ASGN_?RATE|HW_?RATE|PART_?RATE|EVAL_?RATE)/i.test(k));
-      if (hasColEval) {
-        const r = sample;
-        const mMid = toNum(r.MID_RATE ?? r.MID_EXAM_RATE ?? r.RATE_MID ?? r.EXAM_MID_RATE);
-        const mFin = toNum(r.FIN_RATE ?? r.END_RATE ?? r.FIN_EXAM_RATE ?? r.RATE_FIN ?? r.EXAM_FIN_RATE);
-        const mAtt = toNum(r.ATEND_RATE ?? r.ATND_RATE ?? r.ATTEND_RATE ?? r.RATE_ATND ?? r.RATE_ATTEND);
-        const mTsk = toNum(r.TASK_RATE ?? r.ASGN_RATE ?? r.HW_RATE ?? r.REPORT_RATE ?? r.RATE_TASK ?? r.RATE_ASGN);
-        const mPart = toNum(r.PART_RATE ?? r.PARTICIPATE_RATE ?? r.DISCUSS_EVAL_RATE);
-        const mEtc = toNum(r.ETC_RATE ?? r.RATE_ETC ?? r.ETC1_RATE);
-        if ([mMid, mFin, mAtt, mTsk, mPart, mEtc].some((v) => v !== null)) {
-          rates.examMid = mMid ?? 0;
-          rates.examFinal = mFin ?? 0;
-          rates.attend = mAtt ?? 0;
-          rates.task = mTsk ?? 0;
-          rates.participate = mPart ?? 0;
-          rates.etc = mEtc ?? 0;
-          rates.rateSource = 'eval';
-          continue;
-        }
       }
 
       // 3) 인재상 / 핵심역량 데이터셋
@@ -198,7 +279,7 @@
       }
 
       // 4) 전공역량 / 교양이수구분 데이터셋
-      if (keys.some((k) => /MAJ|AREA|CAP|COMP|LIB|POBT|DIV/i.test(k))) {
+      if (keys.some((k) => /MAJ|AREA|CAP|COMP|LIB|POBT|DIV/i.test(k)) && !keys.some((k) => /^BOOK_/i.test(k))) {
         for (const r of dsVal.slice(0, 12)) majorCaps.push(r);
         continue;
       }
@@ -208,19 +289,19 @@
 
     // 5) main 객체 자체에 명시적 성적평가 컬럼(RATE_B/E/F/JS/LT/PRAC/DISCUSS 제외!)이 있는 경우 폴백
     if (rates.rateSource === 'missing' && main && typeof main === 'object') {
-      const mMid = toNum(main.RATE_MID ?? main.MID_RATE ?? main.MID_EXAM_RATE);
-      const mFin = toNum(main.RATE_FIN ?? main.RATE_END ?? main.FIN_RATE ?? main.FIN_EXAM_RATE);
-      const mAtt = toNum(main.RATE_ATND ?? main.RATE_ATTEND ?? main.RATE_ATD ?? main.ATEND_RATE);
-      const mTsk = toNum(main.RATE_ASGN ?? main.RATE_TASK ?? main.RATE_HW ?? main.RATE_REPORT ?? main.TASK_RATE);
-      const mPart = toNum(main.RATE_PART ?? main.PART_RATE);
-      const mEtc = toNum(main.RATE_ETC ?? main.ETC_RATE);
+      const mMid = pickFirstNum(main, ['MEXM_RATE', 'RATE_MID', 'MID_RATE', 'MID_EXAM_RATE']);
+      const mFin = pickFirstNum(main, ['FLEXM_RATE', 'RATE_FIN', 'RATE_END', 'FIN_RATE', 'FIN_EXAM_RATE']);
+      const mAtt = pickFirstNum(main, ['ATND_RATE', 'RATE_ATND', 'RATE_ATTEND', 'RATE_ATD', 'ATEND_RATE']);
+      const mTsk = pickFirstNum(main, ['RPRT_RATE', 'RATE_ASGN', 'RATE_TASK', 'RATE_HW', 'RATE_REPORT', 'TASK_RATE']);
+      const mPart = pickFirstNum(main, ['PTCP_RATE', 'RATE_PART', 'PART_RATE']);
+      const mEtc = pickFirstNum(main, ['RATE_ETC', 'ETC_RATE']);
       if ([mMid, mFin, mAtt, mTsk, mPart, mEtc].some((v) => v !== null)) {
-        rates.examMid = mMid ?? 0;
-        rates.examFinal = mFin ?? 0;
-        rates.attend = mAtt ?? 0;
-        rates.task = mTsk ?? 0;
-        rates.participate = mPart ?? 0;
-        rates.etc = mEtc ?? 0;
+        if (mMid !== null) rates.examMid = mMid;
+        if (mFin !== null) rates.examFinal = mFin;
+        if (mAtt !== null) rates.attend = mAtt;
+        if (mTsk !== null) rates.task = mTsk;
+        if (mPart !== null) rates.participate = mPart;
+        if (mEtc !== null) rates.etc = mEtc;
         rates.rateSource = 'eval';
       }
     }
@@ -230,6 +311,8 @@
       rates,
       competencies,
       majorCaps,
+      bookText: books.join(' / '),
+      lectureRow,
       extraDatasets: Object.keys(extraDatasets).length ? extraDatasets : undefined,
       datasetKeys: Object.keys(dsObj)
     };
@@ -269,6 +352,7 @@
 
     const methodRates = extractMethodRates(main);
     const extracted = extractEvalAndExtras(main, msg.datasets);
+    const lRow = extracted.lectureRow || {};
     const hasMain = Boolean(msg.main);
     return {
       key: `syl:${yr}:${sm}:${sbjt}`,
@@ -280,28 +364,29 @@
         sbjtId: sbjt,
         year: yr,
         term: sm,
-        haksuId: String(main.HAKSU_ID || m.h || '').trim(),
-        bunban: String(main.BUNBAN || main.CLSS_NO || m.s || '').trim(),
+        haksuId: String(main.HAKSU_ID || lRow.HAKSU_ID || m.h || '').trim(),
+        bunban: String(main.BUNBAN || main.CLSS_NO || lRow.CLSS_NO || m.s || '').trim(),
         name: String(main.CORS_KOR_NM || m.n || '').trim(),
         prof: cleanProf,
         sprfNo: String(main.SPRF_NO || main.RPST_SPRF_NO || m.sprfNo || '').trim(),
         dept: String(main.OPEN_SUST_NM || main.DEPT_NM || m.d || '').trim(),
         kind: String(main.POBT_DIV_NM || main.COMP_DIV_NM || m.k || '').trim(),
-        grade: String(main.OPEN_SHYR || main.SHYR || m.y || '').trim(),
-        credit: Number(main.PNT ?? main.CDT ?? m.c) || 0,
-        time: String(main.LT_DAY_TIME || main.ROOM_NM || m.t || '').trim(),
+        grade: String(main.OPEN_SHYR || main.SHYR || lRow.OPEN_SHYR || m.y || '').trim(),
+        credit: Number(main.PNT ?? main.CDT ?? lRow.PNT ?? m.c) || 0,
+        time: String(main.LT_DAY_TIME || main.ROOM_NM || lRow.ROOM_NM || m.t || '').trim(),
         mode: String(m.m || '').trim(),
         rank: String(main.WKGD_NM || '').trim(),
         tel: String(main.SPRF_TEL || '').trim(),
         evalType: String(
           main.GRD_EVAL_DIV_NM || main.GRD_DIV_NM || main.EVL_DIV_NM || main.EVAL_MTHD_NM ||
-          main.EVAL_DIV_NM || main.SCOR_EVAL_DIV_NM || main.PASS_FAIL_YN || main.PN_YN || ''
+          main.EVAL_DIV_NM || main.SCOR_EVAL_DIV_NM || main.PASS_FAIL_YN || main.PN_YN ||
+          lRow.APPR_MTHD_CD || ''
         ).trim(),
-        method: String(main.LT_MTHD_NM || main.LT_TYPE_NM || main.LSSN_MTHD_NM || main.LSSN_FORM_NM || main.LSSN_DIV_NM || '').trim(),
+        method: String(main.LT_MTHD_NM || main.LT_TYPE_NM || lRow.LT_TYPE_NM || main.LSSN_MTHD_NM || main.LSSN_FORM_NM || main.LSSN_DIV_NM || '').trim(),
         desc: String(main.LT_DESC || '').trim(),
         goal: String(main.LT_PURP || '').trim(),
         pre: String(main.PRE_LT_CTNT || '').trim(),
-        book: String(main.MAIN_BOOK || main.TEXTBOOK || main.REF_BOOK || '').trim(),
+        book: String(main.MAIN_BOOK || main.TEXTBOOK || main.REF_BOOK || extracted.bookText || '').trim(),
         rules: [main.RULE_MANNR, main.RULE_ETC].filter(Boolean).join('\n').trim(),
         rates: extracted.rates,
         methodRates,
@@ -310,8 +395,8 @@
         datasetKeys: extracted.datasetKeys,
         ...(extracted.extraDatasets ? { extraDatasets: extracted.extraDatasets } : {}),
         extraMeta: Object.fromEntries(
-          Object.entries(main).filter(([k, v]) =>
-            v !== null && v !== '' && /^(?:RATE_|.*(?:EVAL|EVL|GRD|GRADE|PASS|PNP|SCOR|MTHD|TYPE))/i.test(k)
+          [...Object.entries(lRow), ...Object.entries(main)].filter(([k, v]) =>
+            v !== null && v !== '' && /^(?:RATE_|APPR_MTHD|THEO_TM|PRAC_TM|LANG_TYPE|.*(?:EVAL|EVL|GRD|GRADE|PASS|PNP|SCOR|MTHD|TYPE))/i.test(k)
           )
         ),
         weeks,
@@ -377,7 +462,10 @@
     if (msg.type === 'lecturesError') {
       clearTimeout(waiting);
       await setStatus({ state: 'error', message: msg.message });
-      await setSylStatus({ state: 'error', message: msg.message });
+      const curSyl = (await safeGet('syl:status'))['syl:status'];
+      if (curSyl?.state === 'running' || /강의계획서|hook-v/i.test(String(msg.message || ''))) {
+        await setSylStatus({ state: 'error', message: msg.message });
+      }
       return;
     }
     if (msg.type === 'syllabus') {
@@ -628,7 +716,7 @@
   function isFreshSylRecord(rec) {
     if (!rec) return false;
     if (rec.unavailable) return true;
-    return Boolean(rec.collectedAt && rec.rates && 'rateSource' in rec.rates);
+    return Boolean(rec.collectedAt && rec.rates && Number(rec.rates.evalSchemaV || 0) >= 2);
   }
 
   async function startBulkSyllabi(force = false, targetYear = '', targetTerm = '', scope = 'all') {

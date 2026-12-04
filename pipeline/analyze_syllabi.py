@@ -35,7 +35,7 @@ sys.path.insert(0, str(PIPELINE_DIR))
 import gongji_pipeline as gp  # noqa: E402
 
 SYL_CACHE_DIR = PIPELINE_DIR / 'cache' / 'syllabi'
-PROMPT_VER = 'v4_evalfix'
+PROMPT_VER = 'v5_evalopen'
 
 HONEY_SCHEMA = {
     'type': 'object',
@@ -346,6 +346,9 @@ def rate_summary(s: dict) -> dict:
     """성적평가방법 합계 및 시험비중 명시 여부 계산"""
     rates = s.get('rates') or {}
     rate_source = str(rates.get('rateSource') or '').strip()
+    eval_schema_v = int(rates.get('evalSchemaV') or 0)
+    eval_items = rates.get('evalItems') or []
+    open_flags = rates.get('openFlags') if isinstance(rates.get('openFlags'), dict) else {}
     mid_raw = rates.get('examMid')
     fin_raw = rates.get('examFinal')
     mid = int(mid_raw or 0)
@@ -357,12 +360,33 @@ def rate_summary(s: dict) -> dict:
     disc = int(rates.get('discuss') or 0)
     etc = int(rates.get('etc') or 0)
     known_sum = mid + fin + attend + task + participate + prac + disc + etc
+    exam_sum = mid + fin
     if rate_source == 'missing':
         has_explicit_exam = False
+    elif rate_source == 'eval':
+        if eval_schema_v >= 2:
+            if exam_sum > 0:
+                has_explicit_exam = True
+            else:
+                mid_hidden = open_flags.get('중간고사') is False
+                fin_hidden = open_flags.get('기말고사') is False
+                has_explicit_exam = (
+                    mid_raw is not None and fin_raw is not None
+                    and known_sum >= 90
+                    and not mid_hidden and not fin_hidden
+                )
+        else:
+            # v1.8.2 이전 DS_LECTUREOPEN 파싱 결함분: examMid=0, examFinal=0 이며 합계가 90 미만이면 미표기로 강제
+            if exam_sum > 0:
+                has_explicit_exam = True
+            elif len(eval_items) == 0 and known_sum < 90:
+                has_explicit_exam = False
+            else:
+                has_explicit_exam = (mid_raw is not None or fin_raw is not None) and known_sum >= 90
     else:
         has_explicit_exam = (mid_raw is not None or fin_raw is not None) or known_sum >= 95
     return {
-        'mid': mid, 'fin': fin, 'examSum': mid + fin,
+        'mid': mid, 'fin': fin, 'examSum': exam_sum,
         'attend': attend, 'task': task, 'participate': participate,
         'prac': prac, 'disc': disc, 'etc': etc,
         'knownSum': known_sum, 'hasExplicitExam': has_explicit_exam,
@@ -570,7 +594,10 @@ def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True, rev: dict 
     cache_file = SYL_CACHE_DIR / f"{s.get('sbjtId', 'x')}_{key_hash}.json"
     if use_cache and cache_file.exists():
         try:
-            return json.loads(cache_file.read_text(encoding='utf-8')), False
+            cached_out = json.loads(cache_file.read_text(encoding='utf-8'))
+            if isinstance(cached_out, dict):
+                cached_out.pop('_meta', None)
+            return cached_out, False
         except Exception:
             pass
 
@@ -583,6 +610,12 @@ def ai_analyze(s: dict, ai: gp.Ollama | None, use_cache: bool = True, rev: dict 
     out['cons'] = [c for c in (out.get('cons') or []) if isinstance(c, str) and c.strip() and not re.search(r'^(?:없음|없어|적음)$|단점\s*없', c)]
     out['pros'] = [p for p in (out.get('pros') or []) if isinstance(p, str) and p.strip()]
     out['auditReasons'] = [r.strip() for r in (out.get('auditReasons') or []) if isinstance(r, str) and r.strip()][:10]
+    out['_meta'] = {
+        'sbjtId': str(s.get('sbjtId') or '').strip(),
+        'year': str(s.get('year') or '').strip(),
+        'term': str(s.get('term') or '').strip(),
+        'name': str(s.get('name') or '').strip(),
+    }
     try:
         cache_file.write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     except OSError:
@@ -1740,6 +1773,8 @@ function groupRows(list) {{
     const sorted = [...secs].sort((a, b) =>
       ((b.etRating ?? -1) - (a.etRating ?? -1)) ||
       (b.honeyScore - a.honeyScore) ||
+      String(b.year || '').localeCompare(String(a.year || '')) ||
+      String(b.term || '').localeCompare(String(a.term || '')) ||
       String(a.bunban || '').localeCompare(String(b.bunban || ''))
     );
     const rep = sorted[0];
@@ -2638,6 +2673,13 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
     if str(s.get('pre') or '').strip():
         if not any('선수학습' in c for c in cons_init):
             cons_init.append('선수학습·기초지식 요구')
+    if not rs['hasExplicitExam']:
+        if an.get('examBurden') == '없음':
+            an['examBurden'] = '보통'
+        an['pros'] = [p for p in (an.get('pros') or []) if not re.search(r'시험\s*(?:없|부담\s*없|미실시)', str(p))]
+    elif rs['examSum'] > 0:
+        an['examBurden'] = '높음' if rs['examSum'] > 65 else ('보통' if rs['examSum'] > 40 else '낮음')
+        an['pros'] = [p for p in (an.get('pros') or []) if not re.search(r'시험\s*(?:없|미실시)', str(p))]
     an['cons'] = cons_init[:10]
 
     week_stats = summarize_syllabus_weeks(s)
@@ -2764,21 +2806,32 @@ def load_cached_ai(s: dict, model: str, rev: dict | None = None, allow_stale: bo
         return None
     prompt = build_prompt(s, rev)
     key_hash = _prompt_cache_key(model, prompt)
-    exact = SYL_CACHE_DIR / f"{s.get('sbjtId', 'x')}_{key_hash}.json"
+    sbjt = str(s.get('sbjtId') or '').strip()
+    exact = SYL_CACHE_DIR / f"{sbjt or 'x'}_{key_hash}.json"
     if exact.is_file():
         try:
-            return json.loads(exact.read_text(encoding='utf-8'))
+            data = json.loads(exact.read_text(encoding='utf-8'))
+            data.pop('_meta', None)
+            return data
         except Exception:
             pass
-    if not allow_stale:
+    if not allow_stale or not sbjt:
         return None
-    sbjt = str(s.get('sbjtId') or '').strip()
-    if sbjt:
-        for p in SYL_CACHE_DIR.glob(f"{sbjt}_*.json"):
-            try:
-                return json.loads(p.read_text(encoding='utf-8'))
-            except Exception:
-                continue
+    cur_yr = str(s.get('year') or '').strip()
+    cur_tm = str(s.get('term') or '').strip()
+    cur_nm = str(s.get('name') or '').strip()
+    for p in SYL_CACHE_DIR.glob(f"{sbjt}_*.json"):
+        try:
+            data = json.loads(p.read_text(encoding='utf-8'))
+        except Exception:
+            continue
+        meta = data.get('_meta') if isinstance(data, dict) else None
+        if not isinstance(meta, dict):
+            # 구버전 _meta 없는 캐시는 동일 sbjtId 의 타 학기·타 과목 오매칭 위험이 있어 재사용하지 않음
+            continue
+        if meta.get('name') == cur_nm and meta.get('year') == cur_yr and meta.get('term') == cur_tm:
+            data.pop('_meta', None)
+            return data
     return None
 
 

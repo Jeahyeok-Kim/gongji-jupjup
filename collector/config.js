@@ -65,7 +65,7 @@ globalThis.KKU_REFERENCE = {
 };
 
 // ---- 공통 설정·도우미 (서비스 워커 · 콘텐츠 스크립트 · 팝업이 함께 사용) ----
-globalThis.KKU_VERSION = '1.8.1';
+globalThis.KKU_VERSION = '1.8.3';
 
 // 자동 수집이 백그라운드 탭으로 여는 주소 (login: 로그인해야 보이는 곳이라 기본으로는 꺼 둠)
 globalThis.KKU_SITES = [
@@ -129,9 +129,22 @@ globalThis.kkuNextPage = ({ items, since, full, backfill, fresh, seen, limit, li
 // 처음이거나 보관 기간을 늘렸으면(전에 채운 첫날이 새 첫날보다 늦으면) 거슬러 올라가 빈 곳을 채워야 한다
 globalThis.kkuNeedsBackfill = (coveredSince, since) => !!since && !(coveredSince && coveredSince <= since);
 
+async function kkuGetByPrefixes(prefixes) {
+  if (typeof chrome?.storage?.local?.getKeys === 'function') {
+    const keys = await chrome.storage.local.getKeys();
+    const matched = keys.filter((k) => prefixes.some((p) => (p.endsWith(':') ? k.startsWith(p) : k === p)));
+    const out = {};
+    for (let i = 0; i < matched.length; i += 800) {
+      Object.assign(out, await chrome.storage.local.get(matched.slice(i, i + 800)));
+    }
+    return out;
+  }
+  return await chrome.storage.local.get(null);
+}
+
 // 내보내기 꾸러미 3종: 공지 · 강의 시간표 · 학교 기본 정보 (없으면 null)
 globalThis.kkuNoticesPayload = async () => {
-  const all = await chrome.storage.local.get(null);
+  const all = await kkuGetByPrefixes(['n:', 's:']);
   const s = await globalThis.kkuSettings();
   const since = globalThis.kkuSince(s.keepMonths);
   const notices = [];
@@ -147,7 +160,7 @@ globalThis.kkuNoticesPayload = async () => {
     period: { months: s.keepMonths, since }, boards, count: notices.length, notices };
 };
 globalThis.kkuLecturesPayload = async () => {
-  const all = await chrome.storage.local.get(null);
+  const all = await kkuGetByPrefixes(['lec:', 'syl:']);
   const terms = Object.entries(all)
     .filter(([k, v]) => k.startsWith('lec:') && /^\d{4}$/.test(String(v?.year || '')))
     .map(([, v]) => v);
@@ -167,7 +180,7 @@ globalThis.kkuReferencePayload = async () => {
   };
 };
 globalThis.kkuSyllabiPayload = async () => {
-  const all = await chrome.storage.local.get(null);
+  const all = await kkuGetByPrefixes(['syl:', 'kis:debugSylSchema']);
   const syllabuses = Object.entries(all)
     .filter(([k, v]) => k.startsWith('syl:') && k !== 'syl:status' && v?.sbjtId && !v?.unavailable && /^\d{4}$/.test(String(v?.year || '')))
     .map(([, v]) => v);
@@ -188,7 +201,7 @@ globalThis.kkuSyllabiPayload = async () => {
   };
 };
 globalThis.kkuReviewsPayload = async () => {
-  const all = await chrome.storage.local.get(null);
+  const all = await kkuGetByPrefixes(['rev:']);
   const badRe = /^(?:내\s*강의|강의평가?|최근\s*강의평|인기\s*강의|강의\s*검색|에브리타임|교재(?:\s*정보)?|시험(?:\s*정보)?|책|과목명|개요|별점)$/;
   const reviews = Object.entries(all)
     .filter(([k]) => k.startsWith('rev:') && all[k]?.name && !badRe.test(String(all[k].name).trim()))

@@ -307,8 +307,9 @@ async function deliver(force, only = null, downloadOnly = false) {
     if (!downloadOnly) {
       try {
         const qs = kind === 'reviews' && only === 'reviews' && force === 'ai' ? '&ai=1' : '';
+        const timeoutMs = (kind === 'syllabi' || kind === 'lectures' || kind === 'reviews') ? 90000 : 30000;
         const res = await fetch(`${s.server}/ingest?kind=${kind}${qs}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gongji-Collector': KKU_VERSION }, body, signal: AbortSignal.timeout(30000)
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gongji-Collector': KKU_VERSION }, body, signal: AbortSignal.timeout(timeoutMs)
         });
         if (res.ok) via = 'server';
         else error = `서버 응답 ${res.status}`;
@@ -361,8 +362,10 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     } else if (alarm.name === 'serverWatch') {
       await checkServerWatch();
     } else if (alarm.name === 'deliver') {
-      const { job } = await getLocal('job');
-      if (!job) await deliver(false);
+      await serial(async () => {
+        const { job } = await getLocal('job');
+        if (!job) await deliver(false);
+      });
     }
   } catch (e) {
     console.warn('공지 줍줍 수집기:', e);
@@ -386,14 +389,17 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
         const out = await deliver(false, 'syllabi');
         const hit = out?.items?.find((i) => i.kind === 'syllabi');
         if (hit?.via === 'server') {
-          await openWebApp('honey');
+          const { etCrawl } = await getLocal('etCrawl');
+          if (!etCrawl?.active) await openWebApp('honey');
           if (chrome.notifications) {
             try {
               await chrome.notifications.create('honey', {
                 type: 'basic',
                 iconUrl: 'icons/icon-128.png',
                 title: '🍯 강의계획서 서버 전송 완료',
-                message: `${hit.count}과목을 로컬 AI가 분석 중입니다. 꿀과목 리포트를 열었습니다.`
+                message: etCrawl?.active
+                  ? `${hit.count}과목 전송 완료 · 에타 수집이 끝난 뒤 눌러서 열 수 있어요.`
+                  : `${hit.count}과목을 로컬 AI가 분석 중입니다. 꿀과목 리포트를 열었습니다.`
               });
             } catch {}
           }
@@ -508,12 +514,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         await refreshBadge();
         sendResponse({ ok: true });
       } else if (msg?.type === 'getReviewTargets') {
-        const all = await getLocal(null);
+        const loadPrefixes = async (prefixes) => {
+          if (typeof chrome?.storage?.local?.getKeys === 'function') {
+            const keys = await chrome.storage.local.getKeys();
+            const wanted = keys.filter((k) => prefixes.some((p) => (p.endsWith(':') ? k.startsWith(p) : k === p)));
+            const out = {};
+            for (let i = 0; i < wanted.length; i += 800) {
+              Object.assign(out, await getLocal(wanted.slice(i, i + 800)));
+            }
+            return out;
+          }
+          return await getLocal(null);
+        };
+        const all = await loadPrefixes(['lec:', 'rev:', 'etSearched']);
         let rows = [];
         for (const [k, v] of Object.entries(all)) {
           if (k.startsWith('lec:') && Array.isArray(v?.rows)) rows.push(...v.rows);
-          else if (k.startsWith('syl:') && k !== 'syl:status' && v?.name && !v?.unavailable) {
-            rows.push({ n: v.name, p: v.prof || '', d: v.dept || '', k: v.kind || '' });
+        }
+        if (rows.length < 50) {
+          const sylAll = await loadPrefixes(['syl:']);
+          for (const [k, v] of Object.entries(sylAll)) {
+            if (k.startsWith('syl:') && k !== 'syl:status' && v?.name && !v?.unavailable) {
+              rows.push({ n: v.name, p: v.prof || '', d: v.dept || '', k: v.kind || '' });
+            }
           }
         }
         if (rows.length < 50) {
