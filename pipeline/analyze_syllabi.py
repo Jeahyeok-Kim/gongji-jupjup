@@ -277,6 +277,9 @@ PNP_TEXT_RE = re.compile(
     re.I,
 )
 PNP_NAME_RE = re.compile(r'사회봉사|현장실습|인턴십|대학생활지도|전공설계|^LC[12]$|마음의성장과행복|대학생창업실습')
+CAPSTONE_NAME_RE = re.compile(r'종합설계|캡스톤|졸업작품|졸업설계|졸업논문|졸업연구|프로젝트종합|논문연구|포트폴리오')
+FRESHMAN_GUIDE_RE = re.compile(r'대학생활지도|건학정신과대학생활|^LC[12]$|전공설계')
+NO_PRE_RE = re.compile(r'^(?:없음|없다|없습니다|해당\s*없음|별도(?:\s*없음|의?\s*선수\s*내용(?:은)?\s*없\S*)|무|[-./\s]+)\.?$')
 
 
 def detect_grade_scale(s: dict) -> str:
@@ -422,7 +425,9 @@ def heuristic_analyze(s: dict) -> dict:
         ' ',
         full_text,
     )
-    has_team = bool(re.search(r'팀\s*플|팀\s*과제|팀\s*프로젝트|조별|그룹\s*과제|모둠|협동\s*프로젝트', clean_text))
+    course_name = str(s.get('name') or '').strip()
+    is_capstone = bool(CAPSTONE_NAME_RE.search(course_name))
+    has_team = is_capstone or bool(re.search(r'팀\s*플|팀\s*과제|팀\s*프로젝트|조별|그룹\s*과제|모둠|협동\s*프로젝트', clean_text))
     has_pres = bool(re.search(r'발표|프레젠테이션|피피티|PPT|세미나\s*발표', clean_pres_text))
     grade_scale = detect_grade_scale(s)
     is_abs = grade_scale == 'P/NP' or bool(re.search(r'절대\s*평가', full_text))
@@ -438,8 +443,10 @@ def heuristic_analyze(s: dict) -> dict:
     else:
         exam_burden = '높음'
 
-    if task == 0 and prac == 0:
+    if task == 0 and prac == 0 and not is_capstone:
         task_burden = '없음'
+    elif is_capstone:
+        task_burden = '높음'
     elif task <= 15:
         task_burden = '낮음'
     elif task <= 35:
@@ -495,7 +502,7 @@ def heuristic_analyze(s: dict) -> dict:
         'aiAdj': 0,
         'pros': pros[:3],
         'cons': cons[:2],
-        'oneLine': ' '.join(summary_parts),
+        'oneLine': '졸업작품·캡스톤 필수 프로젝트 과목으로 장기 개발·발표 부담이 있습니다.' if is_capstone else ' '.join(summary_parts),
     }
 
 
@@ -697,6 +704,11 @@ def compute_honey_score(s: dict, a: dict) -> tuple[int, str]:
     score += max(-10, min(10, adj))
     if not has_explicit_exam and not is_pf:
         score = min(score, 78)
+    cname = str(s.get('name') or '').strip()
+    if CAPSTONE_NAME_RE.search(cname):
+        score = min(score, 58)
+    elif FRESHMAN_GUIDE_RE.search(cname) or (detect_grade_scale(s) == 'P/NP' and 0 < cred <= 1):
+        score = min(score, 64)
     score = max(0, min(100, score))
 
     if score >= 80:
@@ -987,6 +999,9 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   .cattag.exinfo {{ background:rgba(99,102,241,.18); color:#c7d2fe; border:1px solid rgba(129,140,248,.38); }}
   .cattag.term-pill {{ background:rgba(14,165,233,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.32); }}
   .cattag.warn-pill {{ background:rgba(239,68,68,.18); color:#fecaca; border:1px solid rgba(248,113,113,.38); }}
+  .cattag.cap-pill {{ background:rgba(234,88,12,.2); color:#fdba74; border:1px solid rgba(251,146,60,.4); }}
+  .cattag.fresh-pill {{ background:rgba(139,92,246,.2); color:#ddd6fe; border:1px solid rgba(167,139,250,.4); }}
+  .cattag.req-pill {{ background:rgba(244,63,94,.16); color:#fda4af; border:1px solid rgba(244,63,94,.36); }}
   body.light .cattag.lib {{ color:#0369a1; }}
   body.light .cattag.maj {{ color:#047857; }}
   body.light .cattag.etc {{ color:#b45309; }}
@@ -996,6 +1011,9 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   body.light .cattag.exinfo {{ color:#4338ca; background:rgba(99,102,241,0.12); }}
   body.light .cattag.term-pill {{ color:#0369a1; background:rgba(14,165,233,0.12); }}
   body.light .cattag.warn-pill {{ color:#b91c1c; }}
+  body.light .cattag.cap-pill {{ color:#c2410c; background:rgba(234,88,12,0.12); }}
+  body.light .cattag.fresh-pill {{ color:#6d28d9; background:rgba(139,92,246,0.12); }}
+  body.light .cattag.req-pill {{ color:#be123c; background:rgba(244,63,94,0.12); }}
 
   /* Liquid Glass Score Capsule */
   .score-box {{
@@ -1423,6 +1441,7 @@ const CONDS = [
   ['rated', `${{ICO.star}} 에타 평점`],
   ['reviews', `${{ICO.chat}} 다각도 후기`],
   ['examinfo', `${{ICO.file}} 시험정보 보유`],
+  ['capstone', '🎓 졸업필수·졸작'],
   ['saved', `${{ICO.heart}} 찜한 과목`]
 ];
 
@@ -1740,6 +1759,7 @@ function matches(c) {{
   if (cond === 'rated') return (c.etRating != null) || ((c.etReviews || []).length > 0) || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
   if (cond === 'reviews') return (c.etReviews || []).length > 0;
   if (cond === 'examinfo') return Number((c.examMeta || {{}}).total || 0) > 0;
+  if (cond === 'capstone') return isCapstoneCourse(c);
   if (cond === 'saved') return savedSet.has(courseKey(c));
   return true;
 }}
@@ -1830,6 +1850,22 @@ let itemByKey = new Map();
 let renderedCount = 0;
 const BATCH_SIZE = 90;
 
+const isCapstoneCourse = (c) => /종합설계|캡스톤|졸업작품|졸업설계|졸업논문|졸업연구|프로젝트종합|논문연구|포트폴리오/.test(String(c.name || '').trim());
+
+function roleBadgesHtml(c, kinds = []) {{
+  const nm = String(c.name || '').trim();
+  const kAll = [String(c.kind || ''), ...(kinds || [])].join(' ');
+  const out = [];
+  if (isCapstoneCourse(c)) {{
+    out.push(`<span class="cattag cap-pill">🎓 졸업필수·졸작</span>`);
+  }} else if (/대학생활지도|건학정신과대학생활|^LC[12]$|전공설계/.test(nm) || (courseGrade(c) === 'P/NP' && Number(c.credit || 0) > 0 && Number(c.credit || 0) <= 1)) {{
+    out.push(`<span class="cattag fresh-pill">🌱 1학년 필수</span>`);
+  }}
+  if (/전필/.test(kAll)) out.push(`<span class="cattag req-pill">📌 전공필수</span>`);
+  else if (/교필/.test(kAll)) out.push(`<span class="cattag req-pill">📌 교양필수</span>`);
+  return out.join('');
+}}
+
 function renderCardHtml(item) {{
   const {{ key, rep: c, secs, withRules, profs, depts, kinds, bestRated, lowestRated }} = item;
   const tierCls = c.honeyTier.startsWith('A') ? 'A' : (c.honeyTier.startsWith('B') ? 'B' : (c.honeyTier.startsWith('C') ? 'C' : ''));
@@ -1917,7 +1953,7 @@ function renderCardHtml(item) {{
       <div>
         <div class="title" onclick="openDetail('${{esc(key)}}')">${{esc(c.name)}} ${{titleSub}}</div>
         <div class="meta">
-          <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{termPill}}${{etTag}}${{examTag}}${{warnBadge}}${{esc(deptText)}} · ${{esc(kindText)}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
+          <span class="cattag ${{ccCls}}">${{cc}}</span><span class="cattag ${{gsCls}}">${{gsLabel}}</span>${{roleBadgesHtml(c, kinds)}}${{termPill}}${{etTag}}${{examTag}}${{warnBadge}}${{esc(deptText)}} · ${{esc(kindText)}} · ${{c.credit || 0}}학점 · ${{esc(profText)}}
           ${{!multi && c.time ? `<br><span style="display:inline-flex;align-items:center;gap:4px;margin-top:2px">${{ICO.clock}} ${{esc(c.time)}}</span>` : ''}}
         </div>
       </div>
@@ -2042,7 +2078,7 @@ function openDetail(key) {{
     <div class="modal-head">
       <div>
         <div style="font-size:20px;font-weight:800;letter-spacing:-0.02em">${{esc(c.name)}} <span class="sec-pill">${{secs.length}}분반</span></div>
-        <div class="meta">${{esc(depts.join(', '))}} · ${{esc(kinds.join('/'))}} · ${{c.credit||0}}학점 · ${{esc(courseGrade(c))}} · 교수: ${{esc(profs.join(', ')||'미상')}}</div>
+        <div class="meta">${{roleBadgesHtml(c, kinds)}}${{esc(depts.join(', '))}} · ${{esc(kinds.join('/'))}} · ${{c.credit||0}}학점 · ${{esc(courseGrade(c))}} · 교수: ${{esc(profs.join(', ')||'미상')}}</div>
         ${{off?.pattern ? `<div style="margin-top:6px"><span class="cattag term-pill">${{ICO.calendar}} ${{esc(off.pattern)}}${{off.latestLbl ? ' · 마지막 개설: ' + esc(off.latestLbl) : ''}}</span>${{(off.history||[]).length > 1 ? `<small style="color:var(--muted);margin-left:6px">개설이력: ${{esc(off.history.join(', '))}}</small>` : ''}}</div>` : ''}}
         <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="act-btn ${{savedSet.has(key)?'saved-on':''}}" onclick="toggleSave('${{esc(key)}}');openDetail('${{esc(key)}}')">${{savedSet.has(key)?ICO.heartFill+' 찜됨':ICO.heart+' 찜하기'}}</button>
@@ -2683,9 +2719,20 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
     if re.search(r'F\s*(?:학점|처리)|결석.{0,8}(?:감점|F)|지각.{0,8}감점|핸드폰|스마트폰|휴대폰', rules_txt, re.I):
         if not any('출결' in c or '규칙' in c for c in cons_init):
             cons_init.append('수업규칙·출결 엄격')
-    if str(s.get('pre') or '').strip():
+    pre_txt = str(s.get('pre') or '').strip()
+    if pre_txt and not NO_PRE_RE.match(pre_txt):
         if not any('선수학습' in c for c in cons_init):
             cons_init.append('선수학습·기초지식 요구')
+    cname = str(s.get('name') or '').strip()
+    if CAPSTONE_NAME_RE.search(cname):
+        an['hasTeamProject'] = True
+        if '졸작·캡스톤(장기 프로젝트)' not in cons_init:
+            cons_init.insert(0, '졸작·캡스톤(장기 프로젝트)')
+        if re.search(r'부담이\s*적어\s*무난', str(an.get('oneLine') or '')):
+            an['oneLine'] = '졸업작품·캡스톤 필수 프로젝트 과목으로 장기 개발·발표 부담이 있습니다.'
+    elif FRESHMAN_GUIDE_RE.search(cname) or (detect_grade_scale(s) == 'P/NP' and 0 < cred <= 1):
+        if '1학년·필수 P/NP(학점 미산입)' not in cons_init:
+            cons_init.append('1학년·필수 P/NP(학점 미산입)')
     if not rs['hasExplicitExam']:
         if an.get('examBurden') == '없음':
             an['examBurden'] = '보통'

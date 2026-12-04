@@ -97,6 +97,9 @@ class AnalyzeSyllabiTest(unittest.TestCase):
             self.assertIn('examinfo', txt)
             self.assertIn('termSelect', txt)
             self.assertIn('buildOfferingIndex', txt)
+            self.assertIn('roleBadgesHtml', txt)
+            self.assertIn('졸업필수·졸작', txt)
+            self.assertIn('1학년 필수', txt)
             self.assertNotIn('location.reload()', txt)
 
     def test_build_course_row_merges_everytime_reviews(self):
@@ -251,6 +254,23 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         row_warn = ans.build_course_row(easy_syl, eh, warn_rev, {})
         self.assertIn('⚠ 에타 비추/주의', row_warn['cons'])
         self.assertLessEqual(row_warn['honeyScore'], 62)
+
+        # 졸업작품/종합설계 과목은 시험 0%여도 S급 꿀과목이 되지 않고 팀플/졸작 경고
+        cap_syl = {'sbjtId': 'CAP1', 'name': '프로젝트종합설계', 'prof': '한상철', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3,
+                   'pre': '별도의 선수내용은 없습니다.',
+                   'rates': {'examMid': 0, 'examFinal': 0, 'attend': 20, 'participate': 30, 'prac': 50, 'rateSource': 'eval', 'evalSchemaV': 2}}
+        row_cap = ans.build_course_row(cap_syl, ans.heuristic_analyze(cap_syl), {}, {})
+        self.assertLessEqual(row_cap['honeyScore'], 58)
+        self.assertTrue(row_cap['hasTeamProject'])
+        self.assertIn('졸작·캡스톤(장기 프로젝트)', row_cap['cons'])
+        self.assertNotIn('선수학습·기초지식 요구', row_cap['cons'])
+
+        # 1학년 필수 1학점 P/NP 지도과목(성신의대학생활지도 등)은 S급(80+)으로 과대평가하지 않음
+        guide_syl = {'sbjtId': 'GD1', 'name': '성신의대학생활지도', 'prof': '강현규', 'dept': '컴퓨터공학과', 'kind': '소양', 'credit': 1,
+                     'rates': {'examMid': 0, 'examFinal': 0, 'attend': 50, 'etc': 50, 'rateSource': 'eval', 'evalSchemaV': 2}}
+        row_guide = ans.build_course_row(guide_syl, ans.heuristic_analyze(guide_syl), {}, {})
+        self.assertLessEqual(row_guide['honeyScore'], 64)
+        self.assertIn('1학년·필수 P/NP(학점 미산입)', row_guide['cons'])
 
     def test_build_prompt_and_cache_include_everytime_reviews(self):
         syl = {'sbjtId': 'C002', 'name': '알고리즘', 'prof': '이몽룡', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
