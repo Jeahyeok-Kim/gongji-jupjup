@@ -578,7 +578,7 @@ def build_prompt(s: dict, rev: dict | None = None) -> str:
         rest_p = [r for r in raw_revs if not crit_re_p.search(r)]
         ordered_revs = (crits_p + rest_p)[:35]
         for rv in ordered_revs:
-            lines.append(f"- 수강평: {rv[:260]}")
+            lines.append(f"- 수강평: {rv[:600]}")
     return '\n'.join(lines)
 
 
@@ -1443,14 +1443,16 @@ if (localStorage.getItem('kku_honey_exmed_v1') === '1') {{
 const fmtRate = (v, explicit) => (v !== null && v !== undefined) ? `${{v}}%` : (explicit ? '0%' : '-');
 
 const negStripRe = /(?:안\\s*빡\\S*|빡세지\\s*않\\S*|안\\s*어렵\\S*|어렵지\\s*않\\S*|힘들지\\s*않\\S*|과제.{0,3}없\\S*|팀플.{0,3}없\\S*|조모임.{0,3}없\\S*|발표.{0,3}없\\S*|시험.{0,3}없\\S*|퀴즈.{0,3}없\\S*|부담.{0,3}(?:없|적)\\S*)/g;
-const critRe = /최악|아깝|말릴|도망|거르|거름|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡세|빡셈|깐깐|어렵|어려웠|과제.{0,6}많|매주\\s*과제|밤샘|밤을.{0,4}샜|팀플.{0,6}많|발표.{0,6}많|매일\\s*발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜게|성적.{0,5}짜|학점.{0,5}짜|⭐[12](?:\\.\\d+)?\\b|⭐3\\.[0-3]\\b/;
+const critRe = /최악|아깝|말릴|도망|거르|거름|걸러|지뢰|헬강|비추|듣지\\s*마|들으면\\s*안|피하|노답|답\\s*없|쓰레기|개판|엉망|문제.{0,4}많|성격.{0,6}(?:문제|이상|괴팍|별나|짜증|무서)|갑질|무시|반말|꼰대|불편|불쾌|짜증|빡치|열받|화나|답답|한숨|실망|노잼|졸림|잠옴|수면제|독학|방치|대충|성의\\s*없|무성의|똑같은\\s*거|재탕|우려먹|복붙|편파|불친절|성의|감점|눈치|빡세|빡셈|깐깐|어렵|어려웠|과제.{0,6}많|매주\\s*과제|밤샘|밤을.{0,4}샜|팀플.{0,6}많|발표.{0,6}많|매일\\s*발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜게|성적.{0,6}(?:안\\s*주|짜|박|낮)|학점.{0,6}(?:안\\s*주|짜|박|낮)|재수강|드랍|철회|배운\\s*게\\s*없|남는\\s*게\\s*없|도움.{0,4}안|이해.{0,4}안|못\\s*알아듣|두서없|중구난방|버겁|과부하|극악|지옥|⭐[12](?:\\.\\d+)?\\b|⭐3\\.[0-3]\\b/;
+const posRe = /꿀강|꿀과목|꿀팁|추천|강추|최고|좋아|좋음|좋았|좋은|좋으|만족|유익|재밌|재미있|흥미롭|친절|열정|자상|천사|레전드|최애|취저|취향|너그럽|너그러|잘\\s*주|퍼주|혜자|편하|편함|편했|수월|무난|깔끔|명강의|명강|이해.{0,4}(?:잘|쏙쏙|쉽)|쉽고|쉽게|배려|감사|다정|유쾌|재치|핵심만|알차|보람|들으세요|꼭\\s*들|후회\\s*없|⭐4\\.[5-9]\\b|⭐5(?:\\.0)?\\b/;
 const tipRe = /소감문|감상문|보고서|레포트|현장\\s*(?:답사|실습)|체험|외부\\s*특강|직접\\s*(?:구해|호명)|출결|전자출결|교재|원서|노트북|준비물|재료비|영어|암기|호불호|절대평가|일찍\\s*끝|예습|면담|상담|인턴|발표|ppt|피피티/i;
 
 function classifyReviewAngle(text) {{
   const cleaned = String(text || '').replace(negStripRe, ' ');
   if (critRe.test(cleaned)) return 'crit';
   if (tipRe.test(cleaned)) return 'tip';
-  return 'pos';
+  if (posRe.test(cleaned)) return 'pos';
+  return 'tip';
 }}
 
 function gatherCourseCons(item) {{
@@ -1472,22 +1474,33 @@ function gatherCourseCons(item) {{
 
 function collectMultiAngleReviews(item) {{
   const secs = item.secs || [item.rep || item];
-  const seen = new Set();
-  const pos = [], crit = [], tip = [];
+  const byBody = new Map();
+  const revRank = (s) => (/년\s*[12여름겨울]+학기/.test(s) ? 2 : 0) + (/⭐/.test(s) ? 1 : 0);
+  const normBody = (s) => s
+    .replace(/^\[[^\]]+\]\s*/, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+    .replace(/\\s+/g, ' ').trim();
   const sortedSecs = [...secs].sort((a, b) => ((a.etRating ?? 99) - (b.etRating ?? 99)));
   for (const s of sortedSecs) {{
     for (const raw of (s.etReviews || [])) {{
-      const t = String(raw || '').trim();
-      if (!t || seen.has(t)) continue;
-      seen.add(t);
-      const entry = {{ text: t, prof: s.prof || '', rating: s.etRating }};
-      const angle = classifyReviewAngle(t);
-      if (angle === 'crit') crit.push(entry);
-      else if (angle === 'tip') tip.push(entry);
-      else pos.push(entry);
+      const t = String(raw || '').replace(/\\s+/g, ' ').trim();
+      if (!t) continue;
+      const bodyKey = normBody(t);
+      if (!bodyKey) continue;
+      const prev = byBody.get(bodyKey);
+      if (!prev || revRank(t) > revRank(prev.text) || (revRank(t) === revRank(prev.text) && t.length > prev.text.length)) {{
+        byBody.set(bodyKey, {{ text: t, prof: s.prof || '', rating: s.etRating }});
+      }}
     }}
   }}
-  return {{ pos, crit, tip, total: seen.size }};
+  const pos = [], crit = [], tip = [];
+  for (const entry of byBody.values()) {{
+    const angle = classifyReviewAngle(entry.text);
+    if (angle === 'crit') crit.push(entry);
+    else if (angle === 'tip') tip.push(entry);
+    else pos.push(entry);
+  }}
+  return {{ pos, crit, tip, total: byBody.size }};
 }}
 
 function termCodeToLabel(t) {{
@@ -1878,14 +1891,14 @@ function renderCardHtml(item) {{
   }}
   if (angles.crit.length) {{
     etParts.push(...angles.crit.slice(0, 2).map((cr, idx) =>
-      `<div class="et-angle et-warn-row"><b>${{ICO.thumbDown}} 단점 · 경고${{angles.crit.length > 1 ? ' ' + (idx + 1) : ''}}</b> "${{esc(cr.text.slice(0, 125))}}"${{cr.prof ? ` <small style="opacity:.8">(${{esc(cr.prof)}})</small>` : ''}}</div>`
+      `<div class="et-angle et-warn-row"><b>${{ICO.thumbDown}} 단점 · 경고${{angles.crit.length > 1 ? ' ' + (idx + 1) : ''}}</b> "${{esc(cr.text)}}"${{cr.prof ? ` <small style="opacity:.8">(${{esc(cr.prof)}})</small>` : ''}}</div>`
     ));
   }}
   if (angles.tip.length) {{
-    etParts.push(`<div class="et-angle et-tip-row"><b>${{ICO.info}} 조건 · 참고 팁</b> "${{esc(angles.tip[0].text.slice(0, 120))}}"</div>`);
+    etParts.push(`<div class="et-angle et-tip-row"><b>${{ICO.info}} 조건 · 참고 팁</b> "${{esc(angles.tip[0].text)}}"</div>`);
   }}
   if (angles.pos.length) {{
-    etParts.push(`<div class="et-angle et-pos-row"><b>${{ICO.thumbUp}} 긍정 평가</b> "${{esc(angles.pos[0].text.slice(0, 120))}}"</div>`);
+    etParts.push(`<div class="et-angle et-pos-row"><b>${{ICO.thumbUp}} 긍정 평가</b> "${{esc(angles.pos[0].text)}}"</div>`);
   }}
   if (lowestRated && bestRated && lowestRated.prof !== bestRated.prof && (bestRated.etRating - lowestRated.etRating) >= 0.4) {{
     etParts.push(`<div class="et-prof-gap"><span>추천: <b>${{esc(bestRated.prof||'미상')}}</b> ${{ICO.star}} ${{bestRated.etRating}}</span><span>주의: <b>${{esc(lowestRated.prof||'미상')}}</b> ${{ICO.star}} ${{lowestRated.etRating}}</span></div>`);
@@ -2119,8 +2132,8 @@ function openCompareModal() {{
         <div class="cmp-row"><span>시험 합계</span><b>${{c.hasExplicitExam===false ? '일부 미표기' : (c.examTotal||0) + '%'}}</b></div>
         <div class="cmp-row"><span>팀플 / 발표</span><b>${{c.hasTeamProject?'있음':'없음'}} / ${{c.hasPresentation?'있음':'없음'}}</b></div>
         <div class="con-box" style="padding:8px 10px"><strong>${{ICO.alert}} 주의사항</strong>${{cons.length ? cons.map(esc).join(' · ') : '특이 주의사항 없음'}}</div>
-        ${{angles.crit.length ? `<div class="et-angle et-warn-row"><b>${{ICO.thumbDown}} 주의:</b> "${{esc(angles.crit[0].text.slice(0,95))}}"</div>` : ''}}
-        ${{angles.pos.length ? `<div class="et-angle et-pos-row"><b>${{ICO.thumbUp}} 호평:</b> "${{esc(angles.pos[0].text.slice(0,95))}}"</div>` : ''}}
+        ${{angles.crit.length ? `<div class="et-angle et-warn-row"><b>${{ICO.thumbDown}} 주의:</b> "${{esc(angles.crit[0].text)}}"</div>` : ''}}
+        ${{angles.pos.length ? `<div class="et-angle et-pos-row"><b>${{ICO.thumbUp}} 호평:</b> "${{esc(angles.pos[0].text)}}"</div>` : ''}}
       </div>`;
     }}).join('')}}</div>`;
   document.getElementById('compareModal').classList.add('open');
@@ -2316,7 +2329,7 @@ def apply_everytime_evaluation(score: int, analysis: dict, rev: dict | None) -> 
     )
 
     neg_strong_hits = len(re.findall(
-        r'최악|다시는\s*듣고\s*싶지|시간이?\s*아깝|등록금.{0,6}아깝|말릴|도망|거르|거름|지뢰|헬강|비추|절대\s*듣지|편파|불친절|성의\s*없|감점|눈치',
+        r'최악|다시는\s*듣고\s*싶지|시간이?\s*아깝|등록금.{0,6}아깝|말릴|도망|거르|거름|걸러|지뢰|헬강|비추|절대\s*듣지|듣지\s*마|들으면\s*안|노답|답\s*없|성격.{0,6}(?:문제|이상|괴팍|별나)|갑질|무시|반말|꼰대|편파|불친절|성의\s*없|무성의|똑같은\s*거|재탕|우려먹|배운\s*게\s*없|남는\s*게\s*없|학점.{0,6}안\s*주|성적.{0,6}안\s*주|감점|눈치',
         joined_clean,
     ))
     neg_work_hits = len(re.findall(
@@ -2697,7 +2710,22 @@ def build_course_row(s: dict, analysis: dict, reviews_by_np: dict | None = None,
     raw_rat = rev.get('rating') if rev else None
     et_rating = float(raw_rat) if (raw_rat is not None and float(raw_rat) > 0) else None
     bad_rev_re = re.compile(r'아직 등록된 강의평이 없습니다|등록된 강의평이 없|첫 번째 강의평|작성된 강의평이 없')
-    et_reviews = [r for r in (rev.get('reviews') or []) if isinstance(r, str) and r.strip() and not bad_rev_re.search(r)] if rev else []
+    _rev_by_body: dict[str, str] = {}
+    for raw_r in (rev.get('reviews') or [] if rev else []):
+        if not isinstance(raw_r, str):
+            continue
+        t_r = re.sub(r'\s+', ' ', raw_r).strip()
+        if not t_r or bad_rev_re.search(t_r):
+            continue
+        b_key = html.unescape(re.sub(r'^\[[^\]]+\]\s*', '', t_r)).strip()
+        if not b_key:
+            continue
+        prev_r = _rev_by_body.get(b_key)
+        r_score = (2 if re.search(r'년\s*[12여름겨울]+학기', t_r) else 0) + (1 if '⭐' in t_r else 0)
+        p_score = (2 if prev_r and re.search(r'년\s*[12여름겨울]+학기', prev_r) else 0) + (1 if prev_r and '⭐' in prev_r else 0)
+        if not prev_r or r_score > p_score or (r_score == p_score and len(t_r) > len(prev_r)):
+            _rev_by_body[b_key] = t_r
+    et_reviews = list(_rev_by_body.values())
     if rev:
         score, an = apply_everytime_evaluation(score, an, {**rev, 'reviews': et_reviews})
 
@@ -2864,6 +2892,14 @@ def main(argv=None) -> int:
     rev_np, rev_n = load_reviews_index()
     enriched = [enrich_syllabus(item, by_hb, by_h) for item in raw_list if isinstance(item, dict)]
     targets = [s for s in enriched if is_target_course(s, args.scope, args.dept)]
+    targets.sort(
+        key=lambda s: (
+            -(int(s['year']) if str(s.get('year') or '').isdigit() else 0),
+            -(1 if match_review(s, rev_np, rev_n) else 0),
+            -(1 if is_target_course(s, 'mine', args.dept) else 0),
+            str(s.get('name') or ''),
+        )
+    )
 
     ai = None
     if not args.no_ai and not args.cached_only:
@@ -2921,7 +2957,7 @@ def main(argv=None) -> int:
             results[idx - 1] = build_course_row(s, analysis, rev_np, rev_n)
             row = results[idx - 1]
             print(f"[{idx}/{len(targets)}] {s.get('name', '')} -> {row['honeyScore']}점 ({row['honeyTier']})", flush=True)
-            if idx % 10 == 0 and idx < len(targets):
+            if idx % 25 == 0 and idx < len(targets):
                 save_snapshot(analyzing=True, ai_done=idx)
 
     save_snapshot(analyzing=False, ai_done=len(targets))

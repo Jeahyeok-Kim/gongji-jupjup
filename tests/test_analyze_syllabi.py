@@ -229,6 +229,29 @@ class AnalyzeSyllabiTest(unittest.TestCase):
         self.assertEqual(row_wk['book'], '알기쉬운 AI 입문')
         self.assertEqual(row_wk['pre'], '파이썬 기초 권장')
 
+        # 동일 본문에 접두사('[21년 2학기 수강자]' vs '[2 · ⭐2]')만 다른 중복 수강평은 1건으로 합쳐지고 길게 잘리지 않아야 함
+        dup_rev = {('테스트교양', '강교수'): {
+            'rating': 3.5,
+            'reviews': [
+                '[2 · ⭐2] 혼자서 진도나가시는 스타일임. 그때그때 따라가거나 복습 안하면 나중에 되게 힘들 수도 있음. 자기 성향 잘 생각해보고 고르길 바랍니다.',
+                '[21년 2학기 수강자] 혼자서 진도나가시는 스타일임. 그때그때 따라가거나 복습 안하면 나중에 되게 힘들 수도 있음. 자기 성향 잘 생각해보고 고르길 바랍니다.',
+            ],
+            'details': {},
+        }}
+        row_dup = ans.build_course_row(easy_syl, eh, dup_rev, {})
+        self.assertEqual(len(row_dup['etReviews']), 1)
+        self.assertTrue(row_dup['etReviews'][0].startswith('[21년 2학기 수강자]'))
+
+        # '듣지 마세요', '성격도 문제' 같은 강한 비추 후기는 긍정 평가가 아니라 주의/비추로 분류되어야 함
+        warn_rev = {('테스트교양', '강교수'): {
+            'rating': 3.2,
+            'reviews': ['[24년 2학기 수강자] 그냥 백우진 교수님 강의는 듣지 마세요 datacamp로 과제 내주는데 수업때도 과제때 동영상 가져와서 똑같은거 하고 있고 성격도 문제가 많으십니다'],
+            'details': {},
+        }}
+        row_warn = ans.build_course_row(easy_syl, eh, warn_rev, {})
+        self.assertIn('⚠ 에타 비추/주의', row_warn['cons'])
+        self.assertLessEqual(row_warn['honeyScore'], 62)
+
     def test_build_prompt_and_cache_include_everytime_reviews(self):
         syl = {'sbjtId': 'C002', 'name': '알고리즘', 'prof': '이몽룡', 'dept': '컴퓨터공학과', 'kind': '전선', 'credit': 3, 'rates': {'examMid': 30, 'examFinal': 30}}
         rev = {'rating': 4.5, 'details': {'과제': '적음', '팀플': '없음'}, 'reviews': ['시험이 깔끔하고 꿀강입니다']}

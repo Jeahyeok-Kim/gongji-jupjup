@@ -184,7 +184,7 @@
       .filter((p) => !isBoilerplate(p))
       .map((p) => {
         const txt = p.textContent.replace(/\s+/g, ' ').trim();
-        if (txt.length < 6 || txt.length > 450 || txt === headName || txt === headProf || INVALID_REVIEW_RE.test(txt) || /티켓\s*\d+장|이 정보를 열람하기/.test(txt)) return '';
+        if (txt.length < 6 || txt.length > 2000 || txt === headName || txt === headProf || INVALID_REVIEW_RE.test(txt) || /티켓\s*\d+장|이 정보를 열람하기/.test(txt)) return '';
         const wrap = p.closest('.article, [class*="review"], [class*="article"]');
         const sem = String(wrap?.querySelector('.semester, [class*="semester"]')?.textContent || '').replace(/\s+/g, ' ').trim();
         const rEl = wrap?.querySelector('.star .on, [class*="star"]');
@@ -391,7 +391,21 @@
       prof = prof || prev.prof || '';
       if (!name || INVALID_ET_NAMES.has(name)) continue;
 
-      const mergedAll = [...new Set([...(it.reviews || []), ...(prev.reviews || [])])].filter((t) => t && !INVALID_REVIEW_RE.test(t));
+      const dedupMap = new Map();
+      const reviewScore = (s) => (/년\s*[12여름겨울]+학기/.test(s) ? 2 : 0) + (/⭐/.test(s) ? 1 : 0);
+      for (const rawT of [...(it.reviews || []), ...(prev.reviews || [])]) {
+        const t = String(rawT || '').replace(/\s+/g, ' ').trim();
+        if (!t || INVALID_REVIEW_RE.test(t)) continue;
+        const bodyKey = t.replace(/^\[[^\]]+\]\s*/, '')
+          .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+          .trim();
+        if (!bodyKey) continue;
+        const existing = dedupMap.get(bodyKey);
+        if (!existing || reviewScore(t) > reviewScore(existing) || (reviewScore(t) === reviewScore(existing) && t.length > existing.length)) {
+          dedupMap.set(bodyKey, t);
+        }
+      }
+      const mergedAll = [...dedupMap.values()];
       const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜|⭐[12](?:\.\d+)?\b|⭐3\.[0-3]\b/;
       const crit = mergedAll.filter((t) => critRe.test(t));
       const rest = mergedAll.filter((t) => !critRe.test(t));

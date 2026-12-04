@@ -6,7 +6,7 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-04 13:16",
+  "generatedAt": "2026-12-04 19:35",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
@@ -15,18 +15,18 @@
    "since": "2026-06-04"
   },
   "stats": {
-   "collected": 1316,
-   "processed": 873,
+   "collected": 1323,
+   "processed": 878,
    "fromCache": 871,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1338,
+   "droppedValues": 1340,
    "summaryRetried": 15,
    "summaryDraft": 19,
    "summaryComposed": 34,
    "translationLost": 48,
-   "aiPending": 0,
-   "needsCheck": 37
+   "aiPending": 2,
+   "needsCheck": 38
   }
  },
  "categories": [
@@ -114,6 +114,207 @@
  ],
  "notices": [
   {
+   "id": "2-18-120265",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120265&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 62,
+   "bodyStatus": "image",
+   "title": "[교양교육센터] 2026학년도 2학기 ESG 아이디어 공모전 결과 안내",
+   "titleTr": {
+    "en": "[Center for Liberal Education] Notice of Results for the 2026 Academic Year Second Semester ESG Idea Competition",
+    "zh": "[通识教育中心] 2026学年第二学期ESG创意竞赛结果通知",
+    "ja": "[通識教育センター] 2026年度第2学期ESGアイデアコンペティション結果のお知らせ"
+   },
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "공모전"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-18-120264",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120264&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 60,
+   "bodyStatus": "image",
+   "title": "[AIX대학교육혁신원 무크선도대학사업단]2026학년도 2학기 K-MOOC 강좌 홍보 아이디어 공모전 수상자 안내",
+   "titleTr": {
+    "en": "[AIX University Education Innovation Institute Muksan Leadership College Program] 2026 Academic Year Second Semester K-MOOC Course Promotion Idea Contest Winners Notice",
+    "zh": "[AIX大学教育创新研究院穆山领导力学院项目] 2026学年第二学期K-MOOC课程宣传创意比赛获奖者通知",
+    "ja": "[AIX大学教育創新院ムクサンリーダーシップカレッジプログラム] 2026学年度第2学期K-MOOC講座宣伝アイデアコンテスト受賞者のお知らせ"
+   },
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "K-MOOC",
+    "공모전"
+   ],
+   "regulation": {
+    "id": "kmooc",
+    "title": {
+     "ko": "K-MOOC 학점 인정",
+     "en": "K-MOOC credit recognition",
+     "zh": "K-MOOC学分认定",
+     "ja": "K-MOOCの単位認定"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 K-MOOC강좌 학점인정 시행내규",
+     "no": "6",
+     "article": "학점인정 범위",
+     "quote": "① 매학기 지정된 교과목 내에서 재학 중 4학점 이내로 인정한다.",
+     "tr": {
+      "en": "① The credit hours recognized per semester are limited to four credits or less within the designated courses.",
+      "zh": "① 每学期在指定课程内最多承认4个学分。",
+      "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "2-18-120263",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120263&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 129,
+   "bodyStatus": "text",
+   "title": "2026.2학기  K-MOOC학점인정 신청서 제출 안내",
+   "titleTr": {},
+   "category": "academic",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "K-MOOC학점인정 신청서 (2) (3) (2) (1).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "학사 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "학점",
+    "학점인정",
+    "K-MOOC",
+    "건국대",
+    "학번",
+    "수강신청",
+    "제출서류",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": {
+    "id": "kmooc",
+    "title": {
+     "ko": "K-MOOC 학점 인정",
+     "en": "K-MOOC credit recognition",
+     "zh": "K-MOOC学分认定",
+     "ja": "K-MOOCの単位認定"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 K-MOOC강좌 학점인정 시행내규",
+     "no": "6",
+     "article": "학점인정 범위",
+     "quote": "① 매학기 지정된 교과목 내에서 재학 중 4학점 이내로 인정한다.",
+     "tr": {
+      "en": "① The credit hours recognized per semester are limited to four credits or less within the designated courses.",
+      "zh": "① 每学期在指定课程内最多承认4个学分。",
+      "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-18-120262",
+   "boardName": "학사공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120262&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 49,
+   "bodyStatus": "image",
+   "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 해드림 서포터즈 우수팀 발표 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "K-MOOC",
+    "서포터즈"
+   ],
+   "regulation": {
+    "id": "kmooc",
+    "title": {
+     "ko": "K-MOOC 학점 인정",
+     "en": "K-MOOC credit recognition",
+     "zh": "K-MOOC学分认定",
+     "ja": "K-MOOCの単位認定"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 K-MOOC강좌 학점인정 시행내규",
+     "no": "6",
+     "article": "학점인정 범위",
+     "quote": "① 매학기 지정된 교과목 내에서 재학 중 4학점 이내로 인정한다.",
+     "tr": {
+      "en": "① The credit hours recognized per semester are limited to four credits or less within the designated courses.",
+      "zh": "① 每学期在指定课程内最多承认4个学分。",
+      "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   },
+   "aiPending": true
+  },
+  {
    "id": "2-18-120261",
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120261&pageNo=1",
@@ -169,6 +370,69 @@
       "ja": "① 各学期に指定された科目内で在籍中は、4単位以内で認められる。"
      },
      "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=137&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "2-1-119937",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119937&pageNo=1",
+   "date": "2026-12-04",
+   "hits": 23,
+   "bodyStatus": "text",
+   "title": "[교외] 2027년 삼성드림클래스 대학생멘토 장학 선발 안내(~12/21)",
+   "titleTr": {
+    "en": "[Off-campus] Samsung Dream Class Undergraduate Mentor Scholarship Selection Notice (~12/21)",
+    "zh": "[校外] 2027年三星梦想课堂大学生导师奖学金选拔通知(~12/21)",
+    "ja": "[オフキャンパス] 2027年サムスン・ドリームクラス大学生メンター奨学金選考案内（~12/21）"
+   },
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "2027년 드림클래스 멘토로 선발될 수 있는 대학원생 및 학부생",
+    "en": "Graduate students and undergraduate students who can be selected as mentors for the 2027 Dream Class",
+    "zh": "可以被选为2027年梦想课堂导师的研究生及本科生",
+    "ja": "2027年のドリームクラスのメンターに選出される可能性のある大学院生および学部生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "2027년 삼성드림클래스 대학생멘토 선발 공고"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "삼성드림클래스 멘토로 선발되는 공지예요. 2027년 드림클래스 멘토로 선발될 수 있는 대학원생 및 학부생이 12월 21일까지 신청해요.",
+    "en": "This is a notice about selecting mentors for the Samsung Dream Class. Graduate students and undergraduate students who can be selected as mentors for the 2027 Dream Class are to apply by December 21.",
+    "zh": "这是关于选拔三星梦想课堂导师的通知。可以被选为2027年梦想课堂导师的研究生及本科生需在12月21日前申请。",
+    "ja": "サムスン・ドリームクラスのメンターとして選出されることが通知されています。2027年のドリームクラスのメンターに選出される可能性のある大学院生および学部生は、12月21日までに申請してください。"
+   },
+   "terms": [
+    "장학",
+    "멘토링",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
      "checked": "2026-12-02"
     }
    }
@@ -36518,30 +36782,113 @@
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120767&pageNo=1",
    "date": "2026-08-05",
    "hits": 36,
-   "bodyStatus": "image",
+   "bodyStatus": "poster",
    "title": "아주대학교 청년도약 인재양성 AI부트캠프",
    "titleTr": {
-    "en": "Ajou University Youth Growth Talent Development AI Bootcamp",
-    "zh": "韩国首尔大学青年成长人才培育AI创业营",
-    "ja": "韓国首爾大学若者成長人材育成AIブートキャンプ"
+    "en": "Ajou University Youth Development AI Bootcamp",
+    "zh": "延世大学青年发展人工智能训练营",
+    "ja": "延世大学若者育成AIブートキャンプ"
    },
    "category": "contest",
-   "deadline": null,
-   "benefit": null,
-   "eligibility": null,
+   "deadline": "2026-08-18T23:59",
+   "benefit": {
+    "text": {
+     "ko": "교육활동비 지원(각 프로그램에 따라 차등 지급), 현장실습 지원, 자격증 시험 응시 지원 등",
+     "en": "Educational activity fee support (differently paid according to each program), internship support, exam support for qualification certificates, etc.",
+     "zh": "教育活动费用支持（根据每个项目不同而有所差异），实习支持，资格证书考试支持等",
+     "ja": "教育活動費支援（各プログラムによって異なります）、現場実習支援、資格試験受験支援など"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "만 19세~34세 해당하는 청년 (대학 졸업 후 취업을 준비 중인 청년, 1년 이상 장기 휴학 중이거나 졸업을 유예중인 청년 등)",
+    "en": "Young people aged 19 to 34 (young people preparing for employment after graduation, young people on a leave of absence for more than one year or those who have postponed graduation, etc.)",
+    "zh": "年龄在19至34岁的青年（大学毕业后正在准备就业的青年，已休学一年以上或暂缓毕业的青年等）",
+    "ja": "19歳〜34歳の該当する若者（大学卒業後就職準備中の若者、1年以上の長期休学中または卒業を猶予している若者など）"
+   },
    "events": [],
    "hours": null,
-   "evidence": {},
-   "evidenceVerified": null,
-   "readFrom": [],
-   "summary": {
-    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
-    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
-    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
-    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   "evidence": {
+    "deadline": "초급과정(40명): 교양과정 30시간 + 사회과정 30시간 + 실무과정 30시간 총 90시간 → 2026.08.18(화)\n초급과정(40명): 교양과정 30시간 + 사회과정 30시간 + 실무과정 30시간 총 90시간 → 2026.09.10(목)\n신청대상 만 19세~34세 해당하는 청년",
+    "benefit": "- 교육활동비 지원(각 프로그램에 따라 차등 지급)\n- 현장실습 지원\n- 자격증 시험 응시 지원 등",
+    "eligibility": "신청대상 만 19세~34세 해당하는 청년"
    },
-   "terms": [],
-   "regulation": null
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    },
+    {
+     "kind": "file",
+     "name": "(아주대)청년도약 AI부트캠프_과정안내_요약.pdf"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_서비스전문가과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_서비스전문가과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_서비스전문가과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_서비스전문가과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_서비스전문가과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_서비스전문가과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_AI개발자과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_AI개발자과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_AI개발자과정.pdf 이미지"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 아주대학교_청년도약_부트캠프_AI개발자과정.pdf 이미지"
+    }
+   ],
+   "summary": {
+    "ko": "청년도약 AI부트캠프 참여자를 모집해요. 만 19세~34세 청년이 8월 18일까지 신청하면 교육비 지원과 현장실습 기회를 받을 수 있어요.",
+    "en": "We are recruiting participants for the Youth Development AI Bootcamp. Young people aged 19 to 34 can receive educational support and internship opportunities if they apply by August 18th.",
+    "zh": "我们正在招募青年人发展人工智能训练营的参与者。年龄在19至34岁的青年，如果在8月18日前申请，可以获得教育费用支持和实习机会。",
+    "ja": "若者育成AIブートキャンプの参加者を募っています。19歳〜34歳の若者が8月18日までに申請すれば、教育費用支援と現場実習の機会を受けられます。"
+   },
+   "terms": [
+    "휴학",
+    "전과",
+    "현장실습",
+    "캡스톤디자인",
+    "원격수업",
+    "이력서",
+    "포트폴리오",
+    "접수",
+    "선발",
+    "마감"
+   ],
+   "regulation": null,
+   "check": {
+    "deadline": "2026-09-10T23:59",
+    "line": "접수마감: 2026.09.10(목)",
+    "kind": "differs"
+   }
   },
   {
    "id": "2-27-120766",
@@ -37170,30 +37517,67 @@
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120759&pageNo=1",
    "date": "2026-08-03",
    "hits": 32,
-   "bodyStatus": "image",
+   "bodyStatus": "poster",
    "title": "<아산 성웅 이순신축제> BI 디자인 공모전",
    "titleTr": {
-    "en": "BI Design Competition for <Asan Seongwong Isungsim Festival>",
-    "zh": "<阿山圣雄李舜臣庆典> BI 设计竞赛",
-    "ja": "<アサンソンウン・イスンシン祭> BIデザインコンペティション"
+    "en": "<Asan Seongwung Lee Sun-shin Festival> BI Design Contest",
+    "zh": "<阿山成웅李舜臣祭> BI设计竞赛",
+    "ja": "<阿山成웅李舜臣祭> BIデザインコンテスト"
    },
    "category": "contest",
-   "deadline": null,
-   "benefit": null,
-   "eligibility": null,
+   "deadline": "2026-08-25T17:00",
+   "benefit": {
+    "text": {
+     "ko": "400만원, 200만원, 100만원",
+     "en": "4,000,000 won, 2,000,000 won, 1,000,000 won",
+     "zh": "400万韩元, 200万韩元, 100万韩元",
+     "ja": "400万ウォン, 200万ウォン, 100万ウォン"
+    },
+    "points": null,
+    "won": null,
+    "prize": 4000000
+   },
+   "eligibility": {
+    "ko": "대한민국 구민 누구나(개인 또는 팀)",
+    "en": "Anyone from South Korea (individual or team)",
+    "zh": "韩国公民（个人或团队）",
+    "ja": "韓国国民（個人またはチーム）"
+   },
    "events": [],
    "hours": null,
-   "evidence": {},
-   "evidenceVerified": null,
-   "readFrom": [],
+   "evidence": {
+    "deadline": "2026. 7. 30.(목) ~ 8. 25.(화) 17:00까지\n2026.7.30.(목)-8.25.(화) 17:00",
+    "benefit": "|대상 1명(팀)| 400만원\n|금상 1명(팀)| 200만원\n|은상 1명(팀)| 100만원",
+    "eligibility": "대한민국 구민 누구나(개인 또는 팀)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "poster",
+     "name": "본문 이미지 1"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임2] 공모전 참가 서식.hwp"
+    },
+    {
+     "kind": "poster",
+     "name": "첨부 [붙임1] 공고문.pdf 이미지"
+    }
+   ],
    "summary": {
-    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
-    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
-    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
-    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+    "ko": "아산 성웅 이순신축제 BI 디자인 공모전 참여자를 모집해요. 대한민국 구민이 8월 25일까지 이메일로 신청하면 상금 400만원, 200만원, 100만원을 받을 수 있어요.",
+    "en": "We are recruiting participants for the <Asan Seongwung Lee Sun-shin Festival> BI Design Contest. Anyone from South Korea can apply by email until August 25th and can receive prizes of 4,000,000 won, 2,000,000 won, and 1,000,000 won.",
+    "zh": "我们正在招募参加<阿山成웅李舜臣祭> BI设计竞赛的参与者。韩国公民可通过电子邮件在8月25日前申请，可获得400万韩元、200万韩元和100万韩元的奖金。",
+    "ja": "私たちは<阿山成웅李舜臣祭> BIデザインコンテストの参加者を募集しています。韓国国民は8月25日までにメールで応募すると、400万ウォン、200万ウォン、100万ウォンの賞金を受け取ることができます。"
    },
    "terms": [
-    "공모전"
+    "공모전",
+    "인성",
+    "접수",
+    "개인정보",
+    "동의서",
+    "유의사항"
    ],
    "regulation": null
   },
