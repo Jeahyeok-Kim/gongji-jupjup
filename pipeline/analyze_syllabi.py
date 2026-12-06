@@ -2998,9 +2998,13 @@ def main(argv=None) -> int:
     if ai:
         for idx, s in enumerate(targets, 1):
             rev = match_review(s, rev_np, rev_n)
-            analysis, called = ai_analyze(s, ai, use_cache=not args.no_cache, rev=rev)
-            if called:
-                ai_calls += 1
+            try:
+                analysis, called = ai_analyze(s, ai, use_cache=not args.no_cache, rev=rev)
+                if called:
+                    ai_calls += 1
+            except gp.OllamaError as exc:
+                print(f"[{idx}/{len(targets)}] ! {s.get('name', '')} AI 오류({exc}) -> 규칙 분석으로 계속", flush=True)
+                analysis = heuristic_analyze(s)
             results[idx - 1] = build_course_row(s, analysis, rev_np, rev_n)
             row = results[idx - 1]
             print(f"[{idx}/{len(targets)}] {s.get('name', '')} -> {row['honeyScore']}점 ({row['honeyTier']})", flush=True)

@@ -488,6 +488,7 @@ class Ollama:
         host = host or os.environ.get('OLLAMA_HOST') or 'http://localhost:11434'
         if not host.startswith('http'):
             host = 'http://' + host
+        host = host.replace('://0.0.0.0', '://127.0.0.1')
         self.host = host.rstrip('/')
         self.model = model
         self.think = think
