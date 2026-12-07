@@ -346,8 +346,9 @@
       if (!d) return null;
       const allDone = (st.history || []).concat(st.transferred || []);
       const left = P.requiredLeft(d.courses, allDone);
-      const offered = (name) => groups.find((g) => P.normName(g.name) === P.normName(name) && P.deptMatch(g.dept, dept()))
-        || groups.find((g) => P.normName(g.name) === P.normName(name));
+      const curGroups = activeGroups();
+      const offered = (name) => curGroups.find((g) => P.normName(g.name) === P.normName(name) && P.deptMatch(g.dept, dept()))
+        || curGroups.find((g) => P.normName(g.name) === P.normName(name));
 
       const trReqDone = (st.transferred || []).filter((tr) => d.courses.some(([, , name, kind]) => kind === '전필' && P.normName(name) === P.normName(tr.name)));
 
@@ -1133,7 +1134,7 @@
         for (const s of C.suggestions(dept(), root.GONGJI_COURSES)) addCourse(s.name);
       }
       // 2. 이번 학기 개설 과목
-      for (const g of groups) addCourse(g.name);
+      for (const g of activeGroups()) addCourse(g.name);
       // 3. 전체 요람 과목 (타과 전공, 교양 등 전체)
       for (const c of allCatalog) addCourse(c.name);
 

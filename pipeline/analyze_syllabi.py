@@ -2860,6 +2860,18 @@ def _atomic_write(path: Path, text: str) -> None:
                 pass
 
 
+def _safe_copy(src: Path, dst: Path) -> None:
+    import shutil
+    for attempt in range(6):
+        try:
+            shutil.copy2(src, dst)
+            return
+        except PermissionError:
+            if attempt == 5:
+                return
+            time.sleep(0.08 * (attempt + 1))
+
+
 def write_honey_outputs(payload: dict, out_json: Path, out_js: Path, out_html: Path) -> None:
     _atomic_write(out_json, json.dumps(payload, ensure_ascii=False, indent=2))
     _atomic_write(
@@ -2869,11 +2881,10 @@ def write_honey_outputs(payload: dict, out_json: Path, out_js: Path, out_html: P
     generate_html_report(payload, out_html)
     site_dir = out_html.parent / '_site'
     if site_dir.is_dir():
-        import shutil
         if (site_dir / 'data').is_dir():
-            shutil.copy2(out_json, site_dir / 'data' / out_json.name)
-            shutil.copy2(out_js, site_dir / 'data' / out_js.name)
-        shutil.copy2(out_html, site_dir / out_html.name)
+            _safe_copy(out_json, site_dir / 'data' / out_json.name)
+            _safe_copy(out_js, site_dir / 'data' / out_js.name)
+        _safe_copy(out_html, site_dir / out_html.name)
 
 
 def load_cached_ai(s: dict, model: str, rev: dict | None = None, allow_stale: bool = False) -> dict | None:

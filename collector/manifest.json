@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "공지 줍줍 수집기",
-  "version": "1.8.3",
+  "version": "1.8.4",
   "description": "건국대 글로컬캠퍼스 공지와 KIS 시간표·전 과목 강의계획서·에타 강의평을 모아 로컬 AI 분석 및 웹 앱으로 동기화합니다.",
   "icons": {
     "16": "icons/icon-16.png",
