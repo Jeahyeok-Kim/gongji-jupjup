@@ -6,26 +6,26 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-08 01:32",
+  "generatedAt": "2026-12-08 07:29",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
-   "months": 6,
+   "months": 12,
    "days": null,
-   "since": "2026-06-08"
+   "since": "2025-12-08"
   },
   "stats": {
-   "collected": 1304,
-   "processed": 861,
+   "collected": 1689,
+   "processed": 1076,
    "fromCache": 859,
    "failed": 0,
    "imageOnly": 7,
-   "droppedValues": 1306,
+   "droppedValues": 1338,
    "summaryRetried": 13,
-   "summaryDraft": 19,
+   "summaryDraft": 21,
    "summaryComposed": 33,
-   "translationLost": 47,
-   "aiPending": 2,
+   "translationLost": 48,
+   "aiPending": 150,
    "needsCheck": 39
   }
  },
@@ -118,7 +118,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119529&pageNo=1",
    "date": "2026-12-07",
-   "hits": 13,
+   "hits": 40,
    "bodyStatus": "text",
    "title": "[뉴미디어아트연구소] 체험형 미디어 아트 전시 《표표랑 책 읽자》 개최 안내",
    "titleTr": {
@@ -164,7 +164,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120265&pageNo=1",
    "date": "2026-12-04",
-   "hits": 236,
+   "hits": 260,
    "bodyStatus": "image",
    "title": "[교양교육센터] 2026학년도 2학기 ESG 아이디어 공모전 결과 안내",
    "titleTr": {
@@ -197,7 +197,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120264&pageNo=1",
    "date": "2026-12-04",
-   "hits": 147,
+   "hits": 158,
    "bodyStatus": "image",
    "title": "[AIX대학교육혁신원 무크선도대학사업단]2026학년도 2학기 K-MOOC 강좌 홍보 아이디어 공모전 수상자 안내",
    "titleTr": {
@@ -252,7 +252,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120263&pageNo=1",
    "date": "2026-12-04",
-   "hits": 568,
+   "hits": 639,
    "bodyStatus": "text",
    "title": "2026.2학기  K-MOOC학점인정 신청서 제출 안내",
    "titleTr": {},
@@ -313,7 +313,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120262&pageNo=1",
    "date": "2026-12-04",
-   "hits": 93,
+   "hits": 98,
    "bodyStatus": "image",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 해드림 서포터즈 우수팀 발표 안내",
    "titleTr": {},
@@ -365,7 +365,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120261&pageNo=1",
    "date": "2026-12-04",
-   "hits": 135,
+   "hits": 138,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 러닝커뮤니티 수상자 안내",
    "titleTr": {
@@ -425,7 +425,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119937&pageNo=1",
    "date": "2026-12-04",
-   "hits": 116,
+   "hits": 127,
    "bodyStatus": "text",
    "title": "[교외] 2027년 삼성드림클래스 대학생멘토 장학 선발 안내(~12/21)",
    "titleTr": {
@@ -488,7 +488,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36322&pageNo=1",
    "date": "2026-12-04",
-   "hits": 148,
+   "hits": 152,
    "bodyStatus": "text",
    "title": "2026.동계 니시큐슈대 Inbound 프로그램 내국인 참가자 모집 면접 안내",
    "titleTr": {
@@ -572,7 +572,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120260&pageNo=1",
    "date": "2026-12-03",
-   "hits": 215,
+   "hits": 225,
    "bodyStatus": "poster",
    "title": "[대학교육혁신원] 2026학년 2학기 학습역량강화 공모전(2) 나의 대학생활 공유 공모전 수상자 안내",
    "titleTr": {
@@ -610,7 +610,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120046&pageNo=1",
    "date": "2026-12-03",
-   "hits": 48,
+   "hits": 49,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 12월 1주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -653,7 +653,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120045&pageNo=1",
    "date": "2026-12-03",
-   "hits": 23,
+   "hits": 24,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 12월 1주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -695,7 +695,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119936&pageNo=1",
    "date": "2026-12-03",
-   "hits": 132,
+   "hits": 143,
    "bodyStatus": "text",
    "title": "[교외] 2027년 청년역량개발지원사업 일본 어학연수 학비지원 장학생 선발 안내(~2/26)",
    "titleTr": {
@@ -765,7 +765,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119528&pageNo=1",
    "date": "2026-12-03",
-   "hits": 47,
+   "hits": 50,
    "bodyStatus": "text",
    "title": "[조형예술학과] 전문가 초청특강",
    "titleTr": {
@@ -799,7 +799,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119527&pageNo=1",
    "date": "2026-12-03",
-   "hits": 31,
+   "hits": 54,
    "bodyStatus": "text",
    "title": "[미디어콘텐츠학과]  '영상편집' 시사회",
    "titleTr": {
@@ -847,7 +847,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121005&pageNo=1",
    "date": "2026-12-02",
-   "hits": 13,
+   "hits": 15,
    "bodyStatus": "poster",
    "title": "2026 제5회 대국민 K-water AI 경진대회 참가자 모집",
    "titleTr": {
@@ -904,7 +904,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121004&pageNo=1",
    "date": "2026-12-02",
-   "hits": 14,
+   "hits": 17,
    "bodyStatus": "poster",
    "title": "한국도로교통공단 대국민 친환경·탄소중립 아이디어 공모전 안내",
    "titleTr": {
@@ -976,7 +976,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121003&pageNo=1",
    "date": "2026-12-02",
-   "hits": 5,
+   "hits": 6,
    "bodyStatus": "poster",
    "title": "제5기 공정병역 국민모니터단 모집",
    "titleTr": {
@@ -1043,7 +1043,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121002&pageNo=1",
    "date": "2026-12-02",
-   "hits": 8,
+   "hits": 10,
    "bodyStatus": "poster",
    "title": "'AI분신(비서) 테크, 더 강한 (프로가) 되는 법'과정 교육생 모집 안내",
    "titleTr": {
@@ -1130,7 +1130,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120259&pageNo=1",
    "date": "2026-12-02",
-   "hits": 173,
+   "hits": 178,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전 수상자 안내",
    "titleTr": {
@@ -1190,7 +1190,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120043&pageNo=1",
    "date": "2026-12-02",
-   "hits": 201,
+   "hits": 205,
    "bodyStatus": "text",
    "title": "2026년 모두의 창업 Reboot Camp(재도전 캠프) 참가자 모집",
    "titleTr": {
@@ -1244,7 +1244,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119935&pageNo=1",
    "date": "2026-12-02",
-   "hits": 307,
+   "hits": 320,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 국가근로장학금 희망근로지 추가신청 안내 (일반교외:건국대 우편취급국)(~12/7)",
    "titleTr": {
@@ -1350,7 +1350,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120258&pageNo=1",
    "date": "2026-12-01",
-   "hits": 380,
+   "hits": 399,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 개설과목 및 수업료 2차(최종) 납부 안내[12.9.(수) ~ 12.10.(목)]",
    "titleTr": {
@@ -1420,7 +1420,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
    "date": "2026-12-01",
-   "hits": 54,
+   "hits": 57,
    "bodyStatus": "text",
    "title": "중원도서관 후면도로 통제 안내",
    "titleTr": {
@@ -1460,7 +1460,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121001&pageNo=1",
    "date": "2026-11-30",
-   "hits": 5,
+   "hits": 6,
    "bodyStatus": "file",
    "title": "세계기록유산 무장포고문 전국 판소리 경연대회 개최 알림",
    "titleTr": {
@@ -1504,7 +1504,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=121000&pageNo=1",
    "date": "2026-11-30",
-   "hits": 13,
+   "hits": 14,
    "bodyStatus": "poster",
    "title": "[2026 비 마이 에이전트(Be My Agent) 공모전]",
    "titleTr": {
@@ -1563,7 +1563,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120257&pageNo=1",
    "date": "2026-11-30",
-   "hits": 158,
+   "hits": 160,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 E-포트폴리오 공모전_기간연장~12/3(목)",
    "titleTr": {
@@ -1658,7 +1658,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120256&pageNo=1",
    "date": "2026-11-30",
-   "hits": 290,
+   "hits": 295,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 기말 강의평가 실시 안내",
    "titleTr": {
@@ -1698,7 +1698,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119934&pageNo=1",
    "date": "2026-11-30",
-   "hits": 243,
+   "hits": 255,
    "bodyStatus": "text",
    "title": "[교외][등록금+학업장려금] 2027학년도 1학기 한국농어촌희망재단 농림축산식품부 청년창업농장학금 장학생 선발(2026. 12. 1. ~ 2017. 1. 5.)",
    "titleTr": {
@@ -1779,7 +1779,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119933&pageNo=1",
    "date": "2026-11-30",
-   "hits": 321,
+   "hits": 327,
    "bodyStatus": "text",
    "title": "[기간연장][국가근로] 2026학년도 2학기 동계방학 국가근로장학금 희망근로지 추가신청 안내 (교내) (~12/7)",
    "titleTr": {
@@ -1889,7 +1889,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119931&pageNo=1",
    "date": "2026-11-30",
-   "hits": 87,
+   "hits": 88,
    "bodyStatus": "text",
    "title": "2026년 교내 영어특강 겨울학기 모집 안내",
    "titleTr": {
@@ -1949,7 +1949,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119526&pageNo=1",
    "date": "2026-11-30",
-   "hits": 38,
+   "hits": 58,
    "bodyStatus": "text",
    "title": "[미디어콘텐츠학과] 2026학년도 2학기 과제전, 《저마다의 빛으로》",
    "titleTr": {
@@ -2001,7 +2001,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36321&pageNo=1",
    "date": "2026-11-28",
-   "hits": 147,
+   "hits": 151,
    "bodyStatus": "text",
    "title": "2026년 겨울학기 교내 영어특강 모집 안내",
    "titleTr": {
@@ -2061,7 +2061,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120999&pageNo=1",
    "date": "2026-11-27",
-   "hits": 15,
+   "hits": 16,
    "bodyStatus": "poster",
    "title": "충주박물관 제34회 특별기획전 개최 안내",
    "titleTr": {
@@ -2097,7 +2097,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120998&pageNo=1",
    "date": "2026-11-27",
-   "hits": 8,
+   "hits": 9,
    "bodyStatus": "poster",
    "title": "국립중앙과학관 『시민 참여형 과학 대토론회』참여자 모집 안내",
    "titleTr": {
@@ -2141,7 +2141,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
    "date": "2026-11-27",
-   "hits": 149,
+   "hits": 156,
    "bodyStatus": "text",
    "title": "2027학년도 1학기 국가장학금 1차 신청 기간 안내(2026. 11. 24. (화) 09시 ~ 2027.1. 7.(목) 18시)",
    "titleTr": {
@@ -2222,7 +2222,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119931&pageNo=1",
    "date": "2026-11-27",
-   "hits": 107,
+   "hits": 110,
    "bodyStatus": "text",
    "title": "[교외] 2027년 중국정부초청 장학생 어학연수과정 대상자 선발 안내",
    "titleTr": {
@@ -2312,7 +2312,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
    "date": "2026-11-27",
-   "hits": 111,
+   "hits": 113,
    "bodyStatus": "text",
    "title": "[교외] 2027-2028 중국 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -2426,7 +2426,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120997&pageNo=1",
    "date": "2026-11-26",
-   "hits": 15,
+   "hits": 16,
    "bodyStatus": "poster",
    "title": "2027 충청 유니버시아드대회 대학생 자원봉사자 모집",
    "titleTr": {
@@ -2482,7 +2482,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120254&pageNo=1",
    "date": "2026-11-26",
-   "hits": 825,
+   "hits": 827,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 개설과목 및 수업료 1차 납부 안내[11.30.(월) ~ 12.1.(화)]",
    "titleTr": {
@@ -2552,7 +2552,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120253&pageNo=1",
    "date": "2026-11-26",
-   "hits": 125,
+   "hits": 126,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 폐강 교과목 안내",
    "titleTr": {
@@ -2706,7 +2706,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120042&pageNo=1",
    "date": "2026-11-26",
-   "hits": 87,
+   "hits": 88,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 4주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -2742,7 +2742,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120041&pageNo=1",
    "date": "2026-11-26",
-   "hits": 59,
+   "hits": 61,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 4주차 취업 관련 대외활동 정보 안내",
    "titleTr": {
@@ -2834,7 +2834,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
    "date": "2026-11-26",
-   "hits": 104,
+   "hits": 109,
    "bodyStatus": "text",
    "title": "[ANCHOR] 평생교육학부 교내 공모전 안내",
    "titleTr": {
@@ -2980,7 +2980,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120996&pageNo=1",
    "date": "2026-11-25",
-   "hits": 16,
+   "hits": 17,
    "bodyStatus": "text",
    "title": "세계 토양의 날 기념행사 개최 및 참여 안내",
    "titleTr": {
@@ -3042,7 +3042,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120995&pageNo=1",
    "date": "2026-11-25",
-   "hits": 4,
+   "hits": 5,
    "bodyStatus": "poster",
    "title": "「울산 산업AX 액션 컨퍼런스」행사 안내",
    "titleTr": {
@@ -3130,7 +3130,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120994&pageNo=1",
    "date": "2026-11-25",
-   "hits": 7,
+   "hits": 8,
    "bodyStatus": "poster",
    "title": "2026 북극협력주간 안내",
    "titleTr": {
@@ -3168,7 +3168,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120993&pageNo=1",
    "date": "2026-11-25",
-   "hits": 3,
+   "hits": 4,
    "bodyStatus": "poster",
    "title": "수원시립미술관 2026 전시 연계 인문학 강좌 SUMA 렉쳐 이영일의 생애와 예술세계",
    "titleTr": {
@@ -3212,7 +3212,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120992&pageNo=1",
    "date": "2026-11-25",
-   "hits": 9,
+   "hits": 10,
    "bodyStatus": "text",
    "title": "「2026 바이오헬스 아카데미 성과교류회」",
    "titleTr": {
@@ -3251,7 +3251,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120991&pageNo=1",
    "date": "2026-11-25",
-   "hits": 1,
+   "hits": 2,
    "bodyStatus": "poster",
    "title": "서울문화재단 2026년 RE:SEARCH 활동결과공유회 <창작 리서치 오픈 토크 RE:VIEW> 신청자 모집 안내",
    "titleTr": {
@@ -3287,7 +3287,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120990&pageNo=1",
    "date": "2026-11-25",
-   "hits": 3,
+   "hits": 4,
    "bodyStatus": "poster",
    "title": "「2027 충청 유니버시아드대회」 성화봉송 주자 공개모집",
    "titleTr": {
@@ -3352,7 +3352,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120989&pageNo=1",
    "date": "2026-11-25",
-   "hits": 2,
+   "hits": 3,
    "bodyStatus": "poster",
    "title": "사회연대경제 체험형 콘텐츠 「미션파서블」",
    "titleTr": {
@@ -3388,7 +3388,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120988&pageNo=1",
    "date": "2026-11-25",
-   "hits": 3,
+   "hits": 4,
    "bodyStatus": "poster",
    "title": "제3회 남해보물초 시금치축제」",
    "titleTr": {
@@ -3426,7 +3426,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120987&pageNo=1",
    "date": "2026-11-25",
-   "hits": 3,
+   "hits": 4,
    "bodyStatus": "poster",
    "title": "2026년 여성청소년 생리용품 바우처 지원 안내",
    "titleTr": {
@@ -3492,7 +3492,7 @@
    "boardName": "외부행사/공모전",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120986&pageNo=1",
    "date": "2026-11-25",
-   "hits": 1,
+   "hits": 2,
    "bodyStatus": "poster",
    "title": "「2026년 무등문학상과 함께하는 인문학 콘서트」",
    "titleTr": {
@@ -3712,7 +3712,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36320&pageNo=1",
    "date": "2026-11-25",
-   "hits": 102,
+   "hits": 104,
    "bodyStatus": "text",
    "title": "2027-2028 중국 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -3816,7 +3816,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36319&pageNo=1",
    "date": "2026-11-25",
-   "hits": 120,
+   "hits": 121,
    "bodyStatus": "text",
    "title": "2027년 중국정부초청 장학생 어학연수과정 대상자 선발 안내",
    "titleTr": {
@@ -3973,7 +3973,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120251&pageNo=1",
    "date": "2026-11-24",
-   "hits": 336,
+   "hits": 345,
    "bodyStatus": "text",
    "title": "2027학년도 학교현장실습(교육실습) 희망자 사전 접수 안내",
    "titleTr": {
@@ -4028,7 +4028,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119929&pageNo=1",
    "date": "2026-11-24",
-   "hits": 350,
+   "hits": 357,
    "bodyStatus": "text",
    "title": "[국가근로] 2027학년도 1학기 1차 국가근로장학금 학생신청 기간 안내(11/24~1/7)",
    "titleTr": {
@@ -4109,7 +4109,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119525&pageNo=1",
    "date": "2026-11-24",
-   "hits": 65,
+   "hits": 67,
    "bodyStatus": "text",
    "title": "[중원도서관] 2026학년도 중원도서관 이용자 만족도 조사",
    "titleTr": {
@@ -4161,7 +4161,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119524&pageNo=1",
    "date": "2026-11-24",
-   "hits": 82,
+   "hits": 84,
    "bodyStatus": "text",
    "title": "[중원도서관] 2026 산타KU와 함께하는 미리크리스마스",
    "titleTr": {
@@ -4707,7 +4707,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120250&pageNo=1",
    "date": "2026-11-23",
-   "hits": 516,
+   "hits": 519,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 수강정정 안내",
    "titleTr": {
@@ -4788,7 +4788,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36318&pageNo=1",
    "date": "2026-11-23",
-   "hits": 158,
+   "hits": 160,
    "bodyStatus": "file",
    "title": "2027 시드니 글로벌 인재양성 프로그램 참가자 모집",
    "titleTr": {
@@ -4846,7 +4846,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36317&pageNo=1",
    "date": "2026-11-23",
-   "hits": 711,
+   "hits": 715,
    "bodyStatus": "text",
    "title": "2026년 겨울방학 일본 니시큐슈대 단기연수(우리대학 방문) 프로그램 참가자 모집",
    "titleTr": {
@@ -5000,7 +5000,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119928&pageNo=1",
    "date": "2026-11-20",
-   "hits": 748,
+   "hits": 756,
    "bodyStatus": "poster",
    "title": "2026. 2학기 스텝업(STEP-UP)장학금 신청 안내",
    "titleTr": {
@@ -5090,7 +5090,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119523&pageNo=1",
    "date": "2026-11-20",
-   "hits": 36,
+   "hits": 37,
    "bodyStatus": "text",
    "title": "[중원도서관] 2026학년도 4차 도서 연체 탈출! 책 빌리자",
    "titleTr": {
@@ -5124,7 +5124,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120248&pageNo=1",
    "date": "2026-11-19",
-   "hits": 284,
+   "hits": 286,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026-2학기 디지털역량강화공모전 수상자 안내",
    "titleTr": {
@@ -5164,7 +5164,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120040&pageNo=1",
    "date": "2026-11-19",
-   "hits": 156,
+   "hits": 158,
    "bodyStatus": "text",
    "title": "2026-2학기 해외취업 예비인력 양성과정(화상영어) 참여자 모집",
    "titleTr": {
@@ -5220,7 +5220,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120039&pageNo=1",
    "date": "2026-11-19",
-   "hits": 88,
+   "hits": 89,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 11월 3주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -5564,7 +5564,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119927&pageNo=1",
    "date": "2026-11-18",
-   "hits": 221,
+   "hits": 226,
    "bodyStatus": "text",
    "title": "[교외] 2026학년도 전기 재단법인 양천장학회 학업지원 특별장학금 장학생 선발 안내",
    "titleTr": {
@@ -5645,7 +5645,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119926&pageNo=1",
    "date": "2026-11-18",
-   "hits": 235,
+   "hits": 237,
    "bodyStatus": "text",
    "title": "[교외] 2027-2028 이스라엘 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -5724,7 +5724,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119925&pageNo=1",
    "date": "2026-11-18",
-   "hits": 54,
+   "hits": 55,
    "bodyStatus": "text",
    "title": "[교외] 2026년도 통영시 저소득 대학생 장학금 지원대상자 선발 안내 (~11/23)",
    "titleTr": {
@@ -6409,7 +6409,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120037&pageNo=1",
    "date": "2026-11-15",
-   "hits": 262,
+   "hits": 263,
    "bodyStatus": "text",
    "title": "「2026. 학생 창업 실전 도약 프로그램」 참가자 모집 (학생창업유망팀 300 대비)",
    "titleTr": {
@@ -6530,7 +6530,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36315&pageNo=1",
    "date": "2026-11-13",
-   "hits": 111,
+   "hits": 112,
    "bodyStatus": "file",
    "title": "2027-2028 이스라엘 정부초청 장학생 선발 안내",
    "titleTr": {
@@ -6861,7 +6861,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119928&pageNo=1",
    "date": "2026-11-11",
-   "hits": 96,
+   "hits": 97,
    "bodyStatus": "text",
    "title": "2026년도 지역혁신중신 대학지원체계(RISE) -2026년 2차 푸드테크 기기장비 활용 비교과 운영 공고-",
    "titleTr": {
@@ -7272,7 +7272,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120246&pageNo=1",
    "date": "2026-11-10",
-   "hits": 365,
+   "hits": 366,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 수기 이벤트 공모전 신청 안내(전 교직원 대상)",
    "titleTr": {
@@ -7345,7 +7345,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120245&pageNo=1",
    "date": "2026-11-10",
-   "hits": 1930,
+   "hits": 1934,
    "bodyStatus": "text",
    "title": "2026학년도 동계 계절학기 본수강신청 안내",
    "titleTr": {
@@ -7483,7 +7483,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119522&pageNo=1",
    "date": "2026-11-10",
-   "hits": 59,
+   "hits": 61,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 홍보 아이디어 공모전",
    "titleTr": {
@@ -7715,7 +7715,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120243&pageNo=1",
    "date": "2026-11-09",
-   "hits": 238,
+   "hits": 239,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원 무크선도대학사업단] 2026학년도 2학기 K-MOOC 수업 사례 공모전 수상자 안내",
    "titleTr": {
@@ -7870,7 +7870,7 @@
    "boardName": "사회봉사",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119740&pageNo=1",
    "date": "2026-11-09",
-   "hits": 151,
+   "hits": 152,
    "bodyStatus": "poster",
    "title": "굿네이버스 대학생 대외활동 프로그램 해외봉사 해vol래 2기 모집",
    "titleTr": {
@@ -8828,7 +8828,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120238&pageNo=1",
    "date": "2026-11-03",
-   "hits": 252,
+   "hits": 254,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 수기 공모전 수상자 안내",
    "titleTr": {
@@ -8883,7 +8883,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120030&pageNo=1",
    "date": "2026-11-03",
-   "hits": 180,
+   "hits": 181,
    "bodyStatus": "text",
    "title": "[대학일자리+] 2026학년도 글로컬 잡 페어(GLOCAL JOB FAIR) 개최 안내",
    "titleTr": {
@@ -9007,7 +9007,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119923&pageNo=1",
    "date": "2026-11-03",
-   "hits": 510,
+   "hits": 512,
    "bodyStatus": "text",
    "title": "학사정보시스템 2차 인증 의무화 시행 안내(대상: 교직원)",
    "titleTr": {
@@ -9045,7 +9045,7 @@
    "boardName": "AX융합학부 공지사항",
    "link": "https://ids.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=950&CONTENTS_NO=&SITE_NO=45&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36595&pageNo=1",
    "date": "2026-11-03",
-   "hits": 125,
+   "hits": 126,
    "bodyStatus": "text",
    "title": "[(서울)수강신청 관련] 2027학년도 1학기 학부 수강신청 운영 절차 변경 및 관련 일정 안내",
    "titleTr": {
@@ -9842,7 +9842,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120236&pageNo=1",
    "date": "2026-11-02",
-   "hits": 41,
+   "hits": 42,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원] 강의우수 교수 수업나눔 포럼 신청 안내(교수 대상)",
    "titleTr": {
@@ -10084,7 +10084,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120233&pageNo=1",
    "date": "2026-10-30",
-   "hits": 16,
+   "hits": 17,
    "bodyStatus": "poster",
    "title": "2026학년도 2학기 [혁신] KU STAR 학습클리닉 B반 (AIX대학교육혁신원)",
    "titleTr": {
@@ -10333,7 +10333,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119521&pageNo=1",
    "date": "2026-10-30",
-   "hits": 63,
+   "hits": 64,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 성과 공유 워크숍",
    "titleTr": {
@@ -10568,7 +10568,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119920&pageNo=1",
    "date": "2026-10-29",
-   "hits": 1146,
+   "hits": 1149,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 집중근로 희망근로지 신청 안내(10/30~11/12 18:00)",
    "titleTr": {
@@ -10722,7 +10722,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119919&pageNo=1",
    "date": "2026-10-29",
-   "hits": 651,
+   "hits": 652,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 동계방학 국가근로장학금 희망근로지 신청 안내(교내)(10/30~11/12)",
    "titleTr": {
@@ -10900,7 +10900,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120231&pageNo=1",
    "date": "2026-10-28",
-   "hits": 265,
+   "hits": 266,
    "bodyStatus": "text",
    "title": "2027학년도 학교현장실습(교육실습) 설명회 안내",
    "titleTr": {
@@ -11050,7 +11050,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119520&pageNo=1",
    "date": "2026-10-28",
-   "hits": 102,
+   "hits": 103,
    "bodyStatus": "text",
    "title": "[조형예술학과] 데이비드 호크니 드로우 프로젝트",
    "titleTr": {
@@ -11279,7 +11279,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120230&pageNo=1",
    "date": "2026-10-27",
-   "hits": 220,
+   "hits": 221,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 교직 특강 시행 안내",
    "titleTr": {
@@ -12103,7 +12103,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119915&pageNo=1",
    "date": "2026-10-26",
-   "hits": 84,
+   "hits": 85,
    "bodyStatus": "text",
    "title": "인권작품 공모전 참가 안내",
    "titleTr": {
@@ -12150,7 +12150,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119914&pageNo=1",
    "date": "2026-10-26",
-   "hits": 76,
+   "hits": 77,
    "bodyStatus": "poster",
    "title": "학생상담센터 프로그램 안내",
    "titleTr": {
@@ -12206,7 +12206,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119519&pageNo=1",
    "date": "2026-10-26",
-   "hits": 126,
+   "hits": 127,
    "bodyStatus": "text",
    "title": "[중원도서관] 중원역사문화탐방",
    "titleTr": {
@@ -12252,7 +12252,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119917&pageNo=1",
    "date": "2026-10-23",
-   "hits": 3146,
+   "hits": 3150,
    "bodyStatus": "poster",
    "title": "2026학년도 제2기 성신의해외봉사(인도네시아) 선발 공고 안내",
    "titleTr": {
@@ -12336,7 +12336,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119913&pageNo=1",
    "date": "2026-10-23",
-   "hits": 479,
+   "hits": 483,
    "bodyStatus": "text",
    "title": "2027학년도 1학기 모시래ㆍ해오름 관생모집",
    "titleTr": {
@@ -12931,7 +12931,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120024&pageNo=1",
    "date": "2026-10-22",
-   "hits": 196,
+   "hits": 197,
    "bodyStatus": "text",
    "title": "[현장실습-동계+2027년 1학기-별도모집]샘표식품 모집 안내",
    "titleTr": {
@@ -13215,7 +13215,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119518&pageNo=1",
    "date": "2026-10-22",
-   "hits": 49,
+   "hits": 51,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 K-MOOC 강좌 홍보 포스터 공모전",
    "titleTr": {
@@ -13274,7 +13274,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120227&pageNo=1",
    "date": "2026-10-21",
-   "hits": 269,
+   "hits": 270,
    "bodyStatus": "poster",
    "title": "[AIX대학교육혁신원] AI  교과 연계 프로젝트 공모전",
    "titleTr": {
@@ -13524,7 +13524,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119517&pageNo=1",
    "date": "2026-10-21",
-   "hits": 143,
+   "hits": 144,
    "bodyStatus": "text",
    "title": "[RISE] 청년이 빛나는 봉방 공모전(사진/영상)",
    "titleTr": {
@@ -13641,7 +13641,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119915&pageNo=1",
    "date": "2026-10-20",
-   "hits": 485,
+   "hits": 486,
    "bodyStatus": "text",
    "title": "[교외] 2027년도 한국지도자육성장학재단 장학생 선발 안내(~10/27)",
    "titleTr": {
@@ -13983,7 +13983,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120223&pageNo=1",
    "date": "2026-10-16",
-   "hits": 316,
+   "hits": 317,
    "bodyStatus": "poster",
    "title": "[대학교육혁신원] 2026학년 2학기 학습역량강화 공모전(1) 비교과 프로그램 후기 공모전 수상자 안내",
    "titleTr": {
@@ -14148,7 +14148,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119516&pageNo=1",
    "date": "2026-10-16",
-   "hits": 37,
+   "hits": 38,
    "bodyStatus": "text",
    "title": "[AIX대학교육혁신원] 2026학년도 2학기 E-포트폴리오 공모전",
    "titleTr": {
@@ -14600,7 +14600,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120021&pageNo=1",
    "date": "2026-10-15",
-   "hits": 448,
+   "hits": 449,
    "bodyStatus": "text",
    "title": "[현장실습지원센터]2026. 동계 현장실습학기제 프로그램 안내",
    "titleTr": {
@@ -14925,7 +14925,7 @@
    "boardName": "행사안내",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119515&pageNo=1",
    "date": "2026-10-15",
-   "hits": 51,
+   "hits": 52,
    "bodyStatus": "text",
    "title": "[중원도서관] 북!톡Talk 6탄_경계와 욕망",
    "titleTr": {
@@ -16237,7 +16237,7 @@
    "boardName": "아르바이트",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119683&pageNo=1",
    "date": "2026-10-13",
-   "hits": 31,
+   "hits": 32,
    "bodyStatus": "text",
    "title": "홀서빙및주방아르바이트구합니다~",
    "titleTr": {
@@ -17569,7 +17569,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120013&pageNo=1",
    "date": "2026-10-06",
-   "hits": 342,
+   "hits": 343,
    "bodyStatus": "text",
    "title": "[한국고용정보원 X 건국대 글로컬] 직속 선배(26.2 졸업) 농심 현직자 멘토링 & 면접 특강 참여자 모집",
    "titleTr": {
@@ -18254,7 +18254,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119908&pageNo=1",
    "date": "2026-10-02",
-   "hits": 480,
+   "hits": 481,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 위대한부모장학 신청 안내",
    "titleTr": {
@@ -18335,7 +18335,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119907&pageNo=1",
    "date": "2026-10-02",
-   "hits": 295,
+   "hits": 296,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 가날지기장학금 신청 안내(장애)",
    "titleTr": {
@@ -18545,7 +18545,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119905&pageNo=1",
    "date": "2026-10-02",
-   "hits": 783,
+   "hits": 784,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 다자녀장학 신청 안내",
    "titleTr": {
@@ -18963,7 +18963,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119904&pageNo=1",
    "date": "2026-10-01",
-   "hits": 299,
+   "hits": 300,
    "bodyStatus": "text",
    "title": "일반직원 인사발령(2026.10.1.자 겸무)",
    "titleTr": {
@@ -21594,7 +21594,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119903&pageNo=1",
    "date": "2026-09-22",
-   "hits": 1053,
+   "hits": 1054,
    "bodyStatus": "poster",
    "title": "2026학년도 해외교육문화탐방 선발 공고",
    "titleTr": {
@@ -21822,7 +21822,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36310&pageNo=1",
    "date": "2026-09-22",
-   "hits": 2187,
+   "hits": 2189,
    "bodyStatus": "text",
    "title": "2026학년도 동계방학 해외단기연수 프로그램 참가자 (2차모집) 안내",
    "titleTr": {
@@ -22779,7 +22779,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=120002&pageNo=1",
    "date": "2026-09-17",
-   "hits": 1303,
+   "hits": 1304,
    "bodyStatus": "text",
    "title": "[대일] 2026 KU커리어 공모전 11기 모집",
    "titleTr": {
@@ -23715,7 +23715,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119899&pageNo=1",
    "date": "2026-09-15",
-   "hits": 525,
+   "hits": 527,
    "bodyStatus": "text",
    "title": "[국가근로] 2026학년도 2학기 학기중 국가근로 추가 선발발표 및 안내사항(교외)",
    "titleTr": {
@@ -26856,7 +26856,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36305&pageNo=1",
    "date": "2026-09-07",
-   "hits": 3875,
+   "hits": 3879,
    "bodyStatus": "text",
    "title": "2026학년도 동계방학 해외단기연수 프로그램 참가자 모집 안내_2026.9.9.~9.15.",
    "titleTr": {
@@ -29955,7 +29955,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119993&pageNo=1",
    "date": "2026-08-31",
-   "hits": 282,
+   "hits": 283,
    "bodyStatus": "text",
    "title": "2026학년도 창업동아리 2학기 추가 모집",
    "titleTr": {
@@ -30024,7 +30024,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119890&pageNo=1",
    "date": "2026-08-31",
-   "hits": 6577,
+   "hits": 6591,
    "bodyStatus": "text",
    "title": "교내 Multi-LLM 생성형 AI 'KU LLM' 서비스 오픈 안내",
    "titleTr": {
@@ -31510,7 +31510,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36301&pageNo=1",
    "date": "2026-08-26",
-   "hits": 3246,
+   "hits": 3249,
    "bodyStatus": "text",
    "title": "2027. 1학기 국제화(해외파견) 프로그램 참가자 선발 안내_2026.8.26.~9.6.",
    "titleTr": {
@@ -32287,7 +32287,7 @@
    "boardName": "장학공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119887&pageNo=1",
    "date": "2026-08-21",
-   "hits": 390,
+   "hits": 391,
    "bodyStatus": "text",
    "title": "[보훈] 2026년 2학기 보훈(가족)장학 신청 안내",
    "titleTr": {
@@ -35512,7 +35512,7 @@
    "boardName": "일반공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119870&pageNo=1",
    "date": "2026-08-10",
-   "hits": 1382,
+   "hits": 1383,
    "bodyStatus": "text",
    "title": "교무위원 인사발령(2026.08.11.자)",
    "titleTr": {
@@ -39663,7 +39663,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119972&pageNo=1",
    "date": "2026-07-29",
-   "hits": 2825,
+   "hits": 2826,
    "bodyStatus": "text",
    "title": "2026 KU 글로벌 스타트업 프런티어 참가자 모집",
    "titleTr": {
@@ -44099,7 +44099,7 @@
    "boardName": "국제교육원 공지사항",
    "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36299&pageNo=1",
    "date": "2026-07-14",
-   "hits": 489,
+   "hits": 490,
    "bodyStatus": "text",
    "title": "2026학년도 토익 점수 보장 특별 프로그램 안내",
    "titleTr": {
@@ -45377,7 +45377,7 @@
    "boardName": "취업/창업",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119963&pageNo=1",
    "date": "2026-07-09",
-   "hits": 138,
+   "hits": 139,
    "bodyStatus": "text",
    "title": "[채용정보] 2026. 7월 2주차 공공기관 및 중소기업 채용정보",
    "titleTr": {
@@ -52605,7 +52605,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120110&pageNo=1",
    "date": "2026-06-15",
-   "hits": 6062,
+   "hits": 6070,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 재입학 안내",
    "titleTr": {
@@ -53124,7 +53124,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120105&pageNo=1",
    "date": "2026-06-12",
-   "hits": 799,
+   "hits": 800,
    "bodyStatus": "poster",
    "title": "[대학교육혁신원] 2026학년 1학기 사제이음공동체 우수 팀 선정 안내",
    "titleTr": {
@@ -53381,7 +53381,7 @@
    "boardName": "학사공지",
    "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1740&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=18&BOARD_CATEGORY_NO=&BBS_SEQ=120104&pageNo=1",
    "date": "2026-06-11",
-   "hits": 2934,
+   "hits": 2938,
    "bodyStatus": "text",
    "title": "2026학년도 2학기 휴·복학 신청 안내",
    "titleTr": {
@@ -55690,6 +55690,9646 @@
      "checked": "2026-12-07"
     }
    }
+  },
+  {
+   "id": "2-27-120592",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120592&pageNo=1",
+   "date": "2026-06-05",
+   "hits": 54,
+   "bodyStatus": "image",
+   "title": "금융감독원 제14기 「FSS 대학생 금융교육 봉사단」 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120591",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120591&pageNo=1",
+   "date": "2026-06-05",
+   "hits": 53,
+   "bodyStatus": "file",
+   "title": "제1회 세종특별자치시 AI 혁신 경진대회",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "1. 참가신청서.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "2. 개인정보 수집이용 동의서.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "3. 기획서.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "공모전",
+    "서류전형",
+    "접수",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120589",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120589&pageNo=1",
+   "date": "2026-06-05",
+   "hits": 76,
+   "bodyStatus": "file",
+   "title": "[협조] 경실련 경제정의연구소·카카오 공동 주최 ESG 아카데미 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-15T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 신청 기간 : 2026. 6. 1(월) ~ 6. 15(월)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "#별첨1. 모집공고.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 15일까지예요."
+   },
+   "terms": [
+    "수료",
+    "인턴",
+    "대외활동",
+    "서류전형",
+    "면접",
+    "이력서",
+    "포트폴리오",
+    "선발",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-24-119502",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119502&pageNo=1",
+   "date": "2026-06-05",
+   "hits": 524,
+   "bodyStatus": "text",
+   "title": "[미디어콘텐츠학과]글로벌 브랜드 콘텐츠 디자이너의 포트폴리오와 워크플로우",
+   "titleTr": {
+    "en": "[Department of Media Contents] Portfolio and Workflow of a Global Brand Content Designer",
+    "zh": "[媒体内容学系] 全球品牌内容设计师的作品集与工作流程",
+    "ja": "[メディアコンテンツ学科] グローバルブランドコンテンツデザイナーのポートフォリオとワークフロー"
+   },
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "건국대학교 재학생",
+    "en": "Students currently enrolled at Konkuk University",
+    "zh": "建国大学在读学生",
+    "ja": "建国大学在籍生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "※ 본 강연은 2026학년도 1학기 KINO 전공교육과정 지원으로 디자인대학 미디어콘텐츠학과 ‘Nano-LAB심화1(N053)’ 교과목에서 진행되는 특강입니다. 특강 주제에 관심있는 건국대학교 재학생 누구나 참석 가능합니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "글로벌 브랜드 콘텐츠 디자이너의 포트폴리오와 워크플로우 강연을 안내해요.",
+    "en": "We will introduce a lecture on the portfolio and workflow of a global brand content designer.",
+    "zh": "我们将介绍全球品牌内容设计师的作品集与工作流程讲座。",
+    "ja": "グローバルブランドコンテンツデザイナーのポートフォリオとワークフローに関する講義を紹介します。"
+   },
+   "terms": [
+    "포트폴리오",
+    "특강",
+    "건국대",
+    "재학생",
+    "도서관"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120588",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120588&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 61,
+   "bodyStatus": "image",
+   "title": "(글로벌) ​WISET-Qnity Electronics Korea 원데이 글로벌 멘토링 멘티 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "멘토링"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120587",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120587&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 43,
+   "bodyStatus": "file",
+   "title": "[답십리영화미디어아트센터] 2026 공모전시 공고 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-03T23:59",
+   "benefit": {
+    "text": {
+     "ko": "❍ 지원내용: 창작지원금 100만원(임차료, 운송비, 설치 및 철수비 포함)"
+    },
+    "points": 0,
+    "won": 1000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 공모기간: 공고일 ~ '26. 6. 3.(수) 23:59까지",
+    "benefit": "❍ 지원내용: 창작지원금 100만원(임차료, 운송비, 설치 및 철수비 포함)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2. 답십리영화미디어아트센터 공모전시 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ❍ 지원내용: 창작지원금 100만원(임차료, 운송비, 설치 및 철수비 포함)이에요. 신청은 6월 3일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "휴학",
+    "대학원생",
+    "증명서",
+    "서류전형",
+    "포트폴리오",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "개인정보"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120585",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120585&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 54,
+   "bodyStatus": "file",
+   "title": "2026년 대학(원)생 「재정데이터 분석 경진대회」개최 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-05T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ (주제) 재정데이터를 활용한 정책제언 ① 공공문제 해결방안 ② 효율적인 재정운용 방안 ③ 정책 효과 분석 ㅇ (모집) 전국 대학(원)생 대상 팀 구성(3~5인) ㅇ (모집기간) ’26.5.18.(월) ~ 6.21.(일) ㅇ (프로젝트 기간) ’26.7.6.(월) ~ 8.9.(일) - (집합교육) 나라키움"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임2. ’26년 대학(원)생「재정데이터 분석 경진대회」 참가신청서.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "붙임1. ’26년 대학(원)생「재정데이터 분석 경진대회」 개요.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 5일까지예요."
+   },
+   "terms": [
+    "본선",
+    "멘토링",
+    "접수",
+    "선발",
+    "지원자격"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120584",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120584&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 71,
+   "bodyStatus": "image",
+   "title": "보안 취약점 신고?조치?공개 제도(CVD·VDP) 시범사업 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120583",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120583&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 66,
+   "bodyStatus": "text",
+   "title": "2026년도 서부공감 위피스쿨 17기 대학생 멘토 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-28T23:59",
+   "benefit": {
+    "text": {
+     "ko": "장학금 150만원 지급 (전체 활동 수료시)"
+    },
+    "points": 0,
+    "won": 1500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "모집기간: 2026.06.01.(월) ~ 06.28.(일)",
+    "benefit": "장학금 150만원 지급 (전체 활동 수료시)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(한글) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "(한글) 서부공감 위피스쿨 17기 멘토 모집 지원서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "(워드) 서부공감 위피스쿨 17기 멘토 모집 지원서.docx"
+    },
+    {
+     "kind": "file",
+     "name": "(워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 장학금 150만원 지급 (전체 활동 수료시)예요. 신청은 6월 28일까지예요."
+   },
+   "terms": [
+    "멘토링",
+    "휴학",
+    "학점",
+    "장학금",
+    "자기소개서",
+    "교환학생",
+    "수강신청",
+    "복수전공",
+    "부전공",
+    "전과"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119949",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119949&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 418,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 6월 1주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {
+    "en": "[Job Information] Public Institutions and Small-to-Midsize Enterprises Recruitment Information for Week 1 of June 2026",
+    "zh": "[招聘信息] 2026年6月第一周 公共机构及中小企业的招聘信息",
+    "ja": "[採用情報] 2026年6月第1週の公的機関および中小企業の採用情報"
+   },
+   "category": "career",
+   "deadline": "2026-06-08T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "공공기관 및 중소기업 채용 지원 대상자",
+    "en": "Applicants for recruitment support from public institutions and small-to-midsize enterprises",
+    "zh": "公共机构及中小企业招聘支持对象",
+    "ja": "公的機関および中小企業の採用支援対象者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "26. 6. 8. |",
+    "eligibility": "회사"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "2026년 6월 1주차 공공기관 및 중소기업 채용정보를 안내해요. 재학생이 6월 8일까지 지원하면 관련 기관의 채용공고 홈페이지에서 자세한 내용을 확인할 수 있어요.",
+    "en": "We provide recruitment information for public institutions and small-to-midsize enterprises during week 1 of June 2026. Current students can check detailed information on the recruitment announcement websites of related agencies if they apply by June 8.",
+    "zh": "我们提供2026年6月第一周公共机构及中小企业的招聘信息。在校生如果在6月8日前申请，可在相关机构的招聘公告网站上查看详细内容。",
+    "ja": "2026年6月第1週の公的機関および中小企業の採用情報をご案内いたします。在学中の学生は6月8日までに応募すれば、関連機関の採用公告サイトで詳細な内容をご確認いただけます。"
+   },
+   "terms": [
+    "건국대",
+    "마감"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-19-119948",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119948&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 415,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 6월 1주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {
+    "en": "[Job Information] Notice on External Activities Related to Employment for the First Week of June 2026",
+    "zh": "[招聘信息] 2026年6月第一周就业相关校外活动信息通知",
+    "ja": "[採用情報] 2026年6月第1週の就職関連校外活動に関する案内"
+   },
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "취업을 준비하는 학생",
+    "en": "Students preparing for employment",
+    "zh": "准备就业的学生",
+    "ja": "就職を準備している学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "2026년도 제4회 사회복무요원 「취업지원 특강」 |"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업 관련 대외활동 정보를 안내해요. 취업을 준비하는 학생이 6월 12일까지 신청하면 다양한 혜택과 활동 기회를 얻을 수 있어요.",
+    "en": "We will introduce information about external activities related to employment. Students preparing for employment can apply until June 12 and can receive various benefits and opportunities.",
+    "zh": "我们将介绍与就业相关的校外活动信息。准备就业的学生可在6月12日前申请，以获得各种好处和活动机会。",
+    "ja": "就職に関連する校外活動情報を紹介します。就職を準備している学生は6月12日までに申請することで、さまざまなメリットと活動機会を得ることができます。"
+   },
+   "terms": [
+    "대외활동",
+    "특강",
+    "건국대"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-22-119843",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119843&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 249,
+   "bodyStatus": "file",
+   "title": "2026학년도 2학기 평생교육원 KU아카데미 신규강좌 공개모집 안내",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "KU아카데미 강좌 신규 개설 제안서_.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "이력서 및 개인정보 이용동의서_.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "건국대",
+    "강의계획서",
+    "수료",
+    "이력서",
+    "제출서류",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119842",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119842&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 251,
+   "bodyStatus": "text",
+   "title": "충북 PRIDE 공유대학 실험동물 약물 투여  프로그램 참가자 모집 (세명대)",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-06-15T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "라. 신청일정: 2026. 06. 10.(수) ~ 06.15.(월)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임1. 실험동물 약물 투여 프로그램 계획(안).pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 6월 15일까지예요."
+   },
+   "terms": [
+    "재학생",
+    "선착순"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-24-119501",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119501&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 617,
+   "bodyStatus": "text",
+   "title": "미디어콘텐츠학과 「2026년 1학기 영상연출 시사회」",
+   "titleTr": {
+    "en": "Department of Media Contents '2026 Spring Semester Video Direction Screening'",
+    "zh": "媒体内容学系「2026年第一学期影像导演放映会」",
+    "ja": "メディアコンテンツ学科『2026年春季学期映像演出上映会』"
+   },
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "영상연출 시사회 참여자를 모집해요.",
+    "en": "We are recruiting participants for the video direction screening.",
+    "zh": "我们正在招募影像导演放映会的参与者。",
+    "ja": "映像演出上映会の参加者を募集しています。"
+   },
+   "terms": [
+    "건국대"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-24-119500",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119500&pageNo=1",
+   "date": "2026-06-04",
+   "hits": 388,
+   "bodyStatus": "image",
+   "title": "조형예술학과 특강 「대한민국 문화도시 충주 사례로 살펴본 프로듀서의 역할 개론」",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "특강"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120582",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120582&pageNo=1",
+   "date": "2026-06-02",
+   "hits": 51,
+   "bodyStatus": "text",
+   "title": "「2026년도 제19회 국제기구 진출 설명회」",
+   "titleTr": {
+    "en": "International Organization Entry Information Session (19th, 2026)",
+    "zh": "2026年第19届国际机构入职说明会",
+    "ja": "2026年第19回国際機関入職説明会"
+   },
+   "category": "career",
+   "deadline": "2026-07-13T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "국제기구 진출에 관심 있는 우리 국민",
+    "en": "Citizens interested in entering international organizations",
+    "zh": "对国际机构入职感兴趣的韩国国民",
+    "ja": "国際機関入職に興味のある我が国の国民"
+   },
+   "events": [
+    {
+     "date": "2026-07-22",
+     "start": "12:00",
+     "end": "17:50"
+    }
+   ],
+   "hours": 6.0,
+   "evidence": {
+    "deadline": "등록기간: 6. 1.(월) ~ 7. 13.(월) 자정(한국 표준시)",
+    "events": "7. 22.(수) 제주웰컴센터 (본관 1층 웰컴홀 등)\n※ 12:00부터 접수확인 및 입장 가능",
+    "eligibility": "국제기구 진출에 관심 있는 우리 국민 등"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "국제기구 진출 설명회 참여자를 모집해요. 국제기구 진출에 관심 있는 국민이 7월 13일까지 신청하면 다드림 포인트 50점을 받아요.",
+    "en": "We are recruiting participants for the International Organization Entry Information Session. Citizens interested in international organization entry can receive 50 points if they apply by July 13.",
+    "zh": "我们正在招募国际机构入职说明会的参与者。对国际机构入职感兴趣的人士，可在7月13日前申请，获得50点积分。",
+    "ja": "国際機関入職説明会への参加者を募集しています。国際機関入職に興味のある国民は7月13日までに申請すると50ポイントを獲得できます。"
+   },
+   "terms": [
+    "면접",
+    "이력서",
+    "제출서류",
+    "접수",
+    "선발",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120580",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120580&pageNo=1",
+   "date": "2026-06-02",
+   "hits": 86,
+   "bodyStatus": "image",
+   "title": "2026년 대학언론 우수보도 공모전 개최 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "공모전"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120579",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120579&pageNo=1",
+   "date": "2026-06-02",
+   "hits": 83,
+   "bodyStatus": "file",
+   "title": "서울경제진흥원 쇼플루언서 자격검정시험(제6회)",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-14T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "원서접수 2026년 6월 1일(월) ~ 6월 14일(일) 23:59"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임1. [공고문]제6회 쇼플루언서 자격시험 응시생 모집.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 14일까지예요."
+   },
+   "terms": [
+    "창업",
+    "수료",
+    "접수",
+    "마감",
+    "접수기간",
+    "비자",
+    "유의사항",
+    "지원자격"
+   ],
+   "regulation": {
+    "id": "refund",
+    "title": {
+     "ko": "등록금 반환",
+     "en": "Tuition refunds",
+     "zh": "学费退还",
+     "ja": "授業料の返還"
+    },
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "53",
+     "article": "납입금의 반환",
+     "quote": "① 납입금이 과오납된 경우에는 그 금액을 전액 반환한다. 다만, 추가학기자의 경우 학칙시행세칙I 제29조에 따른 납입금을 기준으로 한다.",
+     "tr": {
+      "en": "① If tuition fees were overpaid, the full amount will be refunded. However, for students who take additional semesters, the refund is based on the tuition fee stipulated in Article 29 of the Implementation Rules I of the Student Regulations.",
+      "zh": "① 若学费被错误缴纳，将全额退还。但对额外学期的学生，以《学生规章施行细则I》第29条规定的缴费金额为基准。",
+      "ja": "① 過納された納入金については、全額返還する。ただし、追加学期生の場合、学則施行細則I第29条に基づく納入金を基準とする。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-25-119721",
+   "boardName": "사회봉사",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119721&pageNo=1",
+   "date": "2026-06-02",
+   "hits": 372,
+   "bodyStatus": "image",
+   "title": "'제4회 배리어프리 함께하는 명랑 운동회' 자원봉사자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120578",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120578&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 40,
+   "bodyStatus": "image",
+   "title": "(한국국제협력단) KOICA 공공데이터 활용 챌린지",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120577",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120577&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 45,
+   "bodyStatus": "image",
+   "title": "2026년 슬기로운 대학생활(탈북배경 학생 학교적응지원)",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120576",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120576&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 38,
+   "bodyStatus": "file",
+   "title": "경기콘텐츠진흥원 「경기 가상융합 캠퍼스 정규 교육과정」 교육생 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(공고문)2026 경기 가상융합 캠퍼스 정규 교육과정 교육생 모집공고.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(공고문)2026 경기 가상융합 캠퍼스 정규 교육과정 교육생 모집공고.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "휴학",
+    "창업",
+    "휴학생",
+    "증명서",
+    "면접",
+    "접수",
+    "접수기간",
+    "대면",
+    "지원자격"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120575",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120575&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 35,
+   "bodyStatus": "image",
+   "title": "[동서울대학교 / 대학일자리플러스센터] 「AI시대 취업전략과 업무 활용 특강」",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "특강"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120574",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120574&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 42,
+   "bodyStatus": "image",
+   "title": "2026 충주 다이브 페스티벌 with MyK FESTA 개최",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120573",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120573&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 69,
+   "bodyStatus": "file",
+   "title": "「고향올래 청년복합공간 조성사업」광양 ‘달그락 맹그락’ 2기 참가자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-31T23:59",
+   "benefit": {
+    "text": {
+     "ko": "❍ 개인별 활동비 ․ 시제품 재료비 각 20만 원 지급(기타소득 8.8% 제외)"
+    },
+    "points": 0,
+    "won": 200000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 모집기간 : 2026. 05. 04.(월) ~ 2026. 05. 31.(일) 24:00 까지",
+    "benefit": "❍ 개인별 활동비 ․ 시제품 재료비 각 20만 원 지급(기타소득 8.8% 제외)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년도 광양시 청년복합공간 창업교육 「달그락 맹그락」 2기 참가자 모집 공고.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ❍ 개인별 활동비 ․ 시제품 재료비 각 20만 원 지급(기타소득 8.8% 제외)예요. 신청은 5월 31일까지예요."
+   },
+   "terms": [
+    "특강",
+    "창업",
+    "전과",
+    "수료",
+    "오리엔테이션",
+    "멘토링",
+    "서류전형",
+    "면접",
+    "제출서류",
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120572",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120572&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 40,
+   "bodyStatus": "file",
+   "title": "국가유산 방문 캠페인 오디오 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-03T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "가. 접수기간: 2026. 5. 19.(화) ~ 6. 3.(수) 23:59까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "1. 국가유산 방문 캠페인 오디오 공모전 모집공고.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "2. 국가유산 방문 캠페인 오디오 공모전 신청서 및 스크립트.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 3일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "인성",
+    "면접",
+    "제출서류",
+    "접수",
+    "선발",
+    "최종합격",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119947",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119947&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 446,
+   "bodyStatus": "text",
+   "title": "2026 대학 진로교육 현황조사(커피쿠폰 추첨)",
+   "titleTr": {
+    "en": "2026 University Career Education Status Survey (Coffee Coupon Drawing)",
+    "zh": "2026 大学职业指导现状调查（咖啡券抽奖）",
+    "ja": "2026大学キャリア教育状況調査（コーヒークーポン当選）"
+   },
+   "category": "academic",
+   "deadline": "2026-06-30T23:59",
+   "benefit": {
+    "text": {
+     "ko": "컴포즈 커피 쿠폰(추첨 2,600여명)",
+     "en": "Compose coffee coupon (drawing for over 2,600 people)",
+     "zh": "Compose咖啡券（抽奖人数超过2,600人）",
+     "ja": "コンポーズコーヒークーポン（抽選で2,600人以上）"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "재학생",
+    "en": "Current students",
+    "zh": "在校生",
+    "ja": "在学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 조사 기간: 2026. 6. 1. (월) 10:00 ~ 6. 30. (화) 18:00",
+    "benefit": "○ 응답자 혜택: 컴포즈 커피 쿠폰(추첨 2,600여명)",
+    "eligibility": "○ 조사 대상: 재학생"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "진로교육 현황조사를 위한 참여자를 모집해요. 재학생이 6월 30일까지 응답하면 컴포즈 커피 쿠폰(추첨 2,600여명)을 받을 수 있어요.",
+    "en": "We are recruiting participants for the career education status survey. Current students who respond by June 30th can receive a Compose coffee coupon (drawing for over 2,600 people).",
+    "zh": "我们正在招募参与职业指导现状调查的人员。在6月30日前完成回答的在校生可获得Compose咖啡券（抽奖人数超过2,600人）。",
+    "ja": "キャリア教育状況調査に参加者を募っています。6月30日までに応答した在学生は、コンポーズコーヒークーポン（抽選で2,600人以上）を受け取ることができます。"
+   },
+   "terms": [
+    "창업",
+    "건국대",
+    "재학생"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-22-119841",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119841&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 212,
+   "bodyStatus": "text",
+   "title": "2026년도 지역혁신중심 대학지원체계(RISE) 충북 첨단로봇/제조 공동연구센터 산학공동기술개발과제 공고",
+   "titleTr": {
+    "en": "2026 RISE Regional Innovation Center University Support System Chungcheongbuk Advanced Robotics/Manufacturing Joint Research Center Industry-Academia-Research Co-development Project Announcement",
+    "zh": "2026年度地区创新中心大学支持体系（RISE） Chungcheongbuk先进机器人/制造联合研究中心产学共同技术开发项目公告",
+    "ja": "2026年度地域イノベーションセンター大学支援体制（RISE） Chungcheongbuk先端ロボット／製造共同研究センター産学共同技術開発プロジェクト公募"
+   },
+   "category": "academic",
+   "deadline": "2026-06-17T23:59",
+   "benefit": {
+    "text": {
+     "ko": "총470백만원",
+     "en": "Total support of 470 million won",
+     "zh": "총470백만원",
+     "ja": "총470백만원"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "건국대학교 글로컬 캠퍼스 전임교원, 학생연구원 참여 필수",
+    "en": "Full-time professors at Gwangju Global Campus of Konkuk University, participation of student researchers is mandatory",
+    "zh": "韩国明知大学全球校区的全职教授、学生研究员必须参与",
+    "ja": "韓国明知大学グローバルキャンパスの正教授および学生研究員の参加が必須です"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "- 공고기간 : 2026. 05 . 28.(목) ~ 06. 17.(수)\n- 접수기간 : 2026. 06. 08.(월) ~ 06. 17(수) 17:00까지",
+    "benefit": "다. 지원규모 : 총470백만원 (청주대학교 120백만원, 충북대학교 250백만원, 건국대학교 100백만원)",
+    "eligibility": "- 대학 : 청주대학교, 충북대학교, 건국대학교 전임교원, 학생연구원 참여 필수"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "산학공동기술개발과제 참여자를 모집해요. 건국대학교 글로컬 캠퍼스 전임교원 및 학생연구원이 6월 17일까지 신청하면 총470백만원을 지원받을 수 있어요.",
+    "en": "We are recruiting participants for the industry-academia-research co-development project. Full-time professors at Gwangju Global Campus of Konkuk University and student researchers who apply by June 17th can receive a total support of 470 million won.",
+    "zh": "我们正在招募产业学术研究共同开发项目的参与者。",
+    "ja": "産学共同技術開発プロジェクトの参加者を募集しています。"
+   },
+   "terms": [
+    "건국대",
+    "접수",
+    "마감",
+    "접수기간",
+    "지원자격"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-22-119840",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119840&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 157,
+   "bodyStatus": "text",
+   "title": "2026년도 지역혁신중심 대학지원체계(RISE)  충북 차세대 이차전지 공동연구센터 산학공동기술개발과제 공고",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년도 지역혁신중심 대학지원체계(RISE) 충북 차세대 이차전지 공동연구센터 산학공동기술개발과제 공고.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 1] 2026년도 충북 차세대 이차전지 공동연구센터 산학공동기술개발 계획서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 2] 연구개발기관의 신청 자격 적정성 확인서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 3] 개인정보 및 과세정보 제공활용동의서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 4] 연구 윤리_청렴_인권 및 보안서약서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 5] 협업기관 참여 의사 확인서.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "4. ★RISE+사업비+집행+및+관리+지침+(2차+개정).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "창업",
+    "건국대",
+    "캡스톤디자인",
+    "접수",
+    "마감",
+    "지원자격"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119839",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119839&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 212,
+   "bodyStatus": "text",
+   "title": "2026년도 지역혁신중심 대학지원체계(RISE)  충북 첨단바이오 공동연구센터 산학공동기술개발과제 공고",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(수정)2026년 지역혁신중심 대학지원체계(RISE) 충북 첨단바이오 공동연구센터 산학공동기술개발과제 공고(안).hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 1] (수정)2026년도 충북 첨단바이오 공동연구센터 산학공동기술개발 계획서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 2] 연구개발기관의 신청 자격 적정성 확인서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 3] 개인정보 및 과세정보 제공활용동의서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 4] 연구 윤리_청렴_인권 및 보안서약서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임 5] 협업기관 참여 의사 확인서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "4. ★RISE+사업비+집행+및+관리+지침+(2차+개정).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "창업",
+    "건국대",
+    "대학원생",
+    "증명서",
+    "현장실습",
+    "제출서류",
+    "접수",
+    "유의사항",
+    "지원자격"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119838",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119838&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 517,
+   "bodyStatus": "text",
+   "title": "2026년도 지역혁신중심 대학지원체계(RISE) 충북 AX기업혁신센터 공동연구센터 산학공동기술개발과제 공고",
+   "titleTr": {
+    "en": "2026 RISE Regional Innovation Center University Support System Chungcheongbuk AX Enterprise Innovation Center Joint Research Center Industry-Academia Collaboration Technology Development Project Announcement",
+    "zh": "2026年RISE区域创新中心大学支持体系忠清北道AX企业创新中心联合研究中心产学合作技术开发项目公告",
+    "ja": "2026年RISE地域イノベーションセンター大学支援システム忠清北道AX企業イノベーションセンター共同研究センター産学連携技術開発プロジェクト公告"
+   },
+   "category": "etc",
+   "deadline": "2026-06-17T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "충청북도 소재 기업 및 대학, 혁신기관",
+    "en": "Enterprises, universities, and innovation institutions located in Chungcheongbuk",
+    "zh": "位于忠清北道的企业、大学及创新机构",
+    "ja": "忠清北道に所在する企業、大学、イノベーション機関"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "◦ 공고기간 : 2026. 5. 28.(목) ~ 6. 17.(수)\n◦ 접수기간 : 2026. 6. 8.(월) ~ 6. 17.(수) 17:00까지",
+    "eligibility": "가. 주관기관은 지원대상 대학 또는 기업 모두 가능\n나. 사업참여는 참여대학(단독 혹은 연합)과 충청북도내 기업의 컨소시엄 필수 조건\n다. 대 학: 책임자는 전임교원만 가능, 학생연구원 참여 필수"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "충북 지역 기업과 대학이 함께 연구하는 과제를 모집해요. 충청북도 소재 기업 및 대학, 혁신기관이 6월 17일까지 신청하면 지원받을 수 있어요.",
+    "en": "This announcement is for recruiting projects where Chungcheongbuk region enterprises and universities collaborate on research. Enterprises, universities, and innovation institutions located in Chungcheongbuk can apply for support by June 17.",
+    "zh": "本公告征集忠清北道地区企业与大学共同研究的课题。位于忠清北道的企业、大学及创新机构可在6月17日前申请获得支持。",
+    "ja": "忠清北道の企業と大学が共同で研究する課題を募集しています。忠清北道に所在する企業、大学、イノベーション機関は6月17日までに申請することで支援を受けられます。"
+   },
+   "terms": [
+    "건국대",
+    "제출서류",
+    "접수",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-22-119837",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119837&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 471,
+   "bodyStatus": "text",
+   "title": "2026년도 지역혁신중심 대학지원체계(RISE)  충북 푸드테크 이노베이션 공동연구센터 산학공동기술개발과제 공고",
+   "titleTr": {
+    "en": "2026 RISE Regional Innovation Center University Support System Chungcheongbuk Food Tech Innovation Joint Research Center Industry-Academia Joint Technology Development Project Announcement",
+    "zh": "2026年度地区创新中心大学支持体系（RISE）忠清北道食品科技创新联合研究中心产学合作技术开发项目公告",
+    "ja": "2026年度地域イノベーションセンター大学支援体制（RISE）忠清北道食品テックイノベーション共同研究センター産学共同技術開発プロジェクト公募"
+   },
+   "category": "contest",
+   "deadline": "2026-06-17T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "건국대학교(글로컬), 대원대학교, 세명대학교, 우석대학교 (진천), 유원대학교, 중원대학교, 충북소재 기업·혁신기관 등",
+    "en": "Kangnung University (Global), Daewon University, Semyeong University, Ulsan University (Jincheon), Yuwon University, Jungwon University, Chungcheongbuk-based companies and innovation institutions",
+    "zh": "康宁大学（全球）、大原大学、世明大学、乌山大学（金泉）、宇元大学、中元大学、忠清北道地区企业及创新机构等",
+    "ja": "康寧大学（グローバル）、大原大学、世明大学、烏山大学（金泉）、宇元大学、中元大学、忠清北道在住企業・イノベーション機関など"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 공고기간: 2026. 5. 28.(목) ~ 6. 17.(수)\n○ 접수기간: 2026. 6. 8.(월) ~ 6. 17.(수) 17:00까지",
+    "eligibility": "가. 지원대상: 건국대학교(글로컬), 대원대학교, 세명대학교, 우석대학교 (진천),"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "충북 푸드테크 공동연구센터 산학공동기술개발과제 참여자를 모집해요. 건국대학교(글로컬) 등 대학 및 충북 기업은 6월 17일까지 신청하면 혜택을 받을 수 있어요.",
+    "en": "We are recruiting participants for the industry-academia joint technology development project of the Chungcheongbuk Food Tech Joint Research Center. Kangnung University (Global), Daewon University, Semyeong University, Ulsan University (Jincheon), Yuwon University, Jungwon University, and Chungcheongbuk-based companies and innovation institutions can receive benefits by applying before June 17.",
+    "zh": "我们正在招募参与忠清北道食品科技创新联合研究中心产学合作技术开发项目的人员。康宁大学（全球）、大原大学、世明大学、乌山大学（金泉）、宇元大学、中원大学以及忠清北道地区的企业和创新机构可在6月17日前申请以获得优惠。",
+    "ja": "忠清北道食品テック共同研究センターの産学共同技術開発プロジェクトへの参加者を募集しています。康寧大学（グローバル）、大原大学、世明大学、烏山大学（金泉）、宇元大学、中元大学、忠清北道在住企業・イノベーション機関は6月17日までに申請すれば特典を受けられます。"
+   },
+   "terms": [
+    "건국대",
+    "증명서",
+    "제출서류",
+    "접수",
+    "마감",
+    "접수기간",
+    "개인정보",
+    "동의서",
+    "지원자격"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-24-119499",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119499&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 509,
+   "bodyStatus": "text",
+   "title": "[미디어콘텐츠학과 특강] 콘텐츠 디자인 실무와 포트폴리오",
+   "titleTr": {
+    "en": "[Special Lecture of Department of Media Contents] Content Design Practice and Portfolio",
+    "zh": "[媒体内容学部特别讲座] 内容设计实务与作品集",
+    "ja": "[メディアコンテンツ学科特別講義] コンテンツデザイン実務とポートフォリオ"
+   },
+   "category": "event",
+   "deadline": "2026-06-03T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "건국대학교 재학생",
+    "en": "Currently enrolled students at Konkuk University",
+    "zh": "韩国建国大学在读学生",
+    "ja": "韓国建国大学に通う学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "일정: 2026. 6. 3. 오후 2시",
+    "eligibility": "※ 특강 주제에 관심있는 건국대학교 재학생 누구나 참석 가능합니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "미디어콘텐츠학과 특강 참여자를 모집해요. 건국대학교 재학생이 6월 3일까지 신청하면 강의를 들을 수 있어요.",
+    "en": "We are recruiting participants for the special lecture of the Department of Media Contents. Currently enrolled students at Konkuk University can apply for the lecture until June 3rd.",
+    "zh": "我们正在招募媒体内容学部特别讲座的参与者。韩国建国大学在读学生可在6月3日前申请参加该课程。",
+    "ja": "メディアコンテンツ学科の特別講義への参加者を募集しています。韓国建国大学に通う学生は6月3日までに申請すれば講義を受けられます。"
+   },
+   "terms": [
+    "특강",
+    "포트폴리오",
+    "건국대",
+    "재학생",
+    "캡스톤디자인",
+    "원격수업"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-24-119498",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119498&pageNo=1",
+   "date": "2026-06-01",
+   "hits": 300,
+   "bodyStatus": "text",
+   "title": "[충주시] 2026 충주 다이브 페스티벌 with MyK FESTA",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120571",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120571&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 125,
+   "bodyStatus": "file",
+   "title": "2026년 제4회 거제시 전국요리경연대회 참가자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-05T18:00",
+   "benefit": {
+    "text": {
+     "ko": "부문구분수량시상금(원)비 고합계　　 17,000,000 　요리금상1 2,100,000 식약처장상은상1 1,…"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 900000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 접수기간: 2026. 5. 1.(금) 09:00 ~ 6. 5.(금) 18시까지(도착분에 한함)",
+    "benefit": "부문구분수량시상금(원)비 고합계　　 17,000,000 　요리금상1 2,100,000 식약처장상은상1 1,600,000 거제시장상동상5 4,500,000 거제시장상(900,000원×5팀)인기상1 500,000 현장투표(중복수상)디저트금상1 1,900,000 경남도지사상은상1 1,400,000 거제시장상동상5"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 제4회 거제시 전국요리경연대회 참가자 모집 공고(연장).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 부문구분수량시상금(원)비 고합계　　 17,000,000 　요리금상1 2,100,000 식약처장상은상1 1,…이에요. 신청은 6월 5일 18시까지예요."
+   },
+   "terms": [
+    "본선",
+    "전과",
+    "제적",
+    "서류전형",
+    "제출서류",
+    "접수",
+    "선발",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": {
+    "id": "expulsion",
+    "title": {
+     "ko": "제적",
+     "en": "Removal from enrollment",
+     "zh": "除籍",
+     "ja": "除籍"
+    },
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "45",
+     "article": "제적",
+     "quote": "학생으로서 다음 각 호의 1에 해당할 때에는 총장은 이를 제적한다. 다만, 수의과대학 및 의과대학은 유급에 의한 제적에 대하여 따로 정한다. 1. 매 학기 초 지정된 기일 내에 등록을 완료하지 않은 자 2. <삭 제(2024.12.17.)> 3. 휴학기간 만료 직후 학기 초 지정된 기간까지 복학하지 않는 자 4. 징계에 따른 퇴학 처분을 받은 자",
+     "tr": {
+      "en": "The President shall dismiss a student who falls under any of the following items: However, the Veterinary Medicine College and the Medical College may separately specify provisions regarding dismissal with deferment. 1. A student who does not complete registration within the designated period at the beginning of each semester. 2. <Revoked (2024.12.17.)> 3. A student who does not return to school within the specified period after the expiration of the leave period. 4. A student who has received a dismissal decision due to disciplinary action.",
+      "zh": "当学生符合下列任一情况时，校长应予以退学处分。但兽医学院及医学院对因有偿退学的处分另有规定。1. 未在每学期初指定日期内完成注册的学生。2. <2024年12月17日废止> 3. 在休学期满后，未在学期初指定期间内复学的学生。4. 因纪律处分而被退学的学生。",
+      "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120570",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120570&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 50,
+   "bodyStatus": "image",
+   "title": "2026년 산림 곤충 시민 모니터링 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120569",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120569&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 35,
+   "bodyStatus": "file",
+   "title": "2026 정읍시립미술관 시·군 공립미술관 협력전시《산, 들, 바람 그리고 이곳》",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 정읍시립미술관 릴레이 미디어아트 기획전시 《버라이어티 베어 시즌3》 단체관람 신청서.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "2026 정읍시립미술관 시군 공립미술관 협력전시 《산, 들, 바람 그리고 이곳》 단체관람 신청서.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "개인정보",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120568",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120568&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 37,
+   "bodyStatus": "image",
+   "title": "「농촌공간계획 숏폼 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "공모전"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119946",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119946&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 315,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 4주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {
+    "en": "[Job Information] External Activity Information Related to Employment for Week 4 of May 2026",
+    "zh": "[招聘信息] 2026年5月第四周就业相关校外活动信息通知",
+    "ja": "[採用情報] 2026年5月4週目就職関連の外部活動情報案内"
+   },
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "취업을 준비하는 학생",
+    "en": "Students preparing for employment",
+    "zh": "准备就业的学生",
+    "ja": "就職を準備している学生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "2026년 5월 4주차 취업 관련 대외활동이 아래와 같이 진행되고 있습니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업 관련 대외활동 정보를 안내해요. 취업을 준비하는 학생이 6월 12일까지 신청하면 다양한 혜택과 행사에 참여할 수 있어요.",
+    "en": "We will introduce information about external activities related to employment. Students preparing for employment can participate in various benefits and events by applying until June 12.",
+    "zh": "我们将介绍与就业相关的校外活动信息。准备就业的学生在6月12日之前申请，可以参与各种福利和活动。",
+    "ja": "就職に関連する外部活動情報をご紹介します。就職準備中の学生は6月12日までに申請することで、さまざまな特典やイベントに参加できます。"
+   },
+   "terms": [
+    "대외활동",
+    "창업",
+    "건국대",
+    "공모전",
+    "유학생"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-19-119945",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119945&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 358,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 4주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {
+    "en": "[Job Information] Public Institutions and Small-to-Midsize Enterprises Recruitment Information for Week 4 of May 2026",
+    "zh": "[招聘信息] 2026年5月第4周公共机构及中小企业的招聘信息",
+    "ja": "[採用情報] 2026年5月第4週の公的機関および中小企業の採用情報"
+   },
+   "category": "career",
+   "deadline": "2026-05-28T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "공공기관 및 중소기업 채용 지원 대상자",
+    "en": "Applicants for recruitment by public institutions and small-to-midsize enterprises",
+    "zh": "公共机构及中小企业招聘的支持对象",
+    "ja": "公的機関および中小企業の採用支援対象者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "|\n26. 5. 28. |\n26. 6. 2. |",
+    "eligibility": "2026년 5월 4주차 공공기관 및 중소기업 채용이 아래와 같이 진행되고 있습니다.\n채용공고 홈페이지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "2026년 5월 4주차 공공기관 및 중소기업 채용정보를 안내해요. 재학생이 5월 28일까지 지원하면 성동세무서, 해양수산부 등 다양한 기관에서 채용을 진행해요.",
+    "en": "We provide recruitment information for public institutions and small-to-midsize enterprises during week 4 of May 2026. Students who apply by May 28th can get recruited by various agencies such as Seodong Tax Office and the Ministry of Oceans and Fisheries.",
+    "zh": "我们提供2026年5月第4周公共机构及中小企业的招聘信息。学生在5月28日前申请，可被成东税务局、海洋水产部等多家机构录用。",
+    "ja": "2026年5月第4週の公的機関および中小企業の採用情報をご案内します。5月28日までに応募すれば、成東税務署や海洋水産省などのさまざまな機関から採用されます。"
+   },
+   "terms": [
+    "건국대",
+    "마감"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-26-119670",
+   "boardName": "아르바이트",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119670&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 259,
+   "bodyStatus": "text",
+   "title": "\" 건국대 학생 환영! 원예농협 APC 아르바이트 모집🍎🤑",
+   "titleTr": {
+    "en": "\"Konkuk University Student Welcome! APC Part-time Job Recruitment at Wonyeo Nonghyup 🍎🤑\"",
+    "zh": "\"韩国建国大学学生欢迎！原艺农协APC兼职招募🍎🤑\"",
+    "ja": "\"韓国建国大学学生へようこそ！ウォンヨンノングイップAPCパートタイムスタッフ募集中🍎🤑\""
+   },
+   "category": "career",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "용돈 벌기, 체력증진 & 근력강화",
+     "en": "Earn pocket money, improve physical fitness & strengthen muscle power",
+     "zh": "赚取零花钱，增强体力与肌肉力量",
+     "ja": "お小遣い稼ぎ、体力アップ＆筋力強化"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "건국대학교 학생",
+    "en": "Konkuk University student",
+    "zh": "韩国建国大学学生",
+    "ja": "韓国建国大学の学生"
+   },
+   "events": [],
+   "hours": 9.5,
+   "evidence": {
+    "benefit": "🦾 용돈도 벌면서 체력증진 & 근력강화",
+    "eligibility": "\" 건국대 학생 환영! 원예농협 APC 아르바이트 모집🍎🤑"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "원예농협 아르바이트를 모집해요.",
+    "en": "Wonyeo Nonghyup is recruiting part-time workers.",
+    "zh": "原艺农协正在招募兼职人员。",
+    "ja": "ウォンヨンノングイップではパートタイムスタッフを募集しています。"
+   },
+   "terms": [
+    "건국대",
+    "아르바이트",
+    "공강"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "7-5-36216",
+   "boardName": "유학생 공지 (留学生公告栏)",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36216&pageNo=1",
+   "date": "2026-05-28",
+   "hits": 387,
+   "bodyStatus": "image",
+   "title": "[현대엘리베이터] 2026 외국인 유학생 인턴쉽 모집(~6.2)",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "인턴",
+    "유학생"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120567",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120567&pageNo=1",
+   "date": "2026-05-27",
+   "hits": 63,
+   "bodyStatus": "file",
+   "title": "회원기관 학생 대상 어도비 프로그램 공동구매 추진 안내",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-26T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 1차 신청기간 : 2026. 5. 14.(목) ~ 5. 26.(화)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "학생안내문.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 26일까지예요."
+   },
+   "terms": [
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120566",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120566&pageNo=1",
+   "date": "2026-05-27",
+   "hits": 77,
+   "bodyStatus": "image",
+   "title": "2026년 지역살이 프로그램 '워크스테이 in 안동'",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120565",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120565&pageNo=1",
+   "date": "2026-05-27",
+   "hits": 232,
+   "bodyStatus": "file",
+   "title": "2026 강진 반값여행(지역사랑 휴가지원사업)",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-11T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "(6월 10일) 사전신청 접수 / (6월 11일) 정산신청 접수"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 강진 누구나 반값 여행 여행경비 지원사업 공고.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 11일까지예요."
+   },
+   "terms": [
+    "제출서류",
+    "접수",
+    "선착순",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119836",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119836&pageNo=1",
+   "date": "2026-05-27",
+   "hits": 234,
+   "bodyStatus": "text",
+   "title": "2026년 여름학기 교내 영어특강 모집 안내",
+   "titleTr": {
+    "en": "Recruitment Notice for Campus English Special Lecture in Summer 2026",
+    "zh": "2026年夏季学期校内英语特别讲座招生通知",
+    "ja": "2026年夏学期キャンパス英語特別講義の募集案内"
+   },
+   "category": "contest",
+   "deadline": "2026-06-26T23:59",
+   "benefit": {
+    "text": {
+     "ko": "e-book 제공, 정기토익 응시료 지원, 수업 녹화 강의 지원, 모의영어시험 2회 제공",
+     "en": "Provide e-book, support for regular TOEIC exam fees, support for recorded lectures, provide two mock English exams",
+     "zh": "提供电子书、支持定期托业考试费用、支持课程录播、提供两次模拟英语考试",
+     "ja": "e-bookの提供、定期TOEIC試験料支援、授業録画講義支援、模擬英語試験2回の提供"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "재학생",
+    "en": "Current students",
+    "zh": "在读学生",
+    "ja": "在籍生"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "3. 접수기간 : 2026. 05. 28.(목) ~ 06. 26.(금)까지",
+    "benefit": "5. 수강생 혜택\n가. 집중캠프반 수강생 혜택\n- 6월 12일(금)까지 등록시 e-book 제공",
+    "eligibility": "국제교육센터에서는 재학생들의 어학실력 향상을 위해 다양한 어학 강좌들을 모집하고 있습니다. 대면 수업 또는 줌(Zoom) 프로그램을 활용한 실시간 수업으로 학습을 진행하니 관심 있는 학생들의 많은 참여 바랍니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교내 영어특강 수강자를 모집해요. 재학생이 6월 26일까지 신청하면 e-book 제공, 정기토익 응시료 지원, 수업 녹화 강의 지원, 모의영어시험 2회 제공해요.",
+    "en": "We are recruiting students to attend the campus English special lecture. If a current student applies by June 26, they will receive an e-book, regular TOEIC exam fee support, recorded lecture support, and two mock English exams.",
+    "zh": "正在招募校内英语特别讲座的学员。若在学生于6月26日前申请，将提供电子书、定期托业考试费用支持、课程录播支持以及两次模拟英语考试。",
+    "ja": "キャンパス英語特別講義の受講者を募っています。在籍生が6月26日までに申請すると、e-bookを提供し、定期TOEIC試験料支援、授業録画講義支援、模擬英語試験2回を提供します。"
+   },
+   "terms": [
+    "특강",
+    "건국대",
+    "수강신청",
+    "출석",
+    "재학생",
+    "접수",
+    "마감",
+    "접수기간",
+    "대면",
+    "비대면"
+   ],
+   "regulation": null,
+   "alsoIn": [
+    "국제교육원 공지사항"
+   ]
+  },
+  {
+   "id": "2-22-119835",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119835&pageNo=1",
+   "date": "2026-05-27",
+   "hits": 230,
+   "bodyStatus": "text",
+   "title": "2026년 배터리 소부장 지역 발전 지원사업 [표준현장실습 연계 실무 프로젝트] 모집공고",
+   "titleTr": {
+    "en": "2026 Battery SME Regional Development Support Project [Standard Field Practice Linked Practical Project] Recruitment Notice",
+    "zh": "2026年电池中小企业区域发展支持项目[标准现场实践关联实务项目]招募公告",
+    "ja": "2026年バッテリー中小企業地域発展支援事業[標準現場実習連携実務プロジェクト]採用案内"
+   },
+   "category": "contest",
+   "deadline": "2026-06-25T17:00",
+   "benefit": {
+    "text": {
+     "ko": "재료비 및 소모품 등 제작지원, 생산성 및 성능 향상을 위한 시제품 금 금형 제작지원, 신제품 개발 관련 시제품 및 금형 제작지원",
+     "en": "Support for material costs and consumables, as well as support for mold making for prototypes to improve productivity and performance, and support for prototype and mold making related to new product development",
+     "zh": "提供材料费及消耗品的制作支持，以及用于提升生产效率和性能的样品模具制作支持，并提供与新产品开发相关的样品及模具制作支持",
+     "ja": "材料費や消耗品などの製作支援、生産性や性能向上のために試作製品の金型製作支援、新製品開発に関連する試作製品および金型製作支援"
+    },
+    "points": null,
+    "won": null
+   },
+   "eligibility": {
+    "ko": "충북 도내 이차전지 전 • 후방 기업",
+    "en": "Secondary battery front-end and back-end companies within Chungcheongbuk province",
+    "zh": "忠清北道内的二次电池前后端企业",
+    "ja": "忠清北道内の二次電池前段・後段企業"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 공고기간: 2026. 5. 26.(화) ~ 2026. 6. 25.(목) 17:00까지",
+    "benefit": "► 재료비 및 소모품 등 제작지원 |\n► 생산성 및 성능 향상을 위한 시제품 금 금형 제작지원 |\n► 신제품 개발 관련 시제품 및 금형 제작지원 |",
+    "eligibility": "❍ 지원대상 : 충북 도내 이차전지 전 • 후방 기업"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "2026년 배터리 소부장 지역발전 지원사업 참여자를 모집해요. 충북 도내 이차전지 기업이 6월 25일까지 신청하면 재료비 및 시제품 제작지원을 받을 수 있어요.",
+    "en": "We are recruiting participants for the 2026 Battery SME Regional Development Support Project. If a secondary battery company within Chungcheongbuk province applies by June 25, it can receive support for materials and prototype production.",
+    "zh": "我们正在招募2026年电池中小企业区域发展支持项目的参与者。如果忠清北道内的二次电池企业于6月25日前申请，可获得材料费及样品制作支持。",
+    "ja": "2026年のバッテリー中小企業地域発展支援事業の参加者を募集しています。忠清北道内の二次電池企業が6月25日までに申請すれば、材料費および試作製品の支援を受けられます。"
+   },
+   "terms": [
+    "현장실습",
+    "건국대",
+    "제출서류",
+    "접수",
+    "마감",
+    "접수기간",
+    "유의사항"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-25-119720",
+   "boardName": "사회봉사",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119720&pageNo=1",
+   "date": "2026-05-27",
+   "hits": 211,
+   "bodyStatus": "file",
+   "title": "2026년 제6기 아동위원회 조력자 추가 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-26T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 신청기간: 2026. 5. 19.(화)∼5. 26.(화)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임 1. 2026년 제6기 아동위원회 조력자 추가 모집 안내문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 26일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "자기소개서",
+    "시간표",
+    "복수전공",
+    "부전공",
+    "오리엔테이션",
+    "재학생",
+    "휴학생",
+    "증명서",
+    "서류전형"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120564",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120564&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 90,
+   "bodyStatus": "file",
+   "title": "2026년 칠레(산티아고) 한국유학박람회 참가신청 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 한국유학박람회 참가신청 메뉴얼 (1).pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2026년 칠레(산티아고) 한국유학박람회 사전 수요조사 제출기관 명단.xlsx"
+    },
+    {
+     "kind": "file",
+     "name": "2026년 칠레(산티아고) 한국유학박람회 운영계획(안)_안내용.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "유학생",
+    "어학연수",
+    "국제교류",
+    "개인정보",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120563",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120563&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 43,
+   "bodyStatus": "image",
+   "title": "청년 노동권 보호 안내문",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120562",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120562&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 41,
+   "bodyStatus": "file",
+   "title": "기술보증기금 「2026년도 대국민 혁신 아이디어 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(붙임4) (양식3)혁신 아이디어 제안서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "(붙임3) (양식2)개인정보의 수집·이용 동의서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "(붙임2) (양식1)참가 신청서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "(붙임1) 공모전 모집요강.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "공모전",
+    "창업",
+    "인성",
+    "제출서류",
+    "접수",
+    "대면",
+    "비대면",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120561",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120561&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 49,
+   "bodyStatus": "file",
+   "title": "「2026년 여주시 도예명장 기술전수 프로그램」참여자 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-31T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 접수기간 : 2026. 5. 18.(월) ~ 5. 31.(일) 까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "공고문(2026년도 여주시 도예명장 기술전수 프로그램).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 31일까지예요."
+   },
+   "terms": [
+    "특강",
+    "창업",
+    "수료",
+    "오리엔테이션",
+    "증명서",
+    "이력서",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "개인정보"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120560",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120560&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 37,
+   "bodyStatus": "file",
+   "title": "2026년 서울청년정책네트워크 하반기 참여자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-29T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ 신청기간 : 2026.5.20.(수) 09:00~2026.5.29.(금) 17:00"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 청년정책네트워크 하반기 모집 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 29일 17시까지예요."
+   },
+   "terms": [
+    "휴학",
+    "특강",
+    "봉사시간",
+    "오리엔테이션",
+    "휴학생",
+    "증명서",
+    "이력서",
+    "제출서류",
+    "접수",
+    "선발"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120559",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120559&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 38,
+   "bodyStatus": "image",
+   "title": "'제33회 IFANS Talks' 강연 프로그램 개최",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120558",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120558&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 35,
+   "bodyStatus": "file",
+   "title": "2026년 SYMF 서울청소년뮤직페스티벌 보컬·밴드 경연대회 지원자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-20T18:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "다. 모집기간: 2026년 5월 10일(일) ~ 6월 20일(토) 18:00 접수분까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임2. SYMF 경연대회 안내문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 20일 18시까지예요."
+   },
+   "terms": [
+    "본선",
+    "접수",
+    "선발",
+    "접수기간",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120557",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120557&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 37,
+   "bodyStatus": "image",
+   "title": "AI 다음은 양자(Quantum), 미래 인재 역량 강화를 위한 석학 초청 강연",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120556",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120556&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 36,
+   "bodyStatus": "file",
+   "title": "26년 병무청·방사청·질병청 합동 데이터분석 및 아이디어 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-07-07T23:59",
+   "benefit": {
+    "text": {
+     "ko": "■ 시상내역: 본상 9점 및 본선진출 4건, 상금 총 1,800만원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 18000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "※출품작 접수: 5월 15일(금) ~ 7월 7일(화)",
+    "benefit": "■ 시상내역: 본상 9점 및 본선진출 4건, 상금 총 1,800만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 병무청·방위사업청·질병관리청 합동 공공데이터·AI 활용 경진대회 공고문 (1).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ■ 시상내역: 본상 9점 및 본선진출 4건, 상금 총 1,800만원이에요. 신청은 7월 7일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "창업",
+    "본선",
+    "접수",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120555",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120555&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 42,
+   "bodyStatus": "file",
+   "title": "서울대학교 융합과학기술대학원 2026학년도 하계 융합연구프로그램",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-25T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "접수기간: 2026. 5. 18.(월) ~ 5. 25.(월)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임1] 2026학년도 하계 융합연구프로그램 공고문.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임2-2] 2026학년도 하계 융합연구프로그램 지원서.docx"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임2-1] 2026학년도 하계 융합연구프로그램 지원서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 25일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "학점",
+    "수료",
+    "재학생",
+    "휴학생",
+    "증명서",
+    "기숙사",
+    "제출서류",
+    "접수",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120553",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120553&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 36,
+   "bodyStatus": "file",
+   "title": "2026년 문화PD 제24기 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-07T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "1. 모집 기간 : 2026.05.18.(월)~2026.06.07.(일)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임1_2026년 문화PD 제24기 모집 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 7일까지예요."
+   },
+   "terms": [
+    "수료",
+    "멘토링",
+    "서류전형",
+    "면접",
+    "포트폴리오",
+    "제출서류",
+    "접수",
+    "선발",
+    "최종합격",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120552",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120552&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 38,
+   "bodyStatus": "image",
+   "title": "대한적십자사 「심리적 응급처치(PFA)」 과정 신청 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120551",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120551&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 37,
+   "bodyStatus": "file",
+   "title": "아산형 기본사회 정책 아이디어 공모전 개최 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "원 1명 이내2명 이내4명 이내시상금200만 원100만 원50만 원점 수2차 심사 결과 70점 이상 득점자…"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 2000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "benefit": "원 1명 이내2명 이내4명 이내시상금200만 원100만 원50만 원점 수2차 심사 결과 70점 이상 득점자에게만 시상표 창아산시장 표창 ※ 시상 규모 및 시상금은 변동될 수 있으며, 등급에 해당하는 제안이 없을 경우 시상하지 않을 수 있음 ※ 동일인이 제출한 정책이 다수 선정된 경우, 최상위 점수 1건만 선정 ※ 공동"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(공고문) 아산형 기본사회 정책 아이디어 공모전.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "(서식) 아산형 기본사회 정책 아이디어 공모전.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 원 1명 이내2명 이내4명 이내시상금200만 원100만 원50만 원점 수2차 심사 결과 70점 이상 득점자…예요."
+   },
+   "terms": [
+    "공모전",
+    "입사",
+    "창업",
+    "제출서류",
+    "접수",
+    "선발",
+    "마감",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120550",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120550&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 37,
+   "bodyStatus": "image",
+   "title": "「2026 AI Pilot Top Gun Challenge」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120549",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120549&pageNo=1",
+   "date": "2026-05-26",
+   "hits": 37,
+   "bodyStatus": "file",
+   "title": "2026년 2030 청렴 ON 대학 캠퍼스 교육생 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-07-03T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "o 기간: ’26. 7. 1. ~ 7. 3. (여름방학)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "교육 모집 안내.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 7월 3일까지예요."
+   },
+   "terms": [
+    "계절학기",
+    "출석",
+    "공결",
+    "수료",
+    "기숙사",
+    "선발",
+    "접수기간",
+    "방학"
+   ],
+   "regulation": {
+    "id": "dorm",
+    "title": {
+     "ko": "생활관 입관 자격",
+     "en": "Dormitory eligibility",
+     "zh": "宿舍入住资格",
+     "ja": "寮の入寮資格"
+    },
+    "rule": {
+     "law": "건국대학교 생활관규정",
+     "no": "6",
+     "article": "입관자격",
+     "quote": "생활관은 재학생에 한하여 입관시키되 관장은 수용능력을 감안하여 대학 또는 학년별로 입관자격을 제한할 수 있다.",
+     "tr": {
+      "en": "Residence halls are available only for currently enrolled students, but the director may limit enrollment based on capacity and by university or grade level.",
+      "zh": "生活馆仅对在校生开放，但馆长可根据容纳能力按大学或年级限制入住资格。",
+      "ja": "生活館は在学者のみに開放されるが、館長は収容能力を考慮して大学または学年ごとに入居資格を制限することができる。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=41&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-25-119719",
+   "boardName": "사회봉사",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119719&pageNo=1",
+   "date": "2026-05-22",
+   "hits": 402,
+   "bodyStatus": "text",
+   "title": "충주시학교밖청소년지원센터 [검정고시 학습멘토(봉사활동)] 모집 안내",
+   "titleTr": {
+    "en": "Chungcheong City School-Outside Youth Support Center [Jeongjeong Gosi Learning Mentor (Volunteer Activity)] Recruitment Notice",
+    "zh": "Chungcheong City School-Outside Youth Support Center [Jeongjeong Gosi Learning Mentor (Volunteer Activity)] Recruitment Notice",
+    "ja": "Chungcheong City School-Outside Youth Support Center [Jeongjeong Gosi Learning Mentor (Volunteer Activity)] Recruitment Notice"
+   },
+   "category": "contest",
+   "deadline": "2026-05-27T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "사회복지·교육·상담·청소년 분야에 관심 있는 분",
+    "en": "Those who are interested in the fields of social welfare, education, counseling, and youth",
+    "zh": "对社会福利、教育、咨询和青少年领域感兴趣的人士",
+    "ja": "社会福祉・教育・相談・青少年分野に興味がある方"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "✔ 모집기간: 2026. 5. 27.(수) 17시까지",
+    "eligibility": "사회복지·교육·상담·청소년 분야에 관심 있는 분들께 특히나 좋은 경험이 될 수 있습니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "검정고시 학습멘토를 모집하는 공지예요. 사회복지·교육·상담·청소년 분야에 관심 있는 분이 5월 27일까지 신청하면 국어, 수학, 사회 멘토로 활동할 수 있어요.",
+    "en": "This is a notice for recruiting Jeongjeong Gosi learning mentors. If you are interested in the fields of social welfare, education, counseling, and youth, you can apply to become a mentor in Korean, Mathematics, or Social Studies until May 27th.",
+    "zh": "这是招募检定考试学习导师的通知。如果您对社会福利、教育、咨询和青少年领域感兴趣，可在5月27日前申请，担任国语、数学或社会学科的导师。",
+    "ja": "検定試験学習メンターを募集しています。社会福祉・教育・相談・青少年分野に興味のある方は、5月27日までに申請すると、国語、数学、社会のメンターとして活動できます。"
+   },
+   "terms": [
+    "멘토링",
+    "봉사활동"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120548",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120548&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 47,
+   "bodyStatus": "file",
+   "title": "「2026년 대국민 농식품 규제합리화 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "부문평가등급 시상금최우수(각 1명)우수(각 2명)보통(각 2명)➀ 규제합리화 과제 제안150만원120만원7…"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 1500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "benefit": "부문평가등급 시상금최우수(각 1명)우수(각 2명)보통(각 2명)➀ 규제합리화 과제 제안150만원120만원70만원➁ 규제합리화 성과홍보쇼츠80만원60만원30만원웹툰90만원70만원40만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 농식품 규제합리화 공모 계획(배포용).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 부문평가등급 시상금최우수(각 1명)우수(각 2명)보통(각 2명)➀ 규제합리화 과제 제안150만원120만원7…이에요."
+   },
+   "terms": [
+    "공모전",
+    "제적",
+    "재학생",
+    "접수",
+    "유의사항"
+   ],
+   "regulation": {
+    "id": "expulsion",
+    "title": {
+     "ko": "제적",
+     "en": "Removal from enrollment",
+     "zh": "除籍",
+     "ja": "除籍"
+    },
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "45",
+     "article": "제적",
+     "quote": "학생으로서 다음 각 호의 1에 해당할 때에는 총장은 이를 제적한다. 다만, 수의과대학 및 의과대학은 유급에 의한 제적에 대하여 따로 정한다. 1. 매 학기 초 지정된 기일 내에 등록을 완료하지 않은 자 2. <삭 제(2024.12.17.)> 3. 휴학기간 만료 직후 학기 초 지정된 기간까지 복학하지 않는 자 4. 징계에 따른 퇴학 처분을 받은 자",
+     "tr": {
+      "en": "The President shall dismiss a student who falls under any of the following items: However, the Veterinary Medicine College and the Medical College may separately specify provisions regarding dismissal with deferment. 1. A student who does not complete registration within the designated period at the beginning of each semester. 2. <Revoked (2024.12.17.)> 3. A student who does not return to school within the specified period after the expiration of the leave period. 4. A student who has received a dismissal decision due to disciplinary action.",
+      "zh": "当学生符合下列任一情况时，校长应予以退学处分。但兽医学院及医学院对因有偿退学的处分另有规定。1. 未在每学期初指定日期内完成注册的学生。2. <2024年12月17日废止> 3. 在休学期满后，未在学期初指定期间内复学的学生。4. 因纪律处分而被退学的学生。",
+      "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120546",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120546&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 44,
+   "bodyStatus": "text",
+   "title": "「'약목스테이'활용 칠곡 칠일살이」",
+   "titleTr": {
+    "en": "'Yakmok Stay' Utilization 'Chilguk Chilil Salgi'",
+    "zh": "'약목스테이' 활용 '칠곡 칠일살이'",
+    "ja": "'ヤクモクステイ'利用「七里山七日暮らし」"
+   },
+   "category": "contest",
+   "deadline": "2026-06-12T23:59",
+   "benefit": {
+    "text": {
+     "ko": "약목스테이 숙박지원, 1일 1인 2만원 부대비 지원, 1인 1만원 여행자 보험 지원",
+     "en": "Support for staying at Yakmok Stay, daily meal allowance of 20,000 won per person, and support for 10,000 won travel insurance per person",
+     "zh": "提供约목스테이住宿支持，每人每天2万韩元餐饮补助，每人1万韩元旅行保险支持",
+     "ja": "ヤクモクステイの宿泊支援、1人1日の食事補助2万ウォン、1人1万ウォンの旅行保険支援"
+    },
+    "points": null,
+    "won": 20000
+   },
+   "eligibility": {
+    "ko": "공고일 기준 19세 이상 주민등록상 칠곡군 관외 거주자 (보호자 동반시 미성년자 가능), 개인 SNS 계정 보유하며, 여행 및 지역 홍보 콘텐츠 제작 가능한 자",
+    "en": "Residents who are 19 years old or older as of the announcement date and reside outside Chilguk County (minors may participate with a guardian), and individuals who have a personal SNS account and can create travel and local promotion content",
+    "zh": "以公告日为基准年满19岁且户籍在칠곡군以外的居民（监护人陪同时可允许未成年人参与），并拥有个人SNS账号且能制作旅游及地区宣传内容的人士",
+    "ja": "公告日時点での19歳以上で戸籍上七里山郡外に住む者（保護者同伴の場合未成年も可）、個人SNSアカウントを持ち、旅行および地域PRコンテンツ作成が可能な者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "신청기간: 2026. 5. 18.(월) ~ 6. 12.(금) / 18:00",
+    "benefit": "지원혜택\n약목스테이 숙박지원 (※ 경북 칠곡군 약목면 복성7길 17)\n1일 1인 2만원 부대비 지원 (※ 식비, 체험비 포함)",
+    "eligibility": "공고일 기준 19세 이상 주민등록상 칠곡군 관외 거주자 (※ 보호자 동반시 미성년자 가능)\n개인 SNS 계정 보유하며, 여행 및 지역 홍보 콘텐츠 제작 가능한 자"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "칠곡 칠일살이 프로그램 참여자를 모집해요. 19세 이상 칠곡군 외 거주자가 6월 12일까지 신청하면 약목스테이 숙박과 식비, 체험비 2만원 지원 및 여행자 보험 1만원 제공받아요.",
+    "en": "We are recruiting participants for the Chilguk Chilil Salgi program. Those who are 19 years old or older and reside outside of Chilguk County can apply until June 12th. They will receive support for staying at Yakmok Stay, meal expenses, and a 20,000 won experience fee, as well as a 10,000 won travel insurance.",
+    "zh": "我们正在招募参加‘칠곡 칠일살이’项目的参与者。年满19岁且居住在칠곡군以外的居民，可在6月12日前申请，可获得约목스테이住宿、餐饮及体验费用2万韩元支持以及旅行保险1万韩元。",
+    "ja": "「七里山七日暮らし」プログラムの参加者を募っています。19歳以上で七里山郡以外に住む人が6月12日までに申請すると、ヤクモクステイの宿泊と食事、体験費用2万ウォンの支援および旅行保険1万ウォンが提供されます。"
+   },
+   "terms": [
+    "제출서류",
+    "접수",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120545",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120545&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 40,
+   "bodyStatus": "file",
+   "title": "함양관광 아이디어 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-11T23:59",
+   "benefit": {
+    "text": {
+     "ko": "구 분대 상최우수우 수장 려비 고선 정1234시 상상장(훈격 함양군수)시상금50만원각 30만원각 20만원각…"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "2. 공고기간 : 2026. 5. 18.(월) ~ 6. 11.(목) 25일간",
+    "benefit": "구 분대 상최우수우 수장 려비 고선 정1234시 상상장(훈격 함양군수)시상금50만원각 30만원각 20만원각 10만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "공고문(2027 함양방문의 해 함양관광 아이디어 공모).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 구 분대 상최우수우 수장 려비 고선 정1234시 상상장(훈격 함양군수)시상금50만원각 30만원각 20만원각…이에요. 신청은 6월 11일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제출서류",
+    "접수",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120544",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120544&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 36,
+   "bodyStatus": "image",
+   "title": "(재)용인문화재단 <대한민국연극인페스타>",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120543",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120543&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 37,
+   "bodyStatus": "image",
+   "title": "2026년도 제3기 온실가스관리 전문인력 양성과정 교육생 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119944",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119944&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 346,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 3주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {
+    "en": "[Job Posting] Public Institutions and Small-to-Midsize Enterprises Recruitment Information for Week 3 of May 2026",
+    "zh": "[招聘信息] 2026年5月第三周 公共机构及中小企业的招聘信息",
+    "ja": "[採用情報] 2026年5月第3週 公共機関および中小企業の採用情報"
+   },
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "공공기관 및 중소기업 채용 지원 대상자",
+    "en": "Applicants for recruitment by public institutions and small-to-midsize enterprises",
+    "zh": "公共机构及中小企业招聘的支持对象",
+    "ja": "公共機関および中小企業の採用応募対象者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "2026년 5월 3주차 공공기관 및 중소기업 채용이 아래와 같이 진행되고 있습니다.\n채용공고 홈페이지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "5월 3주차 공공기관 및 중소기업 채용정보를 안내해요. 재학생이 6월 1일부터 6월 10일까지 지원하면 관련 기관에서 채용을 진행해요.",
+    "en": "If current students apply from June 1 to June 10, related agencies will proceed with the recruitment.",
+    "zh": "如果在学生于6月1日至6月10日期间申请，相关机构将进行招聘。",
+    "ja": "在学中の学生が6月1日から6月10日にかけて応募すれば、関係機関で採用を実施いたします。"
+   },
+   "terms": [
+    "건국대",
+    "마감"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-19-119943",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119943&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 333,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 3주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {
+    "en": "[Job Information] Notice on External Activities Related to Employment for Week 3 of May 2026",
+    "zh": "[招聘信息] 2026年5月第三周就业相关校外活动信息通知",
+    "ja": "[採用情報] 2026年5月第3週における就職関連の外部活動に関する案内"
+   },
+   "category": "career",
+   "deadline": "2026-05-21T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "26. 5. 21."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "2026년 5월 3주차 취업 관련 대외활동 정보를 안내합니다. 마감일이 5월 21일입니다. 다양한 취업 지원 프로그램에 참여할 수 있습니다.",
+    "en": "We provide information on external activities related to employment for week 3 of May 2026. The deadline is May 21st. You can participate in various employment support programs.",
+    "zh": "我们提供2026年5月第三周就业相关校外活动的信息。截止日期是5月21日。您可以参与各种就业支持项目。",
+    "ja": "2026年5月第3週における就職関連の外部活動情報をご案内いたします。締切日は5月21日です。さまざまな就職支援プログラムに参加できます。"
+   },
+   "terms": [
+    "대외활동",
+    "건국대",
+    "멘토링"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-22-119834",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119834&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 142,
+   "bodyStatus": "image",
+   "title": "[행사] 2026학년도 2차 도서 연체 탈출! 책 빌리자",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-26-119669",
+   "boardName": "아르바이트",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1840&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=26&BOARD_CATEGORY_NO=&BBS_SEQ=119669&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 149,
+   "bodyStatus": "text",
+   "title": "[룸메이드 채용] 라마다 바이윈덤 충주 수안보 호텔 구인",
+   "titleTr": {
+    "en": "[Room Maid Recruitment] Radisson Blu Zhongzhou Shuanshao Hotel Hiring",
+    "zh": "[招聘] 雷迪森布鲁中州水山堡酒店招客房服务员",
+    "ja": "[採用] ラディソンブルー中州水山堡ホテルのルームメイド募集"
+   },
+   "category": "career",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "일급: 10만원",
+     "en": "Daily wage: 100,000 won",
+     "zh": "日薪：10万韩元",
+     "ja": "日給：10万ウォン"
+    },
+    "points": null,
+    "won": 100000
+   },
+   "eligibility": {
+    "ko": "내/외국인 모두 가능, 장기 휴학생 우대",
+    "en": "Both Korean and foreign nationals are eligible, long-term leave of absence students are preferred",
+    "zh": "韩国及外国人都可申请，长期休学者优先",
+    "ja": "韓国および外国人も応募可能、長期休学者が優遇されます"
+   },
+   "events": [],
+   "hours": 9.0,
+   "evidence": {
+    "benefit": "일급: 10만원",
+    "eligibility": "우대사항: 장기 휴학생\n내/외국인 모두 가능합니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "라마다 바이윈덤 충주 수안보 호텔에서 룸메이드를 채용합니다. 일급은 10만원이며, 내/외국인 모두 지원 가능합니다.",
+    "en": "Radisson Blu Zhongzhou Shuanshao Hotel is hiring a Room Maid. The daily wage is 100,000 won, and both Korean and foreign nationals are eligible to apply.",
+    "zh": "雷迪森布鲁中州水山堡酒店正在招聘客房服务员。日薪为10万韩元，韩国及外国人都可申请。",
+    "ja": "ラディソンブルー中州水山堡ホテルではルームメイドを募集しています。日給は10万ウォンで、韓国および外国人も応募可能です。"
+   },
+   "terms": [
+    "휴학",
+    "휴학생"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "7-1-36292",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36292&pageNo=1",
+   "date": "2026-05-21",
+   "hits": 467,
+   "bodyStatus": "text",
+   "title": "2027년도 일본 정부(문부과학성) 장학금 연구유학생 및 일한공동고등교육 유학생 교류사업(석사·박사학위 과정) 선발 안내",
+   "titleTr": {
+    "en": "2027 Scholarship for Research Students and Japan-Korea Joint Higher Education Program (Master's and Doctoral Programs) Selection Notice",
+    "zh": "2027年日本政府（文部科学省）奖学金研究留学生及日韩联合高等教育项目（硕士·博士课程）选拔通知",
+    "ja": "2027年日本政府（文部科学省）奨学金研究留学生及び日韓共同高等教育プログラム（修士・博士課程）選抜に関するお知らせ"
+   },
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": {
+    "ko": "일본과 국교가 있는 국가의 시민, 일본 정부 장학금을 받은 적이 없는 자",
+    "en": "Citizens of countries with diplomatic relations with Japan, who have not previously received a Japanese government scholarship",
+    "zh": "与日本有外交关系的国家公民，且未曾获得过日本政府奖学金",
+    "ja": "日本と外交関係にある国の市民で、かつこれまで日本政府奨学金を受けたことがない者"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "eligibility": "MEXT accepts applications from international students for study in Japan who satisfy the following qualifications"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2027년도 일본 정부(문부과학성) 장학금 유학생 모집 요강(연구 유학생) 영어.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2027년도 일본 정부(문부과학성) 장학금 유학생 모집 요강(연구 유학생) 일본어.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2027년도 일한 공동 고등교육 유학생 교류 사업(석사·박사 과정) 모집 요강 일본어.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "[별첨1] 졸업(수료) 예정에 대한 확인서.docx"
+    },
+    {
+     "kind": "file",
+     "name": "[별첨2] 재직자 해외 유학 가능 확인서.docx"
+    }
+   ],
+   "summary": {
+    "ko": "일본 정부 장학금 연구유학생을 선발하는 공지예요.",
+    "en": "This is a notice for selecting scholarship recipients for research students.",
+    "zh": "这是关于选拔日本政府奖学金研究留学生的公告。",
+    "ja": "日本政府奨学金研究留学生を選抜するお知らせです。"
+   },
+   "terms": [
+    "장학금",
+    "장학",
+    "선발",
+    "유학생"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   }
+  },
+  {
+   "id": "2-27-120542",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120542&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 107,
+   "bodyStatus": "file",
+   "title": "「2026년 병무청·방사청·질병청 합동 공공데이터·AI활용 경진대회」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-07-07T23:59",
+   "benefit": {
+    "text": {
+     "ko": "■ 시상내역: 본상 9점 및 본선진출 4건, 상금 총 1,800만원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 18000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "※출품작 접수: 5월 15일(금) ~ 7월 7일(화)",
+    "benefit": "■ 시상내역: 본상 9점 및 본선진출 4건, 상금 총 1,800만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 병무청·방위사업청·질병관리청 합동 공공데이터·AI 활용 경진대회 공고문.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ■ 시상내역: 본상 9점 및 본선진출 4건, 상금 총 1,800만원이에요. 신청은 7월 7일까지예요."
+   },
+   "terms": [
+    "창업",
+    "본선",
+    "공모전",
+    "접수",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120541",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120541&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 54,
+   "bodyStatus": "image",
+   "title": "[모집안내] 2026년 AI 활용 K-콘텐츠 제작 동아리 지원 사업 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "동아리"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120540",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120540&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 42,
+   "bodyStatus": "file",
+   "title": "2026년 데이터+AI 크리에이터 캠프 참가자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-18T23:59",
+   "benefit": {
+    "text": {
+     "ko": "시상 내역(총 상금 1,720만원)"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 17200000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "▶ 모집 : 5.7(목)~5.18(월)",
+    "benefit": "시상 내역(총 상금 1,720만원)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 데이터+AI 크리에이터 캠프 안내문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 시상 내역(총 상금 1,720만원)이에요. 신청은 5월 18일까지예요."
+   },
+   "terms": [
+    "본선",
+    "전과",
+    "중간고사",
+    "대학원생",
+    "멘토링",
+    "접수",
+    "선발",
+    "학사일정"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120539",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120539&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 41,
+   "bodyStatus": "image",
+   "title": "제9회 국민대학교 자율주행 경진대회",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120538",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120538&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 37,
+   "bodyStatus": "image",
+   "title": "청년 참여 소통 협의체 구성원 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120537",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120537&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 40,
+   "bodyStatus": "image",
+   "title": "2026년 5월 근로·자녀장려금 신청",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120536",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120536&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 36,
+   "bodyStatus": "file",
+   "title": "제7회 부마항쟁문학상 공모 알림",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-08-31T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "□ 접수기간: 2026년 8월 1일 ~ 8월 31일"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "공모신청서.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "공모요강.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 8월 31일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "접수",
+    "마감",
+    "접수기간",
+    "개인정보",
+    "동의서",
+    "유의사항",
+    "지원자격"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120535",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120535&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 47,
+   "bodyStatus": "text",
+   "title": "「2026 김해시 올해의 책 독후감 공모전」",
+   "titleTr": {
+    "en": "\"2026 Kimhae City's Book of the Year Essay Contest\"",
+    "zh": "「2026 金海市年度书籍读后感征文比赛」",
+    "ja": "「2026 金海市年間書籍読後感作文コンテスト」"
+   },
+   "category": "contest",
+   "deadline": "2026-09-18T23:59",
+   "benefit": null,
+   "eligibility": {
+    "ko": "전국 초등학생 이상 누구나",
+    "en": "Anyone aged elementary school or above nationwide",
+    "zh": "全国小学及以上学生",
+    "ja": "全国の小学校以上の誰でも"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "공모기간: 2026. 5. 20.(수) ~ 9. 18.(금)",
+    "eligibility": "참가대상: 전국 초등학생 이상 누구나"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "2026 김해시 올해의 책 독후감 공모전 참여자를 모집합니다. 전국 초등학생 이상이 9월 18일까지 신청하면 수상 시 상금을 받을 수 있어요.",
+    "en": "We are recruiting participants for the \"2026 Kimhae City's Book of the Year Essay Contest. \" Anyone aged elementary school or above nationwide can apply and receive a prize if they win, by applying before September 18th.",
+    "zh": "我们正在招募参加『2026 金海市年度书籍读后感征文比赛』的参与者。全国小学及以上学生在9月18日前申请，若获奖可获得奖金。",
+    "ja": "『2026 金海市年間書籍読後感作文コンテスト』の参加者を募集しています。全国の小学校以上の生徒は9月18日までに申請すれば、受賞すると報酬を受け取ることができます。"
+   },
+   "terms": [
+    "공모전",
+    "도서관",
+    "제출서류",
+    "접수",
+    "유의사항"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120534",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120534&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 43,
+   "bodyStatus": "file",
+   "title": "『2026년 목포시 시정발전 정책제안 공모』",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-22T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "2. 공모기간 : 2026. 4. 27.(월) ∼ 5. 22.(금) <4주간>"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 목포시 시정발전 정책제안 공모 공고.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 22일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제출서류",
+    "접수",
+    "마감",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120533",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120533&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 37,
+   "bodyStatus": "file",
+   "title": "2026 양자정보경진대회(해커톤)",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임1]2026 양자정보경진대회(해커톤) 참가자 모집 공고문 .pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "본선",
+    "대학원생",
+    "공모전",
+    "멘토링",
+    "접수",
+    "선발",
+    "마감",
+    "접수기간",
+    "유학생",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120532",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120532&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 43,
+   "bodyStatus": "file",
+   "title": "2026년 국토교통기술대전 Student's Day 프로그램",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(붙임1) 2026년 국토교통기술대전 Student’s Day 프로그램 신청 안내.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "오리엔테이션",
+    "대학원생",
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120531",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120531&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 35,
+   "bodyStatus": "image",
+   "title": "2026 김수현드라마아트홀 <배종옥 배우 초청 강연> 참여자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120530",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120530&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 37,
+   "bodyStatus": "file",
+   "title": "충북인재평생교육진흥원 「2026년 충북 대학생 글로벌 기업탐방 해외연수」 연수생 추가 선발",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-05-20T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": " 공고 및 접수기간 : 2026. 5. 14.(목) ~ 5. 20.(수) 17:00"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임1] 「2026년 충북 대학생 글로벌 기업탐방 해외연수」 연수지원서식 일체 (1).hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[공고 제2026-74호] 「2026년 충북 대학생 글로벌 기업탐방 해외연수」 연수생 추가 선발 공고(수정).pdf"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 5월 20일 17시까지예요."
+   },
+   "terms": [
+    "선발",
+    "졸업유예",
+    "오리엔테이션",
+    "재학생",
+    "증명서",
+    "동아리",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "출입국"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120529",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120529&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 43,
+   "bodyStatus": "file",
+   "title": "「2026년 자활사업 홍보 영상 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-08-14T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "8/10~8/14 기간 내 본인 계정 업로드 및 1회 공유 예정"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "참가신청서, 개인정보동의서 및 서약서, 자가체크리스트 양식 총 3종.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "자활사업 홍보 영상 공모전 개최(외부 게시용).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 8월 14일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "증명서",
+    "면접",
+    "접수",
+    "마감",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120528",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120528&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 30,
+   "bodyStatus": "file",
+   "title": "2026 구조물 내진설계 경진대회 개최",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-26T18:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 접수기간 : 2026. 5. 11. (월) ~ 2026. 6. 26. (금) 18:00 까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임 2. 2026 구조물 내진설계 경진대회 요강.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "붙임 1. 2026 구조물 내진설계 경진대회 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 26일 18시까지예요."
+   },
+   "terms": [
+    "본선",
+    "증명서",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120526",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120526&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 31,
+   "bodyStatus": "file",
+   "title": "2026년「순천시 인공지능(AI) 숏폼 영상 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "순천시장 상장 및 시상금(최우수 200만원, 우수 150만원, 장려 각 50만원)"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 2000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "benefit": "* 순천시장 상장 및 시상금(최우수 200만원, 우수 150만원, 장려 각 50만원)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "공고문(순천시 인공지능(AI) 영상 공모전).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 순천시장 상장 및 시상금(최우수 200만원, 우수 150만원, 장려 각 50만원)이에요."
+   },
+   "terms": [
+    "공모전",
+    "전과",
+    "제적",
+    "제출서류",
+    "접수",
+    "마감",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": {
+    "id": "expulsion",
+    "title": {
+     "ko": "제적",
+     "en": "Removal from enrollment",
+     "zh": "除籍",
+     "ja": "除籍"
+    },
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "45",
+     "article": "제적",
+     "quote": "학생으로서 다음 각 호의 1에 해당할 때에는 총장은 이를 제적한다. 다만, 수의과대학 및 의과대학은 유급에 의한 제적에 대하여 따로 정한다. 1. 매 학기 초 지정된 기일 내에 등록을 완료하지 않은 자 2. <삭 제(2024.12.17.)> 3. 휴학기간 만료 직후 학기 초 지정된 기간까지 복학하지 않는 자 4. 징계에 따른 퇴학 처분을 받은 자",
+     "tr": {
+      "en": "The President shall dismiss a student who falls under any of the following items: However, the Veterinary Medicine College and the Medical College may separately specify provisions regarding dismissal with deferment. 1. A student who does not complete registration within the designated period at the beginning of each semester. 2. <Revoked (2024.12.17.)> 3. A student who does not return to school within the specified period after the expiration of the leave period. 4. A student who has received a dismissal decision due to disciplinary action.",
+      "zh": "当学生符合下列任一情况时，校长应予以退学处分。但兽医学院及医学院对因有偿退学的处分另有规定。1. 未在每学期初指定日期内完成注册的学生。2. <2024年12月17日废止> 3. 在休学期满后，未在学期初指定期间内复学的学生。4. 因纪律处分而被退学的学生。",
+      "ja": "学生が次の各号のいずれかに該当する場合には、総長はこれを除籍する。ただし、獣医学部及び医学部については有償による除籍について別途定める。1. 各学期初頭に指定された期限内に登録を完了しなかった者 2. <2024年12月17日に廃止> 3. 休学期間満了直後に学期初頭に指定された期間まで復学しない者 4. 紀律処分により退学処分を受けた者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120525",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120525&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 32,
+   "bodyStatus": "file",
+   "title": "제8회 유니버설디자인 국제 아이디어 대전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-07-24T15:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "2026. 7. 13.(월) 09:00 ~ 2026. 7. 24. (금) 15:00접수"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임3. 제8회 유니버설디자인 국제 아이디어 대전 카드뉴스.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "붙임1. 제8회 유니버설디자인 아이디어 대전 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 7월 24일 15시까지예요."
+   },
+   "terms": [
+    "공모전",
+    "서류전형",
+    "포트폴리오",
+    "제출서류",
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120524",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120524&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 29,
+   "bodyStatus": "file",
+   "title": "2026년 서울 강동농협 대학생 농업체험단 모집 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(붙임2) 2026년 대학생농업체험단 신청서.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "보강",
+    "인성",
+    "접수",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120523",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120523&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 51,
+   "bodyStatus": "text",
+   "title": "「제24회 한국농촌계획대전」",
+   "titleTr": {
+    "en": "The 24th Korea Rural Planning Exhibition",
+    "zh": "第24届韩国农村规划展",
+    "ja": "第24回韓国農村計画大展"
+   },
+   "category": "contest",
+   "deadline": "2026-07-03T18:00",
+   "benefit": {
+    "text": {
+     "ko": "500만원, 200만원, 100만원, 10만원 상품권",
+     "en": "500만원, 200만원, 100만원, 10만원 상품권",
+     "zh": "500万韩元、200万韩元、100万韩元、10万韩元礼品卡",
+     "ja": "500万ウォン、200万ウォン、100万ウォン、10万ウォンのギフトカード"
+    },
+    "points": null,
+    "won": null,
+    "prize": 5000000
+   },
+   "eligibility": {
+    "ko": "농어촌에 관심 있는 학생 및 일반인",
+    "en": "Students and general people interested in rural areas",
+    "zh": "对农村地区感兴趣的学生及普通民众",
+    "ja": "農山村に興味がある学生および一般の人"
+   },
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "신청접수: 4. 27.(월) ~ 7. 3.(금) 18:00",
+    "benefit": "시상내역\n대상 (1명): 500만원 | 농림축산식품부 장관상\n최우수상 (2명): 각 200만원 | 농촌진흥청 청장상, 한국농어촌공사 사장상",
+    "eligibility": "공모자격"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "한국농촌계획대전 참여자를 모집해요. 농어촌에 관심 있는 사람이 7월 3일까지 신청하면 상금과 상품권을 받을 수 있어요.",
+    "en": "We are recruiting participants for the Korea Rural Planning Exhibition. People interested in rural areas can apply until July 3rd and receive prizes and gift certificates.",
+    "zh": "我们正在招募韩国农村规划展的参与者。对农村地区感兴趣的人可在7月3日前申请，可获得奖金和礼品卡。",
+    "ja": "韓国農村計画大展の参加者を募っています。農山村に興味がある人は7月3日までに申請すると、賞金とギフトカードを受け取ることができます。"
+   },
+   "terms": [
+    "접수",
+    "접수기간"
+   ],
+   "regulation": null
+  },
+  {
+   "id": "2-27-120522",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120522&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 30,
+   "bodyStatus": "image",
+   "title": "「2026 빵 터지는 강릉 빵 페스타」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120521",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120521&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 28,
+   "bodyStatus": "image",
+   "title": "「2026 세종낙화축제」개최 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120520",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120520&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 32,
+   "bodyStatus": "text",
+   "title": "[제12회 교보손글씨대회]",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-17T23:59",
+   "benefit": {
+    "text": {
+     "ko": "시상 내역 으뜸상 10명 상금 100만원 + 부상 ‘수상자 중 1명의 손글씨를 폰트로 제작’"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 1000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "응모 기간: 4월 15일(수) ~ 6월 17일(수)",
+    "benefit": "시상 내역 으뜸상 10명 상금 100만원 + 부상 ‘수상자 중 1명의 손글씨를 폰트로 제작’"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "제12회 교보손글씨대회 응모 안내.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 시상 내역 으뜸상 10명 상금 100만원 + 부상 ‘수상자 중 1명의 손글씨를 폰트로 제작’이에요. 신청은 6월 17일까지예요."
+   },
+   "terms": [
+    "본선",
+    "접수",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120519",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120519&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 40,
+   "bodyStatus": "text",
+   "title": "국립중앙도서관 청년 디지털 봉사단 '잇(IT)다' 8기",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-07T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "모집 기간: 2026. 5. 18.(월) ~ 6. 7.(일)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 7일까지예요."
+   },
+   "terms": [
+    "도서관",
+    "수료",
+    "선발",
+    "봉사활동"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119833",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119833&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 174,
+   "bodyStatus": "text",
+   "title": "5월 정기토익 대비 무료 특강 참가자 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-28T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "3. 신청 기간 : 2026년 5월 21일(목) ~ 5월 28일(목) 17시까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 28일 17시까지예요."
+   },
+   "terms": [
+    "특강",
+    "재학생",
+    "접수기간",
+    "대면",
+    "비대면",
+    "개인정보"
+   ],
+   "regulation": null,
+   "aiPending": true,
+   "alsoIn": [
+    "국제교육원 공지사항"
+   ]
+  },
+  {
+   "id": "2-25-119718",
+   "boardName": "사회봉사",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1830&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=25&BOARD_CATEGORY_NO=&BBS_SEQ=119718&pageNo=1",
+   "date": "2026-05-20",
+   "hits": 672,
+   "bodyStatus": "text",
+   "title": "시립청소년드림센터 2026 몽골 「청소년 희망 나눔 봉사단」 참가 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-15T15:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "모집기간: 2026. 5. 6.(수) ~ 5. 15.(금) 15:00까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 15일 15시까지예요."
+   },
+   "terms": [
+    "수료",
+    "서류전형",
+    "면접",
+    "선발",
+    "봉사활동"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119941",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119941&pageNo=1",
+   "date": "2026-05-19",
+   "hits": 356,
+   "bodyStatus": "image",
+   "title": "행복잡고와 함께하는 국민취업지원제도",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120516",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120516&pageNo=1",
+   "date": "2026-05-18",
+   "hits": 59,
+   "bodyStatus": "file",
+   "title": "「제4회 마리안느·마가렛 청소년 희망더하기 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-30T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 공모기간: 2026. 5. 1.(금) ~ 6. 30.(화) 17:00"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "제4회 마리안느 마가렛 청소년 희망더하기 공모전 공고문.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 30일 17시까지예요."
+   },
+   "terms": [
+    "공모전",
+    "본선",
+    "재학생",
+    "접수",
+    "개인정보",
+    "동의서",
+    "유의사항",
+    "봉사활동"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119940",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119940&pageNo=1",
+   "date": "2026-05-14",
+   "hits": 388,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 2주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "건국대",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119939",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119939&pageNo=1",
+   "date": "2026-05-14",
+   "hits": 312,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 2주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "대외활동",
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120514",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120514&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 87,
+   "bodyStatus": "file",
+   "title": "2026 서울시 청년월세지원 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-19T18:00",
+   "benefit": {
+    "text": {
+     "ko": "ㅇ 지원금액 : 월 최대 20만원(최대 12개월/240만원) ※ 생애 1회"
+    },
+    "points": 0,
+    "won": 2400000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ 신청기간 : 2026. 5. 6.(수) 10:00 ~ 5. 19.(화) 18:00 (마감)",
+    "benefit": "ㅇ 지원금액 : 월 최대 20만원(최대 12개월/240만원) ※ 생애 1회"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "1. 2026 서울시 청년월세지원 모집 공고문 및 FAQ.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ㅇ 지원금액 : 월 최대 20만원(최대 12개월/240만원) ※ 생애 1회예요. 신청은 5월 19일 18시까지예요."
+   },
+   "terms": [
+    "증명서",
+    "접수",
+    "마감",
+    "접수기간",
+    "지원자격"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120513",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120513&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 47,
+   "bodyStatus": "file",
+   "title": "2026년 시민감사옴부즈만 대학생 서포터즈 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-28T23:59",
+   "benefit": {
+    "text": {
+     "ko": "팀별 활동비 지급(월 20만원/팀) ※ 월 1회 이상 홍보 콘텐츠 제작 및 게시 시"
+    },
+    "points": 0,
+    "won": 200000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "가. 접수기간 : 2026. 5. 7.(목) ∼ 5. 28.(목)",
+    "benefit": "나. 팀별 활동비 지급(월 20만원/팀) ※ 월 1회 이상 홍보 콘텐츠 제작 및 게시 시"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2. 지원서(서식).hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "1. 모집 공고문.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 팀별 활동비 지급(월 20만원/팀) ※ 월 1회 이상 홍보 콘텐츠 제작 및 게시 시예요. 신청은 5월 28일까지예요."
+   },
+   "terms": [
+    "서포터즈",
+    "휴학",
+    "전과",
+    "증명서",
+    "서류전형",
+    "이력서",
+    "제출서류",
+    "접수",
+    "선발",
+    "접수기간"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120512",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120512&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 51,
+   "bodyStatus": "file",
+   "title": "『2026 모의 유네스코 회의 (MUNESCO)』 대표단 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-25T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ 지원기간 : 금 월 시까지2026.05.08.( ) ~ 05.25.( ) 23:59"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 모의 유네스코 회의 대표단 모집 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 25일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "전과",
+    "오리엔테이션",
+    "휴학생",
+    "인턴",
+    "서류전형",
+    "면접",
+    "제출서류",
+    "접수",
+    "선발"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120511",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120511&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 114,
+   "bodyStatus": "file",
+   "title": "학교 밖 청소년 학습지도(검정고시) 멘토모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임 2. 학습멘토신청서 1부.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "멘토링",
+    "대면",
+    "외국인등록",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120510",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120510&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 39,
+   "bodyStatus": "file",
+   "title": "「농어촌 기본소득 시범사업 숏폼 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-11T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "□ (공모 기간) '26.5~10월(6개월간)) * 5월은 5.11일부터 3주간"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임1] 농어촌 기본소득 시범사업 숏폼 공모전 추진계획 (1).hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 11일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제적",
+    "제출서류",
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120509",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120509&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 30,
+   "bodyStatus": "image",
+   "title": "5월 서울영테크 재무상담 참여자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119832",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119832&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 152,
+   "bodyStatus": "text",
+   "title": "충북 PRIDE 공유대학 <차세대 이차전지와 Al 반도체를 이용한 로봇제어 실습공정> 교육 프로그램 참가자 모집(청주대학교)",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "비교과 프로그램 운영 계획안.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "비교과",
+    "재학생",
+    "도서관",
+    "선발"
+   ],
+   "regulation": {
+    "id": "extracurricular",
+    "title": {
+     "ko": "비교과 프로그램",
+     "en": "Extracurricular programs",
+     "zh": "非学分课程",
+     "ja": "正課外プログラム"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 비교과 프로그램 운영 내규",
+     "no": "2",
+     "article": "정의",
+     "quote": "이 규정에 사용하는 용어의 정의는 다음 각 호와 같다. 1. ‘비교과 프로그램'이라 함은 학점이 부여되지 않는 ‘비정규교육과정(비교과 교육)'으로 본교에서 교육적 목적으로 실시하고 있는 모든 교육활동을 말함 2. ‘질 관리'라 함은 사전조사, 요구분석, 정책 수립, 실행, 평가의 단계로 이어지는 비교과 프로그램 개발·운영·평가의 전(全) 단계를 사전·사후 관리하는 것을 의미함",
+     "tr": {
+      "en": "The definitions of terms used in this regulation are as follows: 1. 'Non-academic program' refers to all educational activities conducted by this university for educational purposes, which do not grant academic credits and are considered non-formal education programs (non-academic education). 2. 'Quality management' means the comprehensive management of non-academic programs throughout their development, operation, and evaluation processes, including pre- and post-evaluation stages.",
+      "zh": "本规定所用术语的定义如下：1. '非正规课程'是指不授予学分的‘非正式教育项目（非正规教育）’，即本校为教育目的而实施的所有教育活动。2. '质量管理'是指对非正规课程开发、运营和评估全过程进行事前及事后管理，包括调查、需求分析、政策制定、执行与评价等阶段的全面管理。",
+      "ja": "本規定で使用する用語の定義は以下の各号と同様である。1. 「非学科プログラム」とは、学点が与えられない「非正式教育課程（非学科教育）」であり、本学が教育目的のために実施しているすべての教育活動を指す。2. 「品質管理」とは、事前調査、要望分析、政策立案、実行、評価の段階に続く非学科プログラムの開発・運営・評価の全段階を事前および事後で管理することを意味する。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=143&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-24-119497",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119497&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 571,
+   "bodyStatus": "text",
+   "title": "[중원도서관]읽고, 쓰고, 다듬어 수상까지 -함께 나가요, 독서감상문 대회",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-29T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "2) 모집기간: 2026. 5. 11.(월) ~ 5. 29.(금)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 29일까지예요."
+   },
+   "terms": [
+    "도서관",
+    "특강",
+    "건국대",
+    "이음교육시스템",
+    "공모전",
+    "접수",
+    "선착순"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36289",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36289&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 464,
+   "bodyStatus": "file",
+   "title": "2025-26년도 풀브라이트 미국 연구비 지원 포스트닥 장학 프로그램(안)",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": "2026-08-14T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "5. 원서제출: 2026년 8월 3일(월) ~ 8월 14일(금), 온라인 및 우편 접수"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임1] 2027-2028년도 풀브라이트 포스트닥 장학 프로그램 선발 공고.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "장학 관련 공지예요. 신청은 8월 14일까지예요."
+   },
+   "terms": [
+    "장학",
+    "장학금",
+    "재학생",
+    "증명서",
+    "이력서",
+    "제출서류",
+    "접수",
+    "선발",
+    "마감",
+    "비자"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36288",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36288&pageNo=1",
+   "date": "2026-05-13",
+   "hits": 286,
+   "bodyStatus": "file",
+   "title": "(수정됨) 2026-2027 이스라엘 정부초청 장학생 선발(안)",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": "2026-06-10T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "• 지원마감일: 2026 년 6 월 10 일 수요일 (6 월 10 일 도착분 까지 접수)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026-2027 이스라엘 정부장학금 안내_수정본.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "지원서 양식.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "장학 관련 공지예요. 신청은 6월 10일까지예요."
+   },
+   "terms": [
+    "장학",
+    "선발",
+    "장학금",
+    "학사지도교수",
+    "증명서",
+    "기숙사",
+    "인성",
+    "면접",
+    "이력서",
+    "제출서류"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119938",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119938&pageNo=1",
+   "date": "2026-05-12",
+   "hits": 679,
+   "bodyStatus": "text",
+   "title": "2026-1학기 해외취업 예비인력 양성과정(화상영어) 참여자 모집",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-05-19T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 모집 기간: 2026. 5. 13.(수) 9:00 ~ 5. 19.(화)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 5월 19일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "건국대",
+    "재학생",
+    "휴학생",
+    "선착순",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119937",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119937&pageNo=1",
+   "date": "2026-05-12",
+   "hits": 314,
+   "bodyStatus": "text",
+   "title": "2026 신용보증기금 설명회 참여자 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "건국대",
+    "공결",
+    "재학생",
+    "학생회",
+    "인턴",
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119831",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119831&pageNo=1",
+   "date": "2026-05-12",
+   "hits": 282,
+   "bodyStatus": "text",
+   "title": "교내 전체 정전 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "창업",
+    "건국대",
+    "이음교육시스템"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119830",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119830&pageNo=1",
+   "date": "2026-05-12",
+   "hits": 145,
+   "bodyStatus": "text",
+   "title": "충북 PRIDE 공유대학 2026년 AI 바이오코스메틱 감염병 배양실습 및 심화캠프(가톨릭꽃동네대학교)",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "수료",
+    "재학생"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120506",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120506&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 57,
+   "bodyStatus": "file",
+   "title": "국민연금 청년층 중심 「별빛자문단」 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-10T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "(지원기간) 2026. 4. 20.(월)~5. 10.(일)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "1. 지원서 및 팀소개서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "2. 개인정보 수집·이용 동의서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "(붙임2) 세부 모집 요강.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 10일까지예요."
+   },
+   "terms": [
+    "증명서",
+    "대외활동",
+    "서류전형",
+    "제출서류",
+    "접수",
+    "선발",
+    "대면",
+    "비대면",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120505",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120505&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 44,
+   "bodyStatus": "file",
+   "title": "제7회 3·15청년문학상 현상 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "제7회 3 15청년문학상 현상공모 신청서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "제7회 3 15청년문학상 현상공모 개인정보 제공 활용 동의서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "공모전",
+    "휴학",
+    "학번",
+    "증명서",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120502",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120502&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 45,
+   "bodyStatus": "image",
+   "title": "2026년 국민 공공외교 사업 공모",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120501",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120501&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 39,
+   "bodyStatus": "image",
+   "title": "제4회 문화체육관광 인공지능·데이터 활용 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "공모전"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120500",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120500&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 32,
+   "bodyStatus": "file",
+   "title": "「제13회 국가승인통계 활용 디지털콘텐츠 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-07-12T23:59",
+   "benefit": {
+    "text": {
+     "ko": "□ (시상규모) 국가데이터처장상 6점 및 총 330만원 (최우수 1, 우수 2, 장려 3)"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 3300000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "□ (접수기간) ’26. 4. 30.(목) ~ 7. 12.(일)",
+    "benefit": "□ (시상규모) 국가데이터처장상 6점 및 총 330만원 (최우수 1, 우수 2, 장려 3)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "제13회 국가승인통계 활용 디지털콘텐츠 공모전 개최 안내문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 □ (시상규모) 국가데이터처장상 6점 및 총 330만원 (최우수 1, 우수 2, 장려 3)예요. 신청은 7월 12일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제출서류",
+    "접수",
+    "접수기간",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120499",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120499&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 30,
+   "bodyStatus": "file",
+   "title": "「천안흥타령춤축제 2026」 통역요원 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-10T23:59",
+   "benefit": {
+    "text": {
+     "ko": "∘ 활동수당 : 130,000원"
+    },
+    "points": 0,
+    "won": 130000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 공고기간 : 2026. 4. 6.(월) ~ 5. 10.(일)",
+    "benefit": "∘ 활동수당 : 130,000원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "1. 천안흥타령춤축제 2026 통역요원 모집 공고문.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2. 천안흥타령춤축제 2026 통역요원 추천서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ∘ 활동수당 : 130,000원이에요. 신청은 5월 10일까지예요."
+   },
+   "terms": [
+    "통역",
+    "휴학",
+    "봉사시간",
+    "전과",
+    "공결",
+    "재학생",
+    "휴학생",
+    "인성",
+    "서류전형",
+    "면접"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120498",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120498&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 31,
+   "bodyStatus": "image",
+   "title": "소마미술관 2026년 상반기 전시 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120497",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120497&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 57,
+   "bodyStatus": "image",
+   "title": "2026년 대학 안전사고 예방",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119829",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119829&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 704,
+   "bodyStatus": "image",
+   "title": "건국대학교 창립 95주년 기념식 및 수상자 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119828",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119828&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 181,
+   "bodyStatus": "image",
+   "title": "학원창립 95주년 기념식 및 수상자 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-24-119496",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119496&pageNo=1",
+   "date": "2026-05-11",
+   "hits": 367,
+   "bodyStatus": "text",
+   "title": "[중원도서관]북!톡Talk 3탄_새로운 창작 언어, AI",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "도서관",
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120496",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120496&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 77,
+   "bodyStatus": "text",
+   "title": "'국민쉼터 남해에서 한 달 살기' 참가자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-13T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "신청기간: 2026년 4월 24일 (금요일) ~ 5월 13일 (수요일)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 13일까지예요."
+   },
+   "terms": [
+    "접수",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120495",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120495&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 64,
+   "bodyStatus": "file",
+   "title": "제23회 김해시 도시경관디자인 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-08-20T23:59",
+   "benefit": {
+    "text": {
+     "ko": "구 분수 량시상내용(훈격: 김해시장)상 금비 고대 상1상장 및 상금 400만원※ 출품 수 및 심사결과에 따…"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 4000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": " 접수기간 : 2026. 8월 10일(월) ~ 8월 20일(목)",
+    "benefit": "구 분수 량시상내용(훈격: 김해시장)상 금비 고대 상1상장 및 상금 400만원※ 출품 수 및 심사결과에 따라 시상계획 변경될 수 있음금 상1 300만원은 상2각 200만원동 상3각 100만원장 려6각 50만원노 력5 상금각 20만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 제23회 김해시도시경관디자인 작품공모전 공고문.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 구 분수 량시상내용(훈격: 김해시장)상 금비 고대 상1상장 및 상금 400만원※ 출품 수 및 심사결과에 따…예요. 신청은 8월 20일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제출서류",
+    "접수",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120494",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120494&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 139,
+   "bodyStatus": "text",
+   "title": "제15회 충청북도 공공디자인 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-08-28T23:59",
+   "benefit": {
+    "text": {
+     "ko": "상장·상금 300만원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 3000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "접수 기간: 2026. 8. 18.(화) ~ 8. 28.(금)",
+    "benefit": "상장·상금 300만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 상장·상금 300만원이에요. 신청은 8월 28일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "도서관",
+    "접수",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120493",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120493&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 63,
+   "bodyStatus": "file",
+   "title": "2026 대학혁신지원사업 총괄협의회 서포터즈 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-17T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "□ 접수기간: 2026. 4. 23.(목) ~ 5. 17.(일) 23:59까지 연장"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임 3. 서포터즈 신청서, 자기소개서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "붙임 1. 2026 대학혁신지원사업 총괄협의회 서포터즈 모집 공고.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 17일까지예요."
+   },
+   "terms": [
+    "서포터즈",
+    "장학금",
+    "자기소개서",
+    "전공필수",
+    "수료",
+    "재학생",
+    "장학",
+    "증명서",
+    "포트폴리오",
+    "제출서류"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120492",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120492&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 32,
+   "bodyStatus": "file",
+   "title": "SBS 데이터사이언스와 저널리즘 아카데미 5기 교육생 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-22T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "o 모집기간 : '26. 4. 27.(월) ~ 5. 22.(금)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "SBS 데이터사이언스와 저널리즘 아카데미 5기 교육생 모집 협조 요청.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 22일까지예요."
+   },
+   "terms": [
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120491",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120491&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 35,
+   "bodyStatus": "text",
+   "title": "제13차 한중일 대학생 외교캠프 개최",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-27T18:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "2026년 4월 29일(수) ~ 5월 27일(수) 18:00까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 27일 18시까지예요."
+   },
+   "terms": [
+    "휴학",
+    "자기소개서",
+    "오리엔테이션",
+    "휴학생",
+    "증명서",
+    "면접",
+    "제출서류",
+    "접수",
+    "선발",
+    "최종합격"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120490",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120490&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 30,
+   "bodyStatus": "file",
+   "title": "제56회 대한민국공예품대전 서울시 예선대회",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-08T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ 공고기간 : 2026.5.1.(금)~6.8.(월)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "예선대회 모집 공고문(2026 공예).hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "1. 참가신청서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "2. 청렴서약서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "3. 개인정보의 수집·이용 동의서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 8일까지예요."
+   },
+   "terms": [
+    "본선",
+    "재학생",
+    "증명서",
+    "인성",
+    "공모전",
+    "접수",
+    "마감",
+    "접수기간",
+    "비자",
+    "개인정보"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120488",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120488&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 35,
+   "bodyStatus": "image",
+   "title": "세계지질공원✕아트 트래킹 프로그램 <알고보니, 병바위>",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120487",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120487&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 30,
+   "bodyStatus": "image",
+   "title": "충주시립미술관 건립 관련 전문가 세미나 개최 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120486",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120486&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 34,
+   "bodyStatus": "file",
+   "title": "제3회 충주 고구려 패션 디자인 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-27T23:59",
+   "benefit": {
+    "text": {
+     "ko": "상금 150만 원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 1500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 접수기간: 2026. 4. 28.(화) ~ 5. 27.(수), 16:00",
+    "benefit": "상금 150만 원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 고구려 패션디자인 공모전 공고문.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2026 고구려 패션디자인 공모전 지원양식.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 상금 150만 원이에요. 신청은 5월 27일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제적",
+    "재학생",
+    "증명서",
+    "면접",
+    "포트폴리오",
+    "제출서류",
+    "접수",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120485",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120485&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 32,
+   "bodyStatus": "file",
+   "title": "[신청] 2026 천안 진로직업체험박람회 대학생 멘토 모집 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 천안 진로직업체험박람회 대학생멘토링 신청서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "멘토링",
+    "증명서",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120484",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120484&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 36,
+   "bodyStatus": "file",
+   "title": "AI기반 지속 가능한 통일 아이디어 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-09-18T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "o (예선 접수 기간) 2026년 9월 18일(금) 자정까지 메일 접수"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "사업시행요강-AI기반 통일아이디어공모전 (1).pdf"
+    },
+    {
+     "kind": "file",
+     "name": "참가신청서-AI기반지속가능통일아이디어공모전 (1).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 9월 18일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "휴학",
+    "본선",
+    "전과",
+    "증명서",
+    "포트폴리오",
+    "제출서류",
+    "접수",
+    "선발",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119936",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119936&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 599,
+   "bodyStatus": "text",
+   "title": "2026 K-MOVE스쿨 설명회 자료 및 FAQ",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "휴학",
+    "장학금",
+    "건국대",
+    "편입학",
+    "졸업유예",
+    "수료",
+    "오리엔테이션",
+    "재학생",
+    "휴학생",
+    "장학"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119935",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119935&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 845,
+   "bodyStatus": "text",
+   "title": "2026 KU 엘리트 프로그램 21기 참여자 모집(기간 연장)",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-06-08T00:00",
+   "benefit": {
+    "text": {
+     "ko": "이수자 대상 장학금: 2026년 하반기 입사 지원 10개 이상 혹은 기업 최종 합격 시, 50만원 지급"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "6월 8일 0:00시까지 모집 기간 연장 중입니다!!!",
+    "benefit": "○ 이수자 대상 장학금: 2026년 하반기 입사 지원 10개 이상 혹은 기업 최종 합격 시, 50만원 지급"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임1] KU 엘리트 프로그램 21기 참여 신청서_수정.hwpx"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임2] KU 엘리트 프로그램 21기 운영일정(안)_수정.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 혜택은 이수자 대상 장학금: 2026년 하반기 입사 지원 10개 이상 혹은 기업 최종 합격 시, 50만원 지급이에요. 신청은 6월 8일 0시까지예요."
+   },
+   "terms": [
+    "휴학",
+    "학점",
+    "장학금",
+    "비교과",
+    "자기소개서",
+    "특강",
+    "입사",
+    "건국대",
+    "이음교육시스템",
+    "학번"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36287",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36287&pageNo=1",
+   "date": "2026-05-08",
+   "hits": 1460,
+   "bodyStatus": "text",
+   "title": "2026학년도 하계방학 해외단기연수 프로그램 참가자 (3차모집) 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-06-07T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "가. 학기: 2026. 1학기 현재 2학기 ~ 7학기 이내 재학 중 또는 수료한 재학생(휴학생 신청 불가)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 6월 7일까지예요."
+   },
+   "terms": [
+    "방학",
+    "계절학기",
+    "휴학",
+    "학점",
+    "평점평균",
+    "장학금",
+    "비교과",
+    "자기소개서",
+    "교환학생",
+    "학사정보시스템"
+   ],
+   "regulation": {
+    "id": "seasonal",
+    "title": {
+     "ko": "계절학기 신청학점",
+     "en": "Seasonal session credit limit",
+     "zh": "季节学期申请学分",
+     "ja": "季節学期の申請単位"
+    },
+    "quote": "최대 6학점(초과학기가 아닌 휴학생은 최대 3학점)",
+    "tr": {
+     "en": "Up to 6 credits (up to 3 credits for students on leave who are not in an extra semester).",
+     "zh": "最多6学分(非超学期的休学生最多3学分)。",
+     "ja": "最大6単位(超過学期でない休学生は最大3単位)。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 12,
+    "year": 2026
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119934",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119934&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 498,
+   "bodyStatus": "text",
+   "title": "[현장실습-하계-별도모집]국립생물자원관 모집 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": "2026-08-06T23:59",
+   "benefit": {
+    "text": {
+     "ko": "실습지원: 현장실습지원비 지급(약 161만 원), 국립생물자원관장 명의 수료증 수여, 산재보험 가입"
+    },
+    "points": 0,
+    "won": 1610000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "실습기간: 2026. 7. 6.(월) ~ 8. 6.(수) / 1개월",
+    "benefit": "실습지원: 현장실습지원비 지급(약 161만 원), 국립생물자원관장 명의 수료증 수여, 산재보험 가입"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 혜택은 실습지원: 현장실습지원비 지급(약 161만 원), 국립생물자원관장 명의 수료증 수여, 산재보험 가입이에요. 신청은 8월 6일까지예요."
+   },
+   "terms": [
+    "현장실습",
+    "휴학",
+    "수강신청",
+    "수료",
+    "재학생",
+    "휴학생",
+    "서류전형",
+    "접수",
+    "선발",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119933",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119933&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 332,
+   "bodyStatus": "text",
+   "title": "2026 심리적성검사를 활용한 진로 Level-UP 참여자 모집 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": "2026-05-18T15:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 신청 기간: 2026. 5. 7. (목) ~ 5. 18. (월) 15:00까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 신청은 5월 18일 15시까지예요."
+   },
+   "terms": [
+    "비교과",
+    "건국대",
+    "이음교육시스템",
+    "공결",
+    "재학생",
+    "학생회",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119932",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119932&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 222,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 1주차 취업 관련 대외활동 정보 안내",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "대외활동",
+    "건국대",
+    "채용설명회"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119931",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119931&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 342,
+   "bodyStatus": "text",
+   "title": "[채용정보] 2026. 5월 1주차 공공기관 및 중소기업 채용정보",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "건국대",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119827",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119827&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 415,
+   "bodyStatus": "text",
+   "title": "일반직원 인사발령(2026.4.30.자 면보)",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-24-119495",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119495&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 366,
+   "bodyStatus": "text",
+   "title": "미디어콘텐츠학과 전공특강: 실감콘텐츠 사업 기획부터 공간 적용까지",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "특강",
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36286",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36286&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 277,
+   "bodyStatus": "file",
+   "title": "2026년 안성시 경기청년사다리 프로그램 '안성청년 신사유람단 3기' 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-26T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "m 신청기간: 2026. 5. 7.(목) 09:00 ∼ 5. 26.(화) 23:59"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 안성시 경기청년 사다리프로그램 참가자 모집 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 26일까지예요."
+   },
+   "terms": [
+    "수료",
+    "장학",
+    "서류전형",
+    "면접",
+    "제출서류",
+    "접수",
+    "선발",
+    "최종합격",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36285",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36285&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 407,
+   "bodyStatus": "image",
+   "title": "제13차 한중일 대학생 외교캠프 개최 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36284",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36284&pageNo=1",
+   "date": "2026-05-07",
+   "hits": 252,
+   "bodyStatus": "image",
+   "title": "2026년 국민 공공외교 사업 공모 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120483",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120483&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 69,
+   "bodyStatus": "file",
+   "title": "「대한민국 정원박람회 2026 청주 가드닝페스티벌」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 청주 가드닝페스티벌 행사 안내.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120482",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120482&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 115,
+   "bodyStatus": "text",
+   "title": "제35회 대전디자인어워드",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-08-10T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "접수기간 2026. 4. 10.(금) ~ 2026. 8. 10.(월) 17:00"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임1. 제35회 대전디자인어워드 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 8월 10일 17시까지예요."
+   },
+   "terms": [
+    "제적",
+    "대학원생",
+    "공모전",
+    "접수",
+    "마감",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120481",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120481&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 33,
+   "bodyStatus": "file",
+   "title": "제6기 그린리모델링 대학생기자단 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-10T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ (모집기간) 2026. 4. 27.(월) ~ 5. 10.(일) (2주간)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임1. 제6기 그린리모델링 대학생기자단 모집 공고 안내 (1).pdf"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 5월 10일까지예요."
+   },
+   "terms": [
+    "증명서",
+    "선발"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120480",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120480&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 37,
+   "bodyStatus": "text",
+   "title": "'제9회 기상·기후테크 창업 아이디어 공모전'",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-05-22T23:59",
+   "benefit": {
+    "text": {
+     "ko": "총 상금: 1,300만 원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 13000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "공고·접수기간: 2026. 5. 4.(월) ~ 5. 22.(금)",
+    "benefit": "총 상금: 1,300만 원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 총 상금: 1,300만 원이에요. 신청은 5월 22일까지예요."
+   },
+   "terms": [
+    "창업",
+    "공모전",
+    "접수",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120479",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120479&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 36,
+   "bodyStatus": "image",
+   "title": "「전남광주통합특별시 임시 CI 디자인 공모전」",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "공모전"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120478",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120478&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 34,
+   "bodyStatus": "image",
+   "title": "제4회 숭실대학교 아마추어 피아노 콩쿠르 참가자 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120477",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120477&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 37,
+   "bodyStatus": "file",
+   "title": "'유네스코 청년-개발협력 프로그램(Youth BRIDGE)'",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임 1. 유네스코 청년-개발협력 프로그램(Youth BRIDGE) 공고문 (1).pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "특강",
+    "수료",
+    "오리엔테이션",
+    "증명서",
+    "제출서류",
+    "선발",
+    "마감"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119930",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119930&pageNo=1",
+   "date": "2026-05-06",
+   "hits": 561,
+   "bodyStatus": "text",
+   "title": "[졸특] 2026 졸업생 특화 프로그램 POOL 2차 모집 안내",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-31T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 신청 기간: 2026년 5월 6일(수) ~ 31일(일)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 31일까지예요."
+   },
+   "terms": [
+    "입사",
+    "멘토링",
+    "면접",
+    "이력서",
+    "공채",
+    "접수",
+    "선착순",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120476",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120476&pageNo=1",
+   "date": "2026-05-04",
+   "hits": 81,
+   "bodyStatus": "file",
+   "title": "제4회 정읍 웹툰 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-30T23:59",
+   "benefit": {
+    "text": {
+     "ko": "❍ 수상 9명, 시상금 1,000만원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 10000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "1. 공고기간 : 2026. 4. 24.(금) ~ 6. 30.(화)",
+    "benefit": "❍ 수상 9명, 시상금 1,000만원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "250424 제4회 정읍 웹툰 공모전 공고문.hwpx"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ❍ 수상 9명, 시상금 1,000만원이에요. 신청은 6월 30일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "제적",
+    "제출서류",
+    "접수",
+    "마감",
+    "접수기간",
+    "개인정보",
+    "동의서",
+    "유의사항"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120475",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120475&pageNo=1",
+   "date": "2026-05-04",
+   "hits": 132,
+   "bodyStatus": "file",
+   "title": "[육군 인사사령부] '26년 육군 학사장교 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 전반기 학사사관(예비)  군 가산복무 지원금 지급 대상자 선발 계획 공고(수정3).pdf"
+    },
+    {
+     "kind": "file",
+     "name": "학사장교 QR코드.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "증명서",
+    "인성",
+    "면접",
+    "제출서류",
+    "접수",
+    "선발",
+    "최종합격",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120474",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120474&pageNo=1",
+   "date": "2026-05-04",
+   "hits": 166,
+   "bodyStatus": "file",
+   "title": "천안흥타령춤축제 2026 춤경연 프로그램 참가팀 모집",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-10-05T23:59",
+   "benefit": {
+    "text": {
+     "ko": "전국춤경연대회 : 일반부 대상 상금 20,000,000원 / 총30팀, 총 상금 80,000,000원"
+    },
+    "points": 0,
+    "won": 0,
+    "prize": 80000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 축제기간 : 2026. 10 1.(목) ~ 10. 5.(월)",
+    "benefit": "전국춤경연대회 : 일반부 대상 상금 20,000,000원 / 총30팀, 총 상금 80,000,000원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2. 천안흥타령춤축제 2026 참가팀 모집 포스터.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "3. 천안흥타령춤축제 2026 춤경연 프로그램 참가팀 모집요강.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 혜택은 전국춤경연대회 : 일반부 대상 상금 20,000,000원 / 총30팀, 총 상금 80,000,000원이에요. 신청은 10월 5일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "본선",
+    "전과",
+    "재학생",
+    "휴학생",
+    "대학원생",
+    "증명서",
+    "제출서류",
+    "접수",
+    "선발"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120473",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120473&pageNo=1",
+   "date": "2026-05-04",
+   "hits": 39,
+   "bodyStatus": "file",
+   "title": "「고향올래 청년복합공간 조성사업」광양 ‘달그락 맹그락’ 1기 참가자 추가모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-04-30T23:59",
+   "benefit": {
+    "text": {
+     "ko": "❍ 개인별 활동비 ․ 시제품 재료비 각 20만 원 지급"
+    },
+    "points": 0,
+    "won": 200000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "❍ 모집기간 : 2026. 04. 10.(금) ~ 2026. 04. 30.(목) 24:00 까지",
+    "benefit": "❍ 개인별 활동비 ․ 시제품 재료비 각 20만 원 지급"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년도 광양시 청년복합공간 창업교육 「달그락 맹그락」 1기 참가자 추가모집 공고.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 혜택은 ❍ 개인별 활동비 ․ 시제품 재료비 각 20만 원 지급이에요. 신청은 4월 30일까지예요."
+   },
+   "terms": [
+    "특강",
+    "창업",
+    "전과",
+    "수료",
+    "오리엔테이션",
+    "멘토링",
+    "서류전형",
+    "면접",
+    "제출서류",
+    "접수"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-27-120472",
+   "boardName": "외부행사/공모전",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1850&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=27&BOARD_CATEGORY_NO=&BBS_SEQ=120472&pageNo=1",
+   "date": "2026-05-04",
+   "hits": 41,
+   "bodyStatus": "file",
+   "title": "한국해양교통안전공단 제5기 해수호 기자단 모집",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임 1] 2026 KOMSA 해수호 기자단(제5기) 지원서 양식.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "자기소개서",
+    "대외활동",
+    "포트폴리오",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-5-36215",
+   "boardName": "유학생 공지 (留学生公告栏)",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36215&pageNo=1",
+   "date": "2026-04-29",
+   "hits": 1024,
+   "bodyStatus": "text",
+   "title": "2026.1학기 외국인 유학생 성적최우수장학금 및 STEP-UP 장학금 대상자 / Recipients of the Academic Excellence and STEP-UP Scholarships for International Students (Spring 2026) / 2026春季外国人留学生成绩优异奖学金及STEP-UP奖学金获奖名单",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학금",
+    "장학",
+    "유학생",
+    "TOPIK",
+    "학사정보시스템",
+    "재학생"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36283",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36283&pageNo=1",
+   "date": "2026-04-27",
+   "hits": 241,
+   "bodyStatus": "text",
+   "title": "2026-2027 불가리아 정부초청 장학생 선발 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36282",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36282&pageNo=1",
+   "date": "2026-04-15",
+   "hits": 426,
+   "bodyStatus": "image",
+   "title": "2026년도 국비유학생 선발 시험 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "선발",
+    "유학생"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119913",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119913&pageNo=1",
+   "date": "2026-04-10",
+   "hits": 554,
+   "bodyStatus": "text",
+   "title": "2026. 창업캠프 참여 학생 모집 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "창업",
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36280",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36280&pageNo=1",
+   "date": "2026-04-09",
+   "hits": 400,
+   "bodyStatus": "text",
+   "title": "ASEM DUO-Sweden 장학생 모집 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119909",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119909&pageNo=1",
+   "date": "2026-04-08",
+   "hits": 419,
+   "bodyStatus": "text",
+   "title": "2026. 학생창업유망팀 300+ 사업 설명회 및 특강 개최 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "특강",
+    "창업",
+    "휴학",
+    "재학생",
+    "휴학생"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36279",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36279&pageNo=1",
+   "date": "2026-04-08",
+   "hits": 331,
+   "bodyStatus": "file",
+   "title": "2026년 모의 유네스코 회의(MUNESCO) 사무국원 모집(~4.12)",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": "2026-04-12T23:59",
+   "benefit": {
+    "text": {
+     "ko": "ㅇ 인센티브: 모의 회의 기간 중 활동비 지급(일 100,000원), 참가인증서 발급, 2026년 5월 출범"
+    },
+    "points": 0,
+    "won": 100000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "ㅇ 지원기간: 2026.04.03.(금) - 04.12.(일) 23:59시까지",
+    "benefit": "ㅇ 인센티브: 모의 회의 기간 중 활동비 지급(일 100,000원), 참가인증서 발급, 2026년 5월 출범"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026_모의_유네스코_회의_사무국원_모집_영문_공고문.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2026_모의_유네스코_회의_사무국원_모집_국문_공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 혜택은 ㅇ 인센티브: 모의 회의 기간 중 활동비 지급(일 100,000원), 참가인증서 발급, 2026년 5월 출범이에요. 신청은 4월 12일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "오리엔테이션",
+    "휴학생",
+    "인턴",
+    "서류전형",
+    "면접",
+    "제출서류",
+    "접수",
+    "선발",
+    "접수기간"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36278",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36278&pageNo=1",
+   "date": "2026-04-07",
+   "hits": 453,
+   "bodyStatus": "text",
+   "title": "5월 단기 교내 영어특강 모집 안내",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-01T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "3. 접수기간 : 2026. 4. 8.(수) ~ 2026. 5. 1.(금)까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 1일까지예요."
+   },
+   "terms": [
+    "특강",
+    "건국대",
+    "수강신청",
+    "휴강",
+    "재학생",
+    "원격수업",
+    "접수",
+    "접수기간",
+    "대면",
+    "비대면"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36276",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36276&pageNo=1",
+   "date": "2026-04-07",
+   "hits": 319,
+   "bodyStatus": "file",
+   "title": "2026년 ASEM DUO-Korea 장학생 모집 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": "2026-05-20T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "온라인 지원 4/3(금) ~ 5/20(수) 온라인 지원서 작성"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[붙임] 1. DUO-Korea 2026 General Deion (영문).pdf"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임] 2. DUO-Korea 2026 안내문(국문).pdf"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임] 3. DUO-Korea 2026 Application Form.docx"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임] 4. DUO-Korea 2026 Motivation Letter.docx"
+    },
+    {
+     "kind": "file",
+     "name": "[붙임] 5. DUO-Korea 2026 FAQ (영문_국문).pdf"
+    }
+   ],
+   "summary": {
+    "ko": "장학 관련 공지예요. 신청은 5월 20일까지예요."
+   },
+   "terms": [
+    "장학",
+    "휴학",
+    "학점",
+    "장학금",
+    "휴학생",
+    "증명서",
+    "학점교류",
+    "제출서류",
+    "접수",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36275",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36275&pageNo=1",
+   "date": "2026-04-06",
+   "hits": 426,
+   "bodyStatus": "text",
+   "title": "2026. 하계방학 해외단기연수 프로그램 (2차모집) 선발 면접 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026.하계방학해외단기연수프로그램(2차모집)면접일시.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2026.하계방학해외단기연수프로그램(2차모집)면접일시.xlsx"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "면접",
+    "선발",
+    "방학",
+    "학번",
+    "공결",
+    "수료",
+    "증명서"
+   ],
+   "regulation": {
+    "id": "attendance",
+    "title": {
+     "ko": "출석과 시험 응시 자격",
+     "en": "Attendance and exam eligibility",
+     "zh": "出勤与考试资格",
+     "ja": "出席と試験の受験資格"
+    },
+    "quote": "수강 신청한 전 과목에 대하여 매 시간 출석하여야 하며 정당한 사유 없이 당해 학기 총 수업시간의 1/3 이상을 결석하는 경우 그 교과목 시험에 응시할 자격이 없다.",
+    "tr": {
+     "en": "You must attend every class for all registered courses; if you are absent for one third or more of the semester's total class hours without a valid reason, you are not eligible to take that course's exams.",
+     "zh": "所有已选课程均须每节课出勤;无正当理由缺勤达到本学期总课时三分之一以上者,无资格参加该课程考试。",
+     "ja": "履修登録した全科目に毎時間出席しなければならず、正当な理由なく当該学期の総授業時間の1/3以上欠席した場合、その科目の試験を受ける資格がない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "28",
+     "article": "시험응시자격 등",
+     "quote": "① 학생은 당해 교과목 총수업시간수의 3분의 1 이상 결석하면 그 교과목의 시험에 응할 자격이 없다.",
+     "tr": {
+      "en": "① A student is not eligible to take an exam in a course if they have missed more than one-third of the total class hours for that course.",
+      "zh": "① 学生若在某门课程中缺勤超过该课程总授课时数的三分之一，则不具备参加该课程考试的资格。",
+      "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36274",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36274&pageNo=1",
+   "date": "2026-04-02",
+   "hits": 241,
+   "bodyStatus": "image",
+   "title": "2026년 제4회 한중 청년 미래 우호증진단 모집 안내(~ 4.12.)",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36273",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36273&pageNo=1",
+   "date": "2026-04-02",
+   "hits": 281,
+   "bodyStatus": "text",
+   "title": "2026 한미첨단분야청년교류 예비 장학생 선발 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-24-119486",
+   "boardName": "행사안내",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1820&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=24&BOARD_CATEGORY_NO=&BBS_SEQ=119486&pageNo=1",
+   "date": "2026-04-01",
+   "hits": 665,
+   "bodyStatus": "text",
+   "title": "2026 봉방벚꽃축제 영상 공모전",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-06-30T18:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "공모 접수: 2026년 4월6일(월) ~ 6월30일(화) 18시 마감"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "참가신청서(봉방벚꽃축제).hwp"
+    },
+    {
+     "kind": "file",
+     "name": "영상_outline(봉방벚꽃축제).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 6월 30일 18시까지예요."
+   },
+   "terms": [
+    "공모전",
+    "휴학",
+    "건국대",
+    "재학생",
+    "휴학생",
+    "제출서류",
+    "접수",
+    "마감",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-5-36214",
+   "boardName": "유학생 공지 (留学生公告栏)",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36214&pageNo=1",
+   "date": "2026-04-01",
+   "hits": 392,
+   "bodyStatus": "text",
+   "title": "[교육부 배포] 외국인 유학생을 위한 성희롱 및 성폭력 SOS 가이드 / SOS Guide on Sexual Harassment and Sexual Violence for International Students (Issued by the Ministry of Education) / 外国留学生性骚扰与性暴力SOS应对指南（教育部发布)",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "(몽골어)외국인 유학생을 위한 「성희롱·성폭력 SOS 가이드」.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(베트남어)외국인 유학생을 위한 「성희롱·성폭력 SOS 가이드」.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(중국어)외국인 유학생을 위한 「성희롱·성폭력 SOS 가이드」.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(영어)외국인 유학생을 위한 「성희롱·성폭력 SOS 가이드」.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "(한국어)외국인 유학생을 위한 「성희롱·성폭력 SOS 가이드」.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "유학생"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36272",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36272&pageNo=1",
+   "date": "2026-03-30",
+   "hits": 1589,
+   "bodyStatus": "text",
+   "title": "2026학년도 하계방학 해외단기연수 프로그램 참가자 (2차모집) 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-06-07T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "가. 학기: 2026. 1학기 현재 2학기 ~ 7학기 이내 재학 중 또는 수료한 재학생(휴학생 신청 불가)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026.하계방학 단기연수 파견기관별 관련 내용 정리.xlsx"
+    },
+    {
+     "kind": "file",
+     "name": "Saint Martin's University_2026.6.29.~7.19..pdf"
+    },
+    {
+     "kind": "file",
+     "name": "SOUTH-CENTRAL UNIVERSITY FOR NATIONALITIES_2026.6.28.~7.9..pdf"
+    },
+    {
+     "kind": "file",
+     "name": "University of College Cork_2026.6.29.~7.24..pdf"
+    },
+    {
+     "kind": "file",
+     "name": "University of Malta_2026.7.13.~8.7..pdf"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 6월 7일까지예요."
+   },
+   "terms": [
+    "방학",
+    "계절학기",
+    "휴학",
+    "학점",
+    "평점평균",
+    "장학금",
+    "비교과",
+    "자기소개서",
+    "교환학생",
+    "학사정보시스템"
+   ],
+   "regulation": {
+    "id": "seasonal",
+    "title": {
+     "ko": "계절학기 신청학점",
+     "en": "Seasonal session credit limit",
+     "zh": "季节学期申请学分",
+     "ja": "季節学期の申請単位"
+    },
+    "quote": "최대 6학점(초과학기가 아닌 휴학생은 최대 3학점)",
+    "tr": {
+     "en": "Up to 6 credits (up to 3 credits for students on leave who are not in an extra semester).",
+     "zh": "最多6学分(非超学期的休学生最多3学分)。",
+     "ja": "最大6単位(超過学期でない休学生は最大3単位)。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 12,
+    "year": 2026
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36271",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36271&pageNo=1",
+   "date": "2026-03-30",
+   "hits": 1073,
+   "bodyStatus": "text",
+   "title": "2026학년도 하계방학 해외단기연수 프로그램 파견교 배정 결과 및 오리엔테이션 일정 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-04-05T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "※ 합격자는 2026.4.5.(일)까지 학사정보시스템에서 본인의 영문 성명을 확인하고, 여권에 적힌 영문 성명과 일치하도록 입력/수정하여 주시기 바랍니다.(현재 여권이 없는 학생도 여권에 기재할 영문명을 학사정보시스템에 입력하고, 여권을 즉시 신청 바람)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 4월 5일까지예요."
+   },
+   "terms": [
+    "오리엔테이션",
+    "방학",
+    "계절학기",
+    "학점",
+    "장학금",
+    "건국대",
+    "학사정보시스템",
+    "수강신청",
+    "공결",
+    "장학"
+   ],
+   "regulation": {
+    "id": "attendance",
+    "title": {
+     "ko": "출석과 시험 응시 자격",
+     "en": "Attendance and exam eligibility",
+     "zh": "出勤与考试资格",
+     "ja": "出席と試験の受験資格"
+    },
+    "quote": "수강 신청한 전 과목에 대하여 매 시간 출석하여야 하며 정당한 사유 없이 당해 학기 총 수업시간의 1/3 이상을 결석하는 경우 그 교과목 시험에 응시할 자격이 없다.",
+    "tr": {
+     "en": "You must attend every class for all registered courses; if you are absent for one third or more of the semester's total class hours without a valid reason, you are not eligible to take that course's exams.",
+     "zh": "所有已选课程均须每节课出勤;无正当理由缺勤达到本学期总课时三分之一以上者,无资格参加该课程考试。",
+     "ja": "履修登録した全科目に毎時間出席しなければならず、正当な理由なく当該学期の総授業時間の1/3以上欠席した場合、その科目の試験を受ける資格がない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "28",
+     "article": "시험응시자격 등",
+     "quote": "① 학생은 당해 교과목 총수업시간수의 3분의 1 이상 결석하면 그 교과목의 시험에 응할 자격이 없다.",
+     "tr": {
+      "en": "① A student is not eligible to take an exam in a course if they have missed more than one-third of the total class hours for that course.",
+      "zh": "① 学生若在某门课程中缺勤超过该课程总授课时数的三分之一，则不具备参加该课程考试的资格。",
+      "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-29-117624",
+   "boardName": "학생 자료실",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1880&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=29&BOARD_CATEGORY_NO=&BBS_SEQ=117624&pageNo=1",
+   "date": "2026-03-26",
+   "hits": 665,
+   "bodyStatus": "file",
+   "title": "2026학년도 2학기 홈페이지 관리자교육 자료",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "붙임2_2026. 1학기_개인정보유출방지를위한홈페이지첨부파일게시가이드라인.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "붙임1_2026. 1학기_홈페이지관리자매뉴얼(최종).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "학번",
+    "보강",
+    "교직원",
+    "장학",
+    "외국인등록",
+    "학사일정",
+    "개인정보"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36270",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36270&pageNo=1",
+   "date": "2026-03-25",
+   "hits": 1046,
+   "bodyStatus": "text",
+   "title": "2026학년도 하계방학 해외단기연수 프로그램 면접일정 안내",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "면접",
+    "방학",
+    "공결",
+    "수료",
+    "증명서",
+    "선발"
+   ],
+   "regulation": {
+    "id": "attendance",
+    "title": {
+     "ko": "출석과 시험 응시 자격",
+     "en": "Attendance and exam eligibility",
+     "zh": "出勤与考试资格",
+     "ja": "出席と試験の受験資格"
+    },
+    "quote": "수강 신청한 전 과목에 대하여 매 시간 출석하여야 하며 정당한 사유 없이 당해 학기 총 수업시간의 1/3 이상을 결석하는 경우 그 교과목 시험에 응시할 자격이 없다.",
+    "tr": {
+     "en": "You must attend every class for all registered courses; if you are absent for one third or more of the semester's total class hours without a valid reason, you are not eligible to take that course's exams.",
+     "zh": "所有已选课程均须每节课出勤;无正当理由缺勤达到本学期总课时三分之一以上者,无资格参加该课程考试。",
+     "ja": "履修登録した全科目に毎時間出席しなければならず、正当な理由なく当該学期の総授業時間の1/3以上欠席した場合、その科目の試験を受ける資格がない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "28",
+     "article": "시험응시자격 등",
+     "quote": "① 학생은 당해 교과목 총수업시간수의 3분의 1 이상 결석하면 그 교과목의 시험에 응할 자격이 없다.",
+     "tr": {
+      "en": "① A student is not eligible to take an exam in a course if they have missed more than one-third of the total class hours for that course.",
+      "zh": "① 学生若在某门课程中缺勤超过该课程总授课时数的三分之一，则不具备参加该课程考试的资格。",
+      "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119901",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119901&pageNo=1",
+   "date": "2026-03-24",
+   "hits": 1017,
+   "bodyStatus": "text",
+   "title": "2026 All-In-One 진로·취업상담 신청 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": "2026-07-02T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "○ 상담 가능 기간: 2026. 3 ~ 2027. 2 (월~금) *공휴일 제외 ○ 상담 가능 시간: 9:00 ~ 17:00 (점심 12:00 ~ 13:00 제외)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 신청은 7월 2일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "자기소개서",
+    "건국대",
+    "이음교육시스템",
+    "복수전공",
+    "재학생",
+    "휴학생",
+    "학생회",
+    "인턴",
+    "대외활동"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119898",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119898&pageNo=1",
+   "date": "2026-03-19",
+   "hits": 2904,
+   "bodyStatus": "text",
+   "title": "2026 자격증 취득 지원사업 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "휴학",
+    "장학금",
+    "건국대",
+    "복학",
+    "편입학",
+    "재학생",
+    "장학",
+    "최종합격"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36268",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36268&pageNo=1",
+   "date": "2026-03-18",
+   "hits": 6128,
+   "bodyStatus": "text",
+   "title": "2026학년도 하계방학 해외단기연수 프로그램 참가자 선발 안내_2026.03.19.(목) ~ 03.24.(화)",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-06-07T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "가. 학기: 2026. 1학기 현재 2학기 ~ 7학기 이내 재학 중 또는 수료한 재학생(휴학생 신청 불가)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 6월 7일까지예요."
+   },
+   "terms": [
+    "선발",
+    "방학",
+    "계절학기",
+    "휴학",
+    "학점",
+    "평점평균",
+    "장학금",
+    "비교과",
+    "자기소개서",
+    "교환학생"
+   ],
+   "regulation": {
+    "id": "seasonal",
+    "title": {
+     "ko": "계절학기 신청학점",
+     "en": "Seasonal session credit limit",
+     "zh": "季节学期申请学分",
+     "ja": "季節学期の申請単位"
+    },
+    "quote": "최대 6학점(초과학기가 아닌 휴학생은 최대 3학점)",
+    "tr": {
+     "en": "Up to 6 credits (up to 3 credits for students on leave who are not in an extra semester).",
+     "zh": "最多6学分(非超学期的休学生最多3学分)。",
+     "ja": "最大6単位(超過学期でない休学生は最大3単位)。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 12,
+    "year": 2026
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36267",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36267&pageNo=1",
+   "date": "2026-03-18",
+   "hits": 508,
+   "bodyStatus": "text",
+   "title": "2026.2학기 국제화(해외파견) 프로그램 (2차모집) 면접일정 공지",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026. 2학기 국제화(해외파견) 프로그램 면접일시_2차.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "면접",
+    "학번",
+    "공결",
+    "수료",
+    "증명서",
+    "선발"
+   ],
+   "regulation": {
+    "id": "exchange",
+    "title": {
+     "ko": "교환학생 지원 자격",
+     "en": "Eligibility for exchange programs",
+     "zh": "交换生申请资格",
+     "ja": "交換留学の応募資格"
+    },
+    "rule": {
+     "law": "건국대학교 외국대학과의 학생교류에 관한 내규",
+     "no": "2",
+     "article": "자격",
+     "quote": "② 정규학기 해외파견 프로그램에 지원할 수 있는 자는 본교 학부 소속 학생으로 다음 각 호의 자격을 갖추어야 한다. 1. 1학기 이상을 수료한 자 2. 학칙에 의거 징계받은 사실이 없는 자 3. 해외여행에 결격사유가 없는 자 4. 그 외 해외파견 프로그램 모집요강에서 정한 지원자격을 충족하는 자",
+     "tr": {
+      "en": "② Students who are eligible to apply for overseas study programs during regular semesters must be enrolled in undergraduate programs at this university and meet any of the following criteria: 1. Have completed at least one semester 2. Have not been disciplined according to the Student Regulations 3. Do not have any disqualifying reasons for traveling abroad 4. Meet all other eligibility requirements specified in the overseas study program recruitment guidelines.",
+      "zh": "② 有资格申请正规学期海外派遣项目的申请人必须是本校本科学生，并满足以下任一条件：1. 已修完至少一个学期；2. 没有根据学生规章受到处分；3. 没有因出国旅行而被禁止的事项；4. 符合海外派遣项目招生简章中规定的其他申请资格。",
+      "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36266",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36266&pageNo=1",
+   "date": "2026-03-17",
+   "hits": 298,
+   "bodyStatus": "image",
+   "title": "2027-28년도 풀브라이트 미국 대학원 장학 프로그램 선발 공고",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "장학",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36265",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36265&pageNo=1",
+   "date": "2026-03-16",
+   "hits": 339,
+   "bodyStatus": "text",
+   "title": "2026-2027 이탈리아 정부초청 장학생 선발 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-5-36213",
+   "boardName": "유학생 공지 (留学生公告栏)",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36213&pageNo=1",
+   "date": "2026-03-15",
+   "hits": 445,
+   "bodyStatus": "file",
+   "title": "【중요 공지】 충주경찰서 주관, 2026학년도 1학기 외국인 유학생 범죄 예방 교육(법정 의무 교육) 안내 (필수 참석) / 【Important Notice】2026 Spring Semester Crime Prevention Education for International Students (Legally Mandated Education) hosted by the Chungju Police Station (Attendance is Mandatory)",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026.1학기외국이유학생범죄예방교육참석안내문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "유학생",
+    "교환학생",
+    "출석",
+    "공결",
+    "대학원생",
+    "비자",
+    "출입국"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119892",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119892&pageNo=1",
+   "date": "2026-03-13",
+   "hits": 131,
+   "bodyStatus": "text",
+   "title": "CES 2026 성과 발표회",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "학생회",
+    "선발"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119891",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119891&pageNo=1",
+   "date": "2026-03-13",
+   "hits": 1263,
+   "bodyStatus": "text",
+   "title": "2026. 창업SPEC-UP (창업 장학금) 지원 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "KU창업 SPEC-UP 지원 프로그램 신청서(제출서류 안내).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학금",
+    "창업",
+    "장학",
+    "학번",
+    "학생증",
+    "재학생",
+    "증명서",
+    "공모전",
+    "서류전형",
+    "제출서류"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119890",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119890&pageNo=1",
+   "date": "2026-03-13",
+   "hits": 962,
+   "bodyStatus": "text",
+   "title": "온라인 취업 솔루션/원스톱 AI 취업솔루션 이용 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "이용 방법 안내.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "휴학",
+    "자기소개서",
+    "입사",
+    "건국대",
+    "전과",
+    "재학생",
+    "휴학생",
+    "인턴",
+    "서류전형",
+    "면접"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119882",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119882&pageNo=1",
+   "date": "2026-03-11",
+   "hits": 798,
+   "bodyStatus": "text",
+   "title": "2026. 창업동아리 모집 안내(기간연장~3월 22일(일))",
+   "titleTr": {},
+   "category": "career",
+   "deadline": "2026-03-22T23:59",
+   "benefit": {
+    "text": {
+     "ko": "활동 지원금 최대 2,000,000원 지원"
+    },
+    "points": 0,
+    "won": 2000000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "▪ 모집 기간(연장): ~ 2026. 3. 22.(일)",
+    "benefit": "활동 지원금 최대 2,000,000원 지원"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026. 창업동아리 지원사업 신청서_(팀명).hwp"
+    }
+   ],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 혜택은 활동 지원금 최대 2,000,000원 지원이에요. 신청은 3월 22일까지예요."
+   },
+   "terms": [
+    "창업",
+    "동아리",
+    "비교과",
+    "학번",
+    "학생증",
+    "학사지도교수",
+    "공모전",
+    "제출서류",
+    "선발",
+    "비자"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36264",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36264&pageNo=1",
+   "date": "2026-03-11",
+   "hits": 522,
+   "bodyStatus": "text",
+   "title": "2026.1학기 국제화(해외파견) 프로그램 설명회 자료",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [],
+   "regulation": {
+    "id": "exchange",
+    "title": {
+     "ko": "교환학생 지원 자격",
+     "en": "Eligibility for exchange programs",
+     "zh": "交换生申请资格",
+     "ja": "交換留学の応募資格"
+    },
+    "rule": {
+     "law": "건국대학교 외국대학과의 학생교류에 관한 내규",
+     "no": "2",
+     "article": "자격",
+     "quote": "② 정규학기 해외파견 프로그램에 지원할 수 있는 자는 본교 학부 소속 학생으로 다음 각 호의 자격을 갖추어야 한다. 1. 1학기 이상을 수료한 자 2. 학칙에 의거 징계받은 사실이 없는 자 3. 해외여행에 결격사유가 없는 자 4. 그 외 해외파견 프로그램 모집요강에서 정한 지원자격을 충족하는 자",
+     "tr": {
+      "en": "② Students who are eligible to apply for overseas study programs during regular semesters must be enrolled in undergraduate programs at this university and meet any of the following criteria: 1. Have completed at least one semester 2. Have not been disciplined according to the Student Regulations 3. Do not have any disqualifying reasons for traveling abroad 4. Meet all other eligibility requirements specified in the overseas study program recruitment guidelines.",
+      "zh": "② 有资格申请正规学期海外派遣项目的申请人必须是本校本科学生，并满足以下任一条件：1. 已修完至少一个学期；2. 没有根据学生规章受到处分；3. 没有因出国旅行而被禁止的事项；4. 符合海外派遣项目招生简章中规定的其他申请资格。",
+      "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36262",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36262&pageNo=1",
+   "date": "2026-03-10",
+   "hits": 1134,
+   "bodyStatus": "text",
+   "title": "2026. 2학기 국제화(해외파견) 프로그램 추가모집(2차모집) 안내_2026.3.13.~3.17.",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-03-17T23:59",
+   "benefit": {
+    "text": {
+     "ko": "파견학생: 본교 등록금 및 상대교 수업료/기숙사비/식비 등 전액 납부 + 장학금 최대 450만원 지급"
+    },
+    "points": 0,
+    "won": 4500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "다. 신청 접수 기간: 2026. 3. 13.(금) ~ 3. 17.(화)",
+    "benefit": "파견학생: 본교 등록금 및 상대교 수업료/기숙사비/식비 등 전액 납부 + 장학금 최대 450만원 지급"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 혜택은 파견학생: 본교 등록금 및 상대교 수업료/기숙사비/식비 등 전액 납부 + 장학금 최대 450만원 지급이에요. 신청은 3월 17일까지예요."
+   },
+   "terms": [
+    "휴학",
+    "평점평균",
+    "장학금",
+    "자기소개서",
+    "교환학생",
+    "학사정보시스템",
+    "복학",
+    "자퇴",
+    "편입학",
+    "수료"
+   ],
+   "regulation": {
+    "id": "exchange",
+    "title": {
+     "ko": "교환학생 지원 자격",
+     "en": "Eligibility for exchange programs",
+     "zh": "交换生申请资格",
+     "ja": "交換留学の応募資格"
+    },
+    "rule": {
+     "law": "건국대학교 외국대학과의 학생교류에 관한 내규",
+     "no": "2",
+     "article": "자격",
+     "quote": "② 정규학기 해외파견 프로그램에 지원할 수 있는 자는 본교 학부 소속 학생으로 다음 각 호의 자격을 갖추어야 한다. 1. 1학기 이상을 수료한 자 2. 학칙에 의거 징계받은 사실이 없는 자 3. 해외여행에 결격사유가 없는 자 4. 그 외 해외파견 프로그램 모집요강에서 정한 지원자격을 충족하는 자",
+     "tr": {
+      "en": "② Students who are eligible to apply for overseas study programs during regular semesters must be enrolled in undergraduate programs at this university and meet any of the following criteria: 1. Have completed at least one semester 2. Have not been disciplined according to the Student Regulations 3. Do not have any disqualifying reasons for traveling abroad 4. Meet all other eligibility requirements specified in the overseas study program recruitment guidelines.",
+      "zh": "② 有资格申请正规学期海外派遣项目的申请人必须是本校本科学生，并满足以下任一条件：1. 已修完至少一个学期；2. 没有根据学生规章受到处分；3. 没有因出国旅行而被禁止的事项；4. 符合海外派遣项目招生简章中规定的其他申请资格。",
+      "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36261",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36261&pageNo=1",
+   "date": "2026-03-06",
+   "hits": 427,
+   "bodyStatus": "text",
+   "title": "2026. 2학기 국제화(해외파견) 프로그램 추가모집(2차모집) 예정 안내_2026.3.13.~3.17.",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-03-17T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "1. 신청기간: 2026.3.13.(금) ~ 3.17.(화)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 신청은 3월 17일까지예요."
+   },
+   "terms": [
+    "선발",
+    "접수기간"
+   ],
+   "regulation": {
+    "id": "exchange",
+    "title": {
+     "ko": "교환학생 지원 자격",
+     "en": "Eligibility for exchange programs",
+     "zh": "交换生申请资格",
+     "ja": "交換留学の応募資格"
+    },
+    "rule": {
+     "law": "건국대학교 외국대학과의 학생교류에 관한 내규",
+     "no": "2",
+     "article": "자격",
+     "quote": "② 정규학기 해외파견 프로그램에 지원할 수 있는 자는 본교 학부 소속 학생으로 다음 각 호의 자격을 갖추어야 한다. 1. 1학기 이상을 수료한 자 2. 학칙에 의거 징계받은 사실이 없는 자 3. 해외여행에 결격사유가 없는 자 4. 그 외 해외파견 프로그램 모집요강에서 정한 지원자격을 충족하는 자",
+     "tr": {
+      "en": "② Students who are eligible to apply for overseas study programs during regular semesters must be enrolled in undergraduate programs at this university and meet any of the following criteria: 1. Have completed at least one semester 2. Have not been disciplined according to the Student Regulations 3. Do not have any disqualifying reasons for traveling abroad 4. Meet all other eligibility requirements specified in the overseas study program recruitment guidelines.",
+      "zh": "② 有资格申请正规学期海外派遣项目的申请人必须是本校本科学生，并满足以下任一条件：1. 已修完至少一个学期；2. 没有根据学生规章受到处分；3. 没有因出国旅行而被禁止的事项；4. 符合海外派遣项目招生简章中规定的其他申请资格。",
+      "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36260",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36260&pageNo=1",
+   "date": "2026-03-06",
+   "hits": 337,
+   "bodyStatus": "text",
+   "title": "제35기 미래에셋 해외교환 장학생 선발",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36259",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36259&pageNo=1",
+   "date": "2026-03-04",
+   "hits": 494,
+   "bodyStatus": "text",
+   "title": "2026.2학기 국제화(해외파견) 프로그램 면접일정 공지",
+   "titleTr": {},
+   "category": "global",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "면접",
+    "공결",
+    "수료",
+    "증명서",
+    "선발"
+   ],
+   "regulation": {
+    "id": "exchange",
+    "title": {
+     "ko": "교환학생 지원 자격",
+     "en": "Eligibility for exchange programs",
+     "zh": "交换生申请资格",
+     "ja": "交換留学の応募資格"
+    },
+    "rule": {
+     "law": "건국대학교 외국대학과의 학생교류에 관한 내규",
+     "no": "2",
+     "article": "자격",
+     "quote": "② 정규학기 해외파견 프로그램에 지원할 수 있는 자는 본교 학부 소속 학생으로 다음 각 호의 자격을 갖추어야 한다. 1. 1학기 이상을 수료한 자 2. 학칙에 의거 징계받은 사실이 없는 자 3. 해외여행에 결격사유가 없는 자 4. 그 외 해외파견 프로그램 모집요강에서 정한 지원자격을 충족하는 자",
+     "tr": {
+      "en": "② Students who are eligible to apply for overseas study programs during regular semesters must be enrolled in undergraduate programs at this university and meet any of the following criteria: 1. Have completed at least one semester 2. Have not been disciplined according to the Student Regulations 3. Do not have any disqualifying reasons for traveling abroad 4. Meet all other eligibility requirements specified in the overseas study program recruitment guidelines.",
+      "zh": "② 有资格申请正规学期海外派遣项目的申请人必须是本校本科学生，并满足以下任一条件：1. 已修完至少一个学期；2. 没有根据学生规章受到处分；3. 没有因出国旅行而被禁止的事项；4. 符合海外派遣项目招生简章中规定的其他申请资格。",
+      "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36257",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36257&pageNo=1",
+   "date": "2026-02-27",
+   "hits": 421,
+   "bodyStatus": "text",
+   "title": "2026년 봄학기 교내 영어특강 모집 안내",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-03-13T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "3. 접수기간 : 2026. 02. 27.(금) ~ 03. 13.(금)까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 3월 13일까지예요."
+   },
+   "terms": [
+    "특강",
+    "수강신청",
+    "중간고사",
+    "휴강",
+    "재학생",
+    "접수",
+    "선착순",
+    "마감",
+    "접수기간",
+    "대면"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-22-119784",
+   "boardName": "일반공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1790&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=22&BOARD_CATEGORY_NO=&BBS_SEQ=119784&pageNo=1",
+   "date": "2026-02-25",
+   "hits": 237,
+   "bodyStatus": "text",
+   "title": "2026년 건국대학교 글로컬캠퍼스 대학안전관리계획 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026년 건국대학교 글로컬캠퍼스 대학안전관리계획.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "건국대"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36256",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36256&pageNo=1",
+   "date": "2026-02-25",
+   "hits": 401,
+   "bodyStatus": "file",
+   "title": "2026년 상반기 한·미 대학생 연수(WEST) 지원자 모집",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": "2026-03-18T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "나. 신청 기간 : ’26. 2. 11.(수) ~ 3. 18.(수) 17:00 ※이후에는제출불가"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026 상반기 WEST 참가자 모집 포스터.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "2026년 상반기 WEST 참가자 모집 공고문.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 신청은 3월 18일 17시까지예요."
+   },
+   "terms": [
+    "휴학",
+    "학점",
+    "자기소개서",
+    "편입학",
+    "졸업유예",
+    "수료",
+    "재학생",
+    "휴학생",
+    "장학",
+    "증명서"
+   ],
+   "regulation": {
+    "id": "leave",
+    "title": {
+     "ko": "휴학 가능 학기와 신청 시기",
+     "en": "Leave of absence: limit and timing",
+     "zh": "休学:可休学期与申请时间",
+     "ja": "休学:可能な学期数と申請時期"
+    },
+    "quote": "휴학은 재학기간 동안 총 6학기(편입생은 4학기) 가능하며 등록 미필자는 등록기간 내에 한하여 휴학을 할 수 있으며 등록을 필한 자는 중간고사 시행 전에 휴학을 신청해야 한다.",
+    "tr": {
+     "en": "Leave is allowed for a total of 6 semesters (4 for transfer students). Students who have not registered may take leave only within the registration period; registered students must apply before midterm exams.",
+     "zh": "在学期间最多可休学6个学期(插班生4个学期)。未注册者仅限在注册期间内休学,已注册者须在期中考试前申请休学。",
+     "ja": "休学は在学期間中に計6学期(編入生は4学期)まで可能。未登録者は登録期間内に限り休学でき、登録済みの者は中間試験の前に休学を申請しなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 17,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "39",
+     "article": "휴학",
+     "quote": "② 휴학은 1회에 2학기(1년)를 초과할 수 없으나, 휴학 중인 자가 가정사정 등의 사유로 인하여 복학하지 못할 경우 본인의 신청에 의하여 휴학기간을 연장할 수 있다.",
+     "tr": {
+      "en": "② A student may take a leave of absence for no more than one semester (one year), but if a student cannot return due to personal circumstances such as family matters, the period of leave can be extended upon their own request.",
+      "zh": "② 休学不得超过1个学期（1年），但如果因家庭等原因无法复学，经本人申请可延长休学时间。",
+      "ja": "② 休学は1回に限り2学期（1年）を超えることはできないが、休学中の者が家庭事情などの理由により復学できなくなった場合、本人の申請により休学期間を延長することが可能である。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-5-36212",
+   "boardName": "유학생 공지 (留学生公告栏)",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=230&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=5&BOARD_CATEGORY_NO=&BBS_SEQ=36212&pageNo=1",
+   "date": "2026-02-23",
+   "hits": 601,
+   "bodyStatus": "text",
+   "title": "선농문화포럼 주관 2026 리더십아카데미(선농문화포럼 주관 2026 Leadership Academy Program Announcement, 2026领导能力项目)",
+   "titleTr": {},
+   "category": "event",
+   "deadline": "2026-05-29T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "1. 기간: 2026년 3월 6일(금) ~ 2026년 5월 29일(금) (매주 금요일 18:30~20:45)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 신청은 5월 29일까지예요."
+   },
+   "terms": [
+    "통역",
+    "마감",
+    "유학생"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36255",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36255&pageNo=1",
+   "date": "2026-02-13",
+   "hits": 3425,
+   "bodyStatus": "text",
+   "title": "2026. 2학기 국제화(해외파견) 프로그램 참가자 선발 안내_2026.2.25.~3.3.",
+   "titleTr": {},
+   "category": "global",
+   "deadline": "2026-03-03T23:59",
+   "benefit": {
+    "text": {
+     "ko": "파견학생: 본교 등록금 및 상대교 수업료/기숙사비/식비 등 전액 납부 + 장학금 최대 450만원 지급"
+    },
+    "points": 0,
+    "won": 4500000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "다. 신청 접수 기간: 2026. 2. 25.(수) ~ 3. 3.(화)",
+    "benefit": "파견학생: 본교 등록금 및 상대교 수업료/기숙사비/식비 등 전액 납부 + 장학금 최대 450만원 지급"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "교환·해외 관련 공지예요. 혜택은 파견학생: 본교 등록금 및 상대교 수업료/기숙사비/식비 등 전액 납부 + 장학금 최대 450만원 지급이에요. 신청은 3월 3일까지예요."
+   },
+   "terms": [
+    "선발",
+    "휴학",
+    "평점평균",
+    "장학금",
+    "자기소개서",
+    "교환학생",
+    "학사정보시스템",
+    "복학",
+    "자퇴",
+    "편입학"
+   ],
+   "regulation": {
+    "id": "exchange",
+    "title": {
+     "ko": "교환학생 지원 자격",
+     "en": "Eligibility for exchange programs",
+     "zh": "交换生申请资格",
+     "ja": "交換留学の応募資格"
+    },
+    "rule": {
+     "law": "건국대학교 외국대학과의 학생교류에 관한 내규",
+     "no": "2",
+     "article": "자격",
+     "quote": "② 정규학기 해외파견 프로그램에 지원할 수 있는 자는 본교 학부 소속 학생으로 다음 각 호의 자격을 갖추어야 한다. 1. 1학기 이상을 수료한 자 2. 학칙에 의거 징계받은 사실이 없는 자 3. 해외여행에 결격사유가 없는 자 4. 그 외 해외파견 프로그램 모집요강에서 정한 지원자격을 충족하는 자",
+     "tr": {
+      "en": "② Students who are eligible to apply for overseas study programs during regular semesters must be enrolled in undergraduate programs at this university and meet any of the following criteria: 1. Have completed at least one semester 2. Have not been disciplined according to the Student Regulations 3. Do not have any disqualifying reasons for traveling abroad 4. Meet all other eligibility requirements specified in the overseas study program recruitment guidelines.",
+      "zh": "② 有资格申请正规学期海外派遣项目的申请人必须是本校本科学生，并满足以下任一条件：1. 已修完至少一个学期；2. 没有根据学生规章受到处分；3. 没有因出国旅行而被禁止的事项；4. 符合海外派遣项目招生简章中规定的其他申请资格。",
+      "ja": "② 正規学期における海外派遣プログラムへの応募資格を持つ者は、本学の学部所属学生であり、以下の各号のいずれかの資格を備えていること必須である。1. 1学期以上を修了した者 2. 学則に基づき処分を受けたことがない者 3. 海外旅行に欠格事由がない者 4. 海外派遣プログラム募集要項で定められた応募資格を満たす者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=188&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36254",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36254&pageNo=1",
+   "date": "2026-02-09",
+   "hits": 475,
+   "bodyStatus": "text",
+   "title": "2026 주한타이베이대표부 학위과정 및 어학연수 장학생 선발 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학",
+    "선발",
+    "어학연수"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "45-1-36588",
+   "boardName": "AX융합학부 공지사항",
+   "link": "https://ids.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=950&CONTENTS_NO=&SITE_NO=45&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36588&pageNo=1",
+   "date": "2026-01-30",
+   "hits": 577,
+   "bodyStatus": "text",
+   "title": "[(서울)수강신청/(연합전공 및 자기설계전공 필독)]2026학년도 1학기 수강바구니(수강신청) 일정 및 유의사항 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": "2026-03-09T17:00",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "수강인원 초과 교과목 추가 입력 기간은 수강정정 기간 [3. 3.(화) 9:30 ~ 3. 9.(월) 17:00]과 동일하며 위 기간 이후에는 추가 입력이 절대 불가합니다."
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 신청은 3월 9일 17시까지예요."
+   },
+   "terms": [
+    "수강신청",
+    "융합전공",
+    "유의사항",
+    "학점",
+    "학사정보시스템",
+    "수강정정",
+    "시간표",
+    "강의계획서",
+    "부전공",
+    "복학"
+   ],
+   "regulation": {
+    "id": "correction",
+    "title": {
+     "ko": "수강정정",
+     "en": "Course registration changes",
+     "zh": "选课更正",
+     "ja": "履修訂正"
+    },
+    "quote": "수강신청내역을 확인한 결과 오류메시지가 표시된 경우에는 수강정정을 해야 한다.",
+    "tr": {
+     "en": "If an error message appears when you check your registered courses, you must correct your registration.",
+     "zh": "确认选课记录时如显示错误信息,必须进行选课更正。",
+     "ja": "履修登録内容を確認してエラーメッセージが表示された場合は、履修訂正をしなければならない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 9,
+    "year": 2026
+   },
+   "aiPending": true
+  },
+  {
+   "id": "45-1-36587",
+   "boardName": "AX융합학부 공지사항",
+   "link": "https://ids.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=950&CONTENTS_NO=&SITE_NO=45&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36587&pageNo=1",
+   "date": "2026-01-30",
+   "hits": 882,
+   "bodyStatus": "text",
+   "title": "[수강신청(필독)] 2026학년도 1학기 전공별 교과목 및 과목번호 안내",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": "2026-02-02T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "개설된 교과목을 확인하여 수강신청하여 주시기 바랍니다. 2.2. 부터 조회가능"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2. 서울_연합전공(반려동물,융합치유,도시디자인,빅데이터) 강의시간표 안내.xlsx"
+    }
+   ],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 신청은 2월 2일까지예요."
+   },
+   "terms": [
+    "수강신청",
+    "학수번호",
+    "학점",
+    "시간표",
+    "분반",
+    "강의계획서",
+    "전공선택",
+    "부전공",
+    "융합전공",
+    "캡스톤디자인"
+   ],
+   "regulation": {
+    "id": "class-period",
+    "title": {
+     "ko": "수업 교시",
+     "en": "Class periods",
+     "zh": "课时",
+     "ja": "授業時限"
+    },
+    "quote": "수업시간의 단위는 교시로 표시하며 1개 교시는 30분간(야간강좌 개설학과는 45분간)으로 한다.",
+    "tr": {
+     "en": "Class time is counted in periods, and one period is 30 minutes (45 minutes for departments offering evening courses).",
+     "zh": "上课时间以课时为单位,1个课时为30分钟(开设夜间课程的学科为45分钟)。",
+     "ja": "授業時間の単位は時限で表し、1時限は30分(夜間講座を開設する学科は45分)とする。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36253",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36253&pageNo=1",
+   "date": "2026-01-29",
+   "hits": 655,
+   "bodyStatus": "image",
+   "title": "2026년 한미 첨단분야 청년교류 지원사업 제5기 장학생 선발 협조 요청",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "본문이 이미지나 첨부파일로만 올라와 내용을 읽지 못했습니다. 원문을 확인해 주세요.",
+    "en": "The notice body is only an image or attachment, so it could not be read. Please check the original.",
+    "zh": "公告正文仅为图片或附件,无法读取。请查看原文。",
+    "ja": "本文が画像または添付ファイルのみのため読み取れませんでした。原文をご確認ください。"
+   },
+   "terms": [
+    "장학",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36252",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36252&pageNo=1",
+   "date": "2026-01-08",
+   "hits": 774,
+   "bodyStatus": "text",
+   "title": "2026년 RISE 신입생 영어특별과정 모집",
+   "titleTr": {},
+   "category": "etc",
+   "deadline": null,
+   "benefit": {
+    "text": {
+     "ko": "학기별 수료 장학금 50,000원, 총 150,000원 지급"
+    },
+    "points": 0,
+    "won": 150000
+   },
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "benefit": "1) 학기별 수료 장학금 50,000원, 총 150,000원 지급"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "학교에서 알리는 공지예요. 혜택은 학기별 수료 장학금 50,000원, 총 150,000원 지급이에요."
+   },
+   "terms": [
+    "장학금",
+    "특강",
+    "수강신청",
+    "공강",
+    "재수강",
+    "출석",
+    "수료",
+    "장학",
+    "원격수업",
+    "선착순"
+   ],
+   "regulation": {
+    "id": "attendance",
+    "title": {
+     "ko": "출석과 시험 응시 자격",
+     "en": "Attendance and exam eligibility",
+     "zh": "出勤与考试资格",
+     "ja": "出席と試験の受験資格"
+    },
+    "quote": "수강 신청한 전 과목에 대하여 매 시간 출석하여야 하며 정당한 사유 없이 당해 학기 총 수업시간의 1/3 이상을 결석하는 경우 그 교과목 시험에 응시할 자격이 없다.",
+    "tr": {
+     "en": "You must attend every class for all registered courses; if you are absent for one third or more of the semester's total class hours without a valid reason, you are not eligible to take that course's exams.",
+     "zh": "所有已选课程均须每节课出勤;无正当理由缺勤达到本学期总课时三分之一以上者,无资格参加该课程考试。",
+     "ja": "履修登録した全科目に毎時間出席しなければならず、正当な理由なく当該学期の総授業時間の1/3以上欠席した場合、その科目の試験を受ける資格がない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "28",
+     "article": "시험응시자격 등",
+     "quote": "① 학생은 당해 교과목 총수업시간수의 3분의 1 이상 결석하면 그 교과목의 시험에 응할 자격이 없다.",
+     "tr": {
+      "en": "① A student is not eligible to take an exam in a course if they have missed more than one-third of the total class hours for that course.",
+      "zh": "① 学生若在某门课程中缺勤超过该课程总授课时数的三分之一，则不具备参加该课程考试的资格。",
+      "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-1-119759",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119759&pageNo=1",
+   "date": "2026-01-07",
+   "hits": 5100,
+   "bodyStatus": "text",
+   "title": "건국사랑(GLOCAL) 장학 변경 안내(글로컬희망장학)",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": "2026-06-01T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "2026.1학기부터 국가장학금1유형 승인자에 한해 별도의 신청없이 장학부서에서 선감면 또는 계좌이체"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "장학 관련 공지예요. 신청은 6월 1일까지예요."
+   },
+   "terms": [
+    "장학",
+    "장학금",
+    "재학생",
+    "국가장학금",
+    "교내장학금",
+    "선발"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "2-19-119840",
+   "boardName": "취업/창업",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1770&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=19&BOARD_CATEGORY_NO=&BBS_SEQ=119840&pageNo=1",
+   "date": "2026-01-02",
+   "hits": 857,
+   "bodyStatus": "text",
+   "title": "충주 청년 창업 아이디어 캠프 참가자 모집 안내",
+   "titleTr": {},
+   "category": "career",
+   "deadline": "2026-01-16T17:30",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "*접수기간: 2026. 1. 16.(금) 17시 30분 까지"
+   },
+   "evidenceVerified": true,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "충주 청년 창업 아이디어 캠프 참가신청서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "취업·창업 관련 공지예요. 신청은 1월 16일 17시 30분까지예요."
+   },
+   "terms": [
+    "창업",
+    "건국대",
+    "이음교육시스템",
+    "학번",
+    "접수",
+    "접수기간",
+    "개인정보",
+    "동의서"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36251",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36251&pageNo=1",
+   "date": "2025-12-30",
+   "hits": 531,
+   "bodyStatus": "file",
+   "title": "2026-2027 브루나이 정부초청 장학생 선발 안내",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "2026-2027 브루나이 정부초청 장학생 선발 안내.pdf"
+    }
+   ],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학",
+    "선발",
+    "2차 인증"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "45-1-36586",
+   "boardName": "AX융합학부 공지사항",
+   "link": "https://ids.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=950&CONTENTS_NO=&SITE_NO=45&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36586&pageNo=1",
+   "date": "2025-12-17",
+   "hits": 321,
+   "bodyStatus": "text",
+   "title": "[홍보] 2025학년도 KINO교육과정 우수사례 UCC 공모전 진행 안내 및 홍보 협조 요청(기간연장)",
+   "titleTr": {},
+   "category": "contest",
+   "deadline": "2026-01-16T23:59",
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {
+    "deadline": "5. 접수 기간: 2025. 12. 18.(목) ~ 2026. 1. 16.(금)"
+   },
+   "evidenceVerified": true,
+   "readFrom": [],
+   "summary": {
+    "ko": "공모전·대외활동 관련 공지예요. 신청은 1월 16일까지예요."
+   },
+   "terms": [
+    "공모전",
+    "장학금",
+    "건국대",
+    "재학생",
+    "장학",
+    "접수",
+    "접수기간"
+   ],
+   "regulation": null,
+   "aiPending": true
+  },
+  {
+   "id": "2-1-119751",
+   "boardName": "장학공지",
+   "link": "https://www.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1750&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=119751&pageNo=1",
+   "date": "2025-12-16",
+   "hits": 3657,
+   "bodyStatus": "text",
+   "title": "[국가근로] 국가근로장학금 관련 자주 묻는 질문(FAQ)",
+   "titleTr": {},
+   "category": "scholarship",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [
+    {
+     "kind": "file",
+     "name": "[학생용] 2026년도 국가근로장학금 대학생 가이드북.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "[참고] 2026년도 한국장학재단 국가근로장학금 FAQ.pdf"
+    },
+    {
+     "kind": "file",
+     "name": "[양식] 국가근로 중도포기 사유서.hwp"
+    },
+    {
+     "kind": "file",
+     "name": "[양식] 출근부 미입력 사유서.hwp"
+    }
+   ],
+   "summary": {
+    "ko": "장학 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "장학금",
+    "근로장학",
+    "장학",
+    "휴학",
+    "학사정보시스템",
+    "시간표",
+    "공강",
+    "전공필수",
+    "전공선택",
+    "휴강"
+   ],
+   "regulation": {
+    "id": "scholarship",
+    "title": {
+     "ko": "장학생 자격 제한",
+     "en": "Scholarship eligibility limits",
+     "zh": "奖学金资格限制",
+     "ja": "奨学生の資格制限"
+    },
+    "rule": {
+     "law": "GLOCAL(글로컬)캠퍼스 장학규정",
+     "no": "8",
+     "article": "자격 제한",
+     "quote": "① 다음 각 호의 1에 해당되는 자는 장학생 선발에서 제외한다. 1. 학칙에 의거하여 징계를 받은 자 2. 8학기를 초과한 자. 다만, 복수학위 프로그램, 프로그램성 장학에 선발된 자, 성인·재직자 전형은 예외로 한다. 3. 장학금 지급 목적을 달성할 수 없다고 판단되는 자",
+     "tr": {
+      "en": "① Students who fall under any of the following categories are excluded from scholarship selection: 1. Those who have been disciplined according to the Student Regulations 2. Those who have exceeded eight semesters. However, students selected for dual-degree programs, program-specific scholarships, adult/reemployed applicant programs are exceptions. 3. Those whose purpose of receiving a scholarship cannot be fulfilled.",
+      "zh": "① 符合以下任一情况的学生不得参与奖学金选拔：1. 根据学生规章受到处分者；2. 超过8学期者。但双学位项目、项目型奖学金及成人/在职人员招生者除外；3. 判定无法实现奖学金发放目的者。",
+      "ja": "① 以下の各号の1に該当する者は奨学金選考から除外される。1. 学則に基づき処分を受けた者 2. 8学期を超えた者。ただし、双学位プログラム、プログラム性奨学金に選ばれた者、成人・再職者入試は例外とする。3. 奨学金支給の目的を達成することができないと判断される者"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=371&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
+  },
+  {
+   "id": "7-1-36249",
+   "boardName": "국제교육원 공지사항",
+   "link": "https://int.kku.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=80&CONTENTS_NO=&SITE_NO=7&P_TAB_NO=&TAB_NO=&BOARD_SEQ=1&BOARD_CATEGORY_NO=&BBS_SEQ=36249&pageNo=1",
+   "date": "2025-12-10",
+   "hits": 742,
+   "bodyStatus": "text",
+   "title": "2025년 겨울방학 일본 니시큐슈대 단기연수(우리대학 방문) 프로그램 면접일정 안내",
+   "titleTr": {},
+   "category": "event",
+   "deadline": null,
+   "benefit": null,
+   "eligibility": null,
+   "events": [],
+   "hours": null,
+   "evidence": {},
+   "evidenceVerified": null,
+   "readFrom": [],
+   "summary": {
+    "ko": "행사·특강 관련 공지예요. 자세한 내용은 원문을 확인해 주세요."
+   },
+   "terms": [
+    "면접",
+    "방학",
+    "공결"
+   ],
+   "regulation": {
+    "id": "attendance",
+    "title": {
+     "ko": "출석과 시험 응시 자격",
+     "en": "Attendance and exam eligibility",
+     "zh": "出勤与考试资格",
+     "ja": "出席と試験の受験資格"
+    },
+    "quote": "수강 신청한 전 과목에 대하여 매 시간 출석하여야 하며 정당한 사유 없이 당해 학기 총 수업시간의 1/3 이상을 결석하는 경우 그 교과목 시험에 응시할 자격이 없다.",
+    "tr": {
+     "en": "You must attend every class for all registered courses; if you are absent for one third or more of the semester's total class hours without a valid reason, you are not eligible to take that course's exams.",
+     "zh": "所有已选课程均须每节课出勤;无正当理由缺勤达到本学期总课时三分之一以上者,无资格参加该课程考试。",
+     "ja": "履修登録した全科目に毎時間出席しなければならず、正当な理由なく当該学期の総授業時間の1/3以上欠席した場合、その科目の試験を受ける資格がない。"
+    },
+    "source": "2026학년도 학사요람 · 학사 안내",
+    "sourceTr": {
+     "en": "2026 Academic Handbook · Academic Guide",
+     "zh": "2026学年度学事要览 · 学事指南",
+     "ja": "2026年度 学事要覧 · 学事案内"
+    },
+    "page": 11,
+    "year": 2026,
+    "rule": {
+     "law": "건국대학교 학칙",
+     "no": "28",
+     "article": "시험응시자격 등",
+     "quote": "① 학생은 당해 교과목 총수업시간수의 3분의 1 이상 결석하면 그 교과목의 시험에 응할 자격이 없다.",
+     "tr": {
+      "en": "① A student is not eligible to take an exam in a course if they have missed more than one-third of the total class hours for that course.",
+      "zh": "① 学生若在某门课程中缺勤超过该课程总授课时数的三分之一，则不具备参加该课程考试的资格。",
+      "ja": "① 学生が当該科目の総講義時間数の3分の1以上欠席した場合、その科目の試験に応じる資格がない。"
+     },
+     "url": "https://rule.konkuk.ac.kr/lmxsrv/law/lawDetail.do?SEQ=409&LAWGROUP=1&PAGE=1",
+     "checked": "2026-12-07"
+    }
+   },
+   "aiPending": true
   }
  ]
 }/*JSON-END*/;

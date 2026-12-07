@@ -23,6 +23,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 from datetime import datetime
@@ -579,7 +581,9 @@ def build_prompt(s: dict, rev: dict | None = None) -> str:
         crit_re_p = re.compile(r'최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|과제|팀플|조별|발표|퀴즈|지각|지루|별로|후회|힘들|소감문|보고서|호불호|독학|불리|암기|⭐[12]|⭐3\.[0-5]')
         crits_p = [r for r in raw_revs if crit_re_p.search(r)]
         rest_p = [r for r in raw_revs if not crit_re_p.search(r)]
-        ordered_revs = (crits_p + rest_p)[:35]
+        if raw_revs:
+            lines.append(f"[수강평 통계] 총 {len(raw_revs)}건 중 주의/부담 언급 {len(crits_p)}건 · 일반/긍정 {len(rest_p)}건")
+        ordered_revs = (crits_p + rest_p)[:80]
         for rv in ordered_revs:
             lines.append(f"- 수강평: {rv[:600]}")
     return '\n'.join(lines)
@@ -2092,7 +2096,7 @@ function openDetail(key) {{
   const off = allOfferingsByKey.get(key);
   const etSearchUrl = getEtUrl(item);
   const renderQuoteList = (arr, emptyMsg) => arr.length
-    ? arr.map(e => `<div class="angle-quote">"${{esc(e.text)}}"${{e.prof || e.rating ? `<div style="margin-top:3px;font-size:11px;color:var(--muted)">— ${{esc(e.prof || '미상')}}${{e.rating != null ? ' · ★ ' + e.rating : ''}}</div>` : ''}}</div>`).join('')
+    ? arr.map(e => `<div class="angle-quote" data-prof="${{esc(e.prof || '')}}">"${{esc(e.text)}}"${{e.prof || e.rating ? `<div style="margin-top:3px;font-size:11px;color:var(--muted)">— ${{esc(e.prof || '미상')}}${{e.rating != null ? ' · ★ ' + e.rating : ''}}</div>` : ''}}</div>`).join('')
     : `<div style="font-size:12px;color:var(--muted)">${{emptyMsg}}</div>`;
 
   const lvlLabel = (l) => (l === 'danger' ? '위험' : (l === 'warn' ? '주의' : (l === 'ok' ? '양호' : '근거')));
@@ -2156,8 +2160,35 @@ function openDetail(key) {{
     </div>
     ${{examMeta ? `<div class="modal-sec" style="border-color:rgba(99,102,241,0.32)"><h3>${{ICO.file}} 시험정보 보유 현황 (사전 요약)</h3><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px"><span>등록된 시험정보: <b>${{fmtExamMetaStr(examMeta)}}</b></span><a class="et-btn" href="${{etSearchUrl}}" target="_blank" rel="noopener">에타 시험정보 직접 확인 ↗</a></div></div>` : ''}}
     <div class="modal-sec">
-      <h3>${{ICO.chat}} 다각도 수강평 분석 (${{angles.total}}건)</h3>
-      <div class="angle-grid">
+      <h3>${{ICO.chat}} 다각도 수강평 전체 분석 (${{angles.total}}건)</h3>
+      ${{(() => {{
+        const tot = Math.max(1, angles.total);
+        const pCrit = Math.round(angles.crit.length / tot * 100);
+        const pTip = Math.round(angles.tip.length / tot * 100);
+        const pPos = Math.max(0, 100 - pCrit - pTip);
+        const allRevTxt = [...angles.crit, ...angles.tip, ...angles.pos].map(x => x.text || '');
+        const kwList = [['과제', /과제|레포트|보고서/], ['팀플·조모임', /팀플|조별|조원|조모임/], ['시험', /시험|중간|기말|퀴즈/], ['출결', /출결|출석|호명|전자출결/], ['학점·성적', /학점|성적|에이플|A\+|꿀/], ['실습·코딩', /실습|코딩|로봇|프로젝트/], ['발표', /발표|피피티|PPT/], ['족보', /족보/]];
+        const kwChips = kwList.map(([lbl, re]) => [lbl, allRevTxt.filter(t => re.test(t)).length]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+        const revProfs = [...new Set([...angles.crit, ...angles.tip, ...angles.pos].map(x => x.prof).filter(Boolean))];
+        return angles.total > 0 ? `<div style="margin-bottom:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;gap:8px;flex-wrap:wrap">
+            <span style="color:var(--danger-txt)">단점·경고 ${{angles.crit.length}}건 (${{pCrit}}%)</span>
+            <span style="color:var(--amber)">조건·팁 ${{angles.tip.length}}건 (${{pTip}}%)</span>
+            <span style="color:var(--accent-txt)">긍정 ${{angles.pos.length}}건 (${{pPos}}%)</span>
+          </div>
+          <div style="display:flex;height:7px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,0.06)">
+            <i style="width:${{pCrit}}%;background:var(--danger)"></i>
+            <i style="width:${{pTip}}%;background:var(--amber)"></i>
+            <i style="width:${{pPos}}%;background:var(--accent)"></i>
+          </div>
+          ${{kwChips.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><span style="font-size:11.5px;color:var(--muted);font-weight:700">빈출 키워드:</span>${{kwChips.map(([l, n]) => `<span class="b">${{l}} ${{n}}건</span>`).join('')}}</div>` : ''}}
+          ${{angles.total >= 4 ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <input type="search" id="modalRevSearch" placeholder="수강평 내용 검색 (예: 족보, 팀플, 과제)…" oninput="filterModalRevs()" style="flex:1;min-width:170px;padding:5px 9px;border-radius:8px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--text);font-size:12px">
+            ${{revProfs.length > 1 ? `<select id="modalRevProf" onchange="filterModalRevs()" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--text);font-size:12px"><option value="all">교수 전체 (${{revProfs.length}}명)</option>${{revProfs.map(p => `<option value="${{esc(p)}}">${{esc(p)}}</option>`).join('')}}</select>` : ''}}
+          </div>` : ''}}
+        </div>` : '';
+      }})()}}
+      <div class="angle-grid" id="modalAngleGrid">
         <div class="angle-col warn"><b style="color:var(--danger-txt);font-size:12.5px;display:inline-flex;align-items:center;gap:4px">${{ICO.thumbDown}} 단점 · 경고 (${{angles.crit.length}})</b>${{renderQuoteList(angles.crit, '수집된 비판 후기 없음')}}</div>
         <div class="angle-col tip"><b style="color:var(--amber);font-size:12.5px;display:inline-flex;align-items:center;gap:4px">${{ICO.info}} 수강 조건 · 팁 (${{angles.tip.length}})</b>${{renderQuoteList(angles.tip, '추가 조건 팁 없음')}}</div>
         <div class="angle-col pos"><b style="color:var(--accent-txt);font-size:12.5px;display:inline-flex;align-items:center;gap:4px">${{ICO.thumbUp}} 긍정 평가 (${{angles.pos.length}})</b>${{renderQuoteList(angles.pos, '수집된 호평 후기 없음')}}</div>
@@ -2211,6 +2242,16 @@ function openCompareModal() {{
     }}).join('')}}</div>`;
   document.getElementById('compareModal').classList.add('open');
   document.body.classList.add('modal-open');
+}}
+
+function filterModalRevs() {{
+  const q = (document.getElementById('modalRevSearch')?.value || '').trim().toLowerCase();
+  const p = document.getElementById('modalRevProf')?.value || 'all';
+  document.querySelectorAll('#modalAngleGrid .angle-quote').forEach((el) => {{
+    const matchP = p === 'all' || (el.dataset.prof || '') === p;
+    const matchQ = !q || el.textContent.toLowerCase().includes(q);
+    el.style.display = (matchP && matchQ) ? '' : 'none';
+  }});
 }}
 
 function closeModals() {{
@@ -2886,15 +2927,20 @@ def _atomic_write(path: Path, text: str) -> None:
     tmp = path.parent / f"{path.name}.{os.getpid()}.{time.time_ns()}.tmp"
     tmp.write_text(text, encoding='utf-8')
     try:
-        for attempt in range(8):
+        for attempt in range(12):
             try:
                 tmp.replace(path)
                 return
-            except PermissionError:
-                if attempt == 7:
-                    path.write_text(text, encoding='utf-8')
-                    return
-                time.sleep(0.1 * (attempt + 1))
+            except (PermissionError, OSError):
+                if attempt >= 8:
+                    try:
+                        path.write_text(text, encoding='utf-8')
+                        return
+                    except (PermissionError, OSError):
+                        pass
+                if attempt == 11:
+                    raise
+                time.sleep(0.15 * (attempt + 1))
     finally:
         if tmp.exists():
             try:
@@ -3005,6 +3051,18 @@ def main(argv=None) -> int:
     ai = None
     if not args.no_ai and not args.cached_only:
         cand = gp.Ollama(args.model, think=False, timeout=180)
+        if not cand.alive():
+            ol_exe = shutil.which('ollama') or str(Path.home() / 'AppData' / 'Local' / 'Programs' / 'Ollama' / 'ollama.exe')
+            if ol_exe and Path(ol_exe).is_file():
+                try:
+                    creationflags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0
+                    subprocess.Popen([ol_exe, 'serve'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=creationflags)
+                    for _ in range(10):
+                        time.sleep(0.5)
+                        if cand.alive():
+                            break
+                except Exception:
+                    pass
         if cand.alive() and cand.has_model():
             ai = cand
         elif cand.alive():
