@@ -166,10 +166,6 @@ def load_reviews_index() -> tuple[dict[tuple[str, str], dict], dict[str, list[di
                     if rt and rt not in seen_r and not bad_rev_re.search(rt):
                         seen_r.add(rt)
                         cur['reviews'].append(rt)
-                if len(cur['reviews']) > 100:
-                    crits = [r for r in cur['reviews'] if crit_hint_re.search(r)]
-                    others = [r for r in cur['reviews'] if not crit_hint_re.search(r)]
-                    cur['reviews'] = (crits[:50] + others[:50])[:100]
                 by_np[(nn, np)] = cur
         except Exception:
             continue

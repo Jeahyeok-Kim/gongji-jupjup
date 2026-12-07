@@ -549,8 +549,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const haveNp = new Set();
         const haveNames = new Set();
         const forceAll = Boolean(msg.force);
+        let fullCount = 0;
         for (const [k, v] of Object.entries(all)) {
           if (!k.startsWith('rev:') || !v?.name) continue;
+          if (v.fullRevChecked) fullCount += 1;
           const isComplete = forceAll
             ? Boolean(v.fullRevChecked && v.examMeta?.checked)
             : Boolean(v.fullRevChecked);
@@ -560,7 +562,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           haveNames.add(nn);
           haveNp.add(`${nn}|${np}`);
         }
-        const searched = new Set((msg.resetSearched || forceAll) ? [] : (all.etSearched || []));
+        const searched = new Set((msg.resetSearched || forceAll || fullCount === 0) ? [] : (all.etSearched || []));
         const scope = msg.scope || 'all';
         const mineSet = new Set();
         const otherSet = new Set();

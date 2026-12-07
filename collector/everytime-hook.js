@@ -271,7 +271,7 @@
       const rootReviews = isExamEndpoint ? [] : [...doc.querySelectorAll('article, review')]
         .map((a) => String(a.getAttribute('text') || a.getAttribute('comment') || a.textContent || '').replace(/\s+/g, ' ').trim())
         .filter((t) => t.length >= 4)
-        .slice(0, 8);
+        .slice(0, 500);
       const parseXmlExamMeta = (scopeEl) => {
         const exEls = [...scopeEl.querySelectorAll('exam, examInfo' + (isExamEndpoint ? ', article, item' : ''))];
         if (!exEls.length) return isExamEndpoint ? { total: 0, mid: 0, final: 0, latestTerm: '', maxLikes: 0, checked: true } : null;
@@ -302,7 +302,7 @@
         const localReviews = [...el.querySelectorAll('article, review')]
           .map((a) => String(a.getAttribute('text') || a.getAttribute('comment') || a.textContent || '').replace(/\s+/g, ' ').trim())
           .filter((t) => t.length >= 4)
-          .slice(0, 8);
+          .slice(0, 500);
         const details = {};
         for (const attr of ['homework', 'team', 'grade', 'attendance', 'exam']) {
           const val = el.getAttribute(attr);
@@ -501,36 +501,69 @@
       const patched = etDetailTpl ? patchReqParams(etDetailTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i) : null;
       const res = await replayTemplate(etDetailTpl, patched, meta);
       let anyArticleOk = false;
-      if (!res?.blocked && etArticleTpl && etArticleTpl !== etDetailTpl) {
-        const aPatched = patchReqParams(etArticleTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i);
+      const seenPageSig = new Set();
+      const artTpl = etArticleTpl || etDetailTpl;
+      if (!res?.blocked && artTpl) {
+        const aPatched = patchReqParams(artTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i);
         if (aPatched) {
           const bump = patchReqParams({ url: aPatched.url, body: aPatched.body }, /^(?:limit|num|size)$/i, '50');
           const baseTpl = bump || aPatched;
+          const addOrSetParam = (tplObj, key, val) => {
+            const p = patchReqParams(tplObj, new RegExp(`^${key}$`, 'i'), val);
+            if (p) return p;
+            if (artTpl.method === 'GET' || !tplObj.body) {
+              const u = new URL(tplObj.url, location.href);
+              u.searchParams.set(key, val);
+              return { url: u.href, body: tplObj.body || '' };
+            }
+            if (tplObj.body.trim().startsWith('{')) {
+              try {
+                const obj = JSON.parse(tplObj.body);
+                obj[key] = /^\d+$/.test(val) ? Number(val) : val;
+                return { url: tplObj.url, body: JSON.stringify(obj) };
+              } catch {}
+            }
+            const sp = new URLSearchParams(tplObj.body);
+            sp.set(key, val);
+            return { url: tplObj.url, body: sp.toString() };
+          };
           const hasPageParam = /[?&]page=\d+|"page"\s*:/i.test(baseTpl.url + ' ' + baseTpl.body);
           if (hasPageParam) {
-            for (let pg = 1; pg <= 25; pg++) {
-              const paged = patchReqParams({ url: baseTpl.url, body: baseTpl.body }, /^page$/i, String(pg)) || (pg === 1 ? baseTpl : null);
-              if (!paged) break;
-              const aRes = await replayTemplate(etArticleTpl, paged, meta);
+            for (let pg = 1; pg <= 30; pg++) {
+              const paged = addOrSetParam(baseTpl, 'page', String(pg));
+              const aRes = await replayTemplate(artTpl, paged, meta);
               if (aRes?.ok) anyArticleOk = true;
-              const gotN = aRes?.items?.[0]?.reviews?.length || 0;
-              if (aRes?.blocked || gotN < 20) break;
+              const revs = aRes?.items?.[0]?.reviews || [];
+              const sig = revs.slice(0, 3).join('|');
+              if (aRes?.blocked || revs.length === 0 || (sig && seenPageSig.has(sig))) break;
+              if (sig) seenPageSig.add(sig);
+              if (revs.length < 15) break;
               await new Promise((r) => setTimeout(r, 30));
             }
           } else {
-            for (let off = 0; off <= 500; off += 50) {
-              const paged = patchReqParams({ url: baseTpl.url, body: baseTpl.body }, /^(?:offset|start)$/i, String(off)) || (off === 0 ? baseTpl : null);
-              if (!paged) break;
-              const aRes = await replayTemplate(etArticleTpl, paged, meta);
+            let off = 0;
+            for (let iter = 0; iter < 30 && off <= 1000; iter++) {
+              const paged = off === 0
+                ? baseTpl
+                : addOrSetParam(baseTpl, /[?&]start=/i.test(baseTpl.url + baseTpl.body) ? 'start' : 'offset', String(off));
+              const aRes = await replayTemplate(artTpl, paged, meta);
               if (aRes?.ok) anyArticleOk = true;
-              const gotN = aRes?.items?.[0]?.reviews?.length || 0;
-              if (aRes?.blocked || gotN < 20) break;
+              const revs = aRes?.items?.[0]?.reviews || [];
+              const sig = revs.slice(0, 3).join('|');
+              if (aRes?.blocked || revs.length === 0 || (sig && seenPageSig.has(sig))) break;
+              if (sig) seenPageSig.add(sig);
+              if (revs.length < 15) break;
+              off += revs.length;
               await new Promise((r) => setTimeout(r, 30));
             }
           }
         }
       }
-      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res, ok: Boolean(res?.ok || anyArticleOk) }, location.origin);
+      const allOk = Boolean(res?.ok || anyArticleOk);
+      if (!res?.blocked && allOk && artTpl) {
+        postReviews([{ id: idVal, name: meta.name || '', prof: meta.prof || '', fullRevChecked: true, reviews: [] }]);
+      }
+      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res, ok: allOk }, location.origin);
     } else if (type === 'etApiExam') {
       const patched = etExamTpl ? patchReqParams(etExamTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, String(ev.data.id || ''), /\/lecture\/\d+/i) : null;
       const res = await replayTemplate(etExamTpl, patched, { id: ev.data.id, name: ev.data.name, prof: ev.data.prof });

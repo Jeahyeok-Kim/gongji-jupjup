@@ -258,7 +258,7 @@
         const k = `${name}|${prof}`;
         if (!seen.has(k)) {
           seen.add(k);
-          out.push({ id: cardId, name, prof, rating, details: {}, reviews: revEls.slice(0, 6), source: 'everytime_dom_list' });
+          out.push({ id: cardId, name, prof, rating, details: {}, reviews: revEls.slice(0, 500), source: 'everytime_dom_list' });
         }
       }
     });
@@ -278,7 +278,7 @@
         prof: '',
         rating: null,
         details: { origin: 'addcampus' },
-        reviews: [...new Set(snippets)].slice(0, 8),
+        reviews: [...new Set(snippets)].slice(0, 500),
         source: 'addcampus_dom'
       });
     }

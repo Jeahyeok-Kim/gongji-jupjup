@@ -6,16 +6,16 @@
   const DATA = /*JSON-START*/{
  "meta": {
   "source": "pipeline",
-  "generatedAt": "2026-12-07 20:53",
+  "generatedAt": "2026-12-08 01:32",
   "model": "qwen3:8b",
   "note": "AI가 만든 요약·번역입니다. 근거 문장이 원문에 없는 값은 버렸습니다.",
   "keep": {
    "months": 6,
    "days": null,
-   "since": "2026-06-07"
+   "since": "2026-06-08"
   },
   "stats": {
-   "collected": 1691,
+   "collected": 1304,
    "processed": 861,
    "fromCache": 859,
    "failed": 0,
