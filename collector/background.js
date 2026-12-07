@@ -22,6 +22,9 @@ const errText = (e) => String(e?.message ?? e);
 // 작업 상태를 바꾸는 일은 한 번에 하나씩 (탭 닫힘·수집 끝·감시 알람이 동시에 와도 꼬이지 않게)
 let chain = Promise.resolve();
 const serial = (fn) => (chain = chain.then(fn, fn).catch((e) => console.warn('공지 줍줍 수집기:', e)));
+// 서버 전송은 공지/KIS/에타 수집과 별개로 직렬화해 동시 수집·전송이 서로 막지 않게 한다
+let deliverChain = Promise.resolve();
+const deliverSerial = (fn) => (deliverChain = deliverChain.then(fn, fn).catch((e) => console.warn('공지 줍줍 전송:', e)));
 
 // ---------- 예약 ----------
 async function schedule() {
@@ -126,7 +129,7 @@ async function finishJob(job) {
   await chrome.storage.local.remove('job');
   const { pending = {} } = await getLocal('pending');
   let delivery = null;
-  if (KINDS.some((k) => pending[k])) delivery = await deliver(false);
+  if (KINDS.some((k) => pending[k])) delivery = await deliverSerial(() => deliver(false));
   await refreshBadge();
   // 직접 누른 수집은 팝업을 보고 있으니 알리지 않는다
   if (added > 0 && job.reason !== 'manual') await notifyNew(added, titles, delivery);
@@ -259,10 +262,10 @@ async function watchdog() {
 
 // ---------- 전달 ----------
 async function markPending(kind, scheduleNow = true) {
-  const { pending = {}, job } = await getLocal(['pending', 'job']);
+  const { pending = {} } = await getLocal('pending');
   pending[kind] = true;
   await setLocal({ pending });
-  if (scheduleNow && !job) await chrome.alarms.create('deliver', { delayInMinutes: 0.5 });
+  if (scheduleNow) await chrome.alarms.create('deliver', { delayInMinutes: 0.35 });
 }
 
 function toDataUrl(text) {
@@ -362,10 +365,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     } else if (alarm.name === 'serverWatch') {
       await checkServerWatch();
     } else if (alarm.name === 'deliver') {
-      await serial(async () => {
-        const { job } = await getLocal('job');
-        if (!job) await deliver(false);
-      });
+      await deliverSerial(() => deliver(false));
     }
   } catch (e) {
     console.warn('공지 줍줍 수집기:', e);
@@ -385,7 +385,7 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     const sylOld = changes['syl:status']?.oldValue;
     if (sylOld?.state === 'running' && (sylNew?.state === 'ok' || (sylNew?.state === 'stopped' && (sylNew?.okCount || 0) > 0))) {
       await markPending('syllabi', false);
-      await serial(async () => {
+      await deliverSerial(async () => {
         const out = await deliver(false, 'syllabi');
         const hit = out?.items?.find((i) => i.kind === 'syllabi');
         if (hit?.via === 'server') {
@@ -474,9 +474,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         await serial(cancelJob);
         sendResponse({ ok: true });
       } else if (msg?.type === 'deliverNow') {
-        sendResponse({ ok: true, delivery: await deliver(true) });
+        sendResponse({ ok: true, delivery: await deliverSerial(() => deliver(true)) });
       } else if (msg?.type === 'export') {
-        sendResponse({ ok: true, delivery: await deliver(true, msg.kind, true) });
+        sendResponse({ ok: true, delivery: await deliverSerial(() => deliver(true, msg.kind, true)) });
       } else if (msg?.type === 'openApp') {
         await openWebApp();
         sendResponse({ ok: true });
@@ -504,7 +504,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       } else if (msg?.type === 'everytimeReviewSync') {
         const ping = await pingServer();
         if (ping.ok && msg.immediate) {
-          await serial(() => deliver(msg.runAi ? 'ai' : false, 'reviews'));
+          await deliverSerial(() => deliver(msg.runAi ? 'ai' : false, 'reviews'));
         } else {
           await markPending('reviews', ping.ok);
         }
@@ -548,16 +548,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         }
         const haveNp = new Set();
         const haveNames = new Set();
+        const forceAll = Boolean(msg.force);
         for (const [k, v] of Object.entries(all)) {
           if (!k.startsWith('rev:') || !v?.name) continue;
-          const hasRich = (v.reviews?.length > 0 || Object.keys(v.details || {}).length > 0);
-          if (!hasRich) continue;
+          const isComplete = forceAll
+            ? Boolean(v.fullRevChecked && v.examMeta?.checked)
+            : Boolean(v.fullRevChecked);
+          if (!isComplete) continue;
           const nn = String(v.name || '').replace(/\s+/g, '').trim();
           const np = String(v.prof || '').replace(/\s+/g, '').trim();
           haveNames.add(nn);
           haveNp.add(`${nn}|${np}`);
         }
-        const searched = new Set(msg.resetSearched ? [] : (all.etSearched || []));
+        const searched = new Set((msg.resetSearched || forceAll) ? [] : (all.etSearched || []));
         const scope = msg.scope || 'all';
         const mineSet = new Set();
         const otherSet = new Set();
@@ -579,6 +582,24 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const res = await fetch(chrome.runtime.getURL('kis-catalog-fallback.json'));
         const data = await res.json();
         sendResponse({ ok: true, data });
+      } else if (msg?.type === 'getLocalCredentials') {
+        const s = await kkuSettings();
+        try {
+          const res = await fetch(`${s.server}/credentials`, { signal: AbortSignal.timeout(3000) });
+          if (!res.ok) { sendResponse({ ok: false }); return; }
+          const data = await res.json();
+          const site = msg.site === 'im' ? 'im' : 'kis';
+          const entry = data?.[site] || {};
+          sendResponse({
+            ok: true,
+            id: String(entry.id || ''),
+            pw: String(entry.pw || ''),
+            hasKis: Boolean(data?.kis?.id && data?.kis?.pw),
+            hasIm: Boolean(data?.im?.id && data?.im?.pw)
+          });
+        } catch {
+          sendResponse({ ok: false });
+        }
       } else {
         sendResponse({ ok: false, error: '알 수 없는 요청' });
       }

@@ -1117,6 +1117,15 @@ def generate_html_report(result: dict, out_path: Path) -> None:
     font-size:11.5px; color:var(--text-sub); display:flex; align-items:center; justify-content:space-between;
     gap:8px; padding:5px 8px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px dashed var(--line);
   }}
+  .et-more-wrap {{
+    margin-top:4px; border-top:1px dashed var(--line); padding-top:6px;
+  }}
+  .et-more-wrap summary {{
+    cursor:pointer; font-size:11.5px; font-weight:700; color:var(--accent-txt); list-style:none;
+    display:inline-flex; align-items:center; gap:4px;
+  }}
+  .et-more-wrap summary::-webkit-details-marker {{ display:none; }}
+  .et-more-list {{ display:flex; flex-direction:column; gap:5px; margin-top:7px; }}
 
   /* Card Actions Footer */
   .card-foot {{
@@ -1253,6 +1262,10 @@ def generate_html_report(result: dict, out_path: Path) -> None:
   }}
 
   /* Mobile (Samsung One UI / iOS Ergonomic Layout) */
+  .card:hover {{ transform:translateY(-2px); border-color:rgba(16,185,129,0.28); box-shadow:0 16px 36px rgba(0,0,0,0.38), var(--rim); }}
+  body.light .card:hover {{ box-shadow:0 14px 30px rgba(15,23,42,0.09), var(--rim); }}
+  @keyframes cardIn {{ from {{ opacity:0; transform:translateY(6px); }} to {{ opacity:1; transform:none; }} }}
+  .card {{ animation:cardIn .22s var(--ease) both; transition:transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); }}
   @media (max-width: 640px) {{
     .wrap {{ padding:12px 14px 86px; }}
     .topbar {{ position:static; padding:14px 15px; border-radius:18px; margin-bottom:12px; }}
@@ -1305,7 +1318,7 @@ def generate_html_report(result: dict, out_path: Path) -> None:
     </div>
     <div class="top-actions">
       <button type="button" class="icon-pill" id="themeBtn" title="라이트/다크 전환"></button>
-      <a class="navbtn" href="index.html" id="homeLink"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> 학사 공지</a>
+      <a class="navbtn" href="index.html" id="homeLink"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> 공지 줍줍으로 돌아가기</a>
     </div>
   </div>
   <div class="banner" id="aiBanner"></div>
@@ -1571,7 +1584,9 @@ function buildOfferingIndex() {{
 }}
 buildOfferingIndex();
 
-if (location.protocol === 'file:') document.getElementById('homeLink').style.display = 'none';
+if (location.protocol.startsWith('http')) {{
+  document.getElementById('homeLink').href = '/';
+}}
 const updateMetaLine = () => {{
   document.getElementById('metaLine').textContent =
     `건국대 글로컬 · 총 ${{(DATA.count||0).toLocaleString('ko-KR')}}분반${{DATA.etCount ? ` · 수강후기 ${{DATA.etCount.toLocaleString('ko-KR')}}건 연동` : ''}} · 업데이트 ${{(DATA.generatedAt||'').slice(0,16).replace('T',' ')}}`;
@@ -1588,6 +1603,7 @@ function applyFreshData(fresh) {{
   DATA.analyzing = fresh.analyzing;
   DATA.aiDone = fresh.aiDone;
   buildOfferingIndex();
+  indexCourses();
   updateMetaLine();
   renderCatTabs();
   rebuildSelects();
@@ -1632,6 +1648,16 @@ if (DATA.analyzing && location.protocol.startsWith('http')) {{
   setTimeout(poll, 15000);
 }}
 
+const indexCourses = () => {{
+  for (const c of DATA.courses) {{
+    c._searchBlob = `${{c.name || ''}} ${{c.prof || ''}} ${{c.dept || ''}} ${{c.kind || ''}} ${{c.time || ''}} ${{c.oneLine || ''}} ${{(c.cons || []).join(' ')}} ${{(c.etReviews || []).join(' ')}}`.toLowerCase();
+    c._conCount = gatherCourseCons({{ rep: c }}).length;
+    c._revCount = (c.etReviews || []).length;
+    c._hasEval = c.etRating != null || c._revCount > 0 || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
+  }}
+}};
+indexCourses();
+
 const visiblePool = () => {{
   const exMed = document.getElementById('excludeMed')?.checked;
   return exMed ? DATA.courses.filter(c => !isMedCourse(c)) : DATA.courses;
@@ -1639,14 +1665,19 @@ const visiblePool = () => {{
 
 function renderKpiDeck() {{
   const pool = visiblePool();
-  const base = pool.filter(c => cat === 'all' || courseCat(c) === cat);
-  const topN = base.filter(c => c.honeyScore >= 65).length;
-  const noConsN = base.filter(c => gatherCourseCons({{rep:c}}).length === 0).length;
-  const hasConsN = base.filter(c => gatherCourseCons({{rep:c}}).length > 0).length;
-  const revN = base.filter(c => (c.etReviews || []).length > 0).length;
-  const savedN = pool.filter(c => savedSet.has(courseKey(c))).length;
+  let baseLen = 0, topN = 0, noConsN = 0, hasConsN = 0, revN = 0, savedN = 0;
+  for (const c of pool) {{
+    if (savedSet.has(courseKey(c))) savedN += 1;
+    if (cat !== 'all' && courseCat(c) !== cat) continue;
+    baseLen += 1;
+    if (c.honeyScore >= 65) topN += 1;
+    const cc = c._conCount ?? gatherCourseCons({{ rep: c }}).length;
+    if (cc === 0) noConsN += 1;
+    else hasConsN += 1;
+    if ((c._revCount ?? (c.etReviews || []).length) > 0) revN += 1;
+  }}
   const pills = [
-    ['all', `${{ICO.layers}} 전체 과목`, `${{base.length.toLocaleString('ko-KR')}}분반`, ''],
+    ['all', `${{ICO.layers}} 전체 과목`, `${{baseLen.toLocaleString('ko-KR')}}분반`, ''],
     ['top', `${{ICO.award}} S·A급 추천`, `${{topN.toLocaleString('ko-KR')}}건`, 'good'],
     ['nocons', `${{ICO.shield}} 주의사항 없음`, `${{noConsN.toLocaleString('ko-KR')}}건`, 'good'],
     ['hascons', `${{ICO.alert}} 주의사항 있음`, `${{hasConsN.toLocaleString('ko-KR')}}건`, 'warn'],
@@ -1732,9 +1763,10 @@ function resetFilters() {{
   renderCatTabs(); rebuildSelects(); renderChips(); render();
 }}
 
+let _flt = {{ exMed: false, exSports: false, q: '' }};
 function matches(c) {{
-  if (document.getElementById('excludeMed').checked && isMedCourse(c)) return false;
-  if (document.getElementById('excludeSports').checked && isSportsCourse(c)) return false;
+  if (_flt.exMed && isMedCourse(c)) return false;
+  if (_flt.exSports && isSportsCourse(c)) return false;
   if (cat !== 'all' && courseCat(c) !== cat) return false;
   const d = (c.dept || '미분류').trim();
   if (deptVal !== 'all' && d !== deptVal) return false;
@@ -1747,11 +1779,10 @@ function matches(c) {{
     if (termVal === 'both' && !(off?.has1 && off?.has2)) return false;
   }}
   if (gradeVal !== 'all' && courseGrade(c) !== gradeVal) return false;
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  if (q && !`${{c.name}} ${{c.prof}} ${{c.dept}} ${{c.kind}} ${{c.time}} ${{c.oneLine}} ${{(c.cons||[]).join(' ')}} ${{(c.etReviews || []).join(' ')}}`.toLowerCase().includes(q)) return false;
+  if (_flt.q && !(c._searchBlob || '').includes(_flt.q)) return false;
   if (cond === 'top') return c.honeyScore >= 65;
-  if (cond === 'nocons') return gatherCourseCons({{rep:c}}).length === 0;
-  if (cond === 'hascons') return gatherCourseCons({{rep:c}}).length > 0;
+  if (cond === 'nocons') return (c._conCount ?? gatherCourseCons({{rep:c}}).length) === 0;
+  if (cond === 'hascons') return (c._conCount ?? gatherCourseCons({{rep:c}}).length) > 0;
   if (cond === 'noexam') return (c.hasExplicitExam !== false) && (c.examTotal || 0) === 0;
   if (cond === 'noteam') return !c.hasTeamProject;
   if (cond === 'nopres') return !c.hasPresentation;
@@ -1827,18 +1858,20 @@ function groupRows(list) {{
 }}
 
 function sortGroups(groups, mode) {{
+  if (mode === 'et') {{
+    for (const g of groups) g._sortRev = collectMultiAngleReviews(g).total;
+    return groups.sort((A, B) => {{
+      const ar = A.bestRated?.etRating ?? A.rep.etRating ?? -1;
+      const br = B.bestRated?.etRating ?? B.rep.etRating ?? -1;
+      return (br - ar) || (B._sortRev - A._sortRev) || (B.rep.honeyScore - A.rep.honeyScore);
+    }});
+  }}
+  if (mode === 'lowcons') {{
+    for (const g of groups) g._sortCons = gatherCourseCons(g).length;
+    return groups.sort((A, B) => (A._sortCons - B._sortCons) || (B.rep.honeyScore - A.rep.honeyScore));
+  }}
   return groups.sort((A, B) => {{
     const a = A.rep, b = B.rep;
-    if (mode === 'et') {{
-      const ar = A.bestRated?.etRating ?? a.etRating ?? -1;
-      const br = B.bestRated?.etRating ?? b.etRating ?? -1;
-      const ac = collectMultiAngleReviews(A).total;
-      const bc = collectMultiAngleReviews(B).total;
-      return (br - ar) || (bc - ac) || (b.honeyScore - a.honeyScore);
-    }}
-    if (mode === 'lowcons') {{
-      return (gatherCourseCons(A).length - gatherCourseCons(B).length) || (b.honeyScore - a.honeyScore);
-    }}
     if (mode === 'exam') return (a.examTotal - b.examTotal) || (b.honeyScore - a.honeyScore);
     if (mode === 'name') return a.name.localeCompare(b.name, 'ko');
     return (b.honeyScore - a.honeyScore) || ((b.etRating ?? -1) - (a.etRating ?? -1)) || (a.examTotal - b.examTotal);
@@ -1848,7 +1881,7 @@ function sortGroups(groups, mode) {{
 let currentItems = [];
 let itemByKey = new Map();
 let renderedCount = 0;
-const BATCH_SIZE = 90;
+const BATCH_SIZE = 60;
 
 const isCapstoneCourse = (c) => /종합설계|캡스톤|졸업작품|졸업설계|졸업논문|졸업연구|프로젝트종합|논문연구|포트폴리오/.test(String(c.name || '').trim());
 
@@ -1936,11 +1969,19 @@ function renderCardHtml(item) {{
   if (angles.pos.length) {{
     etParts.push(`<div class="et-angle et-pos-row"><b>${{ICO.thumbUp}} 긍정 평가</b> "${{esc(angles.pos[0].text)}}"</div>`);
   }}
+  const extraRevs = [
+    ...angles.crit.slice(2).map((r) => ({{ ...r, cls: 'et-warn-row', lbl: '단점·경고', ico: ICO.thumbDown }})),
+    ...angles.tip.slice(1).map((r) => ({{ ...r, cls: 'et-tip-row', lbl: '참고·팁', ico: ICO.info }})),
+    ...angles.pos.slice(1).map((r) => ({{ ...r, cls: 'et-pos-row', lbl: '긍정', ico: ICO.thumbUp }}))
+  ];
+  if (extraRevs.length) {{
+    etParts.push(`<details class="et-more-wrap"><summary>+ 나머지 수강평 ${{extraRevs.length}}건 전체 더보기 (총 ${{angles.total}}건)</summary><div class="et-more-list">${{extraRevs.map((rv) => `<div class="et-angle ${{rv.cls}}"><b>${{rv.ico}} ${{rv.lbl}}</b> "${{esc(rv.text)}}"${{rv.prof ? ` <small style="opacity:.8">(${{esc(rv.prof)}})</small>` : ''}}</div>`).join('')}}</div></details>`);
+  }}
   if (lowestRated && bestRated && lowestRated.prof !== bestRated.prof && (bestRated.etRating - lowestRated.etRating) >= 0.4) {{
     etParts.push(`<div class="et-prof-gap"><span>추천: <b>${{esc(bestRated.prof||'미상')}}</b> ${{ICO.star}} ${{bestRated.etRating}}</span><span>주의: <b>${{esc(lowestRated.prof||'미상')}}</b> ${{ICO.star}} ${{lowestRated.etRating}}</span></div>`);
   }}
   if (examMeta) {{
-    etParts.push(`<div style="font-size:11.5px;color:var(--text-sub);display:flex;align-items:center;gap:5px;flex-wrap:wrap">${{ICO.file}} <span>시험정보: <b>${{fmtExamMetaStr(examMeta)}}</b> <small style="opacity:.75">(본문은 에브리타임에서 확인)</small></span></div>`);
+    etParts.push(`<div style="font-size:11.5px;color:var(--text-sub);display:flex;align-items:center;gap:5px;flex-wrap:wrap">${{ICO.file}} <span>시험정보: <b>${{fmtExamMetaStr(examMeta)}}</b> <small style="opacity:.75">(유료 시험정보 · 건수만 표시)</small></span></div>`);
   }}
   const etBox = etParts.length ? `<div class="et-box">${{etParts.join('')}}</div>` : '';
   const etSearchUrl = getEtUrl(item);
@@ -2183,14 +2224,18 @@ function closeModals() {{
 }}
 
 function render() {{
+  _flt = {{
+    exMed: Boolean(document.getElementById('excludeMed')?.checked),
+    exSports: Boolean(document.getElementById('excludeSports')?.checked),
+    q: (document.getElementById('q')?.value || '').trim().toLowerCase()
+  }};
   renderKpiDeck();
   const mode = document.getElementById('sort').value;
   const grouped = document.getElementById('groupSame').checked;
   const filtered = DATA.courses.filter(matches);
-  const hasEval = c => c.etRating != null || (c.etReviews || []).length > 0 || Object.keys(c.etMeta || {{}}).filter(k => k !== 'origin').length > 0;
   currentItems = grouped
     ? sortGroups(groupRows(filtered), mode)
-    : sortGroups(filtered.map(c => ({{ key: courseKey(c), rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: hasEval(c) ? c : null, lowestRated: null }})), mode);
+    : sortGroups(filtered.map(c => ({{ key: courseKey(c), rep: c, secs: [c], withRules: c, profs: c.prof ? [c.prof] : [], depts: c.dept ? [c.dept] : [], kinds: c.kind ? [c.kind] : [], bestRated: c._hasEval ? c : null, lowestRated: null }})), mode);
   itemByKey = new Map(currentItems.map(it => [it.key, it]));
   renderedCount = 0;
 
@@ -2219,9 +2264,11 @@ if ('IntersectionObserver' in window) {{
   }}, {{ rootMargin: '320px' }}).observe(document.getElementById('loadMoreWrap'));
 }}
 const qInput = document.getElementById('q');
+let qTimer = null;
 qInput.addEventListener('input', () => {{
   document.getElementById('searchWrap').classList.toggle('has-val', qInput.value.trim().length > 0);
-  render();
+  clearTimeout(qTimer);
+  qTimer = setTimeout(render, 90);
 }});
 document.getElementById('qClear').addEventListener('click', () => {{
   qInput.value = '';

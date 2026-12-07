@@ -338,33 +338,89 @@
       return wrap;
     }
 
-    // 남은 전공필수: 요람의 내 학과 전공필수 중 이수 내역 및 전적대 인정에 없는 과목. 이번 학기에 열렸으면 눌러서 추천에 고정
+    const parseCohortYear = (v) => {
+      const m = String(v || '').trim().match(/^(20[1-3]\d)/);
+      return m ? m[1] : '';
+    };
+    const cohortYear = () => parseCohortYear(st.req.cohortYear || st.req.studentId || '');
+    const cohortKey = () => `${dept()}|${cohortYear() || '2026'}`;
+
+    // 남은 전공필수: 요람의 내 학과 전공필수 중 이수 내역 및 전적대 인정에 없는 과목. 부여학번 연도별 추가/제외 오버라이드 지원
     function renderRequired() {
       const Tx = T();
       const C = root.GongjiCurriculum;
       const d = C && C.findDept ? C.findDept(dept(), root.GONGJI_COURSES) : null;
       if (!d) return null;
       const allDone = (st.history || []).concat(st.transferred || []);
-      const left = P.requiredLeft(d.courses, allDone);
+      const cYear = cohortYear();
+      const ck = cohortKey();
+      const drops = new Set((st.req.cohortReqDrop?.[ck] || []).map((n) => P.normName(n)));
+      const adds = (st.req.cohortReqAdd?.[ck] || []);
+      const baseCourses = d.courses.filter(([, kind, name]) => !(kind === '전필' && drops.has(P.normName(name))));
+      const extraCourses = adds.map((a) => [a.term || (cYear ? `${cYear} 전필` : '추가 전필'), '전필', a.name, Number(a.credit) || 3]);
+      const left = P.requiredLeft(baseCourses.concat(extraCourses), allDone);
       const curGroups = activeGroups();
       const offered = (name) => curGroups.find((g) => P.normName(g.name) === P.normName(name) && P.deptMatch(g.dept, dept()))
         || curGroups.find((g) => P.normName(g.name) === P.normName(name));
 
-      const trReqDone = (st.transferred || []).filter((tr) => d.courses.some(([, , name, kind]) => kind === '전필' && P.normName(name) === P.normName(tr.name)));
+      const trReqDone = (st.transferred || []).filter((tr) => baseCourses.concat(extraCourses).some(([, kind, name]) => kind === '전필' && P.normName(name) === P.normName(tr.name)));
 
       return h('section', { class: 'req-left' },
         h('div', { class: 'road-head' },
-          h('h3', null, Tx.reqLeftTitle, left.length ? h('span', { class: 'group-count' }, ` ${left.length}`) : null),
-          h('p', { class: 'fine' }, left.length ? Tx.reqLeftHelp : Tx.reqLeftNone),
+          h('h3', null, Tx.reqLeftTitle,
+            cYear ? h('span', { class: 'group-count', style: 'margin-left:6px' }, `${cYear}학번 기준`) : null,
+            left.length ? h('span', { class: 'group-count' }, ` ${left.length}`) : null),
+          h('p', { class: 'fine' },
+            (cYear && cYear !== '2026')
+              ? `요람 기본 데이터는 2026학년도 기준입니다. ${cYear}학번 전필 기준과 다르면 아래에서 과목을 제외(×)하거나 직접 추가할 수 있어요.`
+              : (left.length ? Tx.reqLeftHelp : Tx.reqLeftNone)),
           trReqDone.length ? h('div', { class: 'tr-req-done-pill' }, `🎓 전적대 전필 인정 완료: ${trReqDone.map((x) => x.name).join(', ')} (재수강 불가)`) : null),
         left.length ? h('ul', { class: 'req-chips' }, left.map((x) => {
           const g = offered(x.name);
-          return h('li', null, h('button', {
-            type: 'button', class: 'req-chip' + (g ? '' : ' is-off'), disabled: g ? null : true,
-            title: g ? Tx.palPin : Tx.reqNotOffered,
-            onclick: () => { if (g) { setSub('plan'); api.pin(g.key); } }
-          }, h('strong', null, x.name), h('small', null, [x.term, `${x.credit}${Tx.creditUnit}`, g ? '' : Tx.reqNotOffered].filter(Boolean).join(' · '))));
-        })) : null);
+          return h('li', { style: 'display:inline-flex;align-items:center;gap:4px' },
+            h('button', {
+              type: 'button', class: 'req-chip' + (g ? '' : ' is-off'), disabled: g ? null : true,
+              title: g ? Tx.palPin : Tx.reqNotOffered,
+              onclick: () => { if (g) { setSub('plan'); api.pin(g.key); } }
+            }, h('strong', null, x.name), h('small', null, [x.term, `${x.credit}${Tx.creditUnit}`, g ? '' : Tx.reqNotOffered].filter(Boolean).join(' · '))),
+            h('button', {
+              type: 'button',
+              title: `${cYear || '2026'}학번 전필 목록에서 제외`,
+              style: 'border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;padding:2px 4px',
+              onclick: () => {
+                st.req.cohortReqDrop = st.req.cohortReqDrop || {};
+                st.req.cohortReqDrop[ck] = [...(st.req.cohortReqDrop[ck] || []), x.name];
+                if (st.req.cohortReqAdd?.[ck]) {
+                  st.req.cohortReqAdd[ck] = st.req.cohortReqAdd[ck].filter((a) => P.normName(a.name) !== P.normName(x.name));
+                }
+                save(); render();
+              }
+            }, '×'));
+        })) : null,
+        h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px' },
+          h('input', { type: 'text', id: 'cohort-req-add-inp', placeholder: `${cYear || '2026'}학번 전필 과목 직접 추가 (예: 자료구조)`, style: 'flex:1;min-width:190px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px' }),
+          h('button', {
+            type: 'button', class: 'btn-sm',
+            onclick: () => {
+              const inp = document.getElementById('cohort-req-add-inp');
+              const nm = String(inp?.value || '').trim();
+              if (!nm) return;
+              st.req.cohortReqAdd = st.req.cohortReqAdd || {};
+              st.req.cohortReqAdd[ck] = [...(st.req.cohortReqAdd[ck] || []).filter((a) => P.normName(a.name) !== P.normName(nm)), { name: nm, credit: 3 }];
+              if (st.req.cohortReqDrop?.[ck]) {
+                st.req.cohortReqDrop[ck] = st.req.cohortReqDrop[ck].filter((dName) => P.normName(dName) !== P.normName(nm));
+              }
+              save(); render();
+            }
+          }, '+ 전필 추가'),
+          (drops.size > 0 || adds.length > 0) ? h('button', {
+            type: 'button', class: 'btn-sm',
+            onclick: () => {
+              if (st.req.cohortReqDrop) delete st.req.cohortReqDrop[ck];
+              if (st.req.cohortReqAdd) delete st.req.cohortReqAdd[ck];
+              save(); render();
+            }
+          }, '요람 기본값 복원') : null));
     }
 
     // 졸업 로드맵: 남은 학점을 남은 학기에 나눈 막대
@@ -719,6 +775,28 @@
         transferPresets,
         !req.found ? h('p', { class: 'help warn-note' }, Tx.reqNoDept) : null,
         h('div', { class: 'req-grid' },
+          h('div', { class: 'req-field wide' },
+            h('label', { for: 'req-student-id' },
+              '입학·부여학번 (전공필수 기준 연도)',
+              cohortYear() ? h('small', { style: 'margin-left:8px;color:var(--accent);font-weight:700' },
+                req.mode === 'transfer'
+                  ? `✓ ${cohortYear()}학번 전필 기준 (학점 합계는 편입 기준)`
+                  : `✓ ${cohortYear()}학번 기준`) : null),
+            h('input', {
+              type: 'text',
+              id: 'req-student-id',
+              value: st.req.studentId || st.req.cohortYear || '',
+              placeholder: '예: 202421900 또는 2024 (부여학번 앞 4자리로 전공필수 기준 자동 인식)',
+              onchange: (e) => {
+                const raw = String(e.target.value || '').trim();
+                st.req.studentId = raw;
+                st.req.cohortYear = parseCohortYear(raw);
+                save();
+                rerenderReqOnly();
+                render();
+              }
+            })
+          ),
           h('div', { class: 'req-field wide dept-field-wrap' },
             h('label', { for: 'req-dept-input' }, Tx.reqDept),
             h('div', { class: 'dept-input-container' },

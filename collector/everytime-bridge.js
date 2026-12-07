@@ -196,7 +196,7 @@
         return (metaParts.length && !txt.startsWith('[')) ? `[${metaParts.join(' · ')}] ${txt}` : txt;
       })
       .filter(Boolean)
-      .slice(0, 120);
+      .slice(0, 500);
 
     // 시험정보 무료 메타(건수·중간/기말·학기·추천수)만 읽기 전용 추출 (열람 버튼 클릭/블러 우회 절대 없음)
     const extractExamMetaFromDom = () => {
@@ -421,9 +421,9 @@
       const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜|⭐[12](?:\.\d+)?\b|⭐3\.[0-3]\b/;
       const crit = mergedAll.filter((t) => critRe.test(t));
       const rest = mergedAll.filter((t) => !critRe.test(t));
-      const mergedReviews = [...crit.slice(0, 45), ...rest.slice(0, 55)];
+      const mergedReviews = [...crit.slice(0, 250), ...rest.slice(0, 250)];
       for (const t of mergedAll) {
-        if (mergedReviews.length >= 100) break;
+        if (mergedReviews.length >= 500) break;
         if (!mergedReviews.includes(t)) mergedReviews.push(t);
       }
       const nextRate = (it.rating != null && it.rating > 0) ? it.rating : ((prev.rating != null && prev.rating > 0) ? prev.rating : null);
@@ -581,7 +581,7 @@
       if (!isCtxAlive()) return 0;
       const syncMode = !silentSync
         ? 'immediate'
-        : ((all.etCrawl?.idx || 0) % 10 === 0 ? 'debounce' : false);
+        : ((all.etCrawl?.idx || 0) % 50 === 0 ? 'debounce' : false);
       const saved = await saveReviewsToStorage(items, syncMode);
       await refreshPanel();
       return saved;
@@ -617,7 +617,7 @@
       if (!isCtxAlive()) return [];
       const doneIds = new Set();
       for (const meta of revIndex.values()) {
-        if (meta.id && meta.hasDetail) doneIds.add(meta.id);
+        if (meta.id && meta.fullRevChecked && (meta.examChecked || !etTpl.hasExam)) doneIds.add(meta.id);
       }
       const links = [];
       const seenId = new Set();
@@ -670,7 +670,7 @@
           await scanDomNow(true);
           const curCrawl = (await safeGet('etCrawl')).etCrawl;
           if (!isCtxAlive()) return;
-          if (curCrawl?.active && (curCrawl.mode === 'exam' || /tab=exam/i.test(location.search))) {
+          if (curCrawl?.active && (curCrawl.mode === 'exam' || /tab=exam/i.test(location.search) || (!etTpl.hasExam && !apiExamFailed))) {
             if (clickExamTabIfPresent()) {
               await sleep(950);
               await scanDomNow(true);
@@ -725,86 +725,126 @@
             return;
           }
 
-          // 무료 시험정보 메타 보강 모드 (이미 수집된 강의 ID 대상 · 티켓 차감/열람 클릭 절대 없음)
+          // 무료 시험정보 메타 보강 모드 (6과목 동시 병렬 수집 · 티켓 차감/열람 클릭 절대 없음)
           if (etCrawl.mode === 'exam') {
-            const target = etCrawl.queue[etCrawl.idx];
-            const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1 };
-            await safeSet({ etCrawl: nextCrawl });
-            await refreshPanel();
-            if (!target || !target.id) continue;
             if (etTpl.hasExam && !apiExamFailed) {
-              const eRes = await callHookApi('etApiExam', target);
-              if (eRes?.blocked) {
-                await safeSet({ etCrawl: { ...nextCrawl, active: false } });
-                if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${eRes.status || 429}) 감지로 일시중지했습니다.`;
-                safeSend({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true });
-                await refreshPanel();
-                return;
-              }
-              if (eRes?.ok) {
-                if ((!target.fullRevChecked || (target.revCount || 0) === 0) && ((target.revCount || 0) < 15) && etTpl.hasDetail) {
-                  await sleep(120);
-                  const dRes = await callHookApi('etApiDetail', target);
+              const slice = etCrawl.queue.slice(etCrawl.idx, etCrawl.idx + 6).filter((t) => t && t.id);
+              const nextIdx = Math.min(etCrawl.queue.length, etCrawl.idx + 6);
+              const nextCrawl = { ...etCrawl, idx: nextIdx };
+              await safeSet({ etCrawl: nextCrawl });
+              await refreshPanel();
+              if (!slice.length) continue;
+              const results = await Promise.all(slice.map(async (target) => {
+                const needDet = (!target.fullRevChecked || (target.revCount || 0) === 0) && etTpl.hasDetail;
+                const [eRes, dRes] = await Promise.all([
+                  callHookApi('etApiExam', target),
+                  needDet ? callHookApi('etApiDetail', target) : Promise.resolve(null)
+                ]);
+                if (eRes?.ok && dRes && etTpl.hasArticle) {
                   const kTarget = `rev:${target.name}|${target.prof}`;
                   const gotMap = await safeGet(kTarget);
-                  if (gotMap[kTarget] && etTpl.hasArticle && ((gotMap[kTarget].reviews?.length || 0) > 0 || (dRes?.items?.some((x) => (x.reviews?.length || 0) > 0)))) {
+                  if (gotMap[kTarget] && ((gotMap[kTarget].reviews?.length || 0) > 0 || (dRes?.items?.some((x) => (x.reviews?.length || 0) > 0)))) {
                     const updatedRec = { ...gotMap[kTarget], fullRevChecked: true };
                     await safeSet({ [kTarget]: updatedRec });
                     indexRevEntry(kTarget, updatedRec);
                   }
                 }
-                if (nextCrawl.idx % 30 === 0) {
-                  safeSend({ type: 'everytimeReviewSync', count: 30, immediate: false });
+                return eRes;
+              }));
+              const blockedRes = results.find((r) => r?.blocked);
+              if (blockedRes) {
+                await safeSet({ etCrawl: { ...nextCrawl, active: false } });
+                if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${blockedRes.status || 429}) 감지로 일시중지했습니다.`;
+                safeSend({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true });
+                await refreshPanel();
+                return;
+              }
+              if (results.every((r) => r?.ok)) {
+                if (Math.floor(etCrawl.idx / 50) !== Math.floor(nextCrawl.idx / 50)) {
+                  safeSend({ type: 'everytimeReviewSync', count: 50, immediate: false });
                 }
-                await sleep(180);
+                await sleep(20);
                 continue;
               }
               apiExamFailed = true;
+              location.href = `https://everytime.kr/lecture/view/${slice[0].id}?tab=exam`;
+              return;
             }
+            const target = etCrawl.queue[etCrawl.idx];
+            const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1 };
+            await safeSet({ etCrawl: nextCrawl });
+            await refreshPanel();
+            if (!target || !target.id) continue;
             location.href = `https://everytime.kr/lecture/view/${target.id}?tab=exam`;
             return;
           }
 
-          const kw = etCrawl.queue[etCrawl.idx];
-          const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1, viewQueue: [], needsSearchScan: true };
-          await safeSet({ etCrawl: nextCrawl });
-          if (!kw) continue;
-          await markKwSearched(kw);
-          await refreshPanel();
-
-          // Fast API path (사용자 로그인 세션에서 가로챈 읽기 전용 검색·상세·시험 템플릿 활용)
+          // Fast API 병렬 탐색 (검색·상세·시험 템플릿이 모두 준비되면 최대 5개 과목 동시 처리)
           if (etTpl.hasSearch && !apiModeFailed) {
-            const sRes = await callHookApi('etApiSearch', { keyword: kw });
-            if (sRes?.blocked) {
+            const batchSize = (etTpl.hasDetail && etTpl.hasArticle && (etTpl.hasExam || apiExamFailed || etCrawl.examTplTried)) ? 5 : 1;
+            const kws = etCrawl.queue.slice(etCrawl.idx, etCrawl.idx + batchSize).filter(Boolean);
+            const nextIdx = Math.min(etCrawl.queue.length, etCrawl.idx + batchSize);
+            const nextCrawl = { ...etCrawl, idx: nextIdx, viewQueue: [], needsSearchScan: true };
+            await safeSet({ etCrawl: nextCrawl });
+            if (!kws.length) continue;
+            await refreshPanel();
+
+            const searchResults = await Promise.all(kws.map((kw) => callHookApi('etApiSearch', { keyword: kw }).then((sRes) => ({ kw, sRes }))));
+            const blockedSearch = searchResults.find((x) => x.sRes?.blocked);
+            if (blockedSearch) {
               await safeSet({ etCrawl: { ...nextCrawl, active: false, needsSearchScan: false } });
-              if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${sRes.status || 429}) 감지로 일시중지했습니다.`;
+              if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${blockedSearch.sRes.status || 429}) 감지로 일시중지했습니다.`;
               safeSend({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true });
               await refreshPanel();
               break;
             }
-            if (sRes?.ok) {
+            if (searchResults.every((x) => x.sRes?.ok)) {
+              for (const x of searchResults) await markKwSearched(x.kw);
               await ensureRevIndex();
               if (!isCtxAlive()) return;
               const doneIds = new Set();
               for (const meta of revIndex.values()) {
                 if (meta.id && meta.fullRevChecked && (meta.examChecked || !etTpl.hasExam)) doneIds.add(meta.id);
               }
-              const detailTargets = (sRes.items || []).filter((it) => it.id && !doneIds.has(String(it.id)));
+              const detailTargets = [];
+              const seenDt = new Set();
+              for (const x of searchResults) {
+                for (const it of (x.sRes.items || [])) {
+                  if (it.id && !doneIds.has(String(it.id)) && !seenDt.has(String(it.id))) {
+                    seenDt.add(String(it.id));
+                    detailTargets.push(it);
+                  }
+                }
+              }
+              if (!etTpl.hasExam && !apiExamFailed && !nextCrawl.examTplTried && detailTargets.length > 0) {
+                await safeSet({
+                  etCrawl: {
+                    ...nextCrawl,
+                    examTplTried: true,
+                    needsSearchScan: false,
+                    viewQueue: [`https://everytime.kr/lecture/view/${detailTargets[0].id}?tab=exam`]
+                  }
+                });
+                continue;
+              }
               if (etTpl.hasDetail && etTpl.hasArticle) {
-                for (const dt of detailTargets) {
-                  await sleep(200);
-                  const dRes = await callHookApi('etApiDetail', { id: dt.id, name: dt.name, prof: dt.prof });
-                  if (dRes?.blocked) {
+                for (let i = 0; i < detailTargets.length; i += 5) {
+                  const chunk = detailTargets.slice(i, i + 5);
+                  const dtRes = await Promise.all(chunk.map((dt) => Promise.all([
+                    callHookApi('etApiDetail', { id: dt.id, name: dt.name, prof: dt.prof }),
+                    (etTpl.hasExam && !apiExamFailed)
+                      ? callHookApi('etApiExam', { id: dt.id, name: dt.name, prof: dt.prof })
+                      : Promise.resolve(null)
+                  ])));
+                  const blockedDt = dtRes.flat().find((r) => r?.blocked);
+                  if (blockedDt) {
                     await safeSet({ etCrawl: { ...nextCrawl, active: false, needsSearchScan: false } });
-                    if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${dRes.status || 429}) 감지로 일시중지했습니다.`;
+                    if (statusEl) statusEl.textContent = `⚠ 에타 접근 제한(${blockedDt.status || 429}) 감지로 일시중지했습니다.`;
                     safeSend({ type: 'everytimeReviewSync', count: nextCrawl.idx, immediate: true });
                     await refreshPanel();
                     return;
                   }
-                  if (etTpl.hasExam && !apiExamFailed) {
-                    await sleep(140);
-                    await callHookApi('etApiExam', { id: dt.id, name: dt.name, prof: dt.prof });
-                  }
+                  if (i + 5 < detailTargets.length) await sleep(20);
                 }
               } else if (detailTargets.length > 0) {
                 // 첫 상세 페이지 1건만 UI로 열어 상세 + 강의평 목록 API 템플릿을 함께 확보
@@ -817,15 +857,21 @@
                 });
                 continue;
               }
-              if (nextCrawl.idx % 15 === 0) {
-                safeSend({ type: 'everytimeReviewSync', count: 15, immediate: false });
+              if (Math.floor(etCrawl.idx / 50) !== Math.floor(nextCrawl.idx / 50)) {
+                safeSend({ type: 'everytimeReviewSync', count: 50, immediate: false });
               }
-              await sleep(220);
+              await sleep(20);
               continue;
             } else {
               apiModeFailed = true;
             }
           }
+
+          const kw = etCrawl.queue[etCrawl.idx];
+          const nextCrawl = { ...etCrawl, idx: etCrawl.idx + 1, viewQueue: [], needsSearchScan: true };
+          await safeSet({ etCrawl: nextCrawl });
+          if (!kw) continue;
+          await refreshPanel();
 
           const usedSpa = await trySpaSearch(kw);
           if (!usedSpa) {
@@ -834,6 +880,7 @@
           }
           await sleep(1700);
           await scanDomNow(true);
+          await markKwSearched(kw);
           const foundViews = await collectViewLinksFromSearch(kw);
           await safeSet({ etCrawl: { ...nextCrawl, needsSearchScan: false, viewQueue: foundViews } });
         }
@@ -920,15 +967,16 @@
         scopeSel.innerHTML = '<option value="all">전체과목 (교양+전공)</option><option value="mine">교양+컴공만</option>';
         row.append(scopeSel);
 
-        const startReviewCrawl = async (scopeVal) => {
+        const startReviewCrawl = async (scopeVal, force = false) => {
           if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
           if (startBtn) startBtn.textContent = '목록 확인 중…';
-          let res = await safeSend({ type: 'getReviewTargets', scope: scopeVal || 'all' });
+          if (force) await safeRemove('etSearched');
+          let res = await safeSend({ type: 'getReviewTargets', scope: scopeVal || 'all', force: !!force });
           if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
           let names = res?.names || [];
           if (!names.length) {
             await safeRemove('etSearched');
-            res = await safeSend({ type: 'getReviewTargets', scope: scopeVal || 'all', resetSearched: true });
+            res = await safeSend({ type: 'getReviewTargets', scope: scopeVal || 'all', resetSearched: true, force: !!force });
             if (!isCtxAlive()) return { ok: false, error: '탭 새로고침 필요' };
             names = res?.names || [];
             if (!names.length) {
@@ -952,7 +1000,7 @@
           const seenId = new Set();
           for (const meta of revIndex.values()) {
             if (!meta.id) continue;
-            const needsMoreRev = (meta.revCount === 0) || (!meta.fullRevChecked && meta.revCount < 15);
+            const needsMoreRev = (meta.revCount === 0) || !meta.fullRevChecked;
             if (seenId.has(meta.id) || (meta.examChecked && !needsMoreRev)) continue;
             seenId.add(meta.id);
             targets.push({ id: meta.id, name: meta.name, prof: meta.prof, revCount: meta.revCount, fullRevChecked: meta.fullRevChecked });
@@ -987,7 +1035,7 @@
               return false;
             }
             if (msg?.type === 'etStartCrawl') {
-              startReviewCrawl(msg.scope || scopeSel?.value || 'all').then(sendResponse).catch(() => sendResponse({ ok: false }));
+              startReviewCrawl(msg.scope || scopeSel?.value || 'all', !!msg.force).then(sendResponse).catch(() => sendResponse({ ok: false }));
               return true;
             }
             if (msg?.type === 'etStartExam') {

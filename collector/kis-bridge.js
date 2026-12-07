@@ -841,6 +841,9 @@
     const tpls = await safeGet(['kis:sylMainTemplate', 'kis:sylSubTemplate', 'kis:sylExtraTemplates']);
     if (!isCtxAlive()) return false;
     const mainTpl = tpls['kis:sylMainTemplate'] || null;
+    if (!mainTpl && window === window.top) {
+      await autoNavigateAndQueryKIS();
+    }
     const subTpl = tpls['kis:sylSubTemplate'] || null;
     const extraTpls = tpls['kis:sylExtraTemplates'] || {};
     const targetWin = findSyllabusTargetWindow(mainTpl?.frameHref || subTpl?.frameHref || '');
@@ -880,6 +883,68 @@
     return out;
   }
 
+  function kisFullClick(w, el) {
+    if (!el) return;
+    try {
+      const r = el.getBoundingClientRect();
+      const opts = { bubbles: true, cancelable: true, view: w, clientX: Math.round(r.left + r.width / 2), clientY: Math.round(r.top + r.height / 2) };
+      el.dispatchEvent(new w.PointerEvent('pointerdown', opts));
+      el.dispatchEvent(new w.MouseEvent('mousedown', opts));
+      el.dispatchEvent(new w.PointerEvent('pointerup', opts));
+      el.dispatchEvent(new w.MouseEvent('mouseup', opts));
+      el.dispatchEvent(new w.MouseEvent('click', opts));
+      if (typeof el.click === 'function') el.click();
+    } catch { try { el.click?.(); } catch {} }
+  }
+
+  async function autoNavigateAndQueryKIS() {
+    if (window !== window.top) return false;
+    let acted = false;
+    const menuRe = /강의계획서\s*조회|종합강의시간표\s*조회|수업계획서|강의계획서/;
+    const parentRe = /^(?:수업|수업\/성적|학사|학사관리|강의|수강)$/;
+    const queryRe = /^조회$/;
+    const findVisible = (re) => {
+      const wins = [window, ...listSameOriginWindows()];
+      for (const w of wins) {
+        try {
+          const doc = w.document;
+          if (!doc) continue;
+          const els = [...doc.querySelectorAll('.cl-tree-item, .cl-menu-item, .cl-button, a, button, span, div, li, td')];
+          const hit = els.find((el) => {
+            const t = String(el.textContent || el.value || '').replace(/\s+/g, ' ').trim();
+            if (!t || t.length > 26 || !re.test(t)) return false;
+            const r = el.getBoundingClientRect?.();
+            return r && r.width > 0 && r.height > 0;
+          });
+          if (hit) return { w, el: hit };
+        } catch {}
+      }
+      return null;
+    };
+    let menuHit = findVisible(menuRe);
+    if (!menuHit) {
+      const pHit = findVisible(parentRe);
+      if (pHit) {
+        kisFullClick(pHit.w, pHit.el);
+        acted = true;
+        await new Promise((r) => setTimeout(r, 700));
+        menuHit = findVisible(menuRe);
+      }
+    }
+    if (menuHit) {
+      kisFullClick(menuHit.w, menuHit.el);
+      acted = true;
+      await new Promise((r) => setTimeout(r, 1400));
+    }
+    const queryHit = findVisible(queryRe);
+    if (queryHit) {
+      kisFullClick(queryHit.w, queryHit.el);
+      acted = true;
+      await new Promise((r) => setTimeout(r, 900));
+    }
+    return acted;
+  }
+
   function findSyllabusTargetWindow(targetHref) {
     const wins = listSameOriginWindows();
     if (targetHref) {
@@ -897,7 +962,18 @@
   }
 
   chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
-    if (msg?.type === 'kisFetch') { requestFetch(true).catch(() => {}); sendResponse({ ok: true }); }
+    if (msg?.type === 'kisPing') {
+      const hasPw = Boolean(document.querySelector('input[type="password"]'));
+      sendResponse({ ok: !hasPw, loginPage: hasPw });
+      return false;
+    }
+    if (msg?.type === 'kisFetch') {
+      (async () => {
+        if (window === window.top) await autoNavigateAndQueryKIS();
+        requestFetch(true).catch(() => {});
+      })();
+      sendResponse({ ok: true });
+    }
     else if (msg?.type === 'kisFetchAllSyllabi') {
       startBulkSyllabi(!!msg.force, msg.year, msg.term, msg.scope || 'all').catch(() => {});
       sendResponse({ ok: true, supportsAllTerms: true });

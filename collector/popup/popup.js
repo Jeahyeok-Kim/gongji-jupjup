@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const send = (msg) => chrome.runtime.sendMessage(msg);
 const fmtTime = (t) => new Date(t).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-const KIND_NAME = { notices: '공지', lectures: '강의 시간표', syllabi: '강의계획서', reference: '학교 기본 정보' };
+const KIND_NAME = { notices: '공지', lectures: '강의 시간표', syllabi: '강의계획서', reviews: '에타 강의평', reference: '학교 기본 정보' };
 const siteName = (host) => globalThis.KKU_SITES.find((s) => s.host === host)?.name ?? host;
 
 let tab = null;
@@ -78,7 +78,7 @@ async function renderHero() {
   if (delivery?.items?.length) {
     const text = delivery.items.map((it) => {
       const how = it.via === 'server' ? '서버로 보냄' : it.via === 'download' ? '다운로드 폴더에 저장' : `실패(${it.error})`;
-      return `${KIND_NAME[it.kind]} ${how}`;
+      return `${KIND_NAME[it.kind] ?? it.kind} ${how}`;
     }).join(', ');
     $('delivery').textContent = `${fmtTime(delivery.at)} · ${text}`;
   } else {
@@ -512,6 +512,19 @@ async function init() {
     const res = await send({ type: 'collectNow' });
     if (!res?.ok) heroStatus(res?.error ?? '시작하지 못했습니다.', true);
   });
+  $('collectAll3')?.addEventListener('click', async () => {
+    heroStatus('공지 · 강의계획서 · 에타 3종 동시 수집 시작 중…');
+    const force = !!$('sylForce')?.checked;
+    const [year, term] = String($('sylTerm')?.value || 'ALL:ALL').split(':');
+    const scope = String($('sylScope')?.value || 'all');
+    const [nRes, kMsg, eMsg] = await Promise.all([
+      send({ type: 'collectNow' }),
+      sendToKisTab({ type: 'kisFetchAllSyllabi', force, year, term, scope }, '강의계획서 수집 시작', 'KIS 미열림(열면 동시 시작 가능)'),
+      sendToEtTab({ type: 'etStartCrawl', scope, force }, '에타 수집 시작', true)
+    ]);
+    const nMsg = nRes?.ok ? '공지 수집 시작' : (nRes?.error || '공지 이미 수집 중');
+    heroStatus(`${nMsg} · ${kMsg} · ${eMsg}`);
+  });
   $('cancel').addEventListener('click', () => send({ type: 'cancel' }));
   $('sendNow').addEventListener('click', async () => {
     heroStatus('보내는 중…');
@@ -560,11 +573,26 @@ async function init() {
   await initReference(tab, currentHost);      // 학교 기본 정보 (reference-popup.js)
 
   if (currentHost === 'kis.kku.ac.kr' || currentHost === 'everytime.kr') $('semBox').open = true;
-  async function sendToKisTab(payload, waitText, missingText) {
-    const targetTab = (currentHost === 'kis.kku.ac.kr' && tab?.id)
+  async function sendToKisTab(payload, waitText, missingText, openIfMissing = true) {
+    let targetTab = (currentHost === 'kis.kku.ac.kr' && tab?.id)
       ? tab
       : (await chrome.tabs.query({ url: '*://kis.kku.ac.kr/*' }))[0];
-    if (!targetTab?.id) return missingText;
+    if (!targetTab?.id) {
+      if (!openIfMissing) return missingText;
+      targetTab = await chrome.tabs.create({ url: 'https://kis.kku.ac.kr/', active: false });
+    }
+    if (openIfMissing) {
+      for (let i = 0; i < 45; i++) {
+        try {
+          const ping = await chrome.tabs.sendMessage(targetTab.id, { type: 'kisPing' });
+          if (ping?.ok) {
+            if (i > 0) await new Promise((r) => setTimeout(r, 1200));
+            break;
+          }
+        } catch {}
+        await new Promise((r) => setTimeout(r, 650));
+      }
+    }
     try {
       const res = await chrome.tabs.sendMessage(targetTab.id, payload);
       if (payload?.year === 'ALL' && !res?.supportsAllTerms) {
@@ -572,7 +600,7 @@ async function init() {
       }
       return waitText;
     } catch {
-      return 'KIS 탭을 새로고침(F5)한 뒤 다시 눌러 주세요.';
+      return 'KIS 로그인(또는 credentials.json 입력) 후 다시 눌러 주세요.';
     }
   }
 
@@ -634,15 +662,17 @@ async function init() {
     $('sylStatus').textContent = await sendToKisTab(
       { type: 'kisStopSyllabi' },
       '수집 중지를 요청했습니다…',
-      '열려 있는 KIS 탭이 없습니다.'
+      '열려 있는 KIS 탭이 없습니다.',
+      false
     );
   });
 
   $('etFetchAll')?.addEventListener('click', async () => {
     const scope = String($('sylScope')?.value || 'all');
+    const force = !!$('sylForce')?.checked;
     $('sylStatus').textContent = '에브리타임 탭 연결 중…';
     $('sylStatus').textContent = await sendToEtTab(
-      { type: 'etStartCrawl', scope },
+      { type: 'etStartCrawl', scope, force },
       `에브리타임 강의평(${scope === 'mine' ? '교양+컴공' : '전체과목'}) 동시 수집을 시작합니다…`,
       true
     );

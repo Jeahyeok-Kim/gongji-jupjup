@@ -91,26 +91,31 @@ def validate(kind: str, data) -> str | None:
     return None
 
 
+_SAVE_LOCK = threading.Lock()
+
+
 def save_export(kind: str, data: dict, folder: Path) -> Path:
     """collected/kku-종류-날짜-시각.json 으로 저장 (파이프라인의 find_exports 가 이 폴더에서 찾는다)"""
     folder.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now().strftime('%Y-%m-%d-%H%M%S')
-    path = folder / f'kku-{kind}-{stamp}.json'
-    i = 1
-    while path.exists():
-        path = folder / f'kku-{kind}-{stamp}-{i}.json'
-        i += 1
-    tmp = path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
-    tmp.replace(path)
-    if kind == 'reviews':
-        # 강의평 스냅샷은 누적 전체분을 담으므로 최신 3개만 유지해 디렉토리 비대화·로딩 지연을 방지
-        old_revs = sorted(folder.glob('kku-reviews-*.json'), key=lambda p: p.stat().st_mtime, reverse=True)
-        for stale in old_revs[3:]:
-            try:
-                stale.unlink()
-            except OSError:
-                pass
+    text = json.dumps(data, ensure_ascii=False)
+    with _SAVE_LOCK:
+        stamp = datetime.now().strftime('%Y-%m-%d-%H%M%S')
+        path = folder / f'kku-{kind}-{stamp}.json'
+        i = 1
+        while path.exists():
+            path = folder / f'kku-{kind}-{stamp}-{i}.json'
+            i += 1
+        tmp = path.with_name(f'.{path.stem}.{threading.get_ident()}.{time.time_ns()}.tmp')
+        tmp.write_text(text, encoding='utf-8')
+        tmp.replace(path)
+        if kind == 'reviews':
+            # 강의평 스냅샷은 누적 전체분을 담으므로 최신 3개만 유지해 디렉토리 비대화·로딩 지연을 방지
+            old_revs = sorted(folder.glob('kku-reviews-*.json'), key=lambda p: p.stat().st_mtime, reverse=True)
+            for stale in old_revs[3:]:
+                try:
+                    stale.unlink()
+                except OSError:
+                    pass
     return path
 
 
@@ -376,13 +381,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def _json(self, code: int, obj) -> None:
         body = json.dumps(obj, ensure_ascii=False).encode('utf-8')
-        self.send_response(code)
-        self.send_header('Content-Type', 'application/json; charset=utf-8')
-        self.send_header('Content-Length', str(len(body)))
-        self.send_header('Cache-Control', 'no-store')
-        self._cors()
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(code)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.send_header('Cache-Control', 'no-store')
+            self._cors()
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            pass
 
     def do_OPTIONS(self):
         if not origin_allowed(self.headers.get('Origin')):
@@ -510,6 +518,27 @@ class Handler(BaseHTTPRequestHandler):
     # --- 상태 · 웹 앱 미리보기 ---
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path == '/credentials':
+            origin = self.headers.get('Origin')
+            sec_site = (self.headers.get('Sec-Fetch-Site') or '').lower()
+            if (origin and not origin_allowed(origin)) or sec_site == 'cross-site':
+                self._json(403, {'ok': False, 'error': '허용되지 않은 출처'})
+                return
+            cred_path = self.root / 'credentials.json'
+            if not cred_path.is_file():
+                self._json(200, {'ok': True, 'kis': {'id': '', 'pw': ''}, 'im': {'id': '', 'pw': ''}})
+                return
+            try:
+                raw = json.loads(cred_path.read_text(encoding='utf-8-sig'))
+                out = {}
+                for k in ('kis', 'im'):
+                    v = raw.get(k) if isinstance(raw, dict) else {}
+                    v = v if isinstance(v, dict) else {}
+                    out[k] = {'id': str(v.get('id') or '').strip(), 'pw': str(v.get('pw') or '').strip()}
+                self._json(200, {'ok': True, **out})
+            except Exception as e:
+                self._json(500, {'ok': False, 'error': str(e)})
+            return
         if url.path == '/reminders':
             when = (parse_qs(url.query).get('now') or [''])[0]
             try:

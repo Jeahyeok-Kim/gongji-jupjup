@@ -1054,8 +1054,8 @@
     let schemaSample = null;
     let consecutiveErrors = 0;
     const retryQueue = [];
-    const CONCURRENCY = 3;
-    const DELAY_MS = 140;
+    const CONCURRENCY = 8;
+    const DELAY_MS = 35;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     try {
@@ -1187,6 +1187,51 @@
         await fetchAllSyllabi(String(ev.data.year), String(ev.data.term), ev.data.targets || []);
       } else if (ev.data.type === 'stopSyllabi') {
         sylAbort = true;
+      } else if (ev.data.type === 'kisAutoLogin') {
+        const doMainLogin = async () => {
+          const pwEl = [...document.querySelectorAll('input[type="password"]')].find((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && !el.disabled;
+          });
+          if (!pwEl) return false;
+          const scope = pwEl.closest('form') || document;
+          const idEl = [...scope.querySelectorAll('input[type="text"], input:not([type])')].find((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && !el.disabled && el !== pwEl;
+          });
+          if (!idEl) return false;
+          const setV = (el, val) => {
+            try { el.focus(); } catch {}
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+            if (setter) setter.call(el, val);
+            else el.value = val;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            try { el.blur(); } catch {}
+          };
+          setV(idEl, String(ev.data.id || ''));
+          await new Promise((r) => setTimeout(r, 80));
+          setV(pwEl, String(ev.data.pw || ''));
+          await new Promise((r) => setTimeout(r, 140));
+          const clBtns = [...document.querySelectorAll('.cl-button, button[type="submit"], input[type="submit"]')].filter((el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0;
+          });
+          const btn = clBtns.find((el) => /로그인|login/i.test((el.textContent || el.value || el.title || '').trim())) || clBtns[0];
+          if (btn) {
+            const r = btn.getBoundingClientRect();
+            const opts = { bubbles: true, cancelable: true, view: window, clientX: Math.round(r.left + r.width / 2), clientY: Math.round(r.top + r.height / 2) };
+            try { btn.focus?.(); } catch {}
+            try { btn.dispatchEvent(new PointerEvent('pointerdown', opts)); } catch {}
+            btn.dispatchEvent(new MouseEvent('mousedown', opts));
+            try { btn.dispatchEvent(new PointerEvent('pointerup', opts)); } catch {}
+            btn.dispatchEvent(new MouseEvent('mouseup', opts));
+            btn.dispatchEvent(new MouseEvent('click', opts));
+            if (typeof btn.click === 'function') btn.click();
+          }
+          return true;
+        };
+        await doMainLogin();
       }
     } catch (e) {
       post({ type: 'lecturesError', message: String(e?.message ?? e) });

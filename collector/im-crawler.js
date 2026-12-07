@@ -6,14 +6,19 @@
 // - 저장한 글에는 private:true 표시가 붙고, 파이프라인은 기본적으로 이 글을 공개 데이터에서 제외합니다.
 (() => {
   const BOARDS = globalThis.KKU_BOARDS?.[location.host] ?? [];
-  const DELAY_MS = 500;
+  const DELAY_MS = 120;
   const MAX_PAGES = 30;
   const MAX_TEXT = 8000;
   const LIST_PATH = '/ko/community/community/notice/list/';
 
   let running = false;
   let abortFlag = false;
-  class LoginError extends Error {}
+  class LoginError extends Error {
+    constructor(loginUrl = '') {
+      super('login required');
+      this.loginUrl = loginUrl;
+    }
+  }
 
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const isCtxAlive = () => {
@@ -34,7 +39,7 @@
     for (let i = 0; i < tries; i++) {
       try {
         const res = await fetch(path, { credentials: 'same-origin' });
-        if (res.redirected && /login|sso/i.test(res.url)) throw new LoginError();
+        if (res.redirected && /login|sso/i.test(res.url)) throw new LoginError(res.url);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.text();
       } catch (e) {
@@ -154,18 +159,29 @@
 
       const known = await chrome.storage.local.get(items.map((it) => `n:im-notice-${it.id}`));
       let freshInPage = 0;
+      const freshItems = [];
       for (const it of items) {
-        if (abortFlag) break;
         seen += 1;
         if (!opts.full && `n:im-notice-${it.id}` in known) continue;
-        const detail = parseDetail(await getHtml(`/ko/community/community/notice/view/${it.id}?p=1`));
-        const notice = toNotice(it, detail, board);
-        await chrome.storage.local.set({ [storageKey(notice)]: notice });
-        added += 1;
-        freshInPage += 1;
-        if (titles.length < 5 && notice.subject) titles.push(notice.subject);
+        freshItems.push(it);
+      }
+      for (let i = 0; i < freshItems.length; i += 5) {
+        if (abortFlag) break;
+        const slice = freshItems.slice(i, i + 5);
+        const notices = await Promise.all(slice.map(async (it) => {
+          const detail = parseDetail(await getHtml(`/ko/community/community/notice/view/${it.id}?p=1`));
+          return toNotice(it, detail, board);
+        }));
+        const batchObj = {};
+        for (const notice of notices) {
+          batchObj[storageKey(notice)] = notice;
+          added += 1;
+          freshInPage += 1;
+          if (titles.length < 5 && notice.subject) titles.push(notice.subject);
+        }
+        await chrome.storage.local.set(batchObj);
         await setState({ current: board.name, progress: { menu: board.menu, seen, total: null, added } });
-        await sleep(DELAY_MS);
+        if (i + 5 < freshItems.length && !abortFlag) await sleep(DELAY_MS);
       }
       // 증분 수집: 한 쪽이 전부 이미 아는 글(고정글 제외)이면 더 볼 필요가 없다.
       const normal = items.filter((it) => !it.pinned);
@@ -198,8 +214,21 @@
       }
       await setState({ finished: !abortFlag, stopped: abortFlag });
     } catch (e) {
+      if (e instanceof LoginError) {
+        try {
+          const lastRedir = Number(sessionStorage.getItem('kku_im_login_redir') || 0);
+          if (!lastRedir || Date.now() - lastRedir > 90000) {
+            const creds = await chrome.runtime.sendMessage({ type: 'getLocalCredentials', site: 'im' });
+            if (creds?.ok && creds.id && creds.pw) {
+              sessionStorage.setItem('kku_im_login_redir', String(Date.now()));
+              location.href = e.loginUrl || 'https://im.kku.ac.kr/ko/member/login';
+              return results;
+            }
+          }
+        } catch {}
+      }
       await setState({
-        error: e instanceof LoginError ? '이음에 로그인한 뒤 다시 시도하세요.' : String(e?.message ?? e)
+        error: e instanceof LoginError ? '이음에 로그인한 뒤 다시 시도하세요. (credentials.json 에 im 계정 입력 시 자동 로그인)' : String(e?.message ?? e)
       });
     } finally {
       running = false;

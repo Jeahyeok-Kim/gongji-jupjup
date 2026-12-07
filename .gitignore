@@ -14,5 +14,7 @@ pipeline/reference/files/
 logs/
 backups/
 settings.json
+credentials.json
+credentials.local.json
 
 _site/

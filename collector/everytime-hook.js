@@ -84,7 +84,7 @@
     return Number.isFinite(n) && n > 0 && n <= 5 ? Math.round(n * 100) / 100 : null;
   }
 
-  function pickBalancedReviews(list, cap = 120) {
+  function pickBalancedReviews(list, cap = 500) {
     const critRe = /최악|아깝|말릴|도망|거르|지뢰|헬강|비추|편파|불친절|성의|감점|눈치|빡|깐깐|어렵|어려웠|과제|팀플|조별|발표|퀴즈|지각|늦으|지루|단조|별로|후회|힘들|짜|⭐[12](?:\.\d+)?\b|⭐3\.[0-3]\b/;
     const unique = [...new Set(list)];
     const crit = unique.filter((t) => critRe.test(t));
@@ -160,7 +160,7 @@
           return metaParts.length ? `[${metaParts.join(' · ')}] ${bodyTxt}` : bodyTxt;
         })
         .filter(Boolean);
-      return pickBalancedReviews(texts, 120);
+      return pickBalancedReviews(texts, 500);
     };
 
     const pickDetails = (node, target) => {
@@ -238,9 +238,9 @@
     };
 
     walk(parsed);
-    const dedupRoot = pickBalancedReviews(rootArticles, 120);
+    const dedupRoot = pickBalancedReviews(rootArticles, 500);
     if (out.length === 1) {
-      if (out[0].reviews.length < dedupRoot.length) out[0].reviews = pickBalancedReviews([...out[0].reviews, ...dedupRoot], 120);
+      if (out[0].reviews.length < dedupRoot.length) out[0].reviews = pickBalancedReviews([...out[0].reviews, ...dedupRoot], 500);
       if (Object.keys(out[0].details).length === 0 && Object.keys(rootDetails).length > 0) out[0].details = rootDetails;
       if (rootExamMeta) out[0].examMeta = mergeExamMeta(out[0].examMeta, rootExamMeta);
     } else if (out.length === 0 && (dedupRoot.length > 0 || Object.keys(rootDetails).length > 0 || rootExamMeta || isExamEndpoint)) {
@@ -500,22 +500,37 @@
       const meta = { id: idVal, name: ev.data.name, prof: ev.data.prof };
       const patched = etDetailTpl ? patchReqParams(etDetailTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i) : null;
       const res = await replayTemplate(etDetailTpl, patched, meta);
+      let anyArticleOk = false;
       if (!res?.blocked && etArticleTpl && etArticleTpl !== etDetailTpl) {
         const aPatched = patchReqParams(etArticleTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i);
         if (aPatched) {
           const bump = patchReqParams({ url: aPatched.url, body: aPatched.body }, /^(?:limit|num|size)$/i, '50');
           const baseTpl = bump || aPatched;
-          for (let off = 0; off <= 100; off += 20) {
-            const paged = patchReqParams({ url: baseTpl.url, body: baseTpl.body }, /^(?:offset|start)$/i, String(off)) || (off === 0 ? baseTpl : null);
-            if (!paged) break;
-            const aRes = await replayTemplate(etArticleTpl, paged, meta);
-            const gotN = aRes?.items?.[0]?.reviews?.length || 0;
-            if (aRes?.blocked || gotN < 20) break;
-            await new Promise((r) => setTimeout(r, 90));
+          const hasPageParam = /[?&]page=\d+|"page"\s*:/i.test(baseTpl.url + ' ' + baseTpl.body);
+          if (hasPageParam) {
+            for (let pg = 1; pg <= 25; pg++) {
+              const paged = patchReqParams({ url: baseTpl.url, body: baseTpl.body }, /^page$/i, String(pg)) || (pg === 1 ? baseTpl : null);
+              if (!paged) break;
+              const aRes = await replayTemplate(etArticleTpl, paged, meta);
+              if (aRes?.ok) anyArticleOk = true;
+              const gotN = aRes?.items?.[0]?.reviews?.length || 0;
+              if (aRes?.blocked || gotN < 20) break;
+              await new Promise((r) => setTimeout(r, 30));
+            }
+          } else {
+            for (let off = 0; off <= 500; off += 50) {
+              const paged = patchReqParams({ url: baseTpl.url, body: baseTpl.body }, /^(?:offset|start)$/i, String(off)) || (off === 0 ? baseTpl : null);
+              if (!paged) break;
+              const aRes = await replayTemplate(etArticleTpl, paged, meta);
+              if (aRes?.ok) anyArticleOk = true;
+              const gotN = aRes?.items?.[0]?.reviews?.length || 0;
+              if (aRes?.blocked || gotN < 20) break;
+              await new Promise((r) => setTimeout(r, 30));
+            }
           }
         }
       }
-      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res }, location.origin);
+      window.postMessage({ source: 'kku-everytime', type: 'etApiResult', reqId, ...res, ok: Boolean(res?.ok || anyArticleOk) }, location.origin);
     } else if (type === 'etApiExam') {
       const patched = etExamTpl ? patchReqParams(etExamTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, String(ev.data.id || ''), /\/lecture\/\d+/i) : null;
       const res = await replayTemplate(etExamTpl, patched, { id: ev.data.id, name: ev.data.name, prof: ev.data.prof });

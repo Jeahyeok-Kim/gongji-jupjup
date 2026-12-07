@@ -4,7 +4,7 @@
 (() => {
   const BOARDS = globalThis.KKU_BOARDS?.[location.host] ?? [];
   const PAGE_SIZE = 50;
-  const DELAY_MS = 400; // 요청 사이 간격 (학교 서버 부하 방지)
+  const DELAY_MS = 120; // 요청 사이 간격 (3개 게시판 병렬 처리)
   const MAX_TEXT = 8000;
 
   let running = false;
@@ -221,11 +221,13 @@
       startedAt: Date.now()
     });
     try {
-      for (const board of selected) {
+      for (let i = 0; i < selected.length; i += 3) {
         if (abortFlag) break;
-        results.push(await crawlBoard(board, opts));
+        const batch = selected.slice(i, i + 3);
+        const batchRes = await Promise.all(batch.map((board) => crawlBoard(board, opts)));
+        results.push(...batchRes);
         await setState({ results: [...results] });
-        await sleep(DELAY_MS);
+        if (i + 3 < selected.length && !abortFlag) await sleep(DELAY_MS);
       }
       await setState({ finished: !abortFlag, stopped: abortFlag });
     } catch (e) {
