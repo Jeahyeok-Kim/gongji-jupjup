@@ -23,6 +23,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from datetime import date, datetime, timedelta
@@ -86,7 +87,7 @@ def read_all_media(targets: list[dict], args, ai, use_vision: bool = True, budge
         return {}, later
     vision = None
     if not args.offline and use_vision:
-        v = gp.Ollama(args.vision_model, host=args.host, think=None, timeout=args.timeout)
+        v = gp.Ollama(args.vision_model, host=args.host, think=None, timeout=min(45, args.timeout))
         try:
             if v.has_model():
                 vision = v
@@ -272,7 +273,7 @@ def main(argv=None) -> int:
         print('처리할 공지가 없습니다. 보관 기간을 늘려 보세요 (확장 팝업 → 고급 설정 → 공지 보관 기간, 또는 --months 12).')
         return 1
 
-    # 2) Ollama 확인: 꺼져 있거나 모델이 없어도 멈추지 않는다. 저장된 AI 답 → 직전 결과 → 규칙 정리 순서로 채운다.
+    # 2) Ollama 확인: 꺼져 있으면(기본 11434 포트일 때만) 로컬 ollama serve 를 자동 기동한 뒤 다시 연결한다.
     ai = gp.Ollama(args.model, host=args.host, think=True if args.think else False, timeout=args.timeout)
     ai_on = not args.offline
     if ai_on:
@@ -285,8 +286,26 @@ def main(argv=None) -> int:
                 print(f'Ollama에 {args.model} 이(가) 없어 {model} 을(를) 대신 씁니다. (원래 모델을 쓰려면: ollama pull {args.model})')
                 ai.model = model
         except gp.OllamaError as e:
-            print(e)
-            ai_on = False
+            started = False
+            if getattr(e, 'kind', '') == 'down' and ':11434' in str(ai.host):
+                ol_exe = shutil.which('ollama') or str(Path.home() / 'AppData' / 'Local' / 'Programs' / 'Ollama' / 'ollama.exe')
+                if ol_exe and Path(ol_exe).is_file():
+                    try:
+                        cflags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0
+                        subprocess.Popen([ol_exe, 'serve'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=cflags)
+                        for _ in range(12):
+                            time.sleep(0.5)
+                            if ai.alive():
+                                model = gp.pick_model(args.model, ai.installed_models())
+                                if model:
+                                    ai.model = model
+                                    started = True
+                                break
+                    except Exception:
+                        pass
+            if not started:
+                print(e)
+                ai_on = False
         if not ai_on:
             print('→ AI 없이 진행합니다: 저장된 AI 답과 직전 결과를 쓰고, 새 공지는 규칙으로 먼저 정리합니다 (aiPending).')
     if ai_on:

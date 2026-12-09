@@ -67,8 +67,11 @@
         if (/exam/i.test(u.pathname + ' ' + u.search + ' ' + bodyStr)) {
           etExamTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
           postTplStatus();
-        } else if (/article|review/i.test(u.pathname + ' ' + u.search)) {
-          etArticleTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
+        } else if (/article|review/i.test(u.pathname + ' ' + u.search) || /(?:^|[?&])(?:offset|page)=\d+/i.test(low)) {
+          const isPaged = /(?:^|[?&])(?:offset|page)=\d+/i.test(low) || /"(?:offset|page)"\s*:/i.test(bodyStr);
+          if (!etArticleTpl || isPaged) {
+            etArticleTpl = { url: u.href, method: (method || 'GET').toUpperCase(), headers: cleanHdr, body: bodyStr };
+          }
           if (!etDetailTpl) etDetailTpl = etArticleTpl;
           postTplStatus();
         } else if (/info|lecture|eval|subject|view/i.test(u.pathname)) {
@@ -506,7 +509,7 @@
       if (!res?.blocked && artTpl) {
         const aPatched = patchReqParams(artTpl, /^(?:id|lecture_?id|lectureId|subject_?id|subjectId)$/i, idVal, /\/lecture\/\d+/i);
         if (aPatched) {
-          const bump = patchReqParams({ url: aPatched.url, body: aPatched.body }, /^(?:limit|num|size)$/i, '50');
+          const bump = patchReqParams({ url: aPatched.url, body: aPatched.body }, /^(?:limit|limit_?num|num|size)$/i, '50');
           const baseTpl = bump || aPatched;
           const addOrSetParam = (tplObj, key, val) => {
             const p = patchReqParams(tplObj, new RegExp(`^${key}$`, 'i'), val);

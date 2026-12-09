@@ -194,12 +194,25 @@ def text_pdf(path: Path) -> str:
 
 
 def pdf_images(path: Path, folder: Path, limit: int = 6) -> list[Path]:
-    """글자가 없는(스캔한) pdf 에서 쪽마다 들어 있는 이미지를 꺼낸다 → 비전 모델로 읽기"""
+    """글자가 없는(스캔·포스터형) pdf 에서 쪽 이미지를 꺼낸다 → 비전 모델로 읽기 (pymupdf 우선, pypdf 보조)"""
+    out: list[Path] = []
+    try:
+        import fitz  # pymupdf
+        with fitz.open(str(path)) as doc:
+            for pi in range(min(len(doc), limit)):
+                p = folder / f'{path.stem}_render_p{pi + 1}.png'
+                if not p.exists():
+                    pix = doc[pi].get_pixmap(dpi=180, alpha=False)
+                    pix.save(str(p))
+                out.append(p)
+        if out:
+            return out
+    except Exception:
+        pass
     try:
         from pypdf import PdfReader
     except ImportError:
         return []
-    out = []
     for pi, page in enumerate(PdfReader(str(path)).pages[:limit]):
         try:
             imgs = list(page.images)
@@ -352,8 +365,8 @@ def tidy(text: str, limit: int = 6000) -> str:
 # ------------------------------------------------------------------
 # 이미지 글자 읽기 (비전 모델)
 # ------------------------------------------------------------------
-def image_tiles(path: Path, max_ratio: float = 1.6) -> list[bytes]:
-    """세로로 아주 긴 포스터는 겹치게 잘라서 읽는다(작은 글자가 뭉개지지 않게). Pillow 가 없으면 통째로."""
+def image_tiles(path: Path, max_ratio: float = 1.7, max_width: int = 1280) -> list[bytes]:
+    """큰 포스터 이미지는 적정 해상도(가로 최대 1280px · JPEG)로 줄이고, 세로로 긴 포스터는 겹치게 잘라 비전 모델 속도와 정확도를 높인다."""
     data = path.read_bytes()
     try:
         from PIL import Image            # pip install pillow (선택)
@@ -365,18 +378,26 @@ def image_tiles(path: Path, max_ratio: float = 1.6) -> list[bytes]:
     except Exception:
         return [data]
     w, h = im.size
+    if w > max_width:
+        nh = max(1, int(round(h * (max_width / w))))
+        im = im.resize((max_width, nh), Image.Resampling.LANCZOS)
+        w, h = im.size
+
+    def to_jpeg(img_obj) -> bytes:
+        buf = io.BytesIO()
+        img_obj.convert('RGB').save(buf, 'JPEG', quality=88, optimize=True)
+        return buf.getvalue()
+
     if h <= w * max_ratio:
-        return [data]
-    step, size = int(w * 1.1), int(w * 1.3)
+        return [to_jpeg(im)]
+    step, size = int(w * 1.15), int(w * 1.35)
     tiles = []
     for top in range(0, h, step):
-        box = im.crop((0, top, w, min(top + size, h))).convert('RGB')
-        buf = io.BytesIO()
-        box.save(buf, 'PNG')
-        tiles.append(buf.getvalue())
+        box = im.crop((0, top, w, min(top + size, h)))
+        tiles.append(to_jpeg(box))
         if top + size >= h:
             break
-    return tiles[:8]
+    return tiles[:6]
 
 
 def is_tiny_image(path: Path) -> bool:
@@ -394,12 +415,53 @@ def is_tiny_image(path: Path) -> bool:
         return False
 
 
+_EASYOCR_READER = None
+
+
+def _easyocr_image(path: Path) -> str:
+    """비전 모델이 타임아웃/부재 시 로컬 EasyOCR(['ko','en'])로 보조 판독한다. 한글 경로 오류 방지를 위해 바이트/배열로 읽는다."""
+    global _EASYOCR_READER
+    try:
+        import easyocr  # type: ignore
+        if _EASYOCR_READER is None:
+            _EASYOCR_READER = easyocr.Reader(['ko', 'en'], verbose=False)
+        img_input = None
+        try:
+            from PIL import Image
+            import numpy as np  # type: ignore
+            with Image.open(path) as im:
+                img_input = np.array(im.convert('RGB'))
+        except Exception:
+            img_input = path.read_bytes()
+        lines = _EASYOCR_READER.readtext(img_input, detail=0, paragraph=True)
+        raw_txt = '\n'.join(str(x).strip() for x in lines if str(x).strip())
+        # EasyOCR 숫자 오인식 보정: 50,OOO원 / 2O26년 / 6O명 → 50,000원 / 2026년 / 60명
+        fixed = re.sub(
+            r'(?<=[0-9,])[Oo]+(?=[0-9,원명건일월년시간점%])|(?<=[0-9])[Oo]+',
+            lambda m: '0' * len(m.group(0)),
+            raw_txt,
+        )
+        return re.sub(r'(?<=[0-9])[Oo]+', lambda m: '0' * len(m.group(0)), fixed)
+    except Exception:
+        return ''
+
+
 def ocr_image(ai, path: Path) -> str:
-    """ai: gongji_pipeline.Ollama (비전 모델). 이미지(조각)마다 글자를 옮겨 적게 하고 이어 붙인다."""
+    """ai: gongji_pipeline.Ollama (비전 모델). 이미지(조각)마다 글자를 옮겨 적게 하고, 타임아웃·오류 시 EasyOCR로 이어 받는다."""
     parts = []
-    for tile in image_tiles(path):
-        b64 = base64.b64encode(tile).decode('ascii')
-        parts.append(ai.chat_text(OCR_SYSTEM, '이 이미지에 적힌 글자를 그대로 옮겨 적어 줘.', images=[b64]).strip())
+    if ai is not None:
+        try:
+            for tile in image_tiles(path, max_width=1024):
+                b64 = base64.b64encode(tile).decode('ascii')
+                parts.append(ai.chat_text(OCR_SYSTEM, '이 이미지에 적힌 글자를 그대로 옮겨 적어 줘.', images=[b64], num_ctx=4096, num_predict=1024).strip())
+        except Exception:
+            fb = _easyocr_image(path)
+            if fb:
+                return fb
+            if not parts:
+                raise
+    if not parts:
+        return _easyocr_image(path)
     return '\n'.join(p for p in parts if p)
 
 
@@ -437,8 +499,17 @@ def read_notice_media(raw: dict, vision=None, want_images: bool = True, want_fil
                 return
             key = old
         if key not in memo:
-            memo[key] = tidy(ocr_image(vision, p), 3000)
-            remember()
+            try:
+                memo[key] = tidy(ocr_image(vision, p), 3000)
+                remember()
+            except Exception as e:
+                fb_txt = tidy(_easyocr_image(p), 3000)
+                if fb_txt:
+                    memo[f'img:{p.name}:{h}:easyocr'] = fb_txt
+                    remember()
+                    key = f'img:{p.name}:{h}:easyocr'
+                else:
+                    raise e
         if memo[key] and memo[key] not in seen_text:
             seen_text.add(memo[key])
             texts.append(f'[{label}]\n{memo[key]}')
@@ -464,14 +535,14 @@ def read_notice_media(raw: dict, vision=None, want_images: bool = True, want_fil
                 return
             remember()
         t = memo[key]
-        if ext == '.pdf' and len(re.sub(r'\s', '', t)) < 50:
-            # 글자가 거의 없는 pdf 는 스캔본 → 쪽 이미지를 비전 모델로
-            for q in pdf_images(p, folder):
-                read_image(q, f'첨부 {p.name} 이미지')
-            return
         if t:
             texts.append(f'[첨부: {p.name}]\n{t}')
             sources.append({'kind': 'file', 'name': p.name, 'chars': len(t)})
+        if ext == '.pdf' and len(re.sub(r'\s', '', t)) < 150:
+            # 글자가 거의 없는 pdf 는 스캔·포스터본 → 쪽 이미지를 비전 모델로 함께 읽는다
+            for q in pdf_images(p, folder):
+                read_image(q, f'첨부 {p.name} 이미지')
+            return
 
     if want_images:
         for i, url in enumerate((raw.get('imgs') or [])[:6]):

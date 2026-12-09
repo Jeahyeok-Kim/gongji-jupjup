@@ -128,7 +128,7 @@
 
     // 1) 상세 페이지 (단일 과목의 강의평 페이지)
     let headName = '';
-    const titleCands = document.querySelectorAll('.pane.info h2, .section.info h2, .lecture_info h2, .info h2, main h1, main h2, [class*="lecture"] h1, [class*="lecture"] h2, .head h2, h1, h2');
+    const titleCands = document.querySelectorAll('.pane.info h2, .section.info h2, .lecture_info h2, .info h2, main h1, main h2, [class*="lecture"] h1, [class*="lecture"] h2, [class*="title"] h1, [class*="title"] h2, .head h2, h1, h2, [class*="subject"] [class*="name"], [class*="lecture"] [class*="name"]');
     for (const el of titleCands) {
       if (isBoilerplate(el)) continue;
       const txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -136,6 +136,10 @@
         headName = txt;
         break;
       }
+    }
+    if (!headName && viewId && document.title) {
+      const dt = String(document.title).replace(/\s*[-–|]\s*에브리타임.*$/i, '').trim();
+      if (dt && dt.length <= 60 && !INVALID_ET_NAMES.has(dt)) headName = dt;
     }
     let headProf = '';
     for (const el of document.querySelectorAll('.professor, [class*="professor"], [class*="prof"], .info p, .head p, dd')) {
@@ -180,11 +184,12 @@
         }
       }
     }
-    const detailReviews = [...document.querySelectorAll('.articles .article .text, .articles .article p, [class*="review"] p, [class*="article"] p')]
-      .filter((p) => !isBoilerplate(p))
+    const detailReviews = [...document.querySelectorAll('.articles .article .text, .articles .article p, [class*="review"] p, [class*="article"] p, [class*="article"] [class*="text"], [class*="review"] [class*="text"], [class*="article"] [class*="content"], [class*="review"] [class*="content"]')]
+      .filter((p) => !isBoilerplate(p) && !p.querySelector('p, [class*="text"]'))
       .map((p) => {
         const txt = p.textContent.replace(/\s+/g, ' ').trim();
         if (txt.length < 6 || txt.length > 2000 || txt === headName || txt === headProf || INVALID_REVIEW_RE.test(txt) || /티켓\s*\d+장|이 정보를 열람하기/.test(txt)) return '';
+        if (/^(?:\d{2}년\s*[12여름겨울]+학기\s*수강자|추천|신고|평가하기|전체|등록순|공감순)$/.test(txt)) return '';
         const wrap = p.closest('.article, [class*="review"], [class*="article"]');
         const sem = String(wrap?.querySelector('.semester, [class*="semester"]')?.textContent || '').replace(/\s+/g, ' ').trim();
         const rEl = wrap?.querySelector('.star .on, [class*="star"]');
@@ -384,7 +389,8 @@
       const id = String(it.id || '').trim();
       if (INVALID_ET_NAMES.has(name)) continue;
 
-      let k = name ? `rev:${name}|${prof}` : (id ? idToRevKey.get(id) : '');
+      const idKey = id ? idToRevKey.get(id) : '';
+      let k = (idKey && (!prof || !name)) ? idKey : (name ? `rev:${name}|${prof}` : idKey);
       if (!k) continue;
       const prev = saveObj[k] || existingMap[k] || {};
       name = name || prev.name || '';
@@ -574,20 +580,76 @@
       }
     };
 
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function scrollLoadAllReviews(maxRounds = 18) {
+      if (!/\/lecture\/view\/\d+/.test(location.pathname) || /tab=exam/i.test(location.search)) return;
+      const getRevNodes = () => [...document.querySelectorAll('.articles .article, [class*="article"] [class*="text"], [class*="review"] [class*="text"], article')].filter((el) => !el.closest('#gongji-rev-panel, nav, aside, header'));
+      const findBestScroller = () => {
+        let best = document.scrollingElement || document.documentElement;
+        let bestDiff = Math.max(0, (best?.scrollHeight || 0) - (best?.clientHeight || 0));
+        for (const el of document.querySelectorAll('div, main, section')) {
+          if (el.closest('#gongji-rev-panel')) continue;
+          const st = getComputedStyle(el);
+          if (!/(auto|scroll|overlay)/.test(st.overflowY)) continue;
+          if (el.clientHeight < 200) continue;
+          const diff = el.scrollHeight - el.clientHeight;
+          if (diff > bestDiff && diff > 60) {
+            best = el;
+            bestDiff = diff;
+          }
+        }
+        return best;
+      };
+      let prevCnt = getRevNodes().length;
+      let stagnant = 0;
+      for (let r = 0; r < maxRounds; r++) {
+        try {
+          const nodes = getRevNodes();
+          const last = nodes[nodes.length - 1];
+          if (last) last.scrollIntoView({ behavior: 'instant', block: 'end' });
+          const scroller = findBestScroller();
+          if (scroller) {
+            scroller.scrollTop = scroller.scrollHeight;
+            scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
+          }
+          window.dispatchEvent(new Event('scroll'));
+        } catch {}
+        await sleep(450);
+        const curCnt = getRevNodes().length;
+        if (curCnt > prevCnt) {
+          prevCnt = curCnt;
+          stagnant = 0;
+        } else {
+          stagnant += 1;
+          if (stagnant >= 2) break;
+        }
+      }
+    }
+
     const scanDomNow = async (silentSync = false) => {
       if (!isCtxAlive()) return 0;
+      if (!silentSync && /\/lecture\/view\/\d+/.test(location.pathname)) {
+        await scrollLoadAllReviews(18);
+      }
       const items = isAddCampus ? parseAddCampusDom() : parseEverytimeReviewsDom();
       const all = await safeGet('etCrawl');
       if (!isCtxAlive()) return 0;
       const syncMode = !silentSync
         ? 'immediate'
         : ((all.etCrawl?.idx || 0) % 50 === 0 ? 'debounce' : false);
-      const saved = await saveReviewsToStorage(items, syncMode);
+      let saved = await saveReviewsToStorage(items, syncMode);
+      const vid = !isAddCampus ? location.pathname.match(/\/lecture\/view\/(\d+)/)?.[1] : '';
+      if (!silentSync && vid && (etTpl.hasDetail || etTpl.hasArticle)) {
+        const firstIt = items[0] || {};
+        const dRes = await callHookApi('etApiDetail', { id: vid, name: firstIt.name || '', prof: firstIt.prof || '' });
+        if (dRes?.ok && Array.isArray(dRes.items) && dRes.items.length > 0) {
+          saved += await saveReviewsToStorage(dRes.items, 'immediate');
+        }
+      }
       await refreshPanel();
       return saved;
     };
-
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     async function trySpaSearch(keyword) {
       const inp = document.querySelector('input[name="keyword"], input[type="search"], form input[type="text"]');
@@ -664,9 +726,12 @@
       if (busyBatch || isAddCampus || !isCtxAlive()) return;
       busyBatch = true;
       try {
-        // 직전 페이지가 /lecture/view/:id 상세 페이지였다면 먼저 DOM 리뷰(+exam 모드면 시험정보 탭 메타) 저장
+        // 직전 페이지가 /lecture/view/:id 상세 페이지였다면 먼저 끝까지 스크롤 + DOM 리뷰(+exam 모드면 시험정보 탭 메타) 저장
         if (/\/lecture\/view\/\d+/.test(location.pathname)) {
           await sleep(700);
+          if (!/tab=exam/i.test(location.search)) {
+            await scrollLoadAllReviews(18);
+          }
           await scanDomNow(true);
           const curCrawl = (await safeGet('etCrawl')).etCrawl;
           if (!isCtxAlive()) return;
@@ -714,6 +779,7 @@
             if (linkEl) {
               linkEl.click();
               await sleep(1600);
+              if (!/tab=exam/i.test(location.search)) await scrollLoadAllReviews(18);
               await scanDomNow(true);
               if (/\/lecture\/view\/\d+/.test(location.pathname) && viewQueue.length > 0) {
                 history.back();
@@ -1078,7 +1144,7 @@
       document.body.append(panel);
       await refreshPanel();
       if (!isCtxAlive()) return;
-      setTimeout(() => { if (isCtxAlive()) scanDomNow(false).catch(() => {}); }, 1100);
+      setTimeout(() => { if (isCtxAlive()) scanDomNow(true).catch(() => {}); }, 1100);
 
       activeObserver = new MutationObserver(() => {
         if (!isCtxAlive()) return;
